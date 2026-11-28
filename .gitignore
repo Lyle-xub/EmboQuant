@@ -1,0 +1,15 @@
+.venv/
+.cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+*.pyd
+*.dll
+*.cubin
+*.ptx
+*.whl
+build/
+dist/
+results/

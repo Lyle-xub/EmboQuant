@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.so
+*.cubin
+.build-slice.*/
+/build/

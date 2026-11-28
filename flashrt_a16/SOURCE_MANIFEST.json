@@ -1,0 +1,274 @@
+{
+  "upstream_url": "https://github.com/flashrt-project/FlashRT",
+  "upstream_base": "034e28b0b826e627931778db5657ebab9429e246",
+  "experiment_branch": "experiment/flashrt-slice-aware-sm120",
+  "source_commit": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "vendor/flashrt/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:LICENSE"
+    },
+    {
+      "path": "vendor/flashrt/NOTICE",
+      "sha256": "c8fef623f4335df44fe75a64a0f0f4f8eb6ba00ee12f1aae27a906ad19f81dd8",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:NOTICE"
+    },
+    {
+      "path": "vendor/flashrt/csrc/gemm/slice_aware_sm120.cu",
+      "sha256": "b59c838075a2073755a9855bd19af2646530538b60e7350922d7bec0ad9e42be",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:csrc/gemm/slice_aware_sm120.cu"
+    },
+    {
+      "path": "vendor/flashrt/csrc/gemm/slice_bound.cpp",
+      "sha256": "bfe9c322ec65aa4eb73e83069cd5552b96694a6407257186fb476aa9b4a32826",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:csrc/gemm/slice_bound.cpp"
+    },
+    {
+      "path": "vendor/flashrt/csrc/gemm/slice_fragment_pack.cu",
+      "sha256": "82c340078b1f7fdd842a470d5cc8cc3f353a3b14a814832750bb798ab1410ae8",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:csrc/gemm/slice_fragment_pack.cu"
+    },
+    {
+      "path": "vendor/flashrt/csrc/gemm/slice_fragment_driver.cpp",
+      "sha256": "eabdb82ff701cb887811a7ca78bcb7039c8b1d872d64e148d5ab24fa10b1da74",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:csrc/gemm/slice_fragment_driver.cpp"
+    },
+    {
+      "path": "vendor/flashrt/csrc/gemm/fragment_bound.cpp",
+      "sha256": "d1908ea125038c88816551479ff6bf330e529da8d8bd78ab88ecb05dd97b825f",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:csrc/gemm/fragment_bound.cpp"
+    },
+    {
+      "path": "vendor/flashrt/csrc/kernels/slice_policy.cu",
+      "sha256": "1edcc8bd9c7f82f211b05f085205ee02b112e1c468dc5e37bef95ea655c777cb",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:csrc/kernels/slice_policy.cu"
+    },
+    {
+      "path": "vendor/flashrt/docs/slice_sm120.md",
+      "sha256": "1fe8b736cb6aaec0c8c10414e42b2b03ddcb7d9c595944a63f9985a58c9817d2",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:docs/slice_sm120.md"
+    },
+    {
+      "path": "vendor/flashrt/docs/slice_aware_sm120.md",
+      "sha256": "07004df5bfd59ba9e8af19fe6114b70d134bbb19f59195a6a84120244036e241",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:docs/slice_aware_sm120.md"
+    },
+    {
+      "path": "vendor/flashrt/flash_rt/core/slice_aware.py",
+      "sha256": "e75514a94da45dbc1cfad43a03b2bf28e1079d0b1eb8ada1ff5b69c0f7cc4fae",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:flash_rt/core/slice_aware.py"
+    },
+    {
+      "path": "vendor/flashrt/flash_rt/core/fragment_slice.py",
+      "sha256": "48f5b99793020463b06b81cd55626beb4d8166a4395c9064b81d5782e5fcb763",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:flash_rt/core/fragment_slice.py"
+    },
+    {
+      "path": "vendor/flashrt/flash_rt/core/padded_fragment_slice.py",
+      "sha256": "8225997e613603f5cd7ebf0b9c3614e1c595a3ab7f3b820711ee61962c673fc4",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:flash_rt/core/padded_fragment_slice.py"
+    },
+    {
+      "path": "vendor/flashrt/scripts/build_slice_sm120.sh",
+      "sha256": "6245a29b5a04a5fa32ff34958a31903d06e118cc823cd0e3a296001835ac8aeb",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:scripts/build_slice_sm120.sh"
+    },
+    {
+      "path": "vendor/flashrt/scripts/build_fragment_sm120.sh",
+      "sha256": "e6beb1075822142a606137b587ff8c1130454577d54c42184b95105cadf47073",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:scripts/build_fragment_sm120.sh"
+    },
+    {
+      "path": "vendor/flashrt/tests/test_slice_aware_sm120.py",
+      "sha256": "4b0cca1cb681cef3a2b01c590de077f5e6ceeb201b33e7a4a9af4bba89c4cc25",
+      "origin": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9:tests/test_slice_aware_sm120.py"
+    },
+    {
+      "path": "fragment_sources/compiler-inputs.json",
+      "sha256": "b87ff5dcc8c1c2742a39e0f02042ff03b28db0ff79c0c89ea8c894b1cc8f0e20",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment/compiler-inputs.json"
+    },
+    {
+      "path": "fragment_sources/compiler-inputs.tar.gz",
+      "sha256": "63ecb87c93d0bb800a43542ad9b122ab4dd886e6b0db6f4a25454bbfc08f0924",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment/compiler-inputs.tar.gz"
+    },
+    {
+      "path": "fragment_sources/catalog.json",
+      "sha256": "6a5dc1f57d1968183be521dd7538ffb5bd2f37468b6d268167ba2de35012e8da",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment/catalog.json"
+    },
+    {
+      "path": "fragment_sources/catalog-plus-historical.json",
+      "sha256": "0e6c6482e6f4f393568cf98a6b2f9842301abb03afd0344bbe24fd0e1bcd22b6",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/catalog-local.json"
+    },
+    {
+      "path": "fragment_sources/catalog-bias-tail-historical.json",
+      "sha256": "36c7428dc7571c74740104faf505fcd3e35e401fd7714eb5400b94cbfd867967",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-bias-tail/catalog-local.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t128-k2048-n1536-w2.json",
+      "sha256": "e2492e463e34d1c8c68fdc7bfd8ab99ea297fed9ff4744b4598465f39eb2d3fc",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t128-k2048-n1536-w2.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t128-k2048-n1536-w4.json",
+      "sha256": "ea1ce3af4da9d1efd1dce3a9021a0e735bed2861cb91ef127e9981f7a135ec18",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t128-k2048-n1536-w4.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t128-k2048-n1536-w6.json",
+      "sha256": "3c8ed492b521317e9698d2682229689d08f291af59edf2b8d55aaee018e8f004",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t128-k2048-n1536-w6.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t128-k2048-n1536-w8.json",
+      "sha256": "a65a371f3ca0927efbfe7bd057c9e213260fbc5d14520d8520afbf5fc74612c4",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t128-k2048-n1536-w8.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t148-k2048-n1024-w2.json",
+      "sha256": "ec29faee359a2a0988d8b3a7f17e4008e3fb4248727f098c2ed86f98eac6aaa0",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t148-k2048-n1024-w2.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t148-k2048-n1024-w4.json",
+      "sha256": "33cc0d712140d2cd2de6692df4eabac2911aca02e0668b63f86ed4e3ef718df1",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t148-k2048-n1024-w4.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t148-k2048-n1024-w6.json",
+      "sha256": "5992eac8d0cf0a4974c95c987f3170e1dab8976209922e6fbaaeff1268ac7bcd",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t148-k2048-n1024-w6.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t148-k2048-n1024-w8.json",
+      "sha256": "d58562f2f1a8585721739032ca14e89d0f93cf27588b84504f2f96bd2cd42065",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t148-k2048-n1024-w8.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t148-k2048-n6144-w2.json",
+      "sha256": "5ebe50e131c71ebafe6d5b6e5349488976431666e21c88118b898c1f5f22d214",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t148-k2048-n6144-w2.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t148-k2048-n6144-w4.json",
+      "sha256": "7c7215b92b6ebb0375361daf61294f8b525871c45b810f4a94ce123577697014",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t148-k2048-n6144-w4.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t148-k2048-n6144-w6.json",
+      "sha256": "7a078be6e1841ab91d74dd131ff130f6445b3d45c4fa5af55bee9c368312f86e",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t148-k2048-n6144-w6.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t148-k2048-n6144-w8.json",
+      "sha256": "0255c8305a3dc913423668b5965a082303969c8ec9f69adf9e7a3a24bc2ddad6",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t148-k2048-n6144-w8.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t20-k2048-n1536-w2.json",
+      "sha256": "98dc9c266a69fbc154ef243b604cba057c6237524accf95aff94150d7ada9dec",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t20-k2048-n1536-w2.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t20-k2048-n1536-w4.json",
+      "sha256": "5f27700b290e661ac6f1a538bb08c9a6db8da50c0ad49249e50447f54db13b02",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t20-k2048-n1536-w4.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t20-k2048-n1536-w6.json",
+      "sha256": "32b3566052ca726c557b8f0541c73212fc764e20c4f35acd859c558cc8783efc",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t20-k2048-n1536-w6.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/groot-t20-k2048-n1536-w8.json",
+      "sha256": "28a86acbab30b578538d4611f1dd518f7e96df2a1e4c2bb2a90af876ae16b9f7",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/groot-t20-k2048-n1536-w8.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t10-k1024-n4096-w2.json",
+      "sha256": "871b48b8ca39160a75ba1744431d22ae4b7acd4a863970795bffee9963420667",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t10-k1024-n4096-w2.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t10-k1024-n4096-w4.json",
+      "sha256": "b140908186aa32344ad77ca9f9769fc42ce1d8d0c7bee36ef646ddb2b0c0e2fe",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t10-k1024-n4096-w4.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t10-k1024-n4096-w6.json",
+      "sha256": "242890f2d5bdff7f415924d0b16e1965638076e05a11ac95741206f7d7c461e1",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t10-k1024-n4096-w6.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t10-k1024-n4096-w8.json",
+      "sha256": "1d6cc4157c9ef0cf02977c295bab6149f442f491c8d36fdcf6eb155511d2273a",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t10-k1024-n4096-w8.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t512-k1152-n4352-w2.json",
+      "sha256": "e79860939258617940fe7c1a717c7c06bd8c09803250174e92b32f3eb0fc5c31",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t512-k1152-n4352-w2.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t512-k1152-n4352-w4.json",
+      "sha256": "59247b634d0f9c3560f03106a8e592ce9cbe493920bb2e17267226d2bb9535cb",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t512-k1152-n4352-w4.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t512-k1152-n4352-w6.json",
+      "sha256": "e5b52bd881d79ee8b6259700d7dffb5e759eba43fcfca4e49a438ed303294398",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t512-k1152-n4352-w6.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t512-k1152-n4352-w8.json",
+      "sha256": "35ce520e52b1e696f6792ad218c530f09907a86d69634f1f4141478438a06ae2",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t512-k1152-n4352-w8.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t512-k4352-n1152-w2.json",
+      "sha256": "1e88408385ef2f1051ddb349c6d4d8eeae90438a7d0cbd0749fbe0f697cfe838",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t512-k4352-n1152-w2.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t512-k4352-n1152-w4.json",
+      "sha256": "00d9a8d8e7a7071be143021f37b1c90365681099351db70adf460db5155997e1",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t512-k4352-n1152-w4.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t512-k4352-n1152-w6.json",
+      "sha256": "b14764612aad41877fef40986873966366582f65fd437eb2612a84d0783ab712",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t512-k4352-n1152-w6.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t512-k4352-n1152-w8.json",
+      "sha256": "181d93c7b881db24808163d4f66a18c3c53912dac3d90e532da1cedebf8c9378",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t512-k4352-n1152-w8.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t525-k2048-n16384-w2.json",
+      "sha256": "85c53e097d3bdad1e6a2d78907b57a2f03f959c70061376106f4b1096f1adc2a",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t525-k2048-n16384-w2.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t525-k2048-n16384-w4.json",
+      "sha256": "aee5a50b4f741f2f5f2fad7ea5a54f133ea16258cc70f8bceac2148104596707",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t525-k2048-n16384-w4.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t525-k2048-n16384-w6.json",
+      "sha256": "8d7549b08e2a85fec7790974e5fdc1613c778cd0a8c903dda27bbede854a68f6",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t525-k2048-n16384-w6.json"
+    },
+    {
+      "path": "fragment_sources/plus_specs/pi05-t525-k2048-n16384-w8.json",
+      "sha256": "fd5c1ce42f0a30f687b388fa2a1977c41aa2de323562c6ff15a0886afadf8bd9",
+      "origin": "results/mobiquant/flashslice_20261127/kernel/fragment-plus/spec/pi05-t525-k2048-n16384-w8.json"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "tuning": {
+  "block_shape": [
+   128,
+   128,
+   128
+  ],
+  "warp_shape": [
+   128,
+   32,
+   128
+  ],
+  "use_stream_k": true,
+  "use_f16_accum": false,
+  "num_stages": 2,
+  "num_ctas_per_sm": 1,
+  "output_chunk_rows": 0,
+  "use_pdl": true,
+  "use_tma": true,
+  "use_warp_spec": true,
+  "evict_weights_first": false,
+  "mma_type": "mma",
+  "raster_group_m": 1
+ },
+ "config": "{\"sm_version\": 120, \"shape_n\": 4352, \"shape_k\": 1152, \"pad_shape_n\": 0, \"pad_shape_k\": 0, \"num_experts\": 0, \"b_dtype\": \"uint2\", \"a_dtype\": \"bfloat16\", \"c_dtype\": \"bfloat16\", \"bs_dtype\": \"bfloat16\", \"as_dtype\": null, \"input_quant_mode\": \"none\", \"input_scale_group_size\": 0, \"weight_scale_group_size\": 128, \"weight_scale_group_size_n\": 0, \"weight_scale_type\": \"group\", \"weight_scale_2_type\": \"none\", \"use_int_weight_scale\": false, \"use_fused_e8m0_scale\": false, \"has_zero_point\": true, \"is_fp_zero_point\": true, \"mobiquant_slices\": true, \"mobiquant_bulk\": null, \"mobiquant_zip\": null, \"mobiquant_intrinsic_broadcast\": null, \"has_bias\": false, \"use_packed_k_layout\": false}",
+ "cubin_sha256": "e6e9792617d8f67d01b551776c4e3e64259f243e36278990eb621f9c052618f9",
+ "elapsed_seconds": 1.448944877833128
+}
