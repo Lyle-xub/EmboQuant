@@ -51,4 +51,4 @@ python rebuild_fragments.py --full --official-images build/plus-images --out bui
 
 ## 证据与许可
 
-[本机 WSL / SM120 验证记录](evidence/20261128-wsl-sm120/) 保存源码校验、CPU 与 GPU 正确性、片段重建核验和合成投影基准。其用途是验证原 A16 投影可复现。历史整模实验保存在工作区原始档案。FlashRT 原始源码与 CUDA Driver 装载位于 [vendor/flashrt](vendor/flashrt/)，适用 [Apache-2.0 许可](vendor/flashrt/LICENSE) 和 [NOTICE](vendor/flashrt/NOTICE)。`fragment_sources/compiler-inputs.tar.gz` 原样保存三份 Humming 编译头快照及其各自许可证。
+[本机 WSL / SM120 验证记录](evidence/20261128-wsl-sm120/) 保存 CPU 与 GPU 正确性、[独立检出验收](evidence/20261128-wsl-sm120/clean-checkout.json)、[额外 32 个程序逐字节重建](evidence/20261128-wsl-sm120/rebuild-plus-receipt.json)和合成投影基准。历史整模实验保存在工作区原始档案。FlashRT 原始源码与 CUDA Driver 装载位于 [vendor/flashrt](vendor/flashrt/)，适用 [Apache-2.0 许可](vendor/flashrt/LICENSE) 和 [NOTICE](vendor/flashrt/NOTICE)。`fragment_sources/compiler-inputs.tar.gz` 原样保存三份 Humming 编译头快照及其各自许可证。
