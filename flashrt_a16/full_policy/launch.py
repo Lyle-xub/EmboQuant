@@ -57,6 +57,10 @@ def verify(args, reference, study):
             path = args.artifacts / "fragments" / "bin" / f"{digest}.cubin"
             if not path.is_file() or sha(path) != digest:
                 raise ValueError(f"Missing or changed original fragment CUBIN: {path}")
+    canonical = args.artifacts / "libflashrt_slice_sm120.cubin"
+    expected = {row["cubin_sha256"] for row in load(study / "evidence/kernel/frozen.json")["routes"]}
+    if not canonical.is_file() or {sha(canonical)} != expected:
+        raise ValueError(f"Missing or changed original canonical A16 CUBIN: {canonical}")
     for name in ("libflashrt_slice_sm120.so", "libflashrt_slice_sm120.cubin",
                  "libflashrt_fragment_sm120.so", "libflashrt_slice_policy.so"):
         if not (args.artifacts / name).is_file():
@@ -128,12 +132,26 @@ def execute(args, reference, study):
     expected = {"step", "chunk"}
     if len(combined) != 18 or not expected.issubset({route for row in combined for route in row["routes"]}):
         raise ValueError("The original adjacent-step and cross-query reuse were not both observed")
+    modules = ["combined", "controller", "runtime", "fastpath",
+               "flash_rt.core.interop_graph", "flash_rt.core.fragment_slice"]
+    if model == "pi05":
+        modules.append("pipeline_opt")
+    origins = {}
+    for name in modules:
+        module = sys.modules.get(name)
+        if module is None:
+            raise RuntimeError(f"The packed runtime did not load {name}")
+        path = Path(module.__file__).resolve()
+        if not path.is_relative_to(HERE / "runtime"):
+            raise RuntimeError(f"Unexpected external A16 scheduling source: {path}")
+        origins[name] = path.relative_to(HERE).as_posix()
     save(out / "reproduction.json", {
         "status": "PASS", "model": model, "backend": MODE[model],
         "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__), "cuda": torch.version.cuda,
         "observations": 9, "combined_graph_samples": len(combined),
         "combined_graph_p50_ms": float(np.median([r["ms"] for r in combined])),
         "graph_captures": graph["captures"], "graph_replays": graph["replays"],
+        "graph_executor": graph["executor"], "scheduler_sources": origins,
         "reuse_routes": {route: sum(row["routes"].count(route) for row in combined)
                          for route in ("step", "chunk")},
     })
