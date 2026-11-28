@@ -52,3 +52,5 @@ python rebuild_fragments.py --full --official-images build/plus-images --out bui
 ## 证据与许可
 
 [本机 WSL / SM120 验证记录](evidence/20261128-wsl-sm120/) 保存 CPU 与 GPU 正确性、[独立检出验收](evidence/20261128-wsl-sm120/clean-checkout.json)、[额外 32 个程序逐字节重建](evidence/20261128-wsl-sm120/rebuild-plus-receipt.json)和合成投影基准。历史整模实验保存在工作区原始档案。FlashRT 原始源码与 CUDA Driver 装载位于 [vendor/flashrt](vendor/flashrt/)，适用 [Apache-2.0 许可](vendor/flashrt/LICENSE) 和 [NOTICE](vendor/flashrt/NOTICE)。`fragment_sources/compiler-inputs.tar.gz` 原样保存三份 Humming 编译头快照及其各自许可证。
+
+全量验证先从源码重建 32 个补充程序，再重建 278 个主目录程序并合并。合并后的 310 个 CUDA ELF 均与历史文件逐字节一致。 [全量校验记录](evidence/20261128-wsl-sm120/full-catalog-rebuild-receipt.json)
