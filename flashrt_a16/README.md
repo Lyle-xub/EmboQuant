@@ -4,6 +4,8 @@
 
 同目录保留原版 canonical A16。它读取同一组逻辑量化码和组参数，按 N/K 尾部和行数选用 MMA/GEMV，与 fragment 的物理布局分别准备。离线原始 fragment 程序来自 Humming SM120 实验，运行过程由 FlashRT 驱动完成。详细公式、API 及归属见 [FlashRT 设计](vendor/flashrt/docs/slice_sm120.md) 和 [源码清单](SOURCE_MANIFEST.json)。
 
+完整的 π0.5、GR00T 和 CogACT 原 A16 整模调度见 [整模复现](full_policy/README.md)。其中提供动态位宽、两级复用、实测观测与 Graph 核验。
+
 ## 从干净检出运行
 
 CPU 路径使用 Python 3.12 和 PyTorch。已验证的 CUDA 环境为 Ubuntu 24.04 / WSL2、Python 3.12、PyTorch 2.9.1+cu128、CUDA 12.8.93，以及 RTX 5070 Ti Laptop GPU（SM120）。RTX 5090 同样为 SM120。需要已有兼容的 NVIDIA 驱动、C++17 编译器、Ninja、`nvcc`、`cuobjdump` 和 NVRTC 12.8。可在独立 Python 环境里安装版本一致的 PyTorch 和 Ninja。

@@ -1,0 +1,101 @@
+[
+  {
+    "sequence": "DROID-e1-s0",
+    "episode": 1,
+    "frame": 15,
+    "query": 0,
+    "stride": 5,
+    "seed": 17000,
+    "file_sha256": "7b467f0c6e0bd13b381245a3943263a816749a0268ebb17b85f5331fc8fbb705",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  },
+  {
+    "sequence": "DROID-e1-s0",
+    "episode": 1,
+    "frame": 20,
+    "query": 1,
+    "stride": 5,
+    "seed": 17001,
+    "file_sha256": "a332aeedb8dfaf9162e124d5820bc5d38c34b6e5ef8ee9a011d11ac9450290b3",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  },
+  {
+    "sequence": "DROID-e1-s0",
+    "episode": 1,
+    "frame": 25,
+    "query": 2,
+    "stride": 5,
+    "seed": 17002,
+    "file_sha256": "5965c3d2d5edd87273555045e424c4a495465eef0bea656e10f0a04aa06ec940",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  },
+  {
+    "sequence": "DROID-e1-s1",
+    "episode": 1,
+    "frame": 48,
+    "query": 0,
+    "stride": 5,
+    "seed": 17100,
+    "file_sha256": "cfe67a186eacdd92db7254562f123957289c67298f6c7ab9e63c47557d1ac10c",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  },
+  {
+    "sequence": "DROID-e1-s1",
+    "episode": 1,
+    "frame": 53,
+    "query": 1,
+    "stride": 5,
+    "seed": 17101,
+    "file_sha256": "cd40fae7707e51b53a990f11879ffcb17a16870841fe4f6c134fc05cd9260a63",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  },
+  {
+    "sequence": "DROID-e1-s1",
+    "episode": 1,
+    "frame": 58,
+    "query": 2,
+    "stride": 5,
+    "seed": 17102,
+    "file_sha256": "913355ec423df33a98a75c18a4da77ad32c0be6ac8330a2d4fcd89f44794062d",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  },
+  {
+    "sequence": "DROID-e1-s2",
+    "episode": 1,
+    "frame": 120,
+    "query": 0,
+    "stride": 5,
+    "seed": 17200,
+    "file_sha256": "78e1578abd0a4a0b991dbb4be8d4706db884b2c059ef994c389b4cbf08d752a8",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  },
+  {
+    "sequence": "DROID-e1-s2",
+    "episode": 1,
+    "frame": 125,
+    "query": 1,
+    "stride": 5,
+    "seed": 17201,
+    "file_sha256": "5f844816362173feafa5b7795ce2b6ba4dfd6a28e89996d6a159ae68886b8f88",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  },
+  {
+    "sequence": "DROID-e1-s2",
+    "episode": 1,
+    "frame": 130,
+    "query": 2,
+    "stride": 5,
+    "seed": 17202,
+    "file_sha256": "87c383c9505493df21e22a297c28d7ca352365b197854542f1afe612a6c52845",
+    "embodiment": "OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT",
+    "instruction": "Put the blue block in the green bowl"
+  }
+]

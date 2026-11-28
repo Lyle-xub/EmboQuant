@@ -1,0 +1,7 @@
+{
+  "internal_action_slots": 16,
+  "denoise_steps": 10,
+  "cfg_scale": 1.5,
+  "solver": "DDIM",
+  "unnorm_key": "fractal20220817_data"
+}

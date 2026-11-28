@@ -1,0 +1,18 @@
+[
+  {
+    "path": "dependencies/mobiquant-vla/models_native/factory_groot.py",
+    "sha256": "bfd797b91250e42e0acc497b87286352377e8e9d96dabeaa97cf840fe55c2c24"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/orchestration/groot_vlm_layout.py",
+    "sha256": "38194be8b979658e221f183032affeb4ff5c30ae693037fcf782f3c788c9c96c"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/orchestration/model_suite.py",
+    "sha256": "25ea228b112fcfb0a4a29d8be3d246cb09c61b431617da3b6f6d3919c66209cf"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/shared/weight_formats.py",
+    "sha256": "d6ce9336e1033c583f24fc9e7a43106bab1450c49fabde01abc462aa5c7935f8"
+  }
+]

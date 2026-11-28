@@ -1,0 +1,5 @@
+{
+  "internal_action_slots": 50,
+  "denoise_steps": 10,
+  "action_output_steps": 10
+}

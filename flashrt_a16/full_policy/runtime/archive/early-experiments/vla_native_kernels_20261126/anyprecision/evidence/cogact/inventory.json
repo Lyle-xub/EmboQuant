@@ -1,0 +1,7783 @@
+{
+  "model": "cogact",
+  "layers": [
+    {
+      "idx": 0,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.0.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 1,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.0.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 2,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.0.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 3,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.0.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 4,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.1.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 5,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.1.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 6,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.1.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 7,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.1.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 8,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.2.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 9,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.2.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 10,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.2.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 11,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.2.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 12,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.3.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 13,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.3.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 14,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.3.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 15,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.3.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 16,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.4.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 17,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.4.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 18,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.4.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 19,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.4.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 20,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.5.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 21,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.5.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 22,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.5.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 23,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.5.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 24,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.6.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 25,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.6.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 26,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.6.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 27,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.6.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 28,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.7.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 29,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.7.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 30,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.7.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 31,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.7.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 32,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.8.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 33,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.8.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 34,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.8.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 35,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.8.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 36,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.9.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 37,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.9.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 38,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.9.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 39,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.9.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 40,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.10.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 41,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.10.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 42,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.10.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 43,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.10.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 44,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.11.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 45,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.11.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 46,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.11.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 47,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.11.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 48,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.12.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 49,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.12.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 50,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.12.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 51,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.12.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 52,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.13.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 53,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.13.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 54,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.13.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 55,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.13.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 56,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.14.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 57,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.14.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 58,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.14.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 59,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.14.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 60,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.15.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 61,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.15.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 62,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.15.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 63,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.15.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 64,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.16.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 65,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.16.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 66,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.16.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 67,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.16.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 68,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.17.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 69,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.17.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 70,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.17.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 71,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.17.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 72,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.18.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 73,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.18.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 74,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.18.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 75,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.18.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 76,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.19.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 77,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.19.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 78,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.19.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 79,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.19.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 80,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.20.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 81,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.20.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 82,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.20.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 83,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.20.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 84,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.21.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 85,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.21.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 86,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.21.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 87,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.21.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 88,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.22.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 89,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.22.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 90,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.22.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 91,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.22.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 92,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.23.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 93,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.23.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 94,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.23.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 95,
+      "name": "vlm.vision_backbone.dino_featurizer.blocks.23.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 4698,
+      "tokens": [
+        261
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 96,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.0.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 97,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.0.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 98,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.0.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 99,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.0.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 100,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.1.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 101,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.1.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 102,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.1.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 103,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.1.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 104,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.2.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 105,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.2.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 106,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.2.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 107,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.2.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 108,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.3.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 109,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.3.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 110,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.3.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 111,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.3.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 112,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.4.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 113,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.4.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 114,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.4.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 115,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.4.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 116,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.5.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 117,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.5.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 118,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.5.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 119,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.5.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 120,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.6.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 121,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.6.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 122,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.6.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 123,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.6.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 124,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.7.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 125,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.7.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 126,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.7.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 127,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.7.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 128,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.8.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 129,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.8.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 130,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.8.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 131,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.8.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 132,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.9.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 133,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.9.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 134,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.9.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 135,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.9.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 136,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.10.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 137,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.10.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 138,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.10.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 139,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.10.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 140,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.11.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 141,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.11.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 142,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.11.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 143,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.11.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 144,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.12.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 145,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.12.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 146,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.12.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 147,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.12.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 148,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.13.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 149,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.13.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 150,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.13.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 151,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.13.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 152,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.14.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 153,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.14.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 154,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.14.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 155,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.14.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 156,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.15.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 157,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.15.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 158,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.15.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 159,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.15.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 160,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.16.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 161,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.16.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 162,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.16.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 163,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.16.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 164,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.17.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 165,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.17.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 166,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.17.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 167,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.17.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 168,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.18.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 169,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.18.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 170,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.18.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 171,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.18.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 172,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.19.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 173,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.19.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 174,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.19.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 175,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.19.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 176,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.20.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 177,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.20.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 178,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.20.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 179,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.20.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 180,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.21.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 181,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.21.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 182,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.21.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 183,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.21.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 184,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.22.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 185,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.22.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 186,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.22.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 187,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.22.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 188,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.23.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 189,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.23.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 190,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.23.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 191,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.23.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 192,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.24.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 193,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.24.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 194,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.24.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 195,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.24.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 196,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.25.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 197,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.25.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 198,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.25.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 199,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.25.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 200,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.26.attn.qkv",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        3456,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 201,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.26.attn.proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 202,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.26.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 203,
+      "name": "vlm.vision_backbone.siglip_featurizer.blocks.26.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 204,
+      "name": "vlm.projector.projector.0",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        8704,
+        2176
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 205,
+      "name": "vlm.projector.projector.2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        8704
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 206,
+      "name": "vlm.projector.projector.4",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 4608,
+      "tokens": [
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 207,
+      "name": "vlm.llm_backbone.llm.model.layers.0.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 208,
+      "name": "vlm.llm_backbone.llm.model.layers.0.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 209,
+      "name": "vlm.llm_backbone.llm.model.layers.0.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 210,
+      "name": "vlm.llm_backbone.llm.model.layers.0.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 211,
+      "name": "vlm.llm_backbone.llm.model.layers.0.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 212,
+      "name": "vlm.llm_backbone.llm.model.layers.0.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 213,
+      "name": "vlm.llm_backbone.llm.model.layers.0.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 214,
+      "name": "vlm.llm_backbone.llm.model.layers.1.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 215,
+      "name": "vlm.llm_backbone.llm.model.layers.1.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 216,
+      "name": "vlm.llm_backbone.llm.model.layers.1.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 217,
+      "name": "vlm.llm_backbone.llm.model.layers.1.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 218,
+      "name": "vlm.llm_backbone.llm.model.layers.1.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 219,
+      "name": "vlm.llm_backbone.llm.model.layers.1.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 220,
+      "name": "vlm.llm_backbone.llm.model.layers.1.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 221,
+      "name": "vlm.llm_backbone.llm.model.layers.2.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 222,
+      "name": "vlm.llm_backbone.llm.model.layers.2.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 223,
+      "name": "vlm.llm_backbone.llm.model.layers.2.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 224,
+      "name": "vlm.llm_backbone.llm.model.layers.2.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 225,
+      "name": "vlm.llm_backbone.llm.model.layers.2.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 226,
+      "name": "vlm.llm_backbone.llm.model.layers.2.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 227,
+      "name": "vlm.llm_backbone.llm.model.layers.2.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 228,
+      "name": "vlm.llm_backbone.llm.model.layers.3.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 229,
+      "name": "vlm.llm_backbone.llm.model.layers.3.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 230,
+      "name": "vlm.llm_backbone.llm.model.layers.3.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 231,
+      "name": "vlm.llm_backbone.llm.model.layers.3.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 232,
+      "name": "vlm.llm_backbone.llm.model.layers.3.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 233,
+      "name": "vlm.llm_backbone.llm.model.layers.3.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 234,
+      "name": "vlm.llm_backbone.llm.model.layers.3.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 235,
+      "name": "vlm.llm_backbone.llm.model.layers.4.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 236,
+      "name": "vlm.llm_backbone.llm.model.layers.4.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 237,
+      "name": "vlm.llm_backbone.llm.model.layers.4.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 238,
+      "name": "vlm.llm_backbone.llm.model.layers.4.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 239,
+      "name": "vlm.llm_backbone.llm.model.layers.4.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 240,
+      "name": "vlm.llm_backbone.llm.model.layers.4.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 241,
+      "name": "vlm.llm_backbone.llm.model.layers.4.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 242,
+      "name": "vlm.llm_backbone.llm.model.layers.5.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 243,
+      "name": "vlm.llm_backbone.llm.model.layers.5.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 244,
+      "name": "vlm.llm_backbone.llm.model.layers.5.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 245,
+      "name": "vlm.llm_backbone.llm.model.layers.5.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 246,
+      "name": "vlm.llm_backbone.llm.model.layers.5.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 247,
+      "name": "vlm.llm_backbone.llm.model.layers.5.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 248,
+      "name": "vlm.llm_backbone.llm.model.layers.5.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 249,
+      "name": "vlm.llm_backbone.llm.model.layers.6.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 250,
+      "name": "vlm.llm_backbone.llm.model.layers.6.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 251,
+      "name": "vlm.llm_backbone.llm.model.layers.6.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 252,
+      "name": "vlm.llm_backbone.llm.model.layers.6.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 253,
+      "name": "vlm.llm_backbone.llm.model.layers.6.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 254,
+      "name": "vlm.llm_backbone.llm.model.layers.6.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 255,
+      "name": "vlm.llm_backbone.llm.model.layers.6.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 256,
+      "name": "vlm.llm_backbone.llm.model.layers.7.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 257,
+      "name": "vlm.llm_backbone.llm.model.layers.7.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 258,
+      "name": "vlm.llm_backbone.llm.model.layers.7.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 259,
+      "name": "vlm.llm_backbone.llm.model.layers.7.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 260,
+      "name": "vlm.llm_backbone.llm.model.layers.7.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 261,
+      "name": "vlm.llm_backbone.llm.model.layers.7.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 262,
+      "name": "vlm.llm_backbone.llm.model.layers.7.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 263,
+      "name": "vlm.llm_backbone.llm.model.layers.8.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 264,
+      "name": "vlm.llm_backbone.llm.model.layers.8.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 265,
+      "name": "vlm.llm_backbone.llm.model.layers.8.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 266,
+      "name": "vlm.llm_backbone.llm.model.layers.8.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 267,
+      "name": "vlm.llm_backbone.llm.model.layers.8.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 268,
+      "name": "vlm.llm_backbone.llm.model.layers.8.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 269,
+      "name": "vlm.llm_backbone.llm.model.layers.8.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 270,
+      "name": "vlm.llm_backbone.llm.model.layers.9.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 271,
+      "name": "vlm.llm_backbone.llm.model.layers.9.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 272,
+      "name": "vlm.llm_backbone.llm.model.layers.9.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 273,
+      "name": "vlm.llm_backbone.llm.model.layers.9.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 274,
+      "name": "vlm.llm_backbone.llm.model.layers.9.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 275,
+      "name": "vlm.llm_backbone.llm.model.layers.9.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 276,
+      "name": "vlm.llm_backbone.llm.model.layers.9.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 277,
+      "name": "vlm.llm_backbone.llm.model.layers.10.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 278,
+      "name": "vlm.llm_backbone.llm.model.layers.10.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 279,
+      "name": "vlm.llm_backbone.llm.model.layers.10.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 280,
+      "name": "vlm.llm_backbone.llm.model.layers.10.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 281,
+      "name": "vlm.llm_backbone.llm.model.layers.10.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 282,
+      "name": "vlm.llm_backbone.llm.model.layers.10.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 283,
+      "name": "vlm.llm_backbone.llm.model.layers.10.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 284,
+      "name": "vlm.llm_backbone.llm.model.layers.11.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 285,
+      "name": "vlm.llm_backbone.llm.model.layers.11.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 286,
+      "name": "vlm.llm_backbone.llm.model.layers.11.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 287,
+      "name": "vlm.llm_backbone.llm.model.layers.11.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 288,
+      "name": "vlm.llm_backbone.llm.model.layers.11.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 289,
+      "name": "vlm.llm_backbone.llm.model.layers.11.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 290,
+      "name": "vlm.llm_backbone.llm.model.layers.11.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 291,
+      "name": "vlm.llm_backbone.llm.model.layers.12.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 292,
+      "name": "vlm.llm_backbone.llm.model.layers.12.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 293,
+      "name": "vlm.llm_backbone.llm.model.layers.12.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 294,
+      "name": "vlm.llm_backbone.llm.model.layers.12.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 295,
+      "name": "vlm.llm_backbone.llm.model.layers.12.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 296,
+      "name": "vlm.llm_backbone.llm.model.layers.12.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 297,
+      "name": "vlm.llm_backbone.llm.model.layers.12.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 298,
+      "name": "vlm.llm_backbone.llm.model.layers.13.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 299,
+      "name": "vlm.llm_backbone.llm.model.layers.13.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 300,
+      "name": "vlm.llm_backbone.llm.model.layers.13.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 301,
+      "name": "vlm.llm_backbone.llm.model.layers.13.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 302,
+      "name": "vlm.llm_backbone.llm.model.layers.13.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 303,
+      "name": "vlm.llm_backbone.llm.model.layers.13.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 304,
+      "name": "vlm.llm_backbone.llm.model.layers.13.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 305,
+      "name": "vlm.llm_backbone.llm.model.layers.14.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 306,
+      "name": "vlm.llm_backbone.llm.model.layers.14.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 307,
+      "name": "vlm.llm_backbone.llm.model.layers.14.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 308,
+      "name": "vlm.llm_backbone.llm.model.layers.14.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 309,
+      "name": "vlm.llm_backbone.llm.model.layers.14.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 310,
+      "name": "vlm.llm_backbone.llm.model.layers.14.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 311,
+      "name": "vlm.llm_backbone.llm.model.layers.14.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 312,
+      "name": "vlm.llm_backbone.llm.model.layers.15.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 313,
+      "name": "vlm.llm_backbone.llm.model.layers.15.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 314,
+      "name": "vlm.llm_backbone.llm.model.layers.15.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 315,
+      "name": "vlm.llm_backbone.llm.model.layers.15.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 316,
+      "name": "vlm.llm_backbone.llm.model.layers.15.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 317,
+      "name": "vlm.llm_backbone.llm.model.layers.15.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 318,
+      "name": "vlm.llm_backbone.llm.model.layers.15.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 319,
+      "name": "vlm.llm_backbone.llm.model.layers.16.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 320,
+      "name": "vlm.llm_backbone.llm.model.layers.16.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 321,
+      "name": "vlm.llm_backbone.llm.model.layers.16.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 322,
+      "name": "vlm.llm_backbone.llm.model.layers.16.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 323,
+      "name": "vlm.llm_backbone.llm.model.layers.16.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 324,
+      "name": "vlm.llm_backbone.llm.model.layers.16.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 325,
+      "name": "vlm.llm_backbone.llm.model.layers.16.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 326,
+      "name": "vlm.llm_backbone.llm.model.layers.17.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 327,
+      "name": "vlm.llm_backbone.llm.model.layers.17.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 328,
+      "name": "vlm.llm_backbone.llm.model.layers.17.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 329,
+      "name": "vlm.llm_backbone.llm.model.layers.17.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 330,
+      "name": "vlm.llm_backbone.llm.model.layers.17.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 331,
+      "name": "vlm.llm_backbone.llm.model.layers.17.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 332,
+      "name": "vlm.llm_backbone.llm.model.layers.17.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 333,
+      "name": "vlm.llm_backbone.llm.model.layers.18.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 334,
+      "name": "vlm.llm_backbone.llm.model.layers.18.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 335,
+      "name": "vlm.llm_backbone.llm.model.layers.18.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 336,
+      "name": "vlm.llm_backbone.llm.model.layers.18.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 337,
+      "name": "vlm.llm_backbone.llm.model.layers.18.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 338,
+      "name": "vlm.llm_backbone.llm.model.layers.18.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 339,
+      "name": "vlm.llm_backbone.llm.model.layers.18.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 340,
+      "name": "vlm.llm_backbone.llm.model.layers.19.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 341,
+      "name": "vlm.llm_backbone.llm.model.layers.19.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 342,
+      "name": "vlm.llm_backbone.llm.model.layers.19.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 343,
+      "name": "vlm.llm_backbone.llm.model.layers.19.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 344,
+      "name": "vlm.llm_backbone.llm.model.layers.19.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 345,
+      "name": "vlm.llm_backbone.llm.model.layers.19.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 346,
+      "name": "vlm.llm_backbone.llm.model.layers.19.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 347,
+      "name": "vlm.llm_backbone.llm.model.layers.20.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 348,
+      "name": "vlm.llm_backbone.llm.model.layers.20.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 349,
+      "name": "vlm.llm_backbone.llm.model.layers.20.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 350,
+      "name": "vlm.llm_backbone.llm.model.layers.20.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 351,
+      "name": "vlm.llm_backbone.llm.model.layers.20.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 352,
+      "name": "vlm.llm_backbone.llm.model.layers.20.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 353,
+      "name": "vlm.llm_backbone.llm.model.layers.20.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 354,
+      "name": "vlm.llm_backbone.llm.model.layers.21.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 355,
+      "name": "vlm.llm_backbone.llm.model.layers.21.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 356,
+      "name": "vlm.llm_backbone.llm.model.layers.21.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 357,
+      "name": "vlm.llm_backbone.llm.model.layers.21.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 358,
+      "name": "vlm.llm_backbone.llm.model.layers.21.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 359,
+      "name": "vlm.llm_backbone.llm.model.layers.21.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 360,
+      "name": "vlm.llm_backbone.llm.model.layers.21.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 361,
+      "name": "vlm.llm_backbone.llm.model.layers.22.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 362,
+      "name": "vlm.llm_backbone.llm.model.layers.22.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 363,
+      "name": "vlm.llm_backbone.llm.model.layers.22.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 364,
+      "name": "vlm.llm_backbone.llm.model.layers.22.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 365,
+      "name": "vlm.llm_backbone.llm.model.layers.22.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 366,
+      "name": "vlm.llm_backbone.llm.model.layers.22.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 367,
+      "name": "vlm.llm_backbone.llm.model.layers.22.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 368,
+      "name": "vlm.llm_backbone.llm.model.layers.23.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 369,
+      "name": "vlm.llm_backbone.llm.model.layers.23.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 370,
+      "name": "vlm.llm_backbone.llm.model.layers.23.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 371,
+      "name": "vlm.llm_backbone.llm.model.layers.23.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 372,
+      "name": "vlm.llm_backbone.llm.model.layers.23.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 373,
+      "name": "vlm.llm_backbone.llm.model.layers.23.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 374,
+      "name": "vlm.llm_backbone.llm.model.layers.23.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 375,
+      "name": "vlm.llm_backbone.llm.model.layers.24.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 376,
+      "name": "vlm.llm_backbone.llm.model.layers.24.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 377,
+      "name": "vlm.llm_backbone.llm.model.layers.24.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 378,
+      "name": "vlm.llm_backbone.llm.model.layers.24.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 379,
+      "name": "vlm.llm_backbone.llm.model.layers.24.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 380,
+      "name": "vlm.llm_backbone.llm.model.layers.24.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 381,
+      "name": "vlm.llm_backbone.llm.model.layers.24.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 382,
+      "name": "vlm.llm_backbone.llm.model.layers.25.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 383,
+      "name": "vlm.llm_backbone.llm.model.layers.25.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 384,
+      "name": "vlm.llm_backbone.llm.model.layers.25.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 385,
+      "name": "vlm.llm_backbone.llm.model.layers.25.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 386,
+      "name": "vlm.llm_backbone.llm.model.layers.25.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 387,
+      "name": "vlm.llm_backbone.llm.model.layers.25.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 388,
+      "name": "vlm.llm_backbone.llm.model.layers.25.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 389,
+      "name": "vlm.llm_backbone.llm.model.layers.26.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 390,
+      "name": "vlm.llm_backbone.llm.model.layers.26.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 391,
+      "name": "vlm.llm_backbone.llm.model.layers.26.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 392,
+      "name": "vlm.llm_backbone.llm.model.layers.26.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 393,
+      "name": "vlm.llm_backbone.llm.model.layers.26.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 394,
+      "name": "vlm.llm_backbone.llm.model.layers.26.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 395,
+      "name": "vlm.llm_backbone.llm.model.layers.26.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 396,
+      "name": "vlm.llm_backbone.llm.model.layers.27.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 397,
+      "name": "vlm.llm_backbone.llm.model.layers.27.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 398,
+      "name": "vlm.llm_backbone.llm.model.layers.27.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 399,
+      "name": "vlm.llm_backbone.llm.model.layers.27.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 400,
+      "name": "vlm.llm_backbone.llm.model.layers.27.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 401,
+      "name": "vlm.llm_backbone.llm.model.layers.27.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 402,
+      "name": "vlm.llm_backbone.llm.model.layers.27.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 403,
+      "name": "vlm.llm_backbone.llm.model.layers.28.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 404,
+      "name": "vlm.llm_backbone.llm.model.layers.28.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 405,
+      "name": "vlm.llm_backbone.llm.model.layers.28.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 406,
+      "name": "vlm.llm_backbone.llm.model.layers.28.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 407,
+      "name": "vlm.llm_backbone.llm.model.layers.28.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 408,
+      "name": "vlm.llm_backbone.llm.model.layers.28.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 409,
+      "name": "vlm.llm_backbone.llm.model.layers.28.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 410,
+      "name": "vlm.llm_backbone.llm.model.layers.29.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 411,
+      "name": "vlm.llm_backbone.llm.model.layers.29.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 412,
+      "name": "vlm.llm_backbone.llm.model.layers.29.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 413,
+      "name": "vlm.llm_backbone.llm.model.layers.29.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 414,
+      "name": "vlm.llm_backbone.llm.model.layers.29.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 415,
+      "name": "vlm.llm_backbone.llm.model.layers.29.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 416,
+      "name": "vlm.llm_backbone.llm.model.layers.29.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 417,
+      "name": "vlm.llm_backbone.llm.model.layers.30.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 418,
+      "name": "vlm.llm_backbone.llm.model.layers.30.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 419,
+      "name": "vlm.llm_backbone.llm.model.layers.30.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 420,
+      "name": "vlm.llm_backbone.llm.model.layers.30.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 421,
+      "name": "vlm.llm_backbone.llm.model.layers.30.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 422,
+      "name": "vlm.llm_backbone.llm.model.layers.30.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 423,
+      "name": "vlm.llm_backbone.llm.model.layers.30.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 424,
+      "name": "vlm.llm_backbone.llm.model.layers.31.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 425,
+      "name": "vlm.llm_backbone.llm.model.layers.31.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 426,
+      "name": "vlm.llm_backbone.llm.model.layers.31.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 427,
+      "name": "vlm.llm_backbone.llm.model.layers.31.self_attn.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 428,
+      "name": "vlm.llm_backbone.llm.model.layers.31.mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 429,
+      "name": "vlm.llm_backbone.llm.model.layers.31.mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        11008,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 430,
+      "name": "vlm.llm_backbone.llm.model.layers.31.mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4096,
+        11008
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 431,
+      "name": "vlm.llm_backbone.llm.lm_head",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        32064,
+        4096
+      ],
+      "rows": 5088,
+      "tokens": [
+        278
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 432,
+      "name": "action_model.net.x_embedder.linear",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        7
+      ],
+      "rows": 5760,
+      "tokens": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 433,
+      "name": "action_model.net.t_embedder.mlp.0",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        256
+      ],
+      "rows": 360,
+      "tokens": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 434,
+      "name": "action_model.net.t_embedder.mlp.2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 360,
+      "tokens": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 435,
+      "name": "action_model.net.z_embedder.linear",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        4096
+      ],
+      "rows": 360,
+      "tokens": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 436,
+      "name": "action_model.net.blocks.0.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 437,
+      "name": "action_model.net.blocks.0.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 438,
+      "name": "action_model.net.blocks.0.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 439,
+      "name": "action_model.net.blocks.0.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 440,
+      "name": "action_model.net.blocks.1.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 441,
+      "name": "action_model.net.blocks.1.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 442,
+      "name": "action_model.net.blocks.1.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 443,
+      "name": "action_model.net.blocks.1.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 444,
+      "name": "action_model.net.blocks.2.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 445,
+      "name": "action_model.net.blocks.2.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 446,
+      "name": "action_model.net.blocks.2.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 447,
+      "name": "action_model.net.blocks.2.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 448,
+      "name": "action_model.net.blocks.3.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 449,
+      "name": "action_model.net.blocks.3.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 450,
+      "name": "action_model.net.blocks.3.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 451,
+      "name": "action_model.net.blocks.3.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 452,
+      "name": "action_model.net.blocks.4.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 453,
+      "name": "action_model.net.blocks.4.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 454,
+      "name": "action_model.net.blocks.4.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 455,
+      "name": "action_model.net.blocks.4.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 456,
+      "name": "action_model.net.blocks.5.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 457,
+      "name": "action_model.net.blocks.5.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 458,
+      "name": "action_model.net.blocks.5.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 459,
+      "name": "action_model.net.blocks.5.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 460,
+      "name": "action_model.net.blocks.6.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 461,
+      "name": "action_model.net.blocks.6.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 462,
+      "name": "action_model.net.blocks.6.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 463,
+      "name": "action_model.net.blocks.6.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 464,
+      "name": "action_model.net.blocks.7.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 465,
+      "name": "action_model.net.blocks.7.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 466,
+      "name": "action_model.net.blocks.7.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 467,
+      "name": "action_model.net.blocks.7.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 468,
+      "name": "action_model.net.blocks.8.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 469,
+      "name": "action_model.net.blocks.8.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 470,
+      "name": "action_model.net.blocks.8.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 471,
+      "name": "action_model.net.blocks.8.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 472,
+      "name": "action_model.net.blocks.9.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 473,
+      "name": "action_model.net.blocks.9.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 474,
+      "name": "action_model.net.blocks.9.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 475,
+      "name": "action_model.net.blocks.9.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 476,
+      "name": "action_model.net.blocks.10.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 477,
+      "name": "action_model.net.blocks.10.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 478,
+      "name": "action_model.net.blocks.10.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 479,
+      "name": "action_model.net.blocks.10.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 480,
+      "name": "action_model.net.blocks.11.attn.qkv",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2304,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 481,
+      "name": "action_model.net.blocks.11.attn.proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 482,
+      "name": "action_model.net.blocks.11.mlp.fc1",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 483,
+      "name": "action_model.net.blocks.11.mlp.fc2",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        768,
+        3072
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 484,
+      "name": "action_model.net.final_layer.linear",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        7,
+        768
+      ],
+      "rows": 6120,
+      "tokens": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "dtype": "torch.float32"
+    }
+  ],
+  "calibration": [
+    "fractal-e000003-f0004",
+    "fractal-e000003-f0010",
+    "fractal-e000003-f0017",
+    "fractal-e000004-f0008",
+    "fractal-e000004-f0019",
+    "fractal-e000004-f0030",
+    "fractal-e000005-f0013",
+    "fractal-e000005-f0032",
+    "fractal-e000005-f0051",
+    "fractal-e000006-f0008",
+    "fractal-e000006-f0020",
+    "fractal-e000006-f0031",
+    "fractal-e000007-f0018",
+    "fractal-e000007-f0044",
+    "fractal-e000007-f0070",
+    "fractal-e000008-f0009",
+    "fractal-e000008-f0022",
+    "fractal-e000008-f0036"
+  ],
+  "evaluation": [
+    "release",
+    "fractal-e2-f0",
+    "fractal-e2-f8"
+  ],
+  "fisher": "Analytic diagonal Fisher of isotropic unit-variance layer response conditional on real input. All calibration tokens and every physical AE step. VLA adaptation of the paper's LM task-loss sensitivity."
+}

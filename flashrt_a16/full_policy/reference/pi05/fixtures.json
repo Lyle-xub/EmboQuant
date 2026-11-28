@@ -1,0 +1,46 @@
+[
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/calibration/t0-e1/q000.npz",
+    "sha256": "d417edce2aa8f9cbcf2226ecf1f53d34955d9e929964f0c1e5fd20401181da75"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/calibration/t0-e2/q000.npz",
+    "sha256": "ad6ba44beb3db30696b5f83c6a0afa8d156d7091b4ac85ea33c6213089eab6c6"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t0-e0/q000.npz",
+    "sha256": "55316ef52c2da69354487323e293a20b0e73f317b46e76a38ac42b13cc5ad2d4"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t0-e0/q001.npz",
+    "sha256": "d721db184a88f811e9032628e0845ce72c5fa8b70ae39e9ee87820ae60a21ea3"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t0-e0/q002.npz",
+    "sha256": "790b6bc760bfaafa8fc644dedfc535c26d0340e368fa713638fdc8ce24f6e3db"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t1-e0/q000.npz",
+    "sha256": "f57e2c9a3b61c1677e4672ab7b52df1eec18f9660cdeef85736d78017a2816a7"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t1-e0/q001.npz",
+    "sha256": "bd69f4b649cbf66f86d5eea470daec9f5b260c8c0358056039c2ed4436e4c7e2"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t1-e0/q002.npz",
+    "sha256": "e2ad1e7055becd9d846fd797a234e2ba1ab6be3bb6ebc8b8d4a4dcdfb0350495"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t2-e0/q000.npz",
+    "sha256": "0aad9133c6e3fb490127bc557bdc5742ffec58c37c580f07c3437815fc0c2b67"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t2-e0/q001.npz",
+    "sha256": "48ade77c1df8bf61407b35edb9decec2a22f4c730b88e48e9127d1f17ffca725"
+  },
+  {
+    "path": "archive/early-experiments/vla_gptq_validation_20261125/pi05/data/test/t2-e0/q002.npz",
+    "sha256": "fe6f55a6efc6a7c0eb94424e0a0be22b086da3946c9754013a0977a8b092452d"
+  }
+]

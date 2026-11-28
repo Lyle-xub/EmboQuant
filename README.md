@@ -8,6 +8,8 @@
 | [humming_sliceaware](humming_sliceaware/REPRODUCE.md) | Humming 的 SM120 共享位平面实验，保留同进程标准 Humming 对照。 |
 | [vec_lut](vec_lut/README.md) | 原始 FP32 三值 Vec-LUT、同打包格式 Direct CUDA 基线和 AMV-LUT。 |
 
+原 A16 的 FlashRT 整模调度与三个模型的复现入口见 [整模复现](flashrt_a16/full_policy/README.md)。
+
 ## 复现范围
 
 在支持 SM120 的 GPU 上，使用原 A16 目录的说明从源码生成设备程序，再执行四档位宽的 eager 和 CUDA Graph 数值核验。Windows 上推荐 WSL2。核验夹具在本地产生，使用 Python 虚拟环境和已有驱动。每个组件都可从独立检出运行。

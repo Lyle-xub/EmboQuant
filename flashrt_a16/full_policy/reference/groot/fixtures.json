@@ -1,0 +1,74 @@
+[
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame120.json",
+    "sha256": "36ee9b967c5689373d898c682d8409ce589f9f8873307fa641f456c2134a7016"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame120.npz",
+    "sha256": "78e1578abd0a4a0b991dbb4be8d4706db884b2c059ef994c389b4cbf08d752a8"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame125.json",
+    "sha256": "e0cf574835a8975b0b926d5b71f6a687735b7355c32962ab4e5b9dd73e71af52"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame125.npz",
+    "sha256": "5f844816362173feafa5b7795ce2b6ba4dfd6a28e89996d6a159ae68886b8f88"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame130.json",
+    "sha256": "d2caa74301ffb9b29aa24ab07e85970d51b84387b4f19dd66564d5a3d57a0280"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame130.npz",
+    "sha256": "87c383c9505493df21e22a297c28d7ca352365b197854542f1afe612a6c52845"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame15.json",
+    "sha256": "709be11ed5554cdcd0a3314a478baa2491bd71137e4ab079e4d64b7bdbaa9c17"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame15.npz",
+    "sha256": "7b467f0c6e0bd13b381245a3943263a816749a0268ebb17b85f5331fc8fbb705"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame20.json",
+    "sha256": "81eb03482d5b3efe2d24e7c88618dfd500b2a72ec9ebc70c4c3e74931105f039"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame20.npz",
+    "sha256": "a332aeedb8dfaf9162e124d5820bc5d38c34b6e5ef8ee9a011d11ac9450290b3"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame25.json",
+    "sha256": "5d2228674b96129ee1be5036e92d9098b10234f6662c0ef5f2b91f735c7e36ab"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame25.npz",
+    "sha256": "5965c3d2d5edd87273555045e424c4a495465eef0bea656e10f0a04aa06ec940"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame48.json",
+    "sha256": "3171a966bbd80e1a6a47e472e9354022e746967491f457526036a8ae2bb34e8d"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame48.npz",
+    "sha256": "cfe67a186eacdd92db7254562f123957289c67298f6c7ab9e63c47557d1ac10c"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame53.json",
+    "sha256": "ca3b66510a6c775b0f3735ee5d2a9045cbaf320fd528a239975ca0ea813b754c"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame53.npz",
+    "sha256": "cd40fae7707e51b53a990f11879ffcb17a16870841fe4f6c134fc05cd9260a63"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame58.json",
+    "sha256": "f2e4a66bae229ffa2dc82572226ff89e2678640372d7c5a8485b442a91871045"
+  },
+  {
+    "path": "dependencies/mobiquant-vla/models_native/assets/droid_episode1_frame58.npz",
+    "sha256": "913355ec423df33a98a75c18a4da77ad32c0be6ac8330a2d4fcd89f44794062d"
+  }
+]

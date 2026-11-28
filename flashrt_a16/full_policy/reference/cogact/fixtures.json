@@ -1,0 +1,42 @@
+[
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep0-f0.npz",
+    "sha256": "b65c413cdf1ba90fa7875ae56ef2b8131385b3cebb570c8a10501479f07ef15f"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep0-f16.npz",
+    "sha256": "55190b7650d793a2336e365b96eb6f1baf1ae541bb464e08ff93d73295bcdc81"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep0-f8.npz",
+    "sha256": "4d354573ac4476a040211e3c0ece079bf78d852fe4ac6e6868563adb01dfff98"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep1-f0.npz",
+    "sha256": "5ff04729137cfb099229933e550bdd570075477ca339e93f14106a5cee2541f6"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep1-f16.npz",
+    "sha256": "6e44a2d7ac43233a1d899aaf620240785c48beb83f8c8dcf3faee69f9a780a8b"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep1-f8.npz",
+    "sha256": "b2de420ffe831af8ee733f9e0a851a723943f4d5db9ce36b0d671a053501a31a"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep2-f0.npz",
+    "sha256": "aba1f2336973379c79380e3822d0c1d5b29f883118091885c3824bc8a8e2888b"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep2-f16.npz",
+    "sha256": "71677c8cae6f61faec911a8f21656e56f8879c9ab9648433a0e5d1e27b6c4d08"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/ep2-f8.npz",
+    "sha256": "7d44566e38f0e63f820853a0f2cea118eccf94747409837604e15ecb6811c985"
+  },
+  {
+    "path": "archive/early-experiments/vla_sliceaware_20261126/fixtures/fractal/manifest.json",
+    "sha256": "880e89aa2608d42f94d0ae021bbe8c45151afc69a1fdd6a3d678d85c7a8aec6b"
+  }
+]

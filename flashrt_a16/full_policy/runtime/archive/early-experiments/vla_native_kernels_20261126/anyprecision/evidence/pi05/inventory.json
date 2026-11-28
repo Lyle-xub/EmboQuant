@@ -1,0 +1,8685 @@
+{
+  "model": "pi05",
+  "layers": [
+    {
+      "idx": 0,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.0.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 1,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.0.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 2,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.0.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 3,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.0.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 4,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.0.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 5,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.0.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 6,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.1.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 7,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.1.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 8,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.1.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 9,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.1.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 10,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.1.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 11,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.1.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 12,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.2.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 13,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.2.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 14,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.2.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 15,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.2.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 16,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.2.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 17,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.2.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 18,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.3.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 19,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.3.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 20,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.3.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 21,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.3.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 22,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.3.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 23,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.3.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 24,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.4.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 25,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.4.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 26,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.4.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 27,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.4.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 28,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.4.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 29,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.4.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 30,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.5.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 31,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.5.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 32,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.5.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 33,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.5.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 34,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.5.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 35,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.5.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 36,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.6.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 37,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.6.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 38,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.6.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 39,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.6.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 40,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.6.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 41,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.6.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 42,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.7.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 43,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.7.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 44,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.7.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 45,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.7.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 46,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.7.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 47,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.7.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 48,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.8.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 49,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.8.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 50,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.8.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 51,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.8.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 52,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.8.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 53,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.8.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 54,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.9.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 55,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.9.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 56,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.9.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 57,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.9.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 58,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.9.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 59,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.9.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 60,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.10.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 61,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.10.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 62,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.10.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 63,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.10.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 64,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.10.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 65,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.10.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 66,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.11.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 67,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.11.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 68,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.11.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 69,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.11.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 70,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.11.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 71,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.11.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 72,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.12.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 73,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.12.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 74,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.12.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 75,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.12.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 76,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.12.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 77,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.12.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 78,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.13.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 79,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.13.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 80,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.13.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 81,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.13.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 82,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.13.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 83,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.13.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 84,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.14.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 85,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.14.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 86,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.14.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 87,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.14.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 88,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.14.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 89,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.14.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 90,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.15.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 91,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.15.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 92,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.15.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 93,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.15.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 94,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.15.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 95,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.15.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 96,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.16.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 97,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.16.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 98,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.16.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 99,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.16.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 100,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.16.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 101,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.16.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 102,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.17.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 103,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.17.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 104,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.17.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 105,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.17.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 106,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.17.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 107,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.17.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 108,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.18.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 109,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.18.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 110,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.18.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 111,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.18.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 112,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.18.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 113,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.18.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 114,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.19.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 115,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.19.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 116,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.19.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 117,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.19.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 118,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.19.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 119,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.19.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 120,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.20.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 121,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.20.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 122,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.20.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 123,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.20.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 124,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.20.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 125,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.20.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 126,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.21.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 127,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.21.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 128,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.21.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 129,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.21.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 130,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.21.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 131,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.21.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 132,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.22.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 133,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.22.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 134,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.22.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 135,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.22.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 136,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.22.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 137,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.22.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 138,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.23.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 139,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.23.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 140,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.23.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 141,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.23.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 142,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.23.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 143,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.23.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 144,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.24.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 145,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.24.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 146,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.24.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 147,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.24.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 148,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.24.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 149,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.24.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 150,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.25.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 151,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.25.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 152,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.25.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 153,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.25.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 154,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.25.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 155,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.25.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 156,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.26.self_attn.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 157,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.26.self_attn.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 158,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.26.self_attn.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 159,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.26.self_attn.out_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 160,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.26.mlp.fc1",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        4304,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 161,
+      "name": "model.vlm.model.vision_tower.vision_model.encoder.layers.26.mlp.fc2",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        1152,
+        4304
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 162,
+      "name": "model.vlm.model.multi_modal_projector.linear",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        1152
+      ],
+      "rows": 2304,
+      "tokens": [
+        256,
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 163,
+      "name": "model.layers.0.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 164,
+      "name": "model.layers.0.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 165,
+      "name": "model.layers.0.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 166,
+      "name": "model.layers.0.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 167,
+      "name": "model.layers.0.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 168,
+      "name": "model.layers.0.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 169,
+      "name": "model.layers.0.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 170,
+      "name": "model.layers.1.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 171,
+      "name": "model.layers.1.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 172,
+      "name": "model.layers.1.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 173,
+      "name": "model.layers.1.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 174,
+      "name": "model.layers.1.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 175,
+      "name": "model.layers.1.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 176,
+      "name": "model.layers.1.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 177,
+      "name": "model.layers.2.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 178,
+      "name": "model.layers.2.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 179,
+      "name": "model.layers.2.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 180,
+      "name": "model.layers.2.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 181,
+      "name": "model.layers.2.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 182,
+      "name": "model.layers.2.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 183,
+      "name": "model.layers.2.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 184,
+      "name": "model.layers.3.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 185,
+      "name": "model.layers.3.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 186,
+      "name": "model.layers.3.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 187,
+      "name": "model.layers.3.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 188,
+      "name": "model.layers.3.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 189,
+      "name": "model.layers.3.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 190,
+      "name": "model.layers.3.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 191,
+      "name": "model.layers.4.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 192,
+      "name": "model.layers.4.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 193,
+      "name": "model.layers.4.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 194,
+      "name": "model.layers.4.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 195,
+      "name": "model.layers.4.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 196,
+      "name": "model.layers.4.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 197,
+      "name": "model.layers.4.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 198,
+      "name": "model.layers.5.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 199,
+      "name": "model.layers.5.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 200,
+      "name": "model.layers.5.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 201,
+      "name": "model.layers.5.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 202,
+      "name": "model.layers.5.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 203,
+      "name": "model.layers.5.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 204,
+      "name": "model.layers.5.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 205,
+      "name": "model.layers.6.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 206,
+      "name": "model.layers.6.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 207,
+      "name": "model.layers.6.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 208,
+      "name": "model.layers.6.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 209,
+      "name": "model.layers.6.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 210,
+      "name": "model.layers.6.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 211,
+      "name": "model.layers.6.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 212,
+      "name": "model.layers.7.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 213,
+      "name": "model.layers.7.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 214,
+      "name": "model.layers.7.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 215,
+      "name": "model.layers.7.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 216,
+      "name": "model.layers.7.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 217,
+      "name": "model.layers.7.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 218,
+      "name": "model.layers.7.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 219,
+      "name": "model.layers.8.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 220,
+      "name": "model.layers.8.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 221,
+      "name": "model.layers.8.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 222,
+      "name": "model.layers.8.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 223,
+      "name": "model.layers.8.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 224,
+      "name": "model.layers.8.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 225,
+      "name": "model.layers.8.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 226,
+      "name": "model.layers.9.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 227,
+      "name": "model.layers.9.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 228,
+      "name": "model.layers.9.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 229,
+      "name": "model.layers.9.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 230,
+      "name": "model.layers.9.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 231,
+      "name": "model.layers.9.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 232,
+      "name": "model.layers.9.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 233,
+      "name": "model.layers.10.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 234,
+      "name": "model.layers.10.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 235,
+      "name": "model.layers.10.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 236,
+      "name": "model.layers.10.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 237,
+      "name": "model.layers.10.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 238,
+      "name": "model.layers.10.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 239,
+      "name": "model.layers.10.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 240,
+      "name": "model.layers.11.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 241,
+      "name": "model.layers.11.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 242,
+      "name": "model.layers.11.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 243,
+      "name": "model.layers.11.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 244,
+      "name": "model.layers.11.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 245,
+      "name": "model.layers.11.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 246,
+      "name": "model.layers.11.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 247,
+      "name": "model.layers.12.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 248,
+      "name": "model.layers.12.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 249,
+      "name": "model.layers.12.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 250,
+      "name": "model.layers.12.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 251,
+      "name": "model.layers.12.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 252,
+      "name": "model.layers.12.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 253,
+      "name": "model.layers.12.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 254,
+      "name": "model.layers.13.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 255,
+      "name": "model.layers.13.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 256,
+      "name": "model.layers.13.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 257,
+      "name": "model.layers.13.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 258,
+      "name": "model.layers.13.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 259,
+      "name": "model.layers.13.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 260,
+      "name": "model.layers.13.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 261,
+      "name": "model.layers.14.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 262,
+      "name": "model.layers.14.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 263,
+      "name": "model.layers.14.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 264,
+      "name": "model.layers.14.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 265,
+      "name": "model.layers.14.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 266,
+      "name": "model.layers.14.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 267,
+      "name": "model.layers.14.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 268,
+      "name": "model.layers.15.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 269,
+      "name": "model.layers.15.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 270,
+      "name": "model.layers.15.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 271,
+      "name": "model.layers.15.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 272,
+      "name": "model.layers.15.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 273,
+      "name": "model.layers.15.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 274,
+      "name": "model.layers.15.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 275,
+      "name": "model.layers.16.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 276,
+      "name": "model.layers.16.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 277,
+      "name": "model.layers.16.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 278,
+      "name": "model.layers.16.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 279,
+      "name": "model.layers.16.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 280,
+      "name": "model.layers.16.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 281,
+      "name": "model.layers.16.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 282,
+      "name": "model.layers.17.self_attn.vlm_attention.q_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 283,
+      "name": "model.layers.17.self_attn.vlm_attention.k_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 284,
+      "name": "model.layers.17.self_attn.vlm_attention.v_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        256,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 285,
+      "name": "model.layers.17.self_attn.vlm_attention.o_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 286,
+      "name": "model.layers.17.mlp.vlm_mlp.gate_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 287,
+      "name": "model.layers.17.mlp.vlm_mlp.up_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        16384,
+        2048
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 288,
+      "name": "model.layers.17.mlp.vlm_mlp.down_proj",
+      "category": null,
+      "area": "vlm",
+      "shape": [
+        2048,
+        16384
+      ],
+      "rows": 2904,
+      "tokens": [
+        968
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 289,
+      "name": "model.suffix_embedder.time_mlp_in",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 290,
+      "name": "model.suffix_embedder.time_mlp_out",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 291,
+      "name": "model.suffix_embedder.action_in_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        32
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 292,
+      "name": "model.layers.0.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 293,
+      "name": "model.layers.0.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 294,
+      "name": "model.layers.0.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 295,
+      "name": "model.layers.0.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 296,
+      "name": "model.layers.0.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 297,
+      "name": "model.layers.0.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 298,
+      "name": "model.layers.0.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 299,
+      "name": "model.layers.0.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 300,
+      "name": "model.layers.0.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 301,
+      "name": "model.layers.1.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 302,
+      "name": "model.layers.1.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 303,
+      "name": "model.layers.1.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 304,
+      "name": "model.layers.1.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 305,
+      "name": "model.layers.1.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 306,
+      "name": "model.layers.1.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 307,
+      "name": "model.layers.1.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 308,
+      "name": "model.layers.1.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 309,
+      "name": "model.layers.1.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 310,
+      "name": "model.layers.2.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 311,
+      "name": "model.layers.2.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 312,
+      "name": "model.layers.2.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 313,
+      "name": "model.layers.2.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 314,
+      "name": "model.layers.2.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 315,
+      "name": "model.layers.2.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 316,
+      "name": "model.layers.2.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 317,
+      "name": "model.layers.2.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 318,
+      "name": "model.layers.2.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 319,
+      "name": "model.layers.3.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 320,
+      "name": "model.layers.3.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 321,
+      "name": "model.layers.3.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 322,
+      "name": "model.layers.3.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 323,
+      "name": "model.layers.3.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 324,
+      "name": "model.layers.3.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 325,
+      "name": "model.layers.3.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 326,
+      "name": "model.layers.3.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 327,
+      "name": "model.layers.3.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 328,
+      "name": "model.layers.4.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 329,
+      "name": "model.layers.4.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 330,
+      "name": "model.layers.4.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 331,
+      "name": "model.layers.4.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 332,
+      "name": "model.layers.4.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 333,
+      "name": "model.layers.4.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 334,
+      "name": "model.layers.4.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 335,
+      "name": "model.layers.4.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 336,
+      "name": "model.layers.4.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 337,
+      "name": "model.layers.5.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 338,
+      "name": "model.layers.5.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 339,
+      "name": "model.layers.5.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 340,
+      "name": "model.layers.5.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 341,
+      "name": "model.layers.5.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 342,
+      "name": "model.layers.5.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 343,
+      "name": "model.layers.5.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 344,
+      "name": "model.layers.5.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 345,
+      "name": "model.layers.5.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 346,
+      "name": "model.layers.6.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 347,
+      "name": "model.layers.6.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 348,
+      "name": "model.layers.6.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 349,
+      "name": "model.layers.6.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 350,
+      "name": "model.layers.6.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 351,
+      "name": "model.layers.6.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 352,
+      "name": "model.layers.6.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 353,
+      "name": "model.layers.6.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 354,
+      "name": "model.layers.6.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 355,
+      "name": "model.layers.7.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 356,
+      "name": "model.layers.7.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 357,
+      "name": "model.layers.7.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 358,
+      "name": "model.layers.7.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 359,
+      "name": "model.layers.7.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 360,
+      "name": "model.layers.7.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 361,
+      "name": "model.layers.7.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 362,
+      "name": "model.layers.7.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 363,
+      "name": "model.layers.7.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 364,
+      "name": "model.layers.8.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 365,
+      "name": "model.layers.8.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 366,
+      "name": "model.layers.8.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 367,
+      "name": "model.layers.8.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 368,
+      "name": "model.layers.8.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 369,
+      "name": "model.layers.8.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 370,
+      "name": "model.layers.8.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 371,
+      "name": "model.layers.8.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 372,
+      "name": "model.layers.8.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 373,
+      "name": "model.layers.9.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 374,
+      "name": "model.layers.9.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 375,
+      "name": "model.layers.9.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 376,
+      "name": "model.layers.9.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 377,
+      "name": "model.layers.9.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 378,
+      "name": "model.layers.9.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 379,
+      "name": "model.layers.9.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 380,
+      "name": "model.layers.9.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 381,
+      "name": "model.layers.9.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 382,
+      "name": "model.layers.10.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 383,
+      "name": "model.layers.10.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 384,
+      "name": "model.layers.10.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 385,
+      "name": "model.layers.10.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 386,
+      "name": "model.layers.10.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 387,
+      "name": "model.layers.10.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 388,
+      "name": "model.layers.10.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 389,
+      "name": "model.layers.10.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 390,
+      "name": "model.layers.10.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 391,
+      "name": "model.layers.11.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 392,
+      "name": "model.layers.11.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 393,
+      "name": "model.layers.11.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 394,
+      "name": "model.layers.11.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 395,
+      "name": "model.layers.11.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 396,
+      "name": "model.layers.11.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 397,
+      "name": "model.layers.11.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 398,
+      "name": "model.layers.11.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 399,
+      "name": "model.layers.11.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 400,
+      "name": "model.layers.12.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 401,
+      "name": "model.layers.12.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 402,
+      "name": "model.layers.12.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 403,
+      "name": "model.layers.12.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 404,
+      "name": "model.layers.12.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 405,
+      "name": "model.layers.12.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 406,
+      "name": "model.layers.12.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 407,
+      "name": "model.layers.12.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 408,
+      "name": "model.layers.12.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 409,
+      "name": "model.layers.13.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 410,
+      "name": "model.layers.13.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 411,
+      "name": "model.layers.13.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 412,
+      "name": "model.layers.13.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 413,
+      "name": "model.layers.13.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 414,
+      "name": "model.layers.13.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 415,
+      "name": "model.layers.13.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 416,
+      "name": "model.layers.13.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 417,
+      "name": "model.layers.13.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 418,
+      "name": "model.layers.14.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 419,
+      "name": "model.layers.14.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 420,
+      "name": "model.layers.14.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 421,
+      "name": "model.layers.14.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 422,
+      "name": "model.layers.14.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 423,
+      "name": "model.layers.14.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 424,
+      "name": "model.layers.14.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 425,
+      "name": "model.layers.14.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 426,
+      "name": "model.layers.14.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 427,
+      "name": "model.layers.15.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 428,
+      "name": "model.layers.15.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 429,
+      "name": "model.layers.15.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 430,
+      "name": "model.layers.15.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 431,
+      "name": "model.layers.15.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 432,
+      "name": "model.layers.15.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 433,
+      "name": "model.layers.15.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 434,
+      "name": "model.layers.15.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 435,
+      "name": "model.layers.15.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 436,
+      "name": "model.layers.16.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 437,
+      "name": "model.layers.16.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 438,
+      "name": "model.layers.16.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 439,
+      "name": "model.layers.16.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 440,
+      "name": "model.layers.16.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 441,
+      "name": "model.layers.16.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 442,
+      "name": "model.layers.16.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 443,
+      "name": "model.layers.16.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 444,
+      "name": "model.layers.16.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 445,
+      "name": "model.layers.17.input_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 446,
+      "name": "model.layers.17.self_attn.action_expert_attention.q_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        2048,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 447,
+      "name": "model.layers.17.self_attn.action_expert_attention.k_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 448,
+      "name": "model.layers.17.self_attn.action_expert_attention.v_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        256,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 449,
+      "name": "model.layers.17.self_attn.action_expert_attention.o_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        2048
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 450,
+      "name": "model.layers.17.post_attention_layernorm.1.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 451,
+      "name": "model.layers.17.mlp.action_expert_mlp.gate_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 452,
+      "name": "model.layers.17.mlp.action_expert_mlp.up_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        4096,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 453,
+      "name": "model.layers.17.mlp.action_expert_mlp.down_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        1024,
+        4096
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "idx": 454,
+      "name": "model.action_expert.model.norm.dense",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        3072,
+        1024
+      ],
+      "rows": 30,
+      "tokens": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dtype": "torch.float32"
+    },
+    {
+      "idx": 455,
+      "name": "model.action_out_proj",
+      "category": null,
+      "area": "ae",
+      "shape": [
+        32,
+        1024
+      ],
+      "rows": 1500,
+      "tokens": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "dtype": "torch.float32"
+    }
+  ],
+  "calibration": [
+    "data/calibration/t0-e1/q000.npz",
+    "data/calibration/t1-e1/q000.npz",
+    "data/calibration/t2-e1/q000.npz"
+  ],
+  "evaluation": [
+    "data/test/t0-e0/q000.npz",
+    "data/test/t1-e0/q000.npz",
+    "data/test/t2-e0/q000.npz"
+  ],
+  "fisher": "Analytic diagonal Fisher of isotropic unit-variance layer response conditional on real input. All calibration tokens and every physical AE step. VLA adaptation of the paper's LM task-loss sensitivity."
+}
