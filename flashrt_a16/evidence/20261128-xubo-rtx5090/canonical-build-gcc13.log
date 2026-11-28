@@ -1,0 +1,125 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi64ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi64ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 94 registers, used 1 barriers
+ptxas info    : Compile time = 53.526 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi64ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi64ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 93 registers, used 1 barriers
+ptxas info    : Compile time = 44.147 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi32ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi32ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 1 barriers
+ptxas info    : Compile time = 45.398 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi32ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi32ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 93 registers, used 1 barriers
+ptxas info    : Compile time = 44.138 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi32ELi128ELi128ELi32ELi32ELb1ELi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi4ELi32ELi128ELi128ELi32ELi32ELb1ELi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 1 barriers
+ptxas info    : Compile time = 71.171 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware16slice_gemv_sm120ILi4EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware16slice_gemv_sm120ILi4EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 1 barriers, 512 bytes smem
+ptxas info    : Compile time = 8.887 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi64ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi64ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 93 registers, used 1 barriers
+ptxas info    : Compile time = 39.930 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi64ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi64ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 1 barriers
+ptxas info    : Compile time = 39.549 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi32ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi32ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 93 registers, used 1 barriers
+ptxas info    : Compile time = 40.266 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi32ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi32ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 1 barriers
+ptxas info    : Compile time = 39.537 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi32ELi128ELi128ELi32ELi32ELb1ELi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi3ELi32ELi128ELi128ELi32ELi32ELb1ELi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 1 barriers
+ptxas info    : Compile time = 59.706 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware16slice_gemv_sm120ILi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware16slice_gemv_sm120ILi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 512 bytes smem
+ptxas info    : Compile time = 7.674 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi64ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi64ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 92 registers, used 1 barriers
+ptxas info    : Compile time = 35.444 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi64ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi64ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 90 registers, used 1 barriers
+ptxas info    : Compile time = 34.773 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi32ELi128ELi128ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi32ELi128ELi128ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 93 registers, used 1 barriers
+ptxas info    : Compile time = 45.811 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi32ELi128ELi128ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi32ELi128ELi128ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 94 registers, used 1 barriers
+ptxas info    : Compile time = 44.599 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi32ELi128ELi128ELi32ELi32ELb1ELi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi2ELi32ELi128ELi128ELi32ELi32ELb1ELi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 99 registers, used 1 barriers
+ptxas info    : Compile time = 51.473 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware16slice_gemv_sm120ILi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware16slice_gemv_sm120ILi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 1 barriers, 512 bytes smem
+ptxas info    : Compile time = 7.118 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi64ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi64ELi128ELi64ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers
+ptxas info    : Compile time = 30.289 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi64ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi64ELi128ELi64ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers
+ptxas info    : Compile time = 30.472 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi32ELi128ELi128ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi32ELi128ELi128ELi32ELi32ELb0ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers
+ptxas info    : Compile time = 37.049 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi32ELi128ELi128ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi32ELi128ELi128ELi32ELi32ELb1ELi2EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers
+ptxas info    : Compile time = 37.430 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi32ELi128ELi128ELi32ELi32ELb1ELi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware15slice_mma_sm120ILi1ELi32ELi128ELi128ELi32ELi32ELb1ELi3EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, used 1 barriers
+ptxas info    : Compile time = 42.677 ms
+ptxas info    : Compiling entry function '_ZN8flash_rt11slice_aware16slice_gemv_sm120ILi1EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iii' for 'sm_120'
+ptxas info    : Function properties for _ZN8flash_rt11slice_aware16slice_gemv_sm120ILi1EEEvPK13__nv_bfloat16PKjS4_S4_S4_PS2_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 512 bytes smem
+ptxas info    : Compile time = 6.146 ms
+Extracting ELF file    1: kernel.1.sm_120.cubin
+Extracting ELF file    2: kernel.2.sm_120.cubin
+3dc762d2b948a29015c6cdb9abf7f8d73fc63aa9311eced5e96015346a3206a9  /home/xubo/Code/kernels/vla-kernel-repro/flashrt_a16/vendor/flashrt/flash_rt/libflashrt_slice_sm120.so
+f5812399c524d5200e94c0f524548aea79ac11aae7f8b079a50db865277be262  /home/xubo/Code/kernels/vla-kernel-repro/flashrt_a16/vendor/flashrt/flash_rt/libflashrt_slice_sm120.cubin

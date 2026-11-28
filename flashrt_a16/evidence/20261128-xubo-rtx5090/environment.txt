@@ -1,0 +1,25 @@
+a29260b4ec1e61a4e7e01e2fb508c16a9d423709
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 5090, 12.0, 615.71.09, 32607 MiB
+Linux-7.0.0-42-generic-x86_64-with-glibc2.43
+Python 3.11.18 PyTorch 2.8.0+cu128 CUDA runtime 12.8
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+cuobjdump: NVIDIA (R) fat binary listing tool
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Jan__3_19:19:51_PST_2025
+Cuda compilation tools, release 12.8, V12.8.55
+Build cuda_12.8.r12.8/compiler.35351055_0
+x86_64-linux-gnu-g++-14 (Ubuntu 14.3.0-14ubuntu1) 14.3.0
+1.13.2.git.kitware.jobserver-pipe-1
+Name: nvidia-cuda-nvrtc-cu12
+Version: 12.8.93
+Successful NVCC host compiler
+x86_64-conda-linux-gnu-g++ (conda-forge gcc 13.4.0-20) 13.4.0
+PyTorch bridge and NVRTC helper compiler
+c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Official fragment-plus compiler runtime
+Python 3.11.18 torch 2.8.0 cuda-bindings 12.9.11

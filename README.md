@@ -13,3 +13,5 @@
 在支持 SM120 的 GPU 上，使用原 A16 目录的说明从源码生成设备程序，再执行四档位宽的 eager 和 CUDA Graph 数值核验。Windows 上推荐 WSL2。核验夹具在本地产生，使用 Python 虚拟环境和已有驱动。每个组件都可从独立检出运行。
 
 历史 RTX 5090 和 Thor 的端到端数字来自独立模型、观测和运行环境。完整 VLA 对照还需要对应 checkpoint、真实输入、运行时和实验采样协议。源码核验中的合成矩阵和单层 Graph 结果只覆盖 kernel 行为。
+
+Xubo 的物理 RTX 5090 已从干净检出复现原 A16。全量 310 个 CUDA ELF 与历史文件逐字节一致。精简和全量目录各通过 12 项 fragment 投影检查，另有 80 项 canonical CUDA 检查。 [Xubo 环境、命令及实测记录](flashrt_a16/evidence/20261128-xubo-rtx5090/README.md)

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/xubo/Code/kernels/vla-kernel-repro/flashrt_a16/rebuild_plus.py", line 53, in <module>
+    main()
+  File "/home/xubo/Code/kernels/vla-kernel-repro/flashrt_a16/rebuild_plus.py", line 30, in main
+    from humming.kernel.humming import HummingKernel
+  File "/home/xubo/Code/kernels/vla-kernel-repro/humming_sliceaware/humming/__init__.py", line 11, in <module>
+    import humming.ops  # noqa
+    ^^^^^^^^^^^^^^^^^^
+  File "/home/xubo/Code/kernels/vla-kernel-repro/humming_sliceaware/humming/ops/__init__.py", line 1, in <module>
+    from humming.ops.bench import tops_bench
+  File "/home/xubo/Code/kernels/vla-kernel-repro/humming_sliceaware/humming/ops/bench.py", line 5, in <module>
+    from humming.kernel.tops_bench import TopsBenchKernel
+  File "/home/xubo/Code/kernels/vla-kernel-repro/humming_sliceaware/humming/kernel/__init__.py", line 1, in <module>
+    from humming.kernel.dequant_weight import DequantKernel
+  File "/home/xubo/Code/kernels/vla-kernel-repro/humming_sliceaware/humming/kernel/dequant_weight.py", line 6, in <module>
+    import cuda.bindings.driver as cbd
+ModuleNotFoundError: No module named 'cuda'
