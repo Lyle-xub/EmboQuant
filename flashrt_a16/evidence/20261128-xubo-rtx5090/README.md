@@ -18,10 +18,10 @@
 
 ```bash
 cd /home/xubo/Code/kernels/vla-kernel-repro/flashrt_a16
-export PATH=/home/xubo/Code/AnyBCQ/envs/repro/bin:$PATH
-export CUDA_HOME=/home/xubo/Code/AnyBCQ/tools/cuda-12.8
-export CUDAHOSTCXX=/home/xubo/Code/AnyBCQ/envs/repro/bin/x86_64-conda-linux-gnu-g++
-export CUOBJDUMP=/home/xubo/Code/AnyBCQ/envs/repro/lib/python3.11/site-packages/triton/backends/nvidia/bin/cuobjdump
+export PATH=/home/xubo/Code/dependencies/AnyBCQ/envs/repro/bin:$PATH
+export CUDA_HOME=/home/xubo/Code/dependencies/AnyBCQ/tools/cuda-12.8
+export CUDAHOSTCXX=/home/xubo/Code/dependencies/AnyBCQ/envs/repro/bin/x86_64-conda-linux-gnu-g++
+export CUOBJDUMP=/home/xubo/Code/dependencies/AnyBCQ/envs/repro/lib/python3.11/site-packages/triton/backends/nvidia/bin/cuobjdump
 export LD_LIBRARY_PATH="$CUDA_HOME/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export MAX_JOBS=2 PYTHONDONTWRITEBYTECODE=1
 export TORCH_EXTENSIONS_DIR="$PWD/build/torch-extensions-xubo-repeat"
