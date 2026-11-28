@@ -33,7 +33,7 @@ python reproduce.py --device cpu --json "$out/cpu.json"
 bash vendor/flashrt/scripts/build_slice_sm120.sh
 bash vendor/flashrt/scripts/build_fragment_sm120.sh
 python rebuild_fragments.py --out "$out/fragments"
-flock -x -w 300 /home/xubo/Code/vla_native_humming_graph_20261127/gpu.lock bash -euc '
+flock -x -w 300 /home/xubo/Code/dependencies/native-graph/gpu.lock bash -euc '
 python reproduce.py --device cuda --catalog "$1/fragments/catalog.json" --json "$1/fragment.json"
 PYTHONPATH="$PWD/vendor/flashrt" python vendor/flashrt/tests/test_slice_aware_sm120.py "$1/canonical.json"
 ' bash "$out"
@@ -49,8 +49,8 @@ PYTHONPATH="$PWD/vendor/flashrt" python vendor/flashrt/tests/test_slice_aware_sm
 export HUMMING_CACHE_DIR="$out/humming-cache"
 export HUMMING_TMP_DIR="$out/humming-tmp"
 mkdir -p "$HUMMING_CACHE_DIR" "$HUMMING_TMP_DIR"
-humming=/home/xubo/Code/vla_mobiquant_validation_20261125/humming_lab/env/bin/python
-flock -x -w 300 /home/xubo/Code/vla_native_humming_graph_20261127/gpu.lock \
+humming=/home/xubo/Code/dependencies/mobiquant-vla/humming_lab/env/bin/python
+flock -x -w 300 /home/xubo/Code/dependencies/native-graph/gpu.lock \
   env HUMMING_USE_TORCH_STABLE_API=0 "$humming" rebuild_plus.py --out "$out/plus-images"
 python rebuild_fragments.py --full --official-images "$out/plus-images" --out "$out/fragments-plus"
 ```
