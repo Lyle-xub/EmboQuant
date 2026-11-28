@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "model": "groot",
+  "backend": "flashportedmix",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "observations": 9,
+  "combined_graph_samples": 18,
+  "combined_graph_p50_ms": 44.101313000000005,
+  "graph_captures": 12,
+  "graph_replays": 450,
+  "graph_executor": "flash_rt.core.cuda_graph.CUDAGraph.replay",
+  "scheduler_sources": {
+    "combined": "runtime/experiments/ob-presentation-20261128/vla_flashslice_20261127/stream/combined.py",
+    "controller": "runtime/archive/early-experiments/vla_sliceaware_20261126/frozen_reuse_cogact_v2/controller.py",
+    "runtime": "runtime/archive/early-experiments/vla_sliceaware_20261126/frozen_reuse_cogact_v2/runtime.py",
+    "fastpath": "runtime/archive/early-experiments/vla_sliceaware_v2_20261126/eager/fastpath.py",
+    "flash_rt.core.interop_graph": "runtime/experiments/ob-presentation-20261128/vla_flashslice_20261127/FlashRT/flash_rt/core/interop_graph.py",
+    "flash_rt.core.fragment_slice": "runtime/experiments/ob-presentation-20261128/vla_flashslice_20261127/FlashRT/flash_rt/core/fragment_slice.py"
+  },
+  "reuse_routes": {
+    "step": 12,
+    "chunk": 12
+  },
+  "historical_graph_action_comparison": {
+    "paired_samples": 18,
+    "median_action_mae": 0.00159508892102167,
+    "largest_abs_difference": 0.048828125
+  }
+}

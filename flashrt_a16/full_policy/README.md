@@ -42,3 +42,5 @@ done
 每个模型包含关闭复用的基线和开启两级复用的组，并记录 eager 与 Graph。GR00T 和 CogACT 还保留仅替换投影的 `gemm_only` 组。每组含 9 个观测 × 2 次。权重准备、编译、Graph 预热和采样后 profiler 窗口均在计时外。计时从 CPU 观测至 CPU 动作返回。
 
 `reproduction.json` 只有在输入身份、动作协议、位宽表、原 packed 权重、物理 kernel 选择和每条复用路径都与正式记录一致，并实际观察到两种复用和 Graph 重放后才写入。逐样本耗时、动作和 Graph profiler 记录留在各运行的输出目录。
+
+[5090 三模型干净检出验收及原始样本](evidence/20261128-xubo-rtx5090/)
