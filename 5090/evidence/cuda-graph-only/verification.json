@@ -1,0 +1,42 @@
+{
+  "pi05": {
+    "cuda_graph_launches": {
+      "cudaGraphLaunch": 1
+    },
+    "compiled_trace_events": {},
+    "timed_samples": 24,
+    "action_compare_source": "latency-configs/raw/native/pi05/A/actions.npz",
+    "paired_actions": 24,
+    "action_max_abs": 0.0,
+    "action_mae": 0.0
+  },
+  "groot": {
+    "cuda_graph_launches": {
+      "cudaGraphLaunch": 1
+    },
+    "compiled_trace_events": {},
+    "timed_samples": 24,
+    "action_compare_source": "latency-configs/raw/native/groot/A/actions.npz",
+    "paired_actions": 24,
+    "action_max_abs": 0.0,
+    "action_mae": 0.0
+  },
+  "cogact": {
+    "cuda_graph_launches": {
+      "cudaGraphLaunch": 1
+    },
+    "compiled_trace_events": {},
+    "timed_samples": 24,
+    "action_compare_source": "cuda-graph-only/raw/cogact/same-run-eager/actions.npz",
+    "paired_actions": 24,
+    "action_max_abs": 0.0,
+    "action_mae": 0.0
+  },
+  "cogact-bf16": {
+    "cuda_graph_launches": {
+      "cudaGraphLaunch": 1
+    },
+    "compiled_trace_events": {},
+    "timed_samples": 24
+  }
+}

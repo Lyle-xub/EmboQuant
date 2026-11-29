@@ -1,0 +1,2 @@
+name, uuid, pci.bus_id, driver_version, compute_cap
+NVIDIA GeForce RTX 5090, GPU-e1d37592-a5c9-2e69-c72f-3af90515d951, 00000000:02:00.0, 615.71.09, 12.0

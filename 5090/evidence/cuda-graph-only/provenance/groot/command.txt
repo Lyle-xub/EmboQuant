@@ -1,0 +1,1 @@
+bash source/groot_run.sh . G graph-only

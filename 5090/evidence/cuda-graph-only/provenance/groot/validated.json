@@ -1,0 +1,27 @@
+{
+  "p10_ms": 28.2227825,
+  "p50_ms": 28.2465575,
+  "p90_ms": 28.3061889,
+  "p95_ms": 28.3800986,
+  "gpu_kernel_events": 4838,
+  "cuda_graph_kernel_events": 4802,
+  "paired_chart_A_action_amax": 0.0,
+  "paired_chart_A_action_mae": 0.0,
+  "same_process_A_action_max_abs": 0.0,
+  "same_process_A_action_mean_mae": 0.0,
+  "input_configuration_and_order_match_previous_A_and_B": true,
+  "hardware_and_input": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "dtype": "torch.bfloat16",
+    "denoise_steps": 4,
+    "libero_request_archive_sha256": "cf339eb3536d32fccc42bea3ac484b0f5c2f3edb571cb13167f053e3a9ef9c5f",
+    "measurement_boundary": "decoded CPU LIBERO observations to decoded CPU actions"
+  },
+  "timed_graph_replays": 24,
+  "compile_calls": 0,
+  "compile_trace_symbols": [],
+  "graph_capture_scope": "Qwen visual/language backbone and four action denoise steps",
+  "graph_outside_capture": "native CPU preprocessing, Qwen image geometry, native action decode"
+}

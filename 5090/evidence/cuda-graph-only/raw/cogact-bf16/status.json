@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checkpoint_load_s": 10.079408362973481,
+  "n": 24,
+  "p50_ms": 50.57456,
+  "p95_ms": 50.81660195,
+  "min_ms": 50.433926,
+  "max_ms": 50.859684,
+  "p10_ms": 50.4663532,
+  "p90_ms": 50.7790326,
+  "warmup_s": 2.191231783013791,
+  "graph_captures": 1,
+  "precision": "bf16",
+  "torch_compile": false,
+  "cuda_graph": true,
+  "max_abs_graph_vs_original_eager": 0.0
+}

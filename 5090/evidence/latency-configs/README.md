@@ -2,6 +2,8 @@
 
 [对照图与逐组数据](index.html) · [SVG](latency.svg) · [PDF](latency.pdf) · [PNG](latency.png)
 
+[原生 CUDA Graph 单独复测](../cuda-graph-only/) 单独记录关掉 `torch.compile` 后的端到端延迟。
+
 ![RTX 5090 上三模型四组 P50 延迟对照](latency.png)
 
 四组分别是原生 Eager、原生 CUDA Graph 参考、QMQ Fragment 关复用 D2 和开复用 D1。使用 Xubo `qmq-chart-20261129.2` 实体 RTX 5090 复跑数据。三个模型共用一份冻结 LIBERO 输入。每组 8 条请求各跑 3 遍，计时从已解码的 CPU 观测到 CPU 动作返回。 [模型配置表](../archive/20261129-libero-three-model-reuse-v1/provenance/models.md)
