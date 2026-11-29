@@ -14,6 +14,8 @@
 
 CogACT Fragment 的开复用和关复用 P50 分别为 36.024 和 35.973 ms。按同一请求配对，开复用减关复用的中位差为 −0.002 ms，两臂各快 12 次。开复用跳过了 240 个去噪步中的 84 次 DiT 块计算，视觉、语言和 DDIM 更新仍执行。 [开复用样本](raw/fragment/cogact/D1/samples.json) · [关复用样本](raw/fragment/cogact/D2/samples.json)
 
+同进程交错复测观测到约 1.9 ms 的配对收益。后续缓存优化及阶段诊断另行归档。 [CogACT 复用优化](../cogact-reuse-opt/)
+
 ## 从原始样本重画
 
 在仓库根目录使用 Python 3.11+、NumPy、Matplotlib 和中文衬线字体。Windows 可使用系统宋体，Linux 可使用 Noto Serif CJK SC。

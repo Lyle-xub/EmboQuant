@@ -1,0 +1,238 @@
+{
+  "per_query": [
+    {
+      "action": "r0-q0",
+      "motion_max_abs": 0.027683601251044077,
+      "motion_mae": 0.006043158169725435,
+      "mae": 0.005179849859764658,
+      "rmse": 0.00759756382971989,
+      "gripper_slots_changed": 0
+    },
+    {
+      "action": "r0-q1",
+      "motion_max_abs": 0.7651282608222477,
+      "motion_mae": 0.24924700695587385,
+      "mae": 0.30292600596217756,
+      "rmse": 0.40872121935047284,
+      "gripper_slots_changed": 10
+    },
+    {
+      "action": "r0-q2",
+      "motion_max_abs": 0.7051813782380129,
+      "motion_mae": 0.17738936306602646,
+      "mae": 0.19669088262802267,
+      "rmse": 0.30218645410000144,
+      "gripper_slots_changed": 5
+    },
+    {
+      "action": "r0-q3",
+      "motion_max_abs": 0.7183534134124304,
+      "motion_mae": 0.23366229969047345,
+      "mae": 0.26278197116326296,
+      "rmse": 0.35977246925913403,
+      "gripper_slots_changed": 7
+    },
+    {
+      "action": "r0-q4",
+      "motion_max_abs": 0.02721674828428866,
+      "motion_mae": 0.0054840303999064074,
+      "mae": 0.004700597485634063,
+      "rmse": 0.007467600221831865,
+      "gripper_slots_changed": 0
+    },
+    {
+      "action": "r0-q5",
+      "motion_max_abs": 0.6283555424705323,
+      "motion_mae": 0.24449463740258728,
+      "mae": 0.27206683205936055,
+      "rmse": 0.3696923178471488,
+      "gripper_slots_changed": 7
+    },
+    {
+      "action": "r0-q6",
+      "motion_max_abs": 0.6167711186312581,
+      "motion_mae": 0.19039018611520445,
+      "mae": 0.18997730238446095,
+      "rmse": 0.26983705608439046,
+      "gripper_slots_changed": 3
+    },
+    {
+      "action": "r0-q7",
+      "motion_max_abs": 0.5830621104492157,
+      "motion_mae": 0.23669284360241138,
+      "mae": 0.27430815165920974,
+      "rmse": 0.3729168124878129,
+      "gripper_slots_changed": 8
+    },
+    {
+      "action": "r1-q0",
+      "motion_max_abs": 0.01688794031629104,
+      "motion_mae": 0.005450093100210922,
+      "mae": 0.004671508371609361,
+      "rmse": 0.006317920086200595,
+      "gripper_slots_changed": 0
+    },
+    {
+      "action": "r1-q1",
+      "motion_max_abs": 0.7607636651689155,
+      "motion_mae": 0.24889363300423797,
+      "mae": 0.30262311400363257,
+      "rmse": 0.4090713280118552,
+      "gripper_slots_changed": 10
+    },
+    {
+      "action": "r1-q2",
+      "motion_max_abs": 0.692755926385416,
+      "motion_mae": 0.17628415278645793,
+      "mae": 0.1868149881026782,
+      "rmse": 0.285338643327016,
+      "gripper_slots_changed": 4
+    },
+    {
+      "action": "r1-q3",
+      "motion_max_abs": 0.7241077141814478,
+      "motion_mae": 0.2341709965810551,
+      "mae": 0.2632179970694758,
+      "rmse": 0.35989567668127753,
+      "gripper_slots_changed": 7
+    },
+    {
+      "action": "r1-q4",
+      "motion_max_abs": 0.032974044219273746,
+      "motion_mae": 0.0065698649694667455,
+      "mae": 0.005631312830971495,
+      "rmse": 0.009212884024227916,
+      "gripper_slots_changed": 0
+    },
+    {
+      "action": "r1-q5",
+      "motion_max_abs": 0.6289311856966919,
+      "motion_mae": 0.24470369811659065,
+      "mae": 0.27224602695707767,
+      "rmse": 0.37005536431485725,
+      "gripper_slots_changed": 7
+    },
+    {
+      "action": "r1-q6",
+      "motion_max_abs": 0.6074885551064344,
+      "motion_mae": 0.19037566372028492,
+      "mae": 0.18996485461738707,
+      "rmse": 0.26922666518338345,
+      "gripper_slots_changed": 3
+    },
+    {
+      "action": "r1-q7",
+      "motion_max_abs": 0.57981635207828,
+      "motion_mae": 0.23639036440250735,
+      "mae": 0.2740488837735778,
+      "rmse": 0.37328387269366964,
+      "gripper_slots_changed": 8
+    },
+    {
+      "action": "r2-q0",
+      "motion_max_abs": 0.015341454989864167,
+      "motion_mae": 0.003683971893248345,
+      "mae": 0.003157690194212867,
+      "rmse": 0.004674751607088541,
+      "gripper_slots_changed": 0
+    },
+    {
+      "action": "r2-q1",
+      "motion_max_abs": 0.7656917321039419,
+      "motion_mae": 0.2490995620150501,
+      "mae": 0.30279962458432863,
+      "rmse": 0.4087005277943517,
+      "gripper_slots_changed": 10
+    },
+    {
+      "action": "r2-q2",
+      "motion_max_abs": 0.740459319273026,
+      "motion_mae": 0.17697084974778965,
+      "mae": 0.1963321569266768,
+      "rmse": 0.30287381277727676,
+      "gripper_slots_changed": 5
+    },
+    {
+      "action": "r2-q3",
+      "motion_max_abs": 0.713657735260447,
+      "motion_mae": 0.2340547263795675,
+      "mae": 0.26311833689677216,
+      "rmse": 0.359421520057297,
+      "gripper_slots_changed": 7
+    },
+    {
+      "action": "r2-q4",
+      "motion_max_abs": 0.04351223341993282,
+      "motion_mae": 0.008569890395049455,
+      "mae": 0.007345620338613819,
+      "rmse": 0.012100718615326665,
+      "gripper_slots_changed": 0
+    },
+    {
+      "action": "r2-q5",
+      "motion_max_abs": 0.6249180339053331,
+      "motion_mae": 0.24537231671682735,
+      "mae": 0.2728191286144234,
+      "rmse": 0.3703811732088698,
+      "gripper_slots_changed": 7
+    },
+    {
+      "action": "r2-q6",
+      "motion_max_abs": 0.5913016924022322,
+      "motion_mae": 0.19195391626227498,
+      "mae": 0.1913176425105214,
+      "rmse": 0.2703859901106614,
+      "gripper_slots_changed": 3
+    },
+    {
+      "action": "r2-q7",
+      "motion_max_abs": 0.5704109727968183,
+      "motion_mae": 0.23695183792274288,
+      "mae": 0.2745301467909225,
+      "rmse": 0.37335536571893885,
+      "gripper_slots_changed": 8
+    }
+  ],
+  "shape": [
+    24,
+    16,
+    7
+  ],
+  "motion_max_abs": 0.7656917321039419,
+  "motion_mae": 0.16803746097564878,
+  "mae": 0.1883029427410323,
+  "rmse": 0.3028646981480328,
+  "gripper_slots_changed": 119,
+  "same_input_repeat_minus_first": {
+    "D1": {
+      "motion_max_abs": 0.014967532298730157,
+      "motion_mae": 0.0014725835743857496,
+      "mae": 0.0018202502066163573,
+      "rmse": 0.02377352320031019,
+      "gripper_slots_changed": 1
+    },
+    "D2": {
+      "motion_max_abs": 0.03942195525235287,
+      "motion_mae": 0.004342915692742128,
+      "mae": 0.003722499165207538,
+      "rmse": 0.006013964788950747,
+      "gripper_slots_changed": 0
+    },
+    "exact_v8": {
+      "motion_max_abs": 0.15863869106737583,
+      "motion_mae": 0.021186404663874198,
+      "mae": 0.018159775426177884,
+      "rmse": 0.028550552598375863,
+      "gripper_slots_changed": 0
+    }
+  },
+  "D2_minus_exact_v8": {
+    "motion_max_abs": 0.1836554585503774,
+    "motion_mae": 0.02359297431193944,
+    "mae": 0.020222549410233805,
+    "rmse": 0.03180959722199435,
+    "gripper_slots_changed": 0
+  },
+  "fp8_graph_signatures_exact_match": true,
+  "locked_precision_receipts_exact_match": true
+}

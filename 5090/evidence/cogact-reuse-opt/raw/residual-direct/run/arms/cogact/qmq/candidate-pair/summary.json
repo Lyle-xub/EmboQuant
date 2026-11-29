@@ -1,0 +1,90 @@
+{
+  "status": "ACTION_MISMATCH",
+  "candidate": "residual_direct",
+  "pairs": 64,
+  "design": "alternate baseline and candidate order by complete sequence",
+  "phase_markers": false,
+  "new_graph_captures": 3,
+  "peak_allocated_bytes": 16071593472,
+  "peak_reserved_bytes": 25866272768,
+  "actions_exact": false,
+  "action_comparison": {
+    "exact": false,
+    "max_abs": 1.0,
+    "mae": 0.0022824159089503576,
+    "motion_max_abs": 0.03202791967891894,
+    "motion_mae": 0.0015234956437754172,
+    "gripper_changes": 7
+  },
+  "matched_prepared_inputs": [
+    {
+      "index": 0,
+      "exact": true
+    },
+    {
+      "index": 1,
+      "exact": true
+    },
+    {
+      "index": 2,
+      "exact": true
+    },
+    {
+      "index": 3,
+      "exact": true
+    },
+    {
+      "index": 4,
+      "exact": true
+    },
+    {
+      "index": 5,
+      "exact": true
+    },
+    {
+      "index": 6,
+      "exact": true
+    },
+    {
+      "index": 7,
+      "exact": true
+    }
+  ],
+  "baseline_repeat": {
+    "exact": false,
+    "max_abs": 1.0,
+    "mae": 0.0027727945446913804,
+    "motion_max_abs": 0.04689552915413708,
+    "motion_mae": 0.0016073228021399443,
+    "gripper_changes": 10,
+    "pairs": 64
+  },
+  "arms": {
+    "baseline": {
+      "p10_ms": 35.862620400000004,
+      "p50_ms": 36.292691500000004,
+      "p90_ms": 36.4829778,
+      "p95_ms": 36.5181047,
+      "reuse_hits": {
+        "step_hits": 64,
+        "chunk_hits": 160
+      }
+    },
+    "candidate": {
+      "p10_ms": 35.8484936,
+      "p50_ms": 36.2097505,
+      "p90_ms": 36.5111915,
+      "p95_ms": 36.51729175,
+      "reuse_hits": {
+        "step_hits": 64,
+        "chunk_hits": 160
+      }
+    }
+  },
+  "paired_candidate_minus_baseline": {
+    "p10_ms": -0.06731390000000487,
+    "p50_ms": -0.0001524999999986676,
+    "p90_ms": 0.059447999999999036,
+    "p95_ms": 0.07658504999999598
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "internal_action_shape": [
+    1,
+    16,
+    7
+  ],
+  "cfg_action_shape": [
+    2,
+    16,
+    7
+  ],
+  "output_shape": [
+    16,
+    7
+  ],
+  "denoiser_steps": 10,
+  "ddim_timestep_map": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+  ],
+  "cfg_scale": 1.5,
+  "unnorm_key": "fractal20220817_data",
+  "camera": "LIBERO front RGB",
+  "neural_inputs": [
+    "front RGB",
+    "instruction",
+    "initial noise"
+  ],
+  "source_noise_dtype": "float32",
+  "vlm_parameter_dtype": "torch.bfloat16",
+  "denoiser_parameter_dtype": "torch.float32",
+  "tf32_matmul": false,
+  "tf32_cudnn": true,
+  "bits": [
+    8,
+    6,
+    6,
+    4,
+    4,
+    2,
+    2,
+    4,
+    6,
+    8
+  ],
+  "time_table": [
+    {
+      "step": 0,
+      "bits": 8,
+      "scheduler_index": 9,
+      "checkpoint_time": 90
+    },
+    {
+      "step": 1,
+      "bits": 6,
+      "scheduler_index": 8,
+      "checkpoint_time": 80
+    },
+    {
+      "step": 2,
+      "bits": 6,
+      "scheduler_index": 7,
+      "checkpoint_time": 70
+    },
+    {
+      "step": 3,
+      "bits": 4,
+      "scheduler_index": 6,
+      "checkpoint_time": 60
+    },
+    {
+      "step": 4,
+      "bits": 4,
+      "scheduler_index": 5,
+      "checkpoint_time": 50
+    },
+    {
+      "step": 5,
+      "bits": 2,
+      "scheduler_index": 4,
+      "checkpoint_time": 40
+    },
+    {
+      "step": 6,
+      "bits": 2,
+      "scheduler_index": 3,
+      "checkpoint_time": 30
+    },
+    {
+      "step": 7,
+      "bits": 4,
+      "scheduler_index": 2,
+      "checkpoint_time": 20
+    },
+    {
+      "step": 8,
+      "bits": 6,
+      "scheduler_index": 1,
+      "checkpoint_time": 10
+    },
+    {
+      "step": 9,
+      "bits": 8,
+      "scheduler_index": 0,
+      "checkpoint_time": 0
+    }
+  ],
+  "reuse_enabled": false,
+  "stage": "whole_device_query",
+  "frontend": "West FlashRT CogACTPipeline",
+  "frontend_source": "/home/xubo/Code/experiments/current/west-a16-matched-side-20261128/runtime/FlashRT/flash_rt/models/cogact/pipeline.py",
+  "frontend_source_sha256": "44a2c93ca5193b4357a20abda4f2bb290438763c24e0b53d814c26b4aaffe732",
+  "installation_sha256": "e92d4aa20473df13fe83996b67c3283df665691cac76c051e0abce6d1f5b2c9f",
+  "stages_sha256": "95b95edd7ba5e23272914f1cd3e8dd809ef54ef7b447aa61312571bd13d634b1",
+  "scheduler_observation_threshold": 0.1,
+  "scheduler_state_threshold": 0.35,
+  "scheduler_first_query_reset": true,
+  "scheduler_chunk_source_max_step": 5,
+  "scheduler_state_is_neural_input": false,
+  "router_calibration_sha256": "cf59f99b62c0ab47d91b2178901565cfe7d344f869ddf64e799951d617830afe",
+  "router_slots": 93,
+  "router_widths_locked": true,
+  "fp8_algorithms_frozen": true,
+  "fp8_tuned_shapes": [
+    [
+      256,
+      1152,
+      1152
+    ],
+    [
+      256,
+      3456,
+      1152
+    ],
+    [
+      256,
+      4096,
+      4096
+    ],
+    [
+      256,
+      4096,
+      8704
+    ],
+    [
+      256,
+      8704,
+      2176
+    ],
+    [
+      261,
+      1024,
+      1024
+    ],
+    [
+      261,
+      1024,
+      4096
+    ],
+    [
+      261,
+      3072,
+      1024
+    ],
+    [
+      261,
+      4096,
+      1024
+    ],
+    [
+      287,
+      4096,
+      4096
+    ],
+    [
+      287,
+      4096,
+      11008
+    ],
+    [
+      287,
+      11008,
+      4096
+    ],
+    [
+      287,
+      12288,
+      4096
+    ]
+  ],
+  "fp8_cache": "same NativePort GemmRunner instance and cached algorithms; no post-D2-warmup tuning"
+}

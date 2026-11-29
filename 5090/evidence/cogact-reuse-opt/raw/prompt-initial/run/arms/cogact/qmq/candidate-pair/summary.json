@@ -1,0 +1,41 @@
+{
+  "status": "ACTION_MISMATCH",
+  "candidate": "qmq_prompt_tokens_enabled",
+  "pairs": 64,
+  "design": "alternate baseline and candidate order by complete sequence",
+  "phase_markers": false,
+  "new_graph_captures": 0,
+  "peak_allocated_bytes": 14757444096,
+  "peak_reserved_bytes": 23987224576,
+  "actions_exact": false,
+  "action_max_abs": 1.0,
+  "action_mae": 0.0015315195981086237,
+  "arms": {
+    "baseline": {
+      "p10_ms": 35.757146000000006,
+      "p50_ms": 36.3062275,
+      "p90_ms": 36.5239835,
+      "p95_ms": 36.61514865,
+      "reuse_hits": {
+        "step_hits": 64,
+        "chunk_hits": 160
+      }
+    },
+    "candidate": {
+      "p10_ms": 35.6204884,
+      "p50_ms": 36.0066525,
+      "p90_ms": 36.3593774,
+      "p95_ms": 36.393481200000004,
+      "reuse_hits": {
+        "step_hits": 64,
+        "chunk_hits": 160
+      }
+    }
+  },
+  "paired_candidate_minus_baseline": {
+    "p10_ms": -0.31791530000000134,
+    "p50_ms": -0.14993499999999926,
+    "p90_ms": -0.007166900000004958,
+    "p95_ms": 0.030907899999996782
+  }
+}

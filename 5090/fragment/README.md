@@ -32,6 +32,8 @@ python3 5090/fragment/verify_pi05.py \
 
 ## RTX 5090 实测
 
+CogACT Fragment 的延迟入口可通过 `QMQ_COGACT_FP8_PACKET_CACHE_MIB=512` 预编码部分前缀的 FP8 权重，或用 `QMQ_COGACT_PROMPT_TOKENS=1` 缓存重复提示词的 token ID。 [CogACT 复测、内存代价及命令](../evidence/cogact-reuse-opt/)
+
 两个正式入口独立复跑相同的冻结请求。从 CPU 已解码观测计时至 CPU 动作，单位 ms，P50 每臂 24 条。最后两列使用各自的实时路由并包含设备分支标记。
 
 | 模型 | 原版锁定 D1／D2 | Fragment 锁定 D1／D2 | 原版实时 D2 | Fragment 实时 D2 |

@@ -1,0 +1,127 @@
+{
+  "window": "CUPTI diagnostic, GPU kernels correlated to each actual Graph launch",
+  "boundary": "first DiT router after 83 VLM router calls",
+  "per_arm": {
+    "D1": {
+      "prefix_to_first_dit_router_ms": 30.22855712890625,
+      "first_dit_router_to_gpu_output_ms": 4.1920190429687505,
+      "graph_kernel_span_ms": 34.6902255859375,
+      "gpu_kernel_events": 4597.0
+    },
+    "D2": {
+      "prefix_to_first_dit_router_ms": 30.24506884765625,
+      "first_dit_router_to_gpu_output_ms": 5.99476416015625,
+      "graph_kernel_span_ms": 36.240681152343754,
+      "gpu_kernel_events": 5263.0
+    }
+  },
+  "paired_d1_minus_d2": {
+    "prefix_to_first_dit_router_ms": -0.019215820312501464,
+    "first_dit_router_to_gpu_output_ms": -1.8000410156249997,
+    "graph_kernel_span_ms": -1.5504555664062494,
+    "gpu_kernel_events": -666.0
+  },
+  "samples_per_arm": 8,
+  "record": {
+    "D1": [
+      {
+        "prefix_to_first_dit_router_ms": 30.8026708984375,
+        "first_dit_router_to_gpu_output_ms": 4.488693359375,
+        "graph_kernel_span_ms": 35.2913642578125,
+        "gpu_kernel_events": 4695
+      },
+      {
+        "prefix_to_first_dit_router_ms": 31.027919921875,
+        "first_dit_router_to_gpu_output_ms": 3.8973623046875,
+        "graph_kernel_span_ms": 34.9252822265625,
+        "gpu_kernel_events": 4499
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.5443662109375,
+        "first_dit_router_to_gpu_output_ms": 4.4815244140625,
+        "graph_kernel_span_ms": 35.025890625,
+        "gpu_kernel_events": 4695
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.192685546875,
+        "first_dit_router_to_gpu_output_ms": 3.9021298828125,
+        "graph_kernel_span_ms": 34.0948154296875,
+        "gpu_kernel_events": 4499
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.221708984375,
+        "first_dit_router_to_gpu_output_ms": 4.4913818359375,
+        "graph_kernel_span_ms": 34.7130908203125,
+        "gpu_kernel_events": 4695
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.196396484375,
+        "first_dit_router_to_gpu_output_ms": 3.8998583984375,
+        "graph_kernel_span_ms": 34.0962548828125,
+        "gpu_kernel_events": 4499
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.1844921875,
+        "first_dit_router_to_gpu_output_ms": 4.4828681640625,
+        "graph_kernel_span_ms": 34.6673603515625,
+        "gpu_kernel_events": 4695
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.2354052734375,
+        "first_dit_router_to_gpu_output_ms": 3.902513671875,
+        "graph_kernel_span_ms": 34.1379189453125,
+        "gpu_kernel_events": 4499
+      }
+    ],
+    "D2": [
+      {
+        "prefix_to_first_dit_router_ms": 30.2597890625,
+        "first_dit_router_to_gpu_output_ms": 5.99602734375,
+        "graph_kernel_span_ms": 36.25581640625,
+        "gpu_kernel_events": 5263
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.2287177734375,
+        "first_dit_router_to_gpu_output_ms": 5.9879951171875,
+        "graph_kernel_span_ms": 36.216712890625,
+        "gpu_kernel_events": 5263
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.2121728515625,
+        "first_dit_router_to_gpu_output_ms": 5.9936279296875,
+        "graph_kernel_span_ms": 36.20580078125,
+        "gpu_kernel_events": 5263
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.233421875,
+        "first_dit_router_to_gpu_output_ms": 5.988859375,
+        "graph_kernel_span_ms": 36.22228125,
+        "gpu_kernel_events": 5263
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.2374853515625,
+        "first_dit_router_to_gpu_output_ms": 5.99500390625,
+        "graph_kernel_span_ms": 36.2324892578125,
+        "gpu_kernel_events": 5263
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.2608447265625,
+        "first_dit_router_to_gpu_output_ms": 5.99567578125,
+        "graph_kernel_span_ms": 36.2565205078125,
+        "gpu_kernel_events": 5263
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.25265234375,
+        "first_dit_router_to_gpu_output_ms": 5.996220703125,
+        "graph_kernel_span_ms": 36.248873046875,
+        "gpu_kernel_events": 5263
+      },
+      {
+        "prefix_to_first_dit_router_ms": 30.258060546875,
+        "first_dit_router_to_gpu_output_ms": 5.9945244140625,
+        "graph_kernel_span_ms": 36.2525849609375,
+        "gpu_kernel_events": 5263
+      }
+    ]
+  }
+}

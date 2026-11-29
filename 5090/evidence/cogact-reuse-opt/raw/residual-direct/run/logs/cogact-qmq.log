@@ -1,0 +1,66 @@
+CogACT SBQ qmq queued at 2026-11-29T12:22:38+08:00
+2026-11-29T12:22:38+08:00
+11/29 [12:22:39] INFO     | >> [*] Loading from local checkpoint     load.py:132
+                          path                                                  
+                          `/home/xubo/Code/dependencies/mobiquant-vl            
+                          a/models_native/weights/cogact/checkpoints            
+                          /CogACT-Base.pt`                                      
+                 INFO     | >> [*] Found Config =>> Loading &        load.py:180
+                          Freezing prism-dinosiglip-224px+7b with:              
+                                       Vision Backbone =>>                      
+                          dinosiglip-vit-so-224px                               
+                                       LLM Backbone    =>>                      
+                          llama2-7b-pure                                        
+                                       Arch Specifier  =>>                      
+                          no-align+fused-gelu-mlp                               
+                                       Checkpoint Path =>>                      
+                          `/home/xubo/Code/dependencies/mobiquant-vl            
+                          a/models_native/weights/cogact/checkpoints            
+                          /CogACT-Base.pt`                                      
+                 INFO     | >> [*] Loading Vision Backbone           load.py:189
+                          dinosiglip-vit-so-224px                               
+11/29 [12:22:41] INFO     | >> [*] Loading Pretrained LLM            load.py:196
+                          llama2-7b-pure via HF Transformers                    
+                 INFO     | >>     |=> Building empty llama2 LLM base_llm.py:134
+                          from                                                  
+                          `/home/xubo/Code/dependencies/mobiquan                
+                          t-vla/models_native/assets/cog_tokeniz                
+                          er`                                                   
+                 INFO     | >>     |=> Loading llama2 (Fast)     base_llm.py:151
+                          Tokenizer via the AutoTokenizer API                   
+11/29 [12:22:42] INFO     | >> [*] Loading VLA                       load.py:205
+                          prism-dinosiglip-224px+7b from Checkpoint             
+Loaded CogACT in 11.0s
+W1129 12:23:02.521000 959704 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1129 12:23:02.521000 959704 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+Installed 389 West projection banks in 18.8s
+QG128 FP8 tune M/N/K (261, 3072, 1024)
+  autotune: tested 8 algos, best=1 (8.5632 us)
+QG128 FP8 tune M/N/K (261, 1024, 1024)
+  autotune: tested 8 algos, best=2 (4.5344 us)
+QG128 FP8 tune M/N/K (261, 4096, 1024)
+  autotune: tested 8 algos, best=1 (8.8896 us)
+QG128 FP8 tune M/N/K (261, 1024, 4096)
+  autotune: tested 8 algos, best=2 (11.1008 us)
+QG128 FP8 tune M/N/K (256, 3456, 1152)
+  autotune: tested 8 algos, best=1 (9.4336 us)
+QG128 FP8 tune M/N/K (256, 1152, 1152)
+  autotune: tested 8 algos, best=1 (4.8672 us)
+QG128 FP8 tune M/N/K (256, 8704, 2176)
+  autotune: tested 8 algos, best=0 (28.5184 us)
+QG128 FP8 tune M/N/K (256, 4096, 8704)
+  autotune: tested 8 algos, best=1 (51.0976 us)
+QG128 FP8 tune M/N/K (256, 4096, 4096)
+  autotune: tested 8 algos, best=0 (26.2272 us)
+QG128 FP8 tune M/N/K (287, 12288, 4096)
+  autotune: tested 8 algos, best=3 (74.5184 us)
+QG128 FP8 tune M/N/K (287, 4096, 4096)
+  autotune: tested 8 algos, best=0 (27.3248 us)
+QG128 FP8 tune M/N/K (287, 11008, 4096)
+  autotune: tested 8 algos, best=2 (74.0768 us)
+QG128 FP8 tune M/N/K (287, 4096, 11008)
+  autotune: tested 7 algos, best=1 (66.4096 us)
+D2 timed and audited
+D1 timed and audited
+CogACT interleaved {"status": "PASS", "phase_marks": null, "design": "alternating arm order within each paired query, independent controllers", "pairs": 64, "parity_vs_grouped": {"D1": {"max_abs": 1.0, "mae": 0.0021132368302981316, "exact": false}, "D2": {"max_abs": 0.03290561777757561, "mae": 0.0033648816463225364, "exact": false}}, "arms": {"D1": {"wall_ms": {"p10_ms": 35.7869032, "p50_ms": 36.117318, "p90_ms": 36.3976157, "p95_ms": 36.4279771}, "reuse_hits": {"step_hits": 64, "chunk_hits": 160}, "wall_by_position": [{"p10_ms": 35.788141, "p50_ms": 36.094533, "p90_ms": 36.3978579, "p95_ms": 36.467929149999996}, {"p10_ms": 35.789515400000006, "p50_ms": 36.121104, "p90_ms": 36.3952078, "p95_ms": 36.4069219}]}, "D2": {"wall_ms": {"p10_ms": 37.919925500000005, "p50_ms": 37.9437, "p90_ms": 37.9790204, "p95_ms": 38.0052357}, "reuse_hits": {"step_hits": 0, "chunk_hits": 0}, "wall_by_position": [{"p10_ms": 37.9253689, "p50_ms": 37.947719, "p90_ms": 37.978683600000004, "p95_ms": 38.0067266}, {"p10_ms": 37.9198005, "p50_ms": 37.9386045, "p90_ms": 37.976811399999995, "p95_ms": 37.99307925}]}}, "paired_d1_minus_d2": {"wall_ms": {"p10_ms": -2.157796499999999, "p50_ms": -1.8761720000000004, "p90_ms": -1.5390227999999972, "p95_ms": -1.5154553000000028}}}
+CogACT candidate {"status": "ACTION_MISMATCH", "candidate": "residual_direct", "pairs": 64, "design": "alternate baseline and candidate order by complete sequence", "phase_markers": false, "new_graph_captures": 3, "peak_allocated_bytes": 16071593472, "peak_reserved_bytes": 25866272768, "actions_exact": false, "action_comparison": {"exact": false, "max_abs": 1.0, "mae": 0.0022824159089503576, "motion_max_abs": 0.03202791967891894, "motion_mae": 0.0015234956437754172, "gripper_changes": 7}, "matched_prepared_inputs": [{"index": 0, "exact": true}, {"index": 1, "exact": true}, {"index": 2, "exact": true}, {"index": 3, "exact": true}, {"index": 4, "exact": true}, {"index": 5, "exact": true}, {"index": 6, "exact": true}, {"index": 7, "exact": true}], "baseline_repeat": {"exact": false, "max_abs": 1.0, "mae": 0.0027727945446913804, "motion_max_abs": 0.04689552915413708, "motion_mae": 0.0016073228021399443, "gripper_changes": 10, "pairs": 64}, "arms": {"baseline": {"p10_ms": 35.862620400000004, "p50_ms": 36.292691500000004, "p90_ms": 36.4829778, "p95_ms": 36.5181047, "reuse_hits": {"step_hits": 64, "chunk_hits": 160}}, "candidate": {"p10_ms": 35.8484936, "p50_ms": 36.2097505, "p90_ms": 36.5111915, "p95_ms": 36.51729175, "reuse_hits": {"step_hits": 64, "chunk_hits": 160}}}, "paired_candidate_minus_baseline": {"p10_ms": -0.06731390000000487, "p50_ms": -0.0001524999999986676, "p90_ms": 0.059447999999999036, "p95_ms": 0.07658504999999598}}

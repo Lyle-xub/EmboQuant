@@ -1,0 +1,79 @@
+CogACT SBQ qmq queued at 2026-11-29T12:18:04+08:00
+2026-11-29T12:18:04+08:00
+11/29 [12:18:06] INFO     | >> [*] Loading from local checkpoint     load.py:132
+                          path                                                  
+                          `/home/xubo/Code/dependencies/mobiquant-vl            
+                          a/models_native/weights/cogact/checkpoints            
+                          /CogACT-Base.pt`                                      
+                 INFO     | >> [*] Found Config =>> Loading &        load.py:180
+                          Freezing prism-dinosiglip-224px+7b with:              
+                                       Vision Backbone =>>                      
+                          dinosiglip-vit-so-224px                               
+                                       LLM Backbone    =>>                      
+                          llama2-7b-pure                                        
+                                       Arch Specifier  =>>                      
+                          no-align+fused-gelu-mlp                               
+                                       Checkpoint Path =>>                      
+                          `/home/xubo/Code/dependencies/mobiquant-vl            
+                          a/models_native/weights/cogact/checkpoints            
+                          /CogACT-Base.pt`                                      
+                 INFO     | >> [*] Loading Vision Backbone           load.py:189
+                          dinosiglip-vit-so-224px                               
+11/29 [12:18:08] INFO     | >> [*] Loading Pretrained LLM            load.py:196
+                          llama2-7b-pure via HF Transformers                    
+                 INFO     | >>     |=> Building empty llama2 LLM base_llm.py:134
+                          from                                                  
+                          `/home/xubo/Code/dependencies/mobiquan                
+                          t-vla/models_native/assets/cog_tokeniz                
+                          er`                                                   
+                 INFO     | >>     |=> Loading llama2 (Fast)     base_llm.py:151
+                          Tokenizer via the AutoTokenizer API                   
+                 INFO     | >> [*] Loading VLA                       load.py:205
+                          prism-dinosiglip-224px+7b from Checkpoint             
+Loaded CogACT in 11.2s
+W1129 12:18:28.880000 958341 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1129 12:18:28.880000 958341 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+Installed 389 West projection banks in 18.5s
+QG128 FP8 tune M/N/K (261, 3072, 1024)
+  autotune: tested 8 algos, best=2 (8.5952 us)
+QG128 FP8 tune M/N/K (261, 1024, 1024)
+  autotune: tested 8 algos, best=1 (4.4096 us)
+QG128 FP8 tune M/N/K (261, 4096, 1024)
+  autotune: tested 8 algos, best=1 (8.8 us)
+QG128 FP8 tune M/N/K (261, 1024, 4096)
+  autotune: tested 8 algos, best=0 (11.0336 us)
+QG128 FP8 tune M/N/K (256, 3456, 1152)
+  autotune: tested 8 algos, best=0 (9.44 us)
+QG128 FP8 tune M/N/K (256, 1152, 1152)
+  autotune: tested 8 algos, best=1 (4.8864 us)
+QG128 FP8 tune M/N/K (256, 8704, 2176)
+  autotune: tested 8 algos, best=0 (28.3648 us)
+QG128 FP8 tune M/N/K (256, 4096, 8704)
+  autotune: tested 8 algos, best=1 (50.528 us)
+QG128 FP8 tune M/N/K (256, 4096, 4096)
+  autotune: tested 8 algos, best=0 (26.2176 us)
+QG128 FP8 tune M/N/K (287, 12288, 4096)
+  autotune: tested 8 algos, best=3 (74.4448 us)
+QG128 FP8 tune M/N/K (287, 4096, 4096)
+  autotune: tested 8 algos, best=0 (27.1232 us)
+QG128 FP8 tune M/N/K (287, 11008, 4096)
+  autotune: tested 8 algos, best=2 (74.0352 us)
+QG128 FP8 tune M/N/K (287, 4096, 11008)
+  autotune: tested 7 algos, best=1 (66.16 us)
+D2 timed and audited
+D1 timed and audited
+CogACT interleaved {"status": "PASS", "phase_marks": null, "design": "alternating arm order within each paired query, independent controllers", "pairs": 64, "parity_vs_grouped": {"D1": {"max_abs": 1.0, "mae": 0.0017973039428638218, "exact": false}, "D2": {"max_abs": 0.041833626921900735, "mae": 0.0034706664087413653, "exact": false}}, "arms": {"D1": {"wall_ms": {"p10_ms": 35.6949537, "p50_ms": 36.181883, "p90_ms": 36.3511775, "p95_ms": 36.4366341}, "reuse_hits": {"step_hits": 64, "chunk_hits": 160}, "wall_by_position": [{"p10_ms": 35.6994745, "p50_ms": 36.071096, "p90_ms": 36.3533345, "p95_ms": 36.4203117}, {"p10_ms": 35.6938359, "p50_ms": 36.181883, "p90_ms": 36.341204600000005, "p95_ms": 36.40725805}]}, "D2": {"wall_ms": {"p10_ms": 37.834176400000004, "p50_ms": 37.8872805, "p90_ms": 38.0117973, "p95_ms": 38.052937050000004}, "reuse_hits": {"step_hits": 0, "chunk_hits": 0}, "wall_by_position": [{"p10_ms": 37.8340818, "p50_ms": 37.8841245, "p90_ms": 38.0131351, "p95_ms": 38.0533603}, {"p10_ms": 37.835740900000005, "p50_ms": 37.892641999999995, "p90_ms": 37.9461961, "p95_ms": 38.03592245}]}}, "paired_d1_minus_d2": {"wall_ms": {"p10_ms": -2.182510999999998, "p50_ms": -1.8665970000000023, "p90_ms": -1.5261445999999992, "p95_ms": -1.4980823}}}
+CogACT candidate {"status": "ACTION_MISMATCH", "candidate": "qmq_prompt_tokens_enabled", "pairs": 64, "design": "alternate baseline and candidate order by complete sequence", "phase_markers": false, "new_graph_captures": 0, "peak_allocated_bytes": 14757444096, "peak_reserved_bytes": 23987224576, "actions_exact": false, "action_max_abs": 1.0, "action_mae": 0.0015315195981086237, "arms": {"baseline": {"p10_ms": 35.757146000000006, "p50_ms": 36.3062275, "p90_ms": 36.5239835, "p95_ms": 36.61514865, "reuse_hits": {"step_hits": 64, "chunk_hits": 160}}, "candidate": {"p10_ms": 35.6204884, "p50_ms": 36.0066525, "p90_ms": 36.3593774, "p95_ms": 36.393481200000004, "reuse_hits": {"step_hits": 64, "chunk_hits": 160}}}, "paired_candidate_minus_baseline": {"p10_ms": -0.31791530000000134, "p50_ms": -0.14993499999999926, "p90_ms": -0.007166900000004958, "p95_ms": 0.030907899999996782}}
+Traceback (most recent call last):
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/qmq-cogact-reuse-prompt-DbiHGk/benchmark/run/source/cogact-v3/cogact_sbq.py", line 851, in <module>
+    main()
+  File "/home/xubo/Code/dependencies/AnyBCQ/envs/repro/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/qmq-cogact-reuse-prompt-DbiHGk/benchmark/run/source/cogact-v3/cogact_sbq.py", line 839, in main
+    qmq_paired_phases.benchmark(engine, requests, receipts, args.out, ReuseController, verify_rows)
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/qmq-cogact-reuse-prompt-DbiHGk/benchmark/run/source/cogact-v3/qmq_paired_phases.py", line 90, in benchmark
+    benchmark_toggle(engine, requests, out, controller, verify_rows, toggle, reps)
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/qmq-cogact-reuse-prompt-DbiHGk/benchmark/run/source/cogact-v3/qmq_paired_phases.py", line 174, in benchmark_toggle
+    raise ValueError("Candidate changed the paired frozen actions")
+ValueError: Candidate changed the paired frozen actions

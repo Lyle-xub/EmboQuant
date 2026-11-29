@@ -20,6 +20,11 @@ def prepare(*, campaign, model, run, source, launcher, env):
     if model != "pi05":
         _load("stage_native").prepare_native(campaign=campaign, model=model, run=run, source=source,
                                              launcher=launcher, env=env)
+        if (campaign, model) == ("latency", "cogact"):
+            if env.get("QMQ_COGACT_PROMPT_TOKENS") == "1":
+                _load("stage_prompt_cache").install_prompt_cache(source)
+            if int(env.get("QMQ_COGACT_FP8_PACKET_CACHE_MIB", "0")) != 0:
+                _load("stage_packet_cache").install_packet_cache(source, run, env)
         return
 
     mode = env.setdefault("QMQ_PI05_FRAGMENT_MODE", "joined")

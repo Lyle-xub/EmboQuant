@@ -1,0 +1,129 @@
+{
+  "measurement": "separate CUPTI diagnostic, eight replays per arm",
+  "D1": {
+    "gpu_spans_median": {
+      "prefix_ms": 30.342984375,
+      "dit_ms": 4.20055078125,
+      "graph_ms": 34.808591796875,
+      "kernels": 4597.0
+    },
+    "rows": [
+      {
+        "prefix_ms": 30.8608759765625,
+        "dit_ms": 4.499193359375,
+        "graph_ms": 35.3600693359375,
+        "kernels": 4695
+      },
+      {
+        "prefix_ms": 30.9160439453125,
+        "dit_ms": 3.9094599609375,
+        "graph_ms": 34.82550390625,
+        "kernels": 4499
+      },
+      {
+        "prefix_ms": 30.53376953125,
+        "dit_ms": 4.4935927734375,
+        "graph_ms": 35.0273623046875,
+        "kernels": 4695
+      },
+      {
+        "prefix_ms": 30.235177734375,
+        "dit_ms": 3.9049482421875,
+        "graph_ms": 34.1401259765625,
+        "kernels": 4499
+      },
+      {
+        "prefix_ms": 30.2899912109375,
+        "dit_ms": 4.5016884765625,
+        "graph_ms": 34.7916796875,
+        "kernels": 4695
+      },
+      {
+        "prefix_ms": 30.267017578125,
+        "dit_ms": 3.906548828125,
+        "graph_ms": 34.17356640625,
+        "kernels": 4499
+      },
+      {
+        "prefix_ms": 30.3959775390625,
+        "dit_ms": 4.4916416015625,
+        "graph_ms": 34.887619140625,
+        "kernels": 4695
+      },
+      {
+        "prefix_ms": 30.270537109375,
+        "dit_ms": 3.9081484375,
+        "graph_ms": 34.178685546875,
+        "kernels": 4499
+      }
+    ],
+    "residual_d2d_copies": 20,
+    "residual_d2d_copy_ms_per_query": 0.0021520000000000003,
+    "residual_d2d_bytes_per_query": 261120.0,
+    "qg128_transcodes": 1320,
+    "qg128_transcode_kernel_ms_per_query": 3.2204366249999996
+  },
+  "D2": {
+    "gpu_spans_median": {
+      "prefix_ms": 30.28994482421875,
+      "dit_ms": 6.0075693359375,
+      "graph_ms": 36.3038662109375,
+      "kernels": 5263.0
+    },
+    "rows": [
+      {
+        "prefix_ms": 30.268583984375,
+        "dit_ms": 6.0045146484375,
+        "graph_ms": 36.2730986328125,
+        "kernels": 5263
+      },
+      {
+        "prefix_ms": 30.285576171875,
+        "dit_ms": 6.006177734375,
+        "graph_ms": 36.29175390625,
+        "kernels": 5263
+      },
+      {
+        "prefix_ms": 30.291080078125,
+        "dit_ms": 6.0000029296875,
+        "graph_ms": 36.2910830078125,
+        "kernels": 5263
+      },
+      {
+        "prefix_ms": 30.286888671875,
+        "dit_ms": 6.0040654296875,
+        "graph_ms": 36.2909541015625,
+        "kernels": 5263
+      },
+      {
+        "prefix_ms": 30.2888095703125,
+        "dit_ms": 6.0271689453125,
+        "graph_ms": 36.315978515625,
+        "kernels": 5263
+      },
+      {
+        "prefix_ms": 30.3686806640625,
+        "dit_ms": 6.020994140625,
+        "graph_ms": 36.3896748046875,
+        "kernels": 5263
+      },
+      {
+        "prefix_ms": 30.370216796875,
+        "dit_ms": 6.0109130859375,
+        "graph_ms": 36.3811298828125,
+        "kernels": 5263
+      },
+      {
+        "prefix_ms": 30.38477734375,
+        "dit_ms": 6.0089609375,
+        "graph_ms": 36.39373828125,
+        "kernels": 5263
+      }
+    ],
+    "residual_d2d_copies": 0,
+    "residual_d2d_copy_ms_per_query": 0.0,
+    "residual_d2d_bytes_per_query": 0.0,
+    "qg128_transcodes": 1320,
+    "qg128_transcode_kernel_ms_per_query": 3.2348589999999997
+  }
+}
