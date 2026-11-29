@@ -1,0 +1,132 @@
+[
+  {
+    "op": "pack",
+    "geometry": [
+      "gate",
+      2048,
+      32768,
+      6
+    ],
+    "chosen": 4
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "gate",
+      2048,
+      32768,
+      8
+    ],
+    "chosen": 4
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      1152,
+      1152,
+      2
+    ],
+    "chosen": 0
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      1152,
+      1152,
+      4
+    ],
+    "chosen": 0
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      1152,
+      2048,
+      2
+    ],
+    "chosen": 0
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      1152,
+      2048,
+      4
+    ],
+    "chosen": 0
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      1152,
+      3456,
+      2
+    ],
+    "chosen": 0
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      1152,
+      3456,
+      4
+    ],
+    "chosen": 0
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      2048,
+      2048,
+      2
+    ],
+    "chosen": 1
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      2048,
+      2048,
+      4
+    ],
+    "chosen": 1
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      2048,
+      2560,
+      2
+    ],
+    "chosen": 1
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      2048,
+      2560,
+      4
+    ],
+    "chosen": 1
+  },
+  {
+    "op": "pack",
+    "geometry": [
+      "ordinary",
+      16384,
+      2048,
+      6
+    ],
+    "chosen": 3
+  }
+]

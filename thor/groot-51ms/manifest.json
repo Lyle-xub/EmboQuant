@@ -1,0 +1,136 @@
+{
+  "format_version": 1,
+  "model": "GR00T N1.7 LIBERO",
+  "arch": "sm_110a",
+  "selected_arm": "native-w8-slice-low-pixels-donor",
+  "source": {
+    "build.sh": "d5cafca681cff0c70d29a0e4bcd4fc548bd530048565de2054883c13385107b3",
+    "dispatch.json": "77dcf26fd5ebe48d420a435787fd269e3402ef5b00ec6d254d3566782dcac1ce",
+    "kernels/cross_cache.cu": "db2d180e2e5f95ccaa15d44da51fd22e8418cd51eff5fa69750315fab1c683b8",
+    "kernels/groot_fused_io.cu": "7117508f25f7fcb3aeb0181fef588a640d6c14babe68b8a60d61677aebd1b7aa",
+    "kernels/groot_graph.cu": "25cb21d5b3baadff359d06db0956531126c51b4a5171af45943f8f057951cf1d",
+    "kernels/groot_prefix_epilogue.cu": "b124f1ba2795e6a6c0323c929f997dd00bfdc0aa39cbcf99f2a4a982a76d385b",
+    "kernels/groot_prefix_quant.cu": "6628dac0d660bc10acb954fa8d2b776c0c05436275aa293f0e577006f2725ffa",
+    "kernels/pixels.cu": "722a0345275aced870b43ebf66616a9486869469372ab61c8be05e8554772538",
+    "replay.py": "3576f76116490d95ac9ab2b4dada3d9535caeb2eae784126243c81f74e8fcfda",
+    "runtime/action.py": "9e7558fb80df35505f3e5081a8aadef02378830bf87db75d8364e91009eee94c",
+    "runtime/cross_cache.py": "9cf65619c7a6b2121dda382660b36448cc2bb7d2b7dc4a8839dda4715b142d14",
+    "runtime/frontend.py": "03894b2541e378a6eadbb5c25de1da12d22dfea08bdb63c504a87d1d193fef01",
+    "runtime/groot_fullgraph.py": "1f2b627d6306597189f926ad8a61dba6ad5af7d51dc268e139e8e7b31eef23e5",
+    "runtime/groot_fused_io.py": "61f23ae93053c0c8a532adbec6f193499dad84a3c41d18dd01ed1f48f13b866f",
+    "runtime/groot_graph.py": "d92d1145b8098226ba52e201ae1c9a47a0debca7d557f33dc44b4a32d8e991db",
+    "runtime/groot_prefix_fp8.py": "6d44c7d7658f4d04129b170671b512b1d792ef01fbb1ea24f61c3efbc26fe884",
+    "runtime/groot_prefix_fused.py": "ba1ca500c45503dd32ad001e5006c02ca062c77d8872e607dcc5a3ce97f0f3be",
+    "runtime/groot_prefix_tails.py": "9908f2b8b624b43cffa0ab3c4cf2af8ce746ed9e980fadf7881ece9afec44b90",
+    "runtime/native_action.py": "3c076a7a8cb244c9c6d4d64e5ac3f639c9197a832457fbf5baad42ddcae82661",
+    "runtime/pixels.py": "37d3c380ff773bde4994091e7573cac2e9195270e28287c27527772230d45c80",
+    "runtime/policy.py": "3f1e691084eebb951ffca7b7e2c687b78a7b55da8ce345c80ba64977f0ebc807",
+    "runtime/serve.py": "1a6e57b798bf9cbb7a3a5182648a1ccde88dd73206c9351e2051a336abc52d48"
+  },
+  "shared_qmq_files": [
+    {
+      "path": "thor/cogact-82ms/frontend/native_inputs.py",
+      "sha256": "725ca0b24894c16b77a91822986789ad167f56ea8c605ccf0d38bf7b336054e9",
+      "destination": "code/runtime/native_inputs.py"
+    },
+    {
+      "path": "thor/cogact-82ms/frontend/native_models.py",
+      "sha256": "4e4fafe4f93e4bf8f59e338b17a84c75a71636a900b53defc3618d5ab044d386",
+      "destination": "code/runtime/native_models.py"
+    },
+    {
+      "path": "5090/original/runtime/20261129-router-flashrt-w8/source-fpflags/qg128_action_chain.cu",
+      "sha256": "a6482802cb8e5f766cb855fcc65d8fbc0f03c7e0bdad14710a219a8100b008b6",
+      "destination": "code/kernels/qg128_action_chain.cu"
+    },
+    {
+      "path": "5090/original/runtime/20261129-pi05-qg128-gate-band/source/mlp-weights.npz",
+      "sha256": "4a4d7ebb8c544438b412c8a383e1763bdfa847c44ff75bb1109ab70adf80ec34",
+      "destination": "source/mlp-weights.npz"
+    },
+    {
+      "path": "thor/pi05-43ms/kernels/pack_nk_window.cu",
+      "sha256": "6697daf4e368bf3f9fec724e74b3864f4087378cdfb3d37895e51df43b9f6e57",
+      "destination": "code/kernels/pack_nk_window.cu"
+    },
+    {
+      "path": "thor/pi05-43ms/kernels/dense_2sm.cu",
+      "sha256": "b1b1becacfae7aee9a69ad854c438ed2f07ca5e606ec0678107b06a481144918",
+      "destination": "code/kernels/dense_2sm.cu"
+    },
+    {
+      "path": "thor/pi05-43ms/kernels/single_bank.cu",
+      "sha256": "b5a96dbc5f9827ec4101df11af042da280868eab580b609babd82a24bdcd436f",
+      "destination": "code/kernels/single_bank.cu"
+    },
+    {
+      "path": "thor/pi05-43ms/kernels/bank_fast.cu",
+      "sha256": "c7276c2cf87b72d3e414c0b091c4eae90bd38300d795c9635e9cee3ef62bb3fe",
+      "destination": "code/kernels/bank_fast.cu"
+    }
+  ],
+  "thor_assets": {
+    "router_calibration": {
+      "path": "vla-full-query-20261128/Results/comparison-thor/20261129-thor-three-model-w2-v4/groot/source/router-calibration.json",
+      "sha256": "3dc8ed89531bbf7178e2a95571ddd91f68cae9cfbef2d6152ec17a15e6c9a293"
+    },
+    "catalog.json": {
+      "path": "vla-full-query-20261128/Results/comparison-thor/20261128-sbq-v2/source/groot-sbq-sm110a-catalog/catalog.json",
+      "sha256": "f93388b8df5b71cb64d8af5d593621cb69e75e1a0513460b28c4519c6ff90bd7"
+    },
+    "groot-droid-plan.json": {
+      "path": "vla-full-query-20261128/Results/comparison-thor/20261128-sbq-v2/source/thor-groot-sbq-west-20261128/groot/groot-droid-plan.json",
+      "sha256": "06d7a375f84840369ae8baa95d2c82a5b46aef97e33b3f72150af421784bacc0"
+    },
+    "west-source-sha256.json": {
+      "path": "vla-full-query-20261128/Results/comparison-thor/20261128-sbq-v2/source/thor-groot-sbq-west-20261128/west-source-sha256.json",
+      "sha256": "e62c9d835bf00e3340ce24405eda17198ae6bb1c894054792a56b7cd046fac9b"
+    },
+    "thor_a16_pi05_optin.py": {
+      "path": "vla-full-query-20261128/a16-gr-cog-optin-20261128/thor_a16_pi05_optin.py",
+      "sha256": "ec97c52040e07419ecf231edc4ebbd1b0350b4069055ceb94dc11ae7ed77d457"
+    },
+    "factory_groot.py": {
+      "path": "groot/factory_groot.py",
+      "sha256": "bfd797b91250e42e0acc497b87286352377e8e9d96dabeaa97cf840fe55c2c24"
+    }
+  },
+  "source_snapshot_sha256": {
+    "mixed_live.py": "9b68c0be77a5d14db66e4966c47f78d0a2516bb9b2eac09c4a6d3b2f1509500a",
+    "mixed_action.py": "642aa811001a623848a70fb53a39cd04e3334fab6ac8678e8ab9d89d26ce300c",
+    "fast_inputs.py": "36110b3b5d43d57df1482631437f6a0416bb49478fb17f32534939da295fba7d",
+    "pixels.cu": "722a0345275aced870b43ebf66616a9486869469372ab61c8be05e8554772538",
+    "groot_action_online.py": "5de3a1e2508f583c247e29ce02d2abbab1be5afcb4390ecfab35b3df01fbe639",
+    "groot_action_native.py": "abfef2a3ad3eed726a942262a85d8d0c2356096e479830ba92add123201ea50d",
+    "groot_prefix_fp8.py": "b567b974fa895593f8e6567857a415cd18a41f193bb37a643b33071f2af6086a",
+    "groot_prefix_fused.py": "a1726ff436c532d5021f85571ec2ac72c15d948af69d376420d654c6480765e4",
+    "groot_prefix_tails.py": "d270bc2e443ea435e8bbd47cd24f895b37b19fcfb8da4dfb72e09babb419723a",
+    "groot_prefix_quant.cu": "6628dac0d660bc10acb954fa8d2b776c0c05436275aa293f0e577006f2725ffa",
+    "groot_prefix_epilogue.cu": "b124f1ba2795e6a6c0323c929f997dd00bfdc0aa39cbcf99f2a4a982a76d385b",
+    "groot_live.py": "48c46677a53931e587f908df0402ecf63910b1a72087a971222124c13c2ddd44",
+    "groot_route_v5.py": "4905bc35db125f377a00ba31f3cc5aa2f30127404ad9822a11501aee4c13fb3a",
+    "groot_fullgraph.py": "d3f22398c90518579305038cdcf4c7bcb234367a98c329798e03984f096a89ab",
+    "groot_fused_io.py": "2ab72a330aa68e39424bf2b0ba8258179154ddfd2d0c5c035929fea712db3366",
+    "groot_fused_io.cu": "7117508f25f7fcb3aeb0181fef588a640d6c14babe68b8a60d61677aebd1b7aa",
+    "cross_cache.py": "9cf65619c7a6b2121dda382660b36448cc2bb7d2b7dc4a8839dda4715b142d14",
+    "cross_cache.cu": "db2d180e2e5f95ccaa15d44da51fd22e8418cd51eff5fa69750315fab1c683b8",
+    "groot_graph.py": "d932c2960dd2d9552772fa7424d39326ad7dae2bd18c794c957587c7cab26f70",
+    "groot_graph.cu": "25cb21d5b3baadff359d06db0956531126c51b4a5171af45943f8f057951cf1d",
+    "groot_common.py": "d3fe0b3af719215972ed038770d70a2c777d52cdccff5bb6eed422857b1452b8"
+  },
+  "target_workload": {
+    "scored_groups": 48,
+    "checkpoint_projection_banks": 523,
+    "action_steps": 4,
+    "native_action_widths": [
+      8
+    ],
+    "direct_action_widths": [
+      2,
+      4,
+      6
+    ]
+  },
+  "flashrt_git": "f0653da8ed18505d2bd2177c78f9eac6cb6626ee",
+  "fixture_sha256": "cf339eb3536d32fccc42bea3ac484b0f5c2f3edb571cb13167f053e3a9ef9c5f"
+}
