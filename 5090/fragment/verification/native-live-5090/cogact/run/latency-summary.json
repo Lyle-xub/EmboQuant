@@ -1,0 +1,26 @@
+[
+  {
+    "model": "cogact",
+    "arm": "D1",
+    "samples": 24,
+    "p50_ms": 36.043841,
+    "router": "archived locked dispatch",
+    "raw": "arms/cogact/qmq/D1/samples.json"
+  },
+  {
+    "model": "cogact",
+    "arm": "D2",
+    "samples": 24,
+    "p50_ms": 35.954575500000004,
+    "router": "archived locked dispatch",
+    "raw": "arms/cogact/qmq/D2/samples.json"
+  },
+  {
+    "model": "cogact",
+    "arm": "D2",
+    "samples": 24,
+    "p50_ms": 37.042911000000004,
+    "router": "unforced live CUDA dispatch with device markers",
+    "raw": "arms/cogact/qmq/live-router-samples.json"
+  }
+]

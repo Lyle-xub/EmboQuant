@@ -189,6 +189,8 @@ class QMQFragmentBank(DirectA16Bank):
             if self.direct_a16_scope == "disabled":
                 return original(x, weight, style, out, gate, rows, width, eps, stream)
             self._assert_no_action_pack()
-            return self.norm(x, weight, style, out, gate, rows, width, eps, stream)
+            if self.pending_fragment_residual is not None:
+                return self.norm(x, weight, style, out, gate, rows, width, eps, stream)
+            return self.fvk.ada_rms_norm_style(x, weight, style, out, gate, rows, width, eps, stream=stream)
 
         self.residual_norm.final_norm = final_norm

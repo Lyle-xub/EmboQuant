@@ -1,0 +1,4 @@
+model,arm,samples,p50_ms,router,raw
+pi05,D1,24,17.362523,archived locked dispatch,arms/pi05/qmq/samples.json
+pi05,D2,24,19.950876,archived locked dispatch,arms/pi05/qmq/samples.json
+pi05,D2,24,19.1785715,unforced live CUDA dispatch with device markers,arms/pi05/qmq/live-router-samples.json

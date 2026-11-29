@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "covered_replay_samples": 16,
+  "unforced_samples": 24,
+  "distinct_live_routes": 10,
+  "fragment_capture_images": 27,
+  "fragment_kernel_launches": 5384,
+  "gpu_router_score_launches": 880,
+  "pai_consumer_launches": 2160,
+  "nvfp4": {}
+}

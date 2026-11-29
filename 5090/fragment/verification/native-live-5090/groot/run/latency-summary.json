@@ -1,0 +1,26 @@
+[
+  {
+    "model": "groot",
+    "arm": "D1",
+    "samples": 24,
+    "p50_ms": 20.2324525,
+    "router": "archived locked dispatch",
+    "raw": "arms/groot/qmq/D1/samples.json"
+  },
+  {
+    "model": "groot",
+    "arm": "D2",
+    "samples": 24,
+    "p50_ms": 23.666667500000003,
+    "router": "archived locked dispatch",
+    "raw": "arms/groot/qmq/D2/samples.json"
+  },
+  {
+    "model": "groot",
+    "arm": "D2",
+    "samples": 24,
+    "p50_ms": 23.9335775,
+    "router": "unforced live CUDA dispatch with device markers",
+    "raw": "arms/groot/qmq/live-router-samples.json"
+  }
+]

@@ -70,6 +70,20 @@
     </table></div>
     <p>三模型候选的 D2 CUDA 取证均确认 Fragment 启动，且未观察到 NVFP4 kernel。π0.5 的 8 条取证查询累计执行 3,268 次 Fragment，并保留每条 55 个 GPU 打分槽。</p>
   </section>
+  <section aria-labelledby="live-router">
+    <h2 id="live-router">未锁定实时路由</h2>
+    <p>D2 对同一批 8 个冻结请求各执行 3 遍。CUDA scorer 的输出直接决定分支。计时包含设备标记，标记读回和核对在窗口外。各后端独立运行，并保留各自实际选择的位宽。</p>
+    <div class="table"><table>
+      <caption>端到端 P50（ms）。每格 24 条。</caption>
+      <thead><tr><th scope="col">模型</th><th scope="col">原版</th><th scope="col">Fragment</th><th scope="col">变化</th><th scope="col">计时与设备选择</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">π0.5</th><td>16.293</td><td>19.451</td><td>+19.38%</td><td><a href="../original/verification/pi05-release-live/run/arms/pi05/qmq/live-router-samples.json">原版</a> · <a href="../fragment/verification/pi05-release-live/run/arms/pi05/qmq/live-router-samples.json">Fragment</a></td></tr>
+        <tr><th scope="row">GR00T</th><td>23.490</td><td>23.934</td><td>+1.89%</td><td><a href="../original/verification/groot-release-live/run/arms/groot/qmq/live-router-samples.json">原版</a> · <a href="../fragment/verification/native-live-5090/groot/run/arms/groot/qmq/live-router-samples.json">Fragment</a></td></tr>
+        <tr><th scope="row">CogACT</th><td>36.803</td><td>37.043</td><td>+0.65%</td><td><a href="../original/verification/cogact-release-live/run/arms/cogact/qmq/live-router-samples.json">原版</a> · <a href="../fragment/verification/native-live-5090/cogact/run/arms/cogact/qmq/live-router-samples.json">Fragment</a></td></tr>
+      </tbody>
+    </table></div>
+    <p>π0.5 保存每条 55 槽的选择，另核对实际动作分支标记。GR00T 和 CogACT 分别核对 48 和 93 个实际执行槽。π0.5 的可选 FlashRT-PAI BF16 消费者在另一进程测得 19.179 ms，保留其四组逐位算子核验。<a href="../fragment/verification/pi05-pai-release-live/run/latency-summary.csv">PAI 样本汇总</a></p>
+  </section>
   <section aria-labelledby="rollout">
     <h2 id="rollout">LIBERO 闭环</h2>
     <p>LIBERO-10 任务 0 和 9 各 5 个官方初态。每次查询使用最新模拟观测。CogACT 使用 Fractal→Panda 零样本动作适配。</p>

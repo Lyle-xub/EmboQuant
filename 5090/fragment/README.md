@@ -32,18 +32,18 @@ python3 5090/fragment/verify_pi05.py \
 
 ## RTX 5090 实测
 
-从 CPU 解码观测到 CPU 动作，单位 ms，P50 每臂 24 条。π0.5 为同进程交错配对，GR00T 与 CogACT 为相同冻结输入和路由的独立复跑。
+两个正式入口独立复跑相同的冻结请求。从 CPU 已解码观测计时至 CPU 动作，单位 ms，P50 每臂 24 条。最后两列使用各自的实时路由并包含设备分支标记。
 
-| 模型 | 调度 | MoBiQuant NVFP4/FP8 | Fragment/FP8 |
-|---|---|---:|---:|
-| π0.5 | D2 | 16.732 | 20.058 |
-| GR00T | D1 | 19.897 | 20.146 |
-| GR00T | D2 | 23.876 | 23.581 |
-| CogACT | D1 | 32.268 | 35.983 |
-| CogACT | D2 | 32.041 | 35.926 |
+| 模型 | 原版锁定 D1／D2 | Fragment 锁定 D1／D2 | 原版实时 D2 | Fragment 实时 D2 |
+|---|---:|---:|---:|---:|
+| π0.5 | 14.761／16.807 | 17.463／20.075 | 16.293 | 19.451 |
+| GR00T | 19.846／23.848 | 20.232／23.667 | 23.490 | 23.934 |
+| CogACT | 32.309／32.022 | 36.044／35.955 | 36.803 | 37.043 |
 
-π0.5 同路线的 CUPTI 重放核对 3,268 次 NVFP4 GEMM 逐次替换为原版 Fragment GEMM。候选查询的 NVFP4 内核数为 0，两臂各记录 440 次实时 GPU 打分和 4,387 次 FP8 投影相关启动。配对延迟中位差 +3.448 ms。动作 MAE 0.01737。 [逐条计时](verification/pi05-joined-5090/samples.csv) · [CUDA 核验](verification/pi05-joined-5090/cupti-summary.json)
+[π0.5 计时](verification/pi05-release-live/run/latency-summary.csv) · [GR00T 和 CogACT 计时](verification/native-live-5090/) · [GR00T CUDA 核验](verification/native-5090/groot/provenance/groot-fragment-d2-proof.json) · [CogACT CUDA 核验](verification/native-5090/cogact/provenance/cogact-fragment-d2-proof.json)
 
-GR00T D2 的 P50 下降约 1.2%，CogACT 两臂的 P50 增加约 12%。 [GR00T CUDA 核验](verification/native-5090/groot/provenance/groot-fragment-d2-proof.json) · [CogACT CUDA 核验](verification/native-5090/cogact/provenance/cogact-fragment-d2-proof.json)
+π0.5 同进程锁定 D2 的 P50 从 16.732 增至 20.058 ms，配对延迟中位差 +3.448 ms。CUPTI 重放核对 3,268 次 NVFP4 GEMM 逐次替换为原版 Fragment GEMM。候选查询的 NVFP4 内核数为 0，两臂各记录 440 次实时 GPU 打分和 4,387 次 FP8 投影相关启动。动作 MAE 0.01737。 [逐条计时](verification/pi05-joined-5090/samples.csv) · [CUDA 核验](verification/pi05-joined-5090/cupti-summary.json)
+
+π0.5 可选 PAI 消费者通过四组 BF16 门控残差、归一化结果和输出 gate 的逐位核对。完整 Fragment 入口启用该消费者后，D1／D2 锁定路线 P50 为 17.363／19.951 ms，实时无强制路线 D2 P50 为 19.179 ms。默认入口与 PAI 入口独立复跑，消费者的单独提速需做同进程消融。 [实测样本](verification/pi05-pai-release-live/run/latency-summary.csv) · [数值核对](verification/pi05-pai-release-live/run/arms/pi05/qmq/pai-consumer-check.json)
 
 这些是开环延迟测量。Fragment 闭环复跑需要上述完整 Xubo LIBERO 环境，提交的开环采样没有测量新的任务成功率。

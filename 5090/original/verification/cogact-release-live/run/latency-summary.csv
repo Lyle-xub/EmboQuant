@@ -1,0 +1,4 @@
+model,arm,samples,p50_ms,router,raw
+cogact,D1,24,32.309484,archived locked dispatch,arms/cogact/qmq/D1/samples.json
+cogact,D2,24,32.0220355,archived locked dispatch,arms/cogact/qmq/D2/samples.json
+cogact,D2,24,36.8025455,unforced live CUDA dispatch with device markers,arms/cogact/qmq/live-router-samples.json

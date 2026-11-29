@@ -1,0 +1,2553 @@
+[
+  {
+    "arm": "D1",
+    "rep": -3,
+    "index": 0,
+    "sequence": 2,
+    "frame": 24,
+    "sequence_start": true,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      8,
+      6,
+      8,
+      6,
+      8,
+      6,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      8,
+      2,
+      2,
+      4,
+      2,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      4,
+      8,
+      -8,
+      8
+    ],
+    "compute_steps": 6,
+    "adjacent_hits": 4,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 24,
+          "request": 0,
+          "step": 0,
+          "bits": 2
+        }
+      },
+      {
+        "step": 2,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 24,
+          "request": 0,
+          "step": 2,
+          "bits": 2
+        }
+      },
+      {
+        "step": 4,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 24,
+          "request": 0,
+          "step": 4,
+          "bits": 2
+        }
+      },
+      {
+        "step": 6,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 24,
+          "request": 0,
+          "step": 7,
+          "bits": 8
+        }
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D2",
+    "rep": -3,
+    "index": 0,
+    "sequence": 2,
+    "frame": 24,
+    "sequence_start": true,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      8,
+      6,
+      8,
+      6,
+      8,
+      6,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      8,
+      2,
+      2,
+      4,
+      2,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      8,
+      8,
+      8
+    ],
+    "compute_steps": 10,
+    "adjacent_hits": 0,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D1",
+    "rep": -3,
+    "index": 1,
+    "sequence": 2,
+    "frame": 25,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      2,
+      6,
+      2,
+      8,
+      4,
+      2,
+      8,
+      8,
+      8,
+      8,
+      6,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      2,
+      8,
+      8,
+      2,
+      2,
+      2,
+      6,
+      6,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      6
+    ],
+    "actual_gpu_action_markers": [
+      -18,
+      2,
+      -18,
+      2,
+      -18,
+      2,
+      -2,
+      2,
+      4,
+      6
+    ],
+    "compute_steps": 6,
+    "adjacent_hits": 1,
+    "cross_hits": 3,
+    "feature_distance": [
+      0.015660129487514496,
+      0.042362362146377563
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 2,
+        "route": "chunk",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 24,
+          "request": 0,
+          "step": 0,
+          "bits": 2
+        }
+      },
+      {
+        "step": 1,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 2,
+        "route": "chunk",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 24,
+          "request": 0,
+          "step": 2,
+          "bits": 2
+        }
+      },
+      {
+        "step": 3,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 2,
+        "route": "chunk",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 24,
+          "request": 0,
+          "step": 4,
+          "bits": 2
+        }
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 25,
+          "request": 1,
+          "step": 5,
+          "bits": 2
+        }
+      },
+      {
+        "step": 7,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D2",
+    "rep": -3,
+    "index": 1,
+    "sequence": 2,
+    "frame": 25,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      2,
+      6,
+      2,
+      8,
+      4,
+      2,
+      8,
+      8,
+      8,
+      8,
+      6,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      2,
+      8,
+      8,
+      2,
+      2,
+      2,
+      6,
+      6,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      6
+    ],
+    "actual_gpu_action_markers": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      6
+    ],
+    "compute_steps": 10,
+    "adjacent_hits": 0,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D1",
+    "rep": -3,
+    "index": 2,
+    "sequence": 2,
+    "frame": 26,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      2,
+      6,
+      2,
+      6,
+      4,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      8,
+      4,
+      2,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      8,
+      -8,
+      8,
+      -8,
+      8,
+      -8,
+      8,
+      -8,
+      8,
+      -8
+    ],
+    "compute_steps": 5,
+    "adjacent_hits": 5,
+    "cross_hits": 0,
+    "feature_distance": [
+      0.017444444820284843,
+      0.04423832893371582
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 26,
+          "request": 2,
+          "step": 0,
+          "bits": 8
+        }
+      },
+      {
+        "step": 2,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 26,
+          "request": 2,
+          "step": 2,
+          "bits": 8
+        }
+      },
+      {
+        "step": 4,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 26,
+          "request": 2,
+          "step": 4,
+          "bits": 8
+        }
+      },
+      {
+        "step": 6,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 26,
+          "request": 2,
+          "step": 6,
+          "bits": 8
+        }
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 26,
+          "request": 2,
+          "step": 8,
+          "bits": 8
+        }
+      }
+    ]
+  },
+  {
+    "arm": "D2",
+    "rep": -3,
+    "index": 2,
+    "sequence": 2,
+    "frame": 26,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      2,
+      6,
+      2,
+      6,
+      4,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      8,
+      4,
+      2,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "compute_steps": 10,
+    "adjacent_hits": 0,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D1",
+    "rep": -3,
+    "index": 3,
+    "sequence": 2,
+    "frame": 27,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      2,
+      4,
+      4,
+      8,
+      8,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      8,
+      4,
+      2,
+      6,
+      6,
+      6,
+      4,
+      4,
+      6,
+      6,
+      6,
+      8,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      6,
+      4,
+      -4,
+      6,
+      -6,
+      6,
+      8,
+      -8,
+      8,
+      -8
+    ],
+    "compute_steps": 6,
+    "adjacent_hits": 4,
+    "cross_hits": 0,
+    "feature_distance": [
+      0.009300652891397476,
+      0.046162188053131104
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 27,
+          "request": 3,
+          "step": 1,
+          "bits": 4
+        }
+      },
+      {
+        "step": 3,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 6,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 27,
+          "request": 3,
+          "step": 3,
+          "bits": 6
+        }
+      },
+      {
+        "step": 5,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 27,
+          "request": 3,
+          "step": 6,
+          "bits": 8
+        }
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 2,
+          "frame": 27,
+          "request": 3,
+          "step": 8,
+          "bits": 8
+        }
+      }
+    ]
+  },
+  {
+    "arm": "D2",
+    "rep": -3,
+    "index": 3,
+    "sequence": 2,
+    "frame": 27,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      2,
+      4,
+      4,
+      8,
+      8,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      8,
+      4,
+      2,
+      6,
+      6,
+      6,
+      4,
+      4,
+      6,
+      6,
+      6,
+      8,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      6,
+      4,
+      4,
+      6,
+      6,
+      6,
+      8,
+      8,
+      8,
+      8
+    ],
+    "compute_steps": 10,
+    "adjacent_hits": 0,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 6,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D1",
+    "rep": -3,
+    "index": 4,
+    "sequence": 3,
+    "frame": 24,
+    "sequence_start": true,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      6,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      4,
+      2,
+      4,
+      4,
+      2,
+      4,
+      4,
+      2,
+      2,
+      2
+    ],
+    "actual_gpu_action_markers": [
+      4,
+      2,
+      4,
+      -4,
+      2,
+      4,
+      -4,
+      2,
+      -2,
+      2
+    ],
+    "compute_steps": 7,
+    "adjacent_hits": 3,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 24,
+          "request": 4,
+          "step": 2,
+          "bits": 4
+        }
+      },
+      {
+        "step": 4,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 4,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 24,
+          "request": 4,
+          "step": 5,
+          "bits": 4
+        }
+      },
+      {
+        "step": 7,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 24,
+          "request": 4,
+          "step": 7,
+          "bits": 2
+        }
+      },
+      {
+        "step": 9,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D2",
+    "rep": -3,
+    "index": 4,
+    "sequence": 3,
+    "frame": 24,
+    "sequence_start": true,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      6,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      4,
+      2,
+      4,
+      4,
+      2,
+      4,
+      4,
+      2,
+      2,
+      2
+    ],
+    "actual_gpu_action_markers": [
+      4,
+      2,
+      4,
+      4,
+      2,
+      4,
+      4,
+      2,
+      2,
+      2
+    ],
+    "compute_steps": 10,
+    "adjacent_hits": 0,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 4,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D1",
+    "rep": -3,
+    "index": 5,
+    "sequence": 3,
+    "frame": 25,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      8,
+      8,
+      6,
+      8,
+      8,
+      8,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      6,
+      2,
+      2,
+      6,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      8,
+      -8,
+      8,
+      -8,
+      8,
+      -8,
+      8,
+      -8,
+      8,
+      -8
+    ],
+    "compute_steps": 5,
+    "adjacent_hits": 5,
+    "cross_hits": 0,
+    "feature_distance": [
+      0.010013071820139885,
+      0.0606502890586853
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 25,
+          "request": 5,
+          "step": 0,
+          "bits": 8
+        }
+      },
+      {
+        "step": 2,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 25,
+          "request": 5,
+          "step": 2,
+          "bits": 8
+        }
+      },
+      {
+        "step": 4,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 25,
+          "request": 5,
+          "step": 4,
+          "bits": 8
+        }
+      },
+      {
+        "step": 6,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 25,
+          "request": 5,
+          "step": 6,
+          "bits": 8
+        }
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 25,
+          "request": 5,
+          "step": 8,
+          "bits": 8
+        }
+      }
+    ]
+  },
+  {
+    "arm": "D2",
+    "rep": -3,
+    "index": 5,
+    "sequence": 3,
+    "frame": 25,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      8,
+      8,
+      6,
+      8,
+      8,
+      8,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      4,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      6,
+      2,
+      2,
+      6,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "compute_steps": 10,
+    "adjacent_hits": 0,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D1",
+    "rep": -3,
+    "index": 6,
+    "sequence": 3,
+    "frame": 26,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      2,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      -24,
+      8,
+      -24,
+      8,
+      -24,
+      8,
+      -8,
+      8,
+      -8,
+      8
+    ],
+    "compute_steps": 5,
+    "adjacent_hits": 2,
+    "cross_hits": 3,
+    "feature_distance": [
+      0.016372548416256905,
+      0.06097155809402466
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "chunk",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 25,
+          "request": 5,
+          "step": 0,
+          "bits": 8
+        }
+      },
+      {
+        "step": 1,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 8,
+        "route": "chunk",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 25,
+          "request": 5,
+          "step": 2,
+          "bits": 8
+        }
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 8,
+        "route": "chunk",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 25,
+          "request": 5,
+          "step": 4,
+          "bits": 8
+        }
+      },
+      {
+        "step": 5,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 26,
+          "request": 6,
+          "step": 5,
+          "bits": 8
+        }
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 26,
+          "request": 6,
+          "step": 7,
+          "bits": 8
+        }
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D2",
+    "rep": -3,
+    "index": 6,
+    "sequence": 3,
+    "frame": 26,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      4,
+      2,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "actual_gpu_action_markers": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "compute_steps": 10,
+    "adjacent_hits": 0,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  },
+  {
+    "arm": "D1",
+    "rep": -3,
+    "index": 7,
+    "sequence": 3,
+    "frame": 27,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      8,
+      8,
+      8,
+      6,
+      6,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "actual_gpu_action_markers": [
+      2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      2,
+      -2,
+      2,
+      -2
+    ],
+    "compute_steps": 5,
+    "adjacent_hits": 5,
+    "cross_hits": 0,
+    "feature_distance": [
+      0.011496731080114841,
+      0.06116032600402832
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 27,
+          "request": 7,
+          "step": 0,
+          "bits": 2
+        }
+      },
+      {
+        "step": 2,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 27,
+          "request": 7,
+          "step": 2,
+          "bits": 2
+        }
+      },
+      {
+        "step": 4,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 27,
+          "request": 7,
+          "step": 4,
+          "bits": 2
+        }
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 27,
+          "request": 7,
+          "step": 6,
+          "bits": 2
+        }
+      },
+      {
+        "step": 8,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 2,
+        "route": "step",
+        "source": {
+          "rep": -3,
+          "sequence": 3,
+          "frame": 27,
+          "request": 7,
+          "step": 8,
+          "bits": 2
+        }
+      }
+    ]
+  },
+  {
+    "arm": "D2",
+    "rep": -3,
+    "index": 7,
+    "sequence": 3,
+    "frame": 27,
+    "sequence_start": false,
+    "actual_gpu_locked_widths": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      8,
+      8,
+      8,
+      6,
+      6,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      8,
+      8,
+      2,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "actual_gpu_action_markers": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "compute_steps": 10,
+    "adjacent_hits": 0,
+    "cross_hits": 0,
+    "feature_distance": null,
+    "events": [
+      {
+        "step": 0,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 1,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 2,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 3,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 4,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 7,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 8,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      },
+      {
+        "step": 9,
+        "bits": 2,
+        "route": "compute",
+        "source": null
+      }
+    ]
+  }
+]
