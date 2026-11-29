@@ -1,2 +1,0 @@
-name, uuid, driver_version
-NVIDIA GeForce RTX 5090, GPU-e1d37592-a5c9-2e69-c72f-3af90515d951, 615.71.09

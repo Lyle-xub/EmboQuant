@@ -1,4 +1,0 @@
-model,arm,samples,p50_ms,router,raw
-groot,D1,24,19.846208,archived locked dispatch,arms/groot/qmq/D1/samples.json
-groot,D2,24,23.847633000000002,archived locked dispatch,arms/groot/qmq/D2/samples.json
-groot,D2,24,23.489950999999998,unforced live CUDA dispatch with device markers,arms/groot/qmq/live-router-samples.json

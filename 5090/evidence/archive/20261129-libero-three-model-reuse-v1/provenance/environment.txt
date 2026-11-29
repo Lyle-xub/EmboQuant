@@ -1,3 +1,0 @@
-Linux Dell-Pro-Max-Tower-T2 7.0.0-42-generic #42-Ubuntu SMP PREEMPT_DYNAMIC Thu Oct 15 08:06:44 UTC 2026 x86_64 GNU/Linux
-name, uuid, pci.bus_id, driver_version, memory.total [MiB]
-NVIDIA GeForce RTX 5090, GPU-e1d37592-a5c9-2e69-c72f-3af90515d951, 00000000:02:00.0, 615.71.09, 32607 MiB

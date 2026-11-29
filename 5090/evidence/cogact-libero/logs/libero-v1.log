@@ -1,6 +1,0 @@
-2026-11-29T13:57:52+08:00
-/home/xubo/Code/experiments/Results/comparison-xubo-5090/20261129-cogact-llama-fp8-mobiquant-live-v1/source/v1/hybrid_router.cu(54): error: identifier "score_threads" is undefined
-      scorer.blockDim = dim3(score_threads);
-                             ^
-
-1 error detected in the compilation of "/home/xubo/Code/experiments/Results/comparison-xubo-5090/20261129-cogact-llama-fp8-mobiquant-live-v1/source/v1/hybrid_router.cu".

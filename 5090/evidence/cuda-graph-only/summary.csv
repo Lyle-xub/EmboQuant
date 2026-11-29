@@ -1,5 +1,0 @@
-model,precision,n,eager_reference_p50_ms,eager_same_run_p50_ms,graph_only_p50_ms,graph_only_p10_ms,graph_only_p90_ms,compiled_graph_reference_p50_ms,eager_over_graph,samples
-pi05,native mixed BF16/FP32,24,96.69281050000001,,63.64607,63.633355099999996,63.7210333,53.7854325,1.51922672523221,raw/pi05/samples.json
-groot,BF16,24,43.77849,,28.2465575,28.2227825,28.306188900000002,28.894951499999998,1.549869926627342,raw/groot/samples.json
-cogact,FP32 DiT,24,64.137181,64.240301,57.2271355,57.1897461,57.34571989999999,,1.1207477089256022,raw/cogact/samples.json
-cogact,BF16 DiT,24,,,50.57456,50.4663532,50.77903260000001,49.591556,,raw/cogact-bf16/samples.json

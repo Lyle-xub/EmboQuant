@@ -1,4 +1,0 @@
-mode,precision,n,p50_ms,p95_ms,path
-graph_only,fp32,24,57.2271355,57.44876325,arms/cogact/graph-only-fp32
-graph_only,bf16,24,50.57456,50.81660195,arms/cogact/graph-only-bf16
-same_run_eager,fp32,24,64.240301,64.43066125,arms/cogact/graph-only-fp32/same-run-eager

@@ -1,7 +1,0 @@
-model,arm,samples,p50_ms,router,raw
-pi05,D1,24,14.7416315,archived locked dispatch,arms/pi05/qmq/samples.json
-pi05,D2,24,16.785477,archived locked dispatch,arms/pi05/qmq/samples.json
-groot,D1,24,20.023111,archived locked dispatch,arms/groot/qmq/D1/samples.json
-groot,D2,24,23.939004,archived locked dispatch,arms/groot/qmq/D2/samples.json
-cogact,D1,24,32.281739,archived locked dispatch,arms/cogact/qmq/D1/samples.json
-cogact,D2,24,32.059222,archived locked dispatch,arms/cogact/qmq/D2/samples.json

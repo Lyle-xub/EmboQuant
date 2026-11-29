@@ -1,16 +1,0 @@
-started with both Xubo GPU locks at 2026-11-29T11:50:02+08:00
-name, uuid, pci.bus_id, driver_version, clocks.current.sm [MHz], temperature.gpu
-NVIDIA GeForce RTX 5090, GPU-e1d37592-a5c9-2e69-c72f-3af90515d951, 00000000:02:00.0, 615.71.09, 2715 MHz, 40
-flash_attn is not installed. Falling back to sdpa attention. Install flash-attn for better performance: pip install flash-attn
-/home/xubo/Code/dependencies/mobiquant-vla/models_native/Isaac-GR00T/gr00t/model/modules/dit.py:278: FutureWarning: Accessing config attribute `compute_dtype` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'compute_dtype' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.compute_dtype'.
-  embedding_dim=self.inner_dim, compute_dtype=self.compute_dtype
-/home/xubo/Code/dependencies/mobiquant-vla/models_native/Isaac-GR00T/gr00t/model/modules/dit.py:309: FutureWarning: Accessing config attribute `output_dim` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'output_dim' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.output_dim'.
-  self.proj_out_2 = nn.Linear(self.inner_dim, self.output_dim)
-Total number of DiT parameters:  1091722240
-Total number of SelfAttentionTransformer parameters:  201433088
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.26s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.28s/it]
-Exact-v8 D2 captured and frozen inputs verified
-Paired warmup complete with 11 CUDA Graphs
-{'model': 'groot', 'arm': 'D2', 'status': 'PASS', 'reason': None, 'n': 24, 'p50_ms': 23.939004, 'p95_ms': 24.014445300000002}
-{'model': 'groot', 'arm': 'D1', 'status': 'PASS', 'reason': None, 'n': 24, 'p50_ms': 20.023111, 'p95_ms': 21.6698582}
-finished with status 0 at 2026-11-29T11:50:37+08:00
