@@ -18,4 +18,4 @@ thead{background:#ecf4f7}figure{margin:18px 0 0}img{width:100%;max-width:825px}f
 <p>同一 55 槽 GPU 路由和 FP8 分派已核对，每次实际执行十步，两个级别的残差复用均为零。实际 GPU 符号与历史 CUBIN 的完整反修饰名称逐次一致。剩余 96 次 NVFP4 来自视觉 patch、视觉到语言投影和固定动作输出。</p>
 <p>候选从同一 QG128 源重排，增加 1.288 GiB 常驻 Fragment 权重及 affine 等数据，Gate/Up 拼接及小 K 输入共用 33.03 MiB 缓冲。此前通用 A16 方案覆盖 2,992 次，保留和切换的投影集合有差异。</p>
 <p>同冻结输入的 10×7 动作 MAE 为 0.01642，最大绝对差 0.10528。新跑基线复现锚点动作。</p>
-<p><a href="paired-timing.csv">原始配对时间</a> · <a href="trace-dispatch.csv">实际分派计数</a> · <a href="historical-cubins.csv">图上 CUBIN 与 executable SHA</a> · <a href="report.json">完整 JSON</a> · <a href="../README.md">方法与复跑</a></p></section></main></html>
+<p><a href="paired-timing.csv">原始配对时间</a> · <a href="trace-dispatch.csv">实际分派计数</a> · <a href="historical-cubins.csv">图上 CUBIN 与 executable SHA</a> · <a href="report.json">完整 JSON</a> · <a href="../../../../../README.md#运行">方法与复跑</a></p></section></main></html>

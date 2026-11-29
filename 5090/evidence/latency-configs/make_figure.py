@@ -266,7 +266,7 @@ td{{font-variant-numeric:tabular-nums}}footer{{border-top:1px solid #dce2e8;marg
 {notes}
 <p>CogACT-LIBERO 的两批回放共享检查点、观测和噪声。原生 Eager 与固定语言 FP8 在一个进程交错计时，混合 D1 与 D2 在另一个进程交错计时。混合 D1 相对 D2 的逐对加速中位数为 {libero['paired_speedup']:.3f}×。这些数据来自冻结请求回放。</p>
 <p><a href="../cogact-libero/">CogACT-LIBERO 原始证据</a> · <a href="cogact-libero-summary.csv">CogACT-LIBERO 汇总 CSV</a> · <a href="summary.csv">历史 CogACT-Base 数据</a></p>
-<footer><a href="raw.csv">历史逐查询 CSV</a> · <a href="summary.csv">历史汇总 CSV</a> · <a href="summary.json">主图汇总 JSON</a> · <a href="configuration.json">配置与来源 JSON</a> · <a href="README.md">运行命令</a> · <a href="../index.html">5090 实验数据</a></footer>
+<footer><a href="raw.csv">历史逐查询 CSV</a> · <a href="summary.csv">历史汇总 CSV</a> · <a href="summary.json">主图汇总 JSON</a> · <a href="configuration.json">配置与来源 JSON</a> · <a href="../../../README.md#运行">运行命令</a> · <a href="../index.html">5090 实验数据</a></footer>
 </main></body></html>
 ''', encoding="utf-8", newline="\n")
 

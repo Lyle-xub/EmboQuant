@@ -41,7 +41,7 @@
         <tr><th scope="row">FlashRT NVFP4</th><td>已准备 CUDA aux 到 GPU 动作</td><td>7.725</td></tr>
       </tbody>
     </table></div>
-    <p><a href="flashrt-gr00t-nvfp4/README.md">运行配置和取证</a> · <a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/samples.csv">整查询样本</a> · <a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/gpu-infer-aux-samples.json">CUDA event 样本</a></p>
+    <p><a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/config.json">运行配置</a> · <a href="flashrt-gr00t-nvfp4/validated.json">取证</a> · <a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/samples.csv">整查询样本</a> · <a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/gpu-infer-aux-samples.json">CUDA event 样本</a></p>
   </section>
   <section aria-labelledby="latency">
     <h2 id="latency">历史三模型冻结请求延迟</h2>
@@ -124,7 +124,7 @@
           <tr><th scope="row">CogACT</th><td>30.726（650）</td><td>32.130（650）</td><td>31.122（650）</td><td>32.512（650）</td></tr>
         </tbody>
       </table></div>
-      <p>各模型沿用自己的计时边界。最低 W4 的 CogACT 同缓存参考为 D1 30.761 ms 和 D2 32.180 ms，各 650 条查询。<a href="README.md">计时边界</a></p>
+      <p>各模型沿用自己的计时边界。最低 W4 的 CogACT 同缓存参考为 D1 30.761 ms 和 D2 32.180 ms，各 650 条查询。<a href="../../README.md">计时边界</a></p>
     </details>
     <figure>
       <img src="archive/20261129-libero-d1d2-vlm-floor4-v1/report/vlm-floor-success.svg" alt="最低 W4 与原配置的配对任务成功率">
@@ -136,6 +136,6 @@
     <p>π0.5 两带 D2 的同进程冻结请求对照中，原 NVFP4 P50 为 16.775 ms，历史 Fragment 混合接入 P50 为 20.315 ms，24 对查询全部变慢。该轮覆盖 3,172／3,268 次原 NVFP4 逻辑投影。GR00T 和 CogACT 的同口径历史 Fragment 配对均为 NOT RUN。</p>
     <p><a href="archive/20261129-pi05-d2-historical-fragment-v1/report/latency.svg">SVG</a> · <a href="archive/20261129-pi05-d2-historical-fragment-v1/report/latency.pdf">PDF</a> · <a href="archive/20261129-pi05-d2-historical-fragment-v1/report/paired-timing.csv">配对 CSV</a> · <a href="archive/20261129-pi05-d2-historical-fragment-v1/report/historical-cubins.csv">实际 CUBIN</a></p>
   </section>
-  <footer><a href="README.md">计时边界、原档路径和复现命令</a></footer>
+  <footer><a href="../../README.md">计时边界、原档路径和复现命令</a></footer>
 </main></body>
 </html>
