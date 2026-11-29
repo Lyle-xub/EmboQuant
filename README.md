@@ -23,9 +23,17 @@ RTX 5090 上的两种实现分别记为 **QMQ-NV** 和 **QMQ-FC**。
 
 ## 延迟
 
+### RTX 5090
+
 ![QMQ 在 RTX 5090 上的整查询延迟](https://raw.githubusercontent.com/Lyle-xub/QMQ/5ba4859e35469c161e6f2f876f2859e7a1693c65/5090/evidence/latency-configs/latency.png)
 
 原图沿用发布时的测量。以 CPU 观测输入至 CPU 动作返回为计时边界，柱高和刻线分别表示 P50 与 P90。[图表归档](https://github.com/Lyle-xub/QMQ/tree/5ba4859e35469c161e6f2f876f2859e7a1693c65/5090/evidence/latency-configs)
+
+### Jetson AGX Thor
+
+![QMQ 在 Jetson AGX Thor 上的整查询延迟](Thor/figures/latency.png)
+
+每个模型每组测量 24 次，从 CPU 观测输入计时至 CPU 动作返回。柱高为 P50，刻线为 P90。第二组使用原生模型的实际 CUDA Graph 回放，去噪器由 TorchInductor 编译。D2 采用发布版本，D1 采用已测的残差复用配置。柱上倍数为各模型的 Eager 或 CUDA Graph 参考 P50 除以该柱的 P50。
 
 ## 运行
 
