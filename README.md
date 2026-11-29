@@ -28,7 +28,7 @@ QMQ 是面向 VLA 模型的混合精度推理内核。其优化包括激活驱�
 
 ![QMQ 在 RTX 5090 上的整查询延迟](5090/evidence/latency-configs/latency.png)
 
-在 NVIDIA GeForce RTX 5090 上，以 CPU 观测输入至 CPU 动作返回为计时边界；柱高和刻线分别表示 P50 与 P90。π0.5 和 GR00T 对应 QMQ-FC，CogACT-LIBERO 对应独立混合精度路径。[汇总数据](5090/evidence/latency-configs/summary.json)
+在 NVIDIA GeForce RTX 5090 上，以 CPU 观测输入至 CPU 动作返回为计时边界；柱高和刻线分别表示 P50 与 P90。D1／D2 中，π0.5 和 GR00T 对应 QMQ-FC，CogACT-LIBERO 对应独立混合精度路径。[汇总数据](5090/evidence/latency-configs/summary.json)
 
 ## 运行
 

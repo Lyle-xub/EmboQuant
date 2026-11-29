@@ -11,23 +11,23 @@ caption{text-align:left;font-weight:650;padding:.35rem 0}th,td{text-align:left;p
 td{font-variant-numeric:tabular-nums}footer{border-top:1px solid #dce2e8;margin-top:2rem;padding-top:.8rem}
 </style></head><body><main>
 <h1>QMQ · RTX 5090 延迟配置对照</h1>
-<p>三种模型均采用 batch size 1，计时从 CPU 观测到 CPU 动作。π0.5 与 GR00T 各测 8 个冻结请求、每请求 3 遍。CogACT-LIBERO 使用自己的检查点及 20 个冻结请求、每请求 5 遍。</p>
-<figure><img src="latency.svg" alt="π0.5、GR00T 与 CogACT-LIBERO 在同一坐标轴上的四个配置组，柱高为 P50、刻线为 P90">
-<figcaption>柱高为 P50，刻线为 P90。参考组中，π0.5 与 GR00T 使用原生 CUDA Graph，CogACT-LIBERO 使用固定语言 FP8 和 BF16 DiT。D1/D2 中，前两者走 Fragment，CogACT-LIBERO 走实时混合路由。倍数各取同一模型的 Eager 或参考 P50 除以本组 P50。<a href="latency.svg">SVG</a> · <a href="latency.pdf">PDF</a> · <a href="latency.png">PNG</a></figcaption></figure>
+<p>三种模型均采用 batch size 1，计时从 CPU 观测到 CPU 动作。各柱的检查点、样本数和实际配置列在表中。</p>
+<figure><img src="latency.svg" alt="π0.5、GR00T 与 CogACT 的四组整查询延迟；柱高为 P50，刻线为 P90">
+<figcaption><a href="latency.svg">SVG</a> · <a href="latency.pdf">PDF</a> · <a href="latency.png">PNG</a></figcaption></figure>
 <div class="scroll"><table><caption>四组 CPU 到 CPU 延迟（ms）</caption><thead><tr><th scope="col">模型</th><th scope="col">配置组</th><th scope="col">样本</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col">相对 Eager</th><th scope="col">相对参考</th><th scope="col">实际执行</th></tr></thead><tbody><tr><th scope="row">π0.5</th><td>原生 Eager</td><td>24</td><td>96.693</td><td>97.045</td><td>—</td><td>—</td><td>各模型原生未量化推理。</td></tr>
 <tr><th scope="row">GR00T N1.7</th><td>原生 Eager</td><td>24</td><td>43.778</td><td>44.041</td><td>—</td><td>—</td><td>各模型原生未量化推理。</td></tr>
 <tr><th scope="row">CogACT-LIBERO</th><td>原生 Eager</td><td>100</td><td>64.753</td><td>65.078</td><td>—</td><td>—</td><td>发布方原生 Eager，BF16 VLM 与 FP32 DiT。</td></tr>
 <tr><th scope="row">π0.5</th><td>参考加速配置</td><td>24</td><td>53.785</td><td>53.993</td><td>—</td><td>—</td><td>原生未量化前端，按各模型配置使用 TorchInductor 和 CUDA Graph。</td></tr>
 <tr><th scope="row">GR00T N1.7</th><td>参考加速配置</td><td>24</td><td>28.895</td><td>28.942</td><td>—</td><td>—</td><td>原生未量化前端，按各模型配置使用 TorchInductor 和 CUDA Graph。</td></tr>
-<tr><th scope="row">CogACT-LIBERO</th><td>参考加速配置</td><td>100</td><td>30.571</td><td>30.656</td><td>2.12×</td><td>—</td><td>原生视觉，固定语言 FP8，BF16 DiT 完整执行 DDIM10。</td></tr>
+<tr><th scope="row">CogACT-Base</th><td>参考加速配置</td><td>24</td><td>49.592</td><td>49.839</td><td>—</td><td>—</td><td>原生未量化前端，按各模型配置使用 TorchInductor 和 CUDA Graph。</td></tr>
 <tr><th scope="row">π0.5</th><td>关复用 D2</td><td>24</td><td>20.130</td><td>21.587</td><td>4.80×</td><td>2.67×</td><td>W2/W4 使用 Fragment CUBIN，W6/W8 使用原 FP8 路径，执行全部去噪步骤。</td></tr>
 <tr><th scope="row">GR00T N1.7</th><td>关复用 D2</td><td>24</td><td>23.621</td><td>23.673</td><td>1.85×</td><td>1.22×</td><td>W2/W4 使用 Fragment CUBIN，W6/W8 使用原 FP8 路径，执行全部去噪步骤。</td></tr>
-<tr><th scope="row">CogACT-LIBERO</th><td>关复用 D2</td><td>100</td><td>35.207</td><td>35.331</td><td>1.84×</td><td>0.87×</td><td>固定语言 FP8，视觉与 DiT 主干实时路由，关闭两级残差复用。</td></tr>
+<tr><th scope="row">CogACT-LIBERO</th><td>关复用 D2</td><td>100</td><td>35.207</td><td>35.331</td><td>1.84×</td><td>—</td><td>固定语言 FP8，视觉与 DiT 主干实时路由，关闭两级残差复用。</td></tr>
 <tr><th scope="row">π0.5</th><td>开复用 D1</td><td>24</td><td>17.514</td><td>19.125</td><td>5.52×</td><td>3.07×</td><td>与 D2 共用位宽和内核配置，打开合格的相邻步与跨查询残差复用。</td></tr>
 <tr><th scope="row">GR00T N1.7</th><td>开复用 D1</td><td>24</td><td>19.926</td><td>21.388</td><td>2.20×</td><td>1.45×</td><td>与 D2 共用位宽和内核配置，打开合格的相邻步与跨查询残差复用。</td></tr>
-<tr><th scope="row">CogACT-LIBERO</th><td>开复用 D1</td><td>100</td><td>32.235</td><td>32.678</td><td>2.01×</td><td>0.95×</td><td>同一混合路由配置，打开同精度相邻去噪步及同序列跨查询残差复用。</td></tr></tbody></table></div>
+<tr><th scope="row">CogACT-LIBERO</th><td>开复用 D1</td><td>100</td><td>32.235</td><td>32.678</td><td>2.01×</td><td>—</td><td>同一混合路由配置，打开同精度相邻去噪步及同序列跨查询残差复用。</td></tr></tbody></table></div>
 <p>π0.5 和 GR00T 的计时从已解码的 CPU 观测到 CPU 动作返回。权重载入、编译、Graph 捕获和预热在计时窗口外。</p>
-<p>参考配置中，π0.5 编译去噪，GR00T 将编译后的 BF16 DiT 纳入模型 Graph。CogACT-LIBERO 使用固定语言 FP8 和 BF16 DiT。</p>
+<p>参考组使用原生 CUDA Graph 测量，π0.5、GR00T 和 CogACT-Base 各 24 个样本。CogACT 的 Eager、D2 和 D1 使用 CogACT-LIBERO，各 100 个样本。图中倍数仅在相同检查点的测量间计算。</p>
 <p>π0.5 与 GR00T 的 Fragment 两臂执行实时 GPU 打分并共用冻结位宽。CogACT-LIBERO 的 D1 和 D2 保持实时选档。</p>
 <p>CogACT-LIBERO 的两批回放共享检查点、观测和噪声。原生 Eager 与固定语言 FP8 在一个进程交错计时，混合 D1 与 D2 在另一个进程交错计时。混合 D1 相对 D2 的逐对加速中位数为 1.093×。这些数据来自冻结请求回放。</p>
 <p><a href="../cogact-libero/">CogACT-LIBERO 原始证据</a> · <a href="cogact-libero-summary.csv">CogACT-LIBERO 汇总 CSV</a> · <a href="summary.csv">历史 CogACT-Base 数据</a></p>
