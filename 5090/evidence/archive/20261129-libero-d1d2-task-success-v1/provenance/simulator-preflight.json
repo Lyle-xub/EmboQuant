@@ -1,0 +1,114 @@
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+{
+  "status": "PASS",
+  "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+  "torch": "2.8.0+cu128",
+  "mujoco": "3.3.7",
+  "assets": "/home/xubo/Code/experiments/current/vla_sliceaware_v3_20261127/sim/assets",
+  "tasks": [
+    {
+      "task_id": 0,
+      "task": "put both the alphabet soup and the tomato sauce in the basket",
+      "bddl_sha256": "2e661058917f683a25bce480015197f0a2c1911bcbc2b9dd9d947199069c9618",
+      "initial_states": [
+        {
+          "init_id": 0,
+          "seed": 20261129,
+          "init_sha256": "747b653b2ca1feeae8f3bd994880ce743730993ea5ce4bd003623e877f26b3bd",
+          "sim_post_settle_sha256": "fa89815ecf29e1528db09132f4e0fecaea119f228abf7a89efe8585d605ca4e4",
+          "front_sha256": "2a966416cc5d6f67eb2f90d65e3d3ed075818842593d709988437ffec89a9232",
+          "wrist_sha256": "c8a20095acc6aa9cf4c24766befa134772280e060e480438d4899cecac16e5db",
+          "success_before_policy": false
+        },
+        {
+          "init_id": 1,
+          "seed": 20261130,
+          "init_sha256": "cf85ed132ae09bfad8798a3126b14879071228e0e2e7bd17c3e9d20e519cdb5a",
+          "sim_post_settle_sha256": "101afe025c5b994058353c4a67c29e88c8b4f2797bafc5b5804c47d0902e17e6",
+          "front_sha256": "2a9b4a5b237a13e560431f974cae4464e60b82d8177fcc4fa86af95e7a969fd1",
+          "wrist_sha256": "355f2591e202427f21bba76509c8fe410ef368371a8f0e050841ea2e0f3f20ac",
+          "success_before_policy": false
+        },
+        {
+          "init_id": 2,
+          "seed": 20261131,
+          "init_sha256": "be0c23f82748baf99eea1ecc4ff28eb82163945bc0bfffb509eeef0decced138",
+          "sim_post_settle_sha256": "8f9ecc47dbc120dc222b3ad31baea340c2b221fd84390be40f3c921d3b6521cd",
+          "front_sha256": "bd50b994fba7d664a6ab365857e713c0a0d9b9705fed0ac5a3cd703a0641d323",
+          "wrist_sha256": "8627f4b2ea6227797105d905dcd4dc536420bdace11b7511118d4b997f104da2",
+          "success_before_policy": false
+        },
+        {
+          "init_id": 3,
+          "seed": 20261132,
+          "init_sha256": "6929d3090ef9a3431c21b84539c99c3b481b09042bc6f3cf07ea0cc44fb65a70",
+          "sim_post_settle_sha256": "b866eb80b29f599e2bd9afdde63f117661adafe022275f9b342c316120a6f789",
+          "front_sha256": "6f9e12632eedbbb4379f85e67d8646df86d8a553237f272101408d959129b71e",
+          "wrist_sha256": "2f76d8b824bf55c3ad40b2a03ae08719a93ecde792d6e2697479e8b64644354d",
+          "success_before_policy": false
+        },
+        {
+          "init_id": 4,
+          "seed": 20261133,
+          "init_sha256": "376f48b75f50d4e1eff9e3f49f307de0bcfc44d2a081f5cb9c124cf985330c41",
+          "sim_post_settle_sha256": "ca5dd9633caec54358de4828eb439af72d25ce740ea16912318347254d5df514",
+          "front_sha256": "0bf87834712d6979e2d06d1aaadfe87d66747bdf2af9bbe70cbd290a8d95daa3",
+          "wrist_sha256": "88cc70e054562db24a4a243cf1a8f3c38c92c727f7efe8cbaa556575c0634059",
+          "success_before_policy": false
+        }
+      ]
+    },
+    {
+      "task_id": 9,
+      "task": "put the yellow and white mug in the microwave and close it",
+      "bddl_sha256": "456d145f92be049f445fc77673dc583d9d17ea7afe92f6ffcb2fd1fa5565d420",
+      "initial_states": [
+        {
+          "init_id": 0,
+          "seed": 20270129,
+          "init_sha256": "ea7db2b727794199cfa1e42f8d924c5841e4af18716a392adf30d5517114c87f",
+          "sim_post_settle_sha256": "0dde965b86022a64b8882275853d4d556f0274add4733abd10f1ccf4ed3695bd",
+          "front_sha256": "23b674ef7178c1d6b30c014b2e1508635d333deb26836133f241681208f5d805",
+          "wrist_sha256": "159a2448219663a830ccbe2fae287da1e13ff08c4b5d1672eb2ffb9cecbe97b3",
+          "success_before_policy": false
+        },
+        {
+          "init_id": 1,
+          "seed": 20270130,
+          "init_sha256": "8a1664e433521b5f995c9840cd9d41bf796b38742e57ad57786d67076de8b0cd",
+          "sim_post_settle_sha256": "221e6ad404ef24e33dd09fc2673238e21e9afd2f7b6e9b5e5c37ec47891ba22f",
+          "front_sha256": "791d1240bbbf47501b33c59b55e0825ce8001602239ac5b26fee450308bb8a8a",
+          "wrist_sha256": "2e9e48bf0f7ed03af36c5bd93872d82d1a5cee3b159e4be778fb74930988128c",
+          "success_before_policy": false
+        },
+        {
+          "init_id": 2,
+          "seed": 20270131,
+          "init_sha256": "1cc5eefc998751de4d0e86462742176ed71a470e4846013c1a92ac47cefb9b67",
+          "sim_post_settle_sha256": "f63e6f0157a1a9d1bbdb2baae73b56286d065281f7e722efd42ac66f755e85d6",
+          "front_sha256": "50f268c76b8bd6bc2ba32efc38d397d893d8e032a895d0ffdb3a24a3fad6863c",
+          "wrist_sha256": "2e81aab9fe96792ac85a2c810534dee47e800d51913134e15a239925dff1f550",
+          "success_before_policy": false
+        },
+        {
+          "init_id": 3,
+          "seed": 20270132,
+          "init_sha256": "ac150060868f6d48b6b53f5d8f07e71e04d3ca8883ff52edae6b0f543c05659a",
+          "sim_post_settle_sha256": "27795423b89fc9903a54f31a7b1741a9cf06d101d33fd6dbf65441c4d697aa62",
+          "front_sha256": "f8a0df3ff6bbc3ef82f3c5031b69e695b028acdcb509682dd80bfa0e9f50afca",
+          "wrist_sha256": "fa9594189c65a7736945101dabcf618b2d8a26d4681352a8f7cf833d6b9ea02a",
+          "success_before_policy": false
+        },
+        {
+          "init_id": 4,
+          "seed": 20270133,
+          "init_sha256": "e3ba923c504addfab7f0ef464e30c4de9e70f02106fdd714ce793dda722233f7",
+          "sim_post_settle_sha256": "3e560c7b5d1f65af17fa976de2977c53a7e358d1cadceca61c4487f23d9b054e",
+          "front_sha256": "b762bc20de5d6773567e8b67929ce39a38d985e7a1562346c8bda01b2fcd5565",
+          "wrist_sha256": "2f7131556ff49ef2c19d050eeb896d6506452463fdd13597ad0ce66e07f03463",
+          "success_before_policy": false
+        }
+      ]
+    }
+  ]
+}

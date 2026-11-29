@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "arms": [
+    "D1",
+    "D2"
+  ],
+  "graph_executor": "cudaGraphLaunch via ir_replay_children",
+  "timed_and_audited_by": "cogact_sbq.py",
+  "verified_from_saved_joint_trace_by": "verify_saved_pair.py",
+  "postprocessor_recovery": "Joint Kineto trace captured both arms. CPU user_annotation filtering excludes duplicate GPU annotations."
+}

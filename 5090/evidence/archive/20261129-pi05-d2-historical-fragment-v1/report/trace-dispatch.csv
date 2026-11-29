@@ -1,0 +1,9 @@
+action_direct_w2,action_direct_w4,actual_denoise_steps_per_arm,baseline_nvfp4_w2,baseline_nvfp4_w4,baseline_total_kernels,candidate_direct_w2,candidate_direct_w4,candidate_nvfp4_w2,candidate_nvfp4_w4,candidate_total_kernels,fragment_extra_split_launches,index,linked_graphs,live_gpu_scores_per_arm,prefix_direct_w2,prefix_direct_w4,replaced_nvfp4_w2,replaced_nvfp4_w4,retained_fp8_trace_launches,vision_direct_w2,vision_direct_w4
+540,100,10,456,110,4058,567,118,0,12,4091,131,0,2,55,15,10,456,98,754,12,8
+720,100,10,624,98,4024,772,104,0,12,4064,166,1,2,55,20,0,624,86,446,32,4
+0,10,10,32,42,4034,34,31,0,12,3899,3,2,2,55,10,5,32,30,1746,24,16
+0,190,10,28,190,4032,30,215,0,12,3935,39,3,2,55,10,5,28,178,1458,20,20
+450,460,10,396,390,4044,491,468,0,12,4125,185,4,2,55,25,0,396,378,314,16,8
+0,10,10,28,34,4066,31,23,0,12,3962,4,5,2,55,15,5,28,22,1766,16,8
+0,10,10,36,26,4064,41,15,0,12,3968,6,6,2,55,25,5,36,14,1758,16,0
+900,10,10,756,22,4066,941,10,0,12,4165,185,7,2,55,25,0,756,10,330,16,0

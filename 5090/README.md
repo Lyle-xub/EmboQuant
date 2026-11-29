@@ -1,0 +1,12 @@
+# QMQ · RTX 5090
+
+| 入口 | 用途 |
+| --- | --- |
+| [MoBiQuant → NVFP4](original/) | 复跑 Xubo 的原调度、冻结输入整查询延迟，以及两组 LIBERO 闭环实验。 |
+| [Fragment CUBIN](fragment/) | 将 NVFP4 投影替换为归档 `fragment_mixed-off` 的 SM120 A16 程序。 |
+| [数据与核验](evidence/) | 原始 JSON/CSV、闭环报告、冻结输入配对延迟及硬件验证记录。 |
+| [工程记录](DECISIONS.md) | 内核选择、Graph 和计时口径。 |
+
+三个模型为 π0.5 LIBERO、GR00T N1.7 LIBERO、CogACT Base。每个实验输出到新目录。模型环境、检查点与仿真资产通过 Xubo 的现有环境提供。
+
+实时 GPU router 仅供参考，部署前需要替换。冻结输入的历史配对数据保留原分派控制。重新测量开启实时分派的请求时，单独报告实际 GPU 位宽和延迟。

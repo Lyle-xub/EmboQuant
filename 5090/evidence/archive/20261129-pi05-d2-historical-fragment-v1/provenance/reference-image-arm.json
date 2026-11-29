@@ -1,0 +1,15 @@
+{
+  "reference_workspace_path": "results/mobiquant/flashslice_20261127/native_runtime/results-fragment-padded/fragment_mixed-off",
+  "attached_image_workspace_path": "experiments/ob-presentation-20261128/figures/flashrt-speedup/vla-flashrt-fused-speedup.png",
+  "image_sha256": "082f3de044f9f05b1ffd94d0a32d6cf03e990d79e7187404166140903d3954c1",
+  "historical_branch": "experiment/flashrt-slice-aware-sm120",
+  "historical_delivery": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9",
+  "source_sha256": {
+    "reference-bank-audit.json": "75de5626d74ca2ae8f0968b06bf37bc38d3dfe211e18fe53ef56939701c6e00d",
+    "reference-capture.json": "8e6f2abe6b15ea05de3fa8cbffc47b97bb32ea50fa56c4b0e736d09a1943d842",
+    "reference-complete.json": "1f307cf9c76bc4d0606ba9684b9191ee07c6907a5e52ee2d45f8c07d62979db3",
+    "reference-latencies.json": "344c0bffa29d2cc0ec998a17af9e5955069816e9e8522a1c36f1dd22c3bee6cf",
+    "reference-kernels.json": "1b517f2ef9d857bce40aa02456d68a61faeabaecb7a659de476bc4818b65c612"
+  },
+  "scope": "fragment_mixed-off without residual reuse"
+}

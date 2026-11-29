@@ -1,0 +1,396 @@
+[
+  {
+    "name": "decoder_action_in_proj_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 32,
+    "M": 1024,
+    "cubin_sha256": "ef8e5c67412a5cee42813856b9c44ef6b0dff182aa0ff93d16e8459349488b90",
+    "physical_k": 128,
+    "physical_n": 1024,
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_action_in_proj_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 32,
+    "M": 1024,
+    "cubin_sha256": "377deefb3fe7b162fd677dae59960d9083bdea7510e8cc34ee3776019388b3aa",
+    "physical_k": 128,
+    "physical_n": 1024,
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_action_out_proj_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 32,
+    "cubin_sha256": "d69e3c448b17ce6c7c1bce9dfc864023d6de08a5e332ca42a670054b7b26cc96",
+    "physical_k": 1024,
+    "physical_n": 64,
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_action_out_proj_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 32,
+    "cubin_sha256": "7ddb5520656ce97e22c00bbc9c9ce17b556e6dd2bdde9a531a11beda777906fc",
+    "physical_k": 1024,
+    "physical_n": 64,
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_attn_o_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 1024,
+    "cubin_sha256": "f5b4bc8057ca988ccfba482c4c4f29cd2f06f7b19d5e55bba22744b83e3d0252",
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_attn_o_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 1024,
+    "cubin_sha256": "d9411e070ddbce14e8a68cc44023d80bd800e21e07f3a99e7b6ef6964b785a9e",
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_attn_qkv_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 2560,
+    "cubin_sha256": "9ddec2a25f5edbbc41e378841efa65753955103a29433300f41d8ab85be4117a",
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_attn_qkv_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 2560,
+    "cubin_sha256": "11c34cd3175fa60e767a92432c25b35cd51c8bef0cb940fdd11b31c748353d32",
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_ffn_down_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 4096,
+    "M": 1024,
+    "cubin_sha256": "70b4ee419d41ab4b61b3995a21ef95feb293c33a8d586b7bf20487916522cfa9",
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_ffn_down_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 4096,
+    "M": 1024,
+    "cubin_sha256": "14bfd70b3c6cc4ebca9d322ca0819e496d586128f19fdb6bcf6a82516992d548",
+    "source_rows": 50
+  },
+  {
+    "name": "decoder_ffn_gate_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 4096,
+    "cubin_sha256": "1f2176a6009e68c942cb610ccb130092b90fd2267ad571559f40f505eb86d233",
+    "source_rows": 10
+  },
+  {
+    "name": "decoder_ffn_gate_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 4096,
+    "cubin_sha256": "53398dbff4655e3b848f13791a041b9474153ff94afec6816de2336fce802f20",
+    "source_rows": 10
+  },
+  {
+    "name": "decoder_ffn_up_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 4096,
+    "cubin_sha256": "1f2176a6009e68c942cb610ccb130092b90fd2267ad571559f40f505eb86d233",
+    "source_rows": 10
+  },
+  {
+    "name": "decoder_ffn_up_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 4096,
+    "cubin_sha256": "53398dbff4655e3b848f13791a041b9474153ff94afec6816de2336fce802f20",
+    "source_rows": 10
+  },
+  {
+    "name": "decoder_final_norm_mod_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 3072,
+    "cubin_sha256": "09e07df243e07167ba13cb2ee67ab4b221c7273159d9abc326aac6814419a1cd",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_final_norm_mod_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 3072,
+    "cubin_sha256": "825edd17f5055a6b825e0c06b1c8da7adf70d5f5f617f0941a91df689d923986",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_pre_attn_norm_mod_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 3072,
+    "cubin_sha256": "09e07df243e07167ba13cb2ee67ab4b221c7273159d9abc326aac6814419a1cd",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_pre_attn_norm_mod_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 3072,
+    "cubin_sha256": "825edd17f5055a6b825e0c06b1c8da7adf70d5f5f617f0941a91df689d923986",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_pre_ffn_norm_mod_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 3072,
+    "cubin_sha256": "09e07df243e07167ba13cb2ee67ab4b221c7273159d9abc326aac6814419a1cd",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_pre_ffn_norm_mod_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 3072,
+    "cubin_sha256": "825edd17f5055a6b825e0c06b1c8da7adf70d5f5f617f0941a91df689d923986",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_time_mlp_in_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 1024,
+    "cubin_sha256": "17fb835470dfb39509356a1f83cc4e7e1aefad509288e388ffb8eadcfc117b72",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_time_mlp_in_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 1024,
+    "cubin_sha256": "0b4c61c03c7156bf89016cbcefc6882f5f597e984e697c820ca42554a0ece7c8",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_time_mlp_out_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 1024,
+    "cubin_sha256": "17fb835470dfb39509356a1f83cc4e7e1aefad509288e388ffb8eadcfc117b72",
+    "source_rows": 1
+  },
+  {
+    "name": "decoder_time_mlp_out_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1024,
+    "M": 1024,
+    "cubin_sha256": "0b4c61c03c7156bf89016cbcefc6882f5f597e984e697c820ca42554a0ece7c8",
+    "source_rows": 1
+  },
+  {
+    "name": "encoder_attn_o_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 2048,
+    "cubin_sha256": "c5fdeadc38e79c087a1753671ca70e6021ab174f00bccbc5a306243708df75a1",
+    "source_rows": 968
+  },
+  {
+    "name": "encoder_attn_o_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 2048,
+    "cubin_sha256": "d2faad6911239ee25ff2c9b54f856cddf5f339faeee1f5a9c440182525813dee",
+    "source_rows": 968
+  },
+  {
+    "name": "encoder_attn_qkv_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 2560,
+    "cubin_sha256": "ec46aa32073e14690c39ff418597cd9149248bf25e5b9c6b7565b55c039f29e0",
+    "source_rows": 968
+  },
+  {
+    "name": "encoder_attn_qkv_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 2560,
+    "cubin_sha256": "12fbfbe90128f9edea771087d88580558b2969519b2c46a26dc6be45e487609d",
+    "source_rows": 968
+  },
+  {
+    "name": "encoder_ffn_down_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 16384,
+    "M": 2048,
+    "cubin_sha256": "a905b2e18c6e861d32e14e89c4fe141ff9d257a21b625a7977f1dec4a92d962f",
+    "source_rows": 968
+  },
+  {
+    "name": "encoder_ffn_down_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 16384,
+    "M": 2048,
+    "cubin_sha256": "b4103ae02ddf4a1a20ca1fc1ec2b0f39f0ed7443a6487bdffdffd4641dc69738",
+    "source_rows": 968
+  },
+  {
+    "name": "encoder_ffn_gate_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 16384,
+    "cubin_sha256": "ad602e2811e3137dc37ccd124065cc35576cfc176a3f0fa17da31cdde142ba94",
+    "source_rows": 525
+  },
+  {
+    "name": "encoder_ffn_gate_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 16384,
+    "cubin_sha256": "7af0c09d621291b31f77c92ec7f2eb1cd4701bd3e29078f0fef9f43d2a432cb6",
+    "source_rows": 525
+  },
+  {
+    "name": "encoder_ffn_up_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 16384,
+    "cubin_sha256": "ad602e2811e3137dc37ccd124065cc35576cfc176a3f0fa17da31cdde142ba94",
+    "source_rows": 525
+  },
+  {
+    "name": "encoder_ffn_up_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 2048,
+    "M": 16384,
+    "cubin_sha256": "7af0c09d621291b31f77c92ec7f2eb1cd4701bd3e29078f0fef9f43d2a432cb6",
+    "source_rows": 525
+  },
+  {
+    "name": "vision_attn_o_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1152,
+    "M": 1152,
+    "cubin_sha256": "f99f1fbf68b997fcd46119973cf54161341579767847b0567e0092bb9273438d",
+    "source_rows": 256
+  },
+  {
+    "name": "vision_attn_o_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1152,
+    "M": 1152,
+    "cubin_sha256": "226d8a587e591bf4449e2dc2f0e9b8cfae25bda8f0eb3d8d7546eb84cbb61a22",
+    "source_rows": 256
+  },
+  {
+    "name": "vision_attn_qkv_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1152,
+    "M": 3456,
+    "cubin_sha256": "f6e77594f805894aaf23d14bb2020ce27fb4e496313feecd348f58530cc6abc7",
+    "source_rows": 256
+  },
+  {
+    "name": "vision_attn_qkv_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1152,
+    "M": 3456,
+    "cubin_sha256": "4f065f036db6caedd0a9acc6ac45db14245ee5a3f39c8b14de9ab300ced83a4d",
+    "source_rows": 256
+  },
+  {
+    "name": "vision_ffn_down_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 4304,
+    "M": 1152,
+    "cubin_sha256": "c46a5885b626f8db2be931bd56f9e75c844646b8ecf60e86385ece82637b2dc3",
+    "physical_k": 4352,
+    "physical_n": 1152,
+    "source_rows": 512
+  },
+  {
+    "name": "vision_ffn_down_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 4304,
+    "M": 1152,
+    "cubin_sha256": "e9e1c1354fc3acc64e0a283519d3f7e9d7bf11c362d9439544f284618b0e2b80",
+    "physical_k": 4352,
+    "physical_n": 1152,
+    "source_rows": 512
+  },
+  {
+    "name": "vision_ffn_up_w",
+    "bits": 4,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1152,
+    "M": 4304,
+    "cubin_sha256": "52ab7127a618374500fe01617090a89755f7999aae61b51815074a2e9751b073",
+    "physical_k": 1152,
+    "physical_n": 4352,
+    "source_rows": 512
+  },
+  {
+    "name": "vision_ffn_up_w",
+    "bits": 2,
+    "backend": "flashrt_driver_fragment_sm120",
+    "K": 1152,
+    "M": 4304,
+    "cubin_sha256": "e6e9792617d8f67d01b551776c4e3e64259f243e36278990eb621f9c052618f9",
+    "physical_k": 1152,
+    "physical_n": 4352,
+    "source_rows": 512
+  }
+]

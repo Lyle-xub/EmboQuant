@@ -1,0 +1,342 @@
+{
+  "pi05": {
+    "status": "PASS",
+    "source": "arms/pi05/paired-v2",
+    "arms": {
+      "D1": {
+        "compute": 135,
+        "adjacent": 87,
+        "cross": 18,
+        "steps_total": 240,
+        "graph_replays_per_query": 1,
+        "samples": "arms/pi05/paired-v2/samples.json",
+        "output_shape": [
+          10,
+          7
+        ]
+      },
+      "D2": {
+        "compute": 240,
+        "adjacent": 0,
+        "cross": 0,
+        "steps_total": 240,
+        "graph_replays_per_query": 1,
+        "samples": "arms/pi05/paired-v2/samples.json",
+        "output_shape": [
+          10,
+          7
+        ]
+      }
+    },
+    "action_error": {
+      "mae": 0.02306274799630046,
+      "rmse": 0.03917546085803778,
+      "max_abs": 0.267280638217926
+    },
+    "gpu": {
+      "locked_slots": 55,
+      "actual_profiled_graph_launches": 16,
+      "physical_trace_receipt": {
+        "status": "PASS",
+        "real_graph_launches": 16,
+        "baseline_add_kernels": 44,
+        "queries": [
+          {
+            "arm": "D1",
+            "index": 0,
+            "compute_steps": 6,
+            "adjacent_hits": 4,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 216,
+            "saved_stack_residuals": 4,
+            "add_kernels": 48
+          },
+          {
+            "arm": "D2",
+            "index": 0,
+            "compute_steps": 10,
+            "adjacent_hits": 0,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 360,
+            "saved_stack_residuals": 0,
+            "add_kernels": 44
+          },
+          {
+            "arm": "D1",
+            "index": 1,
+            "compute_steps": 6,
+            "adjacent_hits": 1,
+            "cross_hits": 3,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 216,
+            "saved_stack_residuals": 3,
+            "add_kernels": 48
+          },
+          {
+            "arm": "D2",
+            "index": 1,
+            "compute_steps": 10,
+            "adjacent_hits": 0,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 360,
+            "saved_stack_residuals": 0,
+            "add_kernels": 44
+          },
+          {
+            "arm": "D1",
+            "index": 2,
+            "compute_steps": 5,
+            "adjacent_hits": 5,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 180,
+            "saved_stack_residuals": 5,
+            "add_kernels": 49
+          },
+          {
+            "arm": "D2",
+            "index": 2,
+            "compute_steps": 10,
+            "adjacent_hits": 0,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 360,
+            "saved_stack_residuals": 0,
+            "add_kernels": 44
+          },
+          {
+            "arm": "D1",
+            "index": 3,
+            "compute_steps": 6,
+            "adjacent_hits": 4,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 216,
+            "saved_stack_residuals": 6,
+            "add_kernels": 48
+          },
+          {
+            "arm": "D2",
+            "index": 3,
+            "compute_steps": 10,
+            "adjacent_hits": 0,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 360,
+            "saved_stack_residuals": 0,
+            "add_kernels": 44
+          },
+          {
+            "arm": "D1",
+            "index": 4,
+            "compute_steps": 7,
+            "adjacent_hits": 3,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 252,
+            "saved_stack_residuals": 6,
+            "add_kernels": 47
+          },
+          {
+            "arm": "D2",
+            "index": 4,
+            "compute_steps": 10,
+            "adjacent_hits": 0,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 360,
+            "saved_stack_residuals": 0,
+            "add_kernels": 44
+          },
+          {
+            "arm": "D1",
+            "index": 5,
+            "compute_steps": 5,
+            "adjacent_hits": 5,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 180,
+            "saved_stack_residuals": 5,
+            "add_kernels": 49
+          },
+          {
+            "arm": "D2",
+            "index": 5,
+            "compute_steps": 10,
+            "adjacent_hits": 0,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 360,
+            "saved_stack_residuals": 0,
+            "add_kernels": 44
+          },
+          {
+            "arm": "D1",
+            "index": 6,
+            "compute_steps": 5,
+            "adjacent_hits": 2,
+            "cross_hits": 3,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 180,
+            "saved_stack_residuals": 4,
+            "add_kernels": 49
+          },
+          {
+            "arm": "D2",
+            "index": 6,
+            "compute_steps": 10,
+            "adjacent_hits": 0,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 360,
+            "saved_stack_residuals": 0,
+            "add_kernels": 44
+          },
+          {
+            "arm": "D1",
+            "index": 7,
+            "compute_steps": 5,
+            "adjacent_hits": 5,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 180,
+            "saved_stack_residuals": 5,
+            "add_kernels": 49
+          },
+          {
+            "arm": "D2",
+            "index": 7,
+            "compute_steps": 10,
+            "adjacent_hits": 0,
+            "cross_hits": 0,
+            "gpu_router_scores": 55,
+            "action_fused_residual_norms": 360,
+            "saved_stack_residuals": 0,
+            "add_kernels": 44
+          }
+        ]
+      },
+      "unlocked_widths": {
+        "8": 283,
+        "4": 32,
+        "6": 27,
+        "2": 98
+      },
+      "d2_anchor_action_bit_exact": true
+    },
+    "anchor_ms": 16.789
+  },
+  "groot": {
+    "status": "PASS",
+    "source": "arms/groot/router-reuse-v1",
+    "arms": {
+      "D1": {
+        "compute": 60,
+        "adjacent": 12,
+        "cross": 24,
+        "steps_total": 96,
+        "graph_replays_per_query": 5,
+        "samples": "arms/groot/router-reuse-v1/D1/samples.json",
+        "output_shape": [
+          16,
+          7
+        ]
+      },
+      "D2": {
+        "compute": 96,
+        "adjacent": 0,
+        "cross": 0,
+        "steps_total": 96,
+        "graph_replays_per_query": 5,
+        "samples": "arms/groot/router-reuse-v1/D2/samples.json",
+        "output_shape": [
+          16,
+          7
+        ]
+      }
+    },
+    "action_error": {
+      "mae": 0.01988494487992795,
+      "rmse": 0.037824800577482484,
+      "max_abs": 0.2500435991678387
+    },
+    "gpu": {
+      "locked_slots": 48,
+      "profiler_queries": {
+        "D1": {
+          "0": {
+            "graph_launches": 5,
+            "gpu_scorers": 48,
+            "fresh_dit_starts": 3
+          },
+          "1": {
+            "graph_launches": 5,
+            "gpu_scorers": 48,
+            "fresh_dit_starts": 2
+          }
+        },
+        "D2": {
+          "0": {
+            "graph_launches": 5,
+            "gpu_scorers": 48,
+            "fresh_dit_starts": 4
+          },
+          "1": {
+            "graph_launches": 5,
+            "gpu_scorers": 48,
+            "fresh_dit_starts": 4
+          }
+        }
+      }
+    },
+    "anchor_ms": 22.328
+  },
+  "cogact": {
+    "status": "PASS",
+    "source": "arms/cogact/reuse-pair-v3",
+    "arms": {
+      "D1": {
+        "compute": 156,
+        "adjacent": 24,
+        "cross": 60,
+        "steps_total": 240,
+        "graph_replays_per_query": 1,
+        "samples": "arms/cogact/reuse-pair-v3/D1/samples.json",
+        "output_shape": [
+          16,
+          7
+        ]
+      },
+      "D2": {
+        "compute": 240,
+        "adjacent": 0,
+        "cross": 0,
+        "steps_total": 240,
+        "graph_replays_per_query": 1,
+        "samples": "arms/cogact/reuse-pair-v3/D2/samples.json",
+        "output_shape": [
+          16,
+          7
+        ]
+      }
+    },
+    "action_error": {
+      "mae": 0.19164127332055403,
+      "rmse": 0.3043351015794108,
+      "max_abs": 1.0,
+      "gripper_disagreements": 121,
+      "gripper_slots": 384
+    },
+    "gpu": {
+      "locked_slots": 93,
+      "fp8_kernel_geometry_and_counts_equal": true,
+      "scorers_per_profiled_arm": 744,
+      "graph_launches_per_profiled_arm": 8,
+      "fp8_config": "same NativePort GemmRunner instance and cached algorithms; no post-D2-warmup tuning"
+    },
+    "anchor_ms": 32.075
+  }
+}

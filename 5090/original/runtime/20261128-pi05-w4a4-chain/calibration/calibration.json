@@ -1,0 +1,55 @@
+{
+  "sha256": "8576600e2ba62587ba4d7ddce6f70940a2a59145ab1e243b686d3215a1b96455",
+  "records": [
+    {
+      "source": "t0-e1/q000.npz",
+      "source_sha256": "083dea56cef6cbc4e1c48fa178b3768d3fbb9361c8f457f0cfa9a5440a8f2515",
+      "img_sha256": "228baf7da77aa777a449b25130a2144b7740620bec517f55f9524398b8ee46bc",
+      "wrist_sha256": "d30e95c4b2ce08940f867364011ed4abec90dc07e913c294326adaf7937f9d78"
+    },
+    {
+      "source": "t1-e1/q000.npz",
+      "source_sha256": "df05a29d0b8baae85a377b6a5176845271dba987fb038c135fea05740ab9662c",
+      "img_sha256": "17a1c5ef345395e97fcb6bfdf49ba2aa61fffa6f1ac1257ca281a4f0c31a3887",
+      "wrist_sha256": "3aa2cabfab225f5127af84567bbe0f58b5fc6003f8854b8b23ce303b594e0a4f"
+    },
+    {
+      "source": "t2-e1/q000.npz",
+      "source_sha256": "3aa94eb9717a7b8a8337fb3d46025b6dd18c641e54d4abdc3e4c44dcac8d5a0b",
+      "img_sha256": "4d15ed955fc5f1b50a52b14b7ffabf49375d33f63ff252d7f0052f4b1ca719fc",
+      "wrist_sha256": "30fe05d64f748a46209cdb6136370042ed2ac287ab47ba52bb0b7636682a21c8"
+    },
+    {
+      "source": "t0-e2/q000.npz",
+      "source_sha256": "ad6ba44beb3db30696b5f83c6a0afa8d156d7091b4ac85ea33c6213089eab6c6",
+      "img_sha256": "645f9e3edcd46e3f3f27f9d1f0aac35720c868b20bbb2955ae93c31de54f6124",
+      "wrist_sha256": "e82be1a6b616789a76fa132b27555aa4a36b4199b0b685a30bb0f8bc56963bba"
+    },
+    {
+      "source": "t1-e2/q000.npz",
+      "source_sha256": "aefb0ecb3c4526de8090a11ada3f3d43e03eca2970c4c1e000b1cefef974d1e8",
+      "img_sha256": "e1c95ec11a0804253afdb499b1fb845eba27f4dfaeb5c6a9e7b858d43a823e56",
+      "wrist_sha256": "250c97dd354895636fc6c7c5c397b2e2e1f9249261f05133078c6feb3b119091"
+    },
+    {
+      "source": "t2-e2/q000.npz",
+      "source_sha256": "2c099b6bad1ef1198229daf51b7325ff675bf08554bead225684fd7f94a2e527",
+      "img_sha256": "b73dfe7ec4f85741aa522780c226ff4a9bb789f1ce9059fb1589c7dfba9fda67",
+      "wrist_sha256": "bcd771e1b6e80e49b53b3de62759d9b466540c07e498f10d7a2dcf47d9c7d4b2"
+    },
+    {
+      "source": "t0-e3/q000.npz",
+      "source_sha256": "ee4fa6fe3417b0846ed217b722f73746208695d63985af3d72992416b9bd1cc6",
+      "img_sha256": "b7e63a3cb434a2a32fe31176430b4b76731457c72993fa675e376da62d897b95",
+      "wrist_sha256": "00dd1ac3adaeeebfd062ba7039af075a37ca22c912f5fd94d87fb7eee7a5d26c"
+    },
+    {
+      "source": "t1-e3/q000.npz",
+      "source_sha256": "1aa226b43666cf23a2133961f8044f4b7376488765c693787ea31d128ca9ac58",
+      "img_sha256": "f8b324a211c62e6ac9f0a47598b5121f539f28d91c4902b714fb3dcbae1f2de9",
+      "wrist_sha256": "773bd249ae0d31eb764a949991bc8ece02f182837a260cb461dd993ddada1f13"
+    }
+  ],
+  "resize": "Pillow RGB bilinear 256x256 to 224x224",
+  "actual_tokens": "same constant text-only prompt"
+}

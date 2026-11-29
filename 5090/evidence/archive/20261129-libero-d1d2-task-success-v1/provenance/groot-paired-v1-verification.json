@@ -1,0 +1,352 @@
+{
+  "status": "PASS",
+  "model": "groot",
+  "episodes": [
+    {
+      "arm": "D1",
+      "task_id": 0,
+      "init_id": 0,
+      "seed": 20261129,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "747b653b2ca1feeae8f3bd994880ce743730993ea5ce4bd003623e877f26b3bd",
+      "settled_state_sha256": "fa89815ecf29e1528db09132f4e0fecaea119f228abf7a89efe8585d605ca4e4",
+      "path": "arms/groot/paired-v1/task-00/D1/t00-i00/episode.json",
+      "reuse_hits": {
+        "compute": 163,
+        "step": 33,
+        "chunk": 64
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 0,
+      "init_id": 0,
+      "seed": 20261129,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "747b653b2ca1feeae8f3bd994880ce743730993ea5ce4bd003623e877f26b3bd",
+      "settled_state_sha256": "fa89815ecf29e1528db09132f4e0fecaea119f228abf7a89efe8585d605ca4e4",
+      "path": "arms/groot/paired-v1/task-00/D2/t00-i00/episode.json",
+      "reuse_hits": {
+        "compute": 260,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 0,
+      "init_id": 1,
+      "seed": 20261130,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "cf85ed132ae09bfad8798a3126b14879071228e0e2e7bd17c3e9d20e519cdb5a",
+      "settled_state_sha256": "101afe025c5b994058353c4a67c29e88c8b4f2797bafc5b5804c47d0902e17e6",
+      "path": "arms/groot/paired-v1/task-00/D1/t00-i01/episode.json",
+      "reuse_hits": {
+        "compute": 163,
+        "step": 33,
+        "chunk": 64
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 0,
+      "init_id": 1,
+      "seed": 20261130,
+      "success": true,
+      "steps": 373,
+      "initial_state_sha256": "cf85ed132ae09bfad8798a3126b14879071228e0e2e7bd17c3e9d20e519cdb5a",
+      "settled_state_sha256": "101afe025c5b994058353c4a67c29e88c8b4f2797bafc5b5804c47d0902e17e6",
+      "path": "arms/groot/paired-v1/task-00/D2/t00-i01/episode.json",
+      "reuse_hits": {
+        "compute": 188,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 0,
+      "init_id": 2,
+      "seed": 20261131,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "be0c23f82748baf99eea1ecc4ff28eb82163945bc0bfffb509eeef0decced138",
+      "settled_state_sha256": "8f9ecc47dbc120dc222b3ad31baea340c2b221fd84390be40f3c921d3b6521cd",
+      "path": "arms/groot/paired-v1/task-00/D1/t00-i02/episode.json",
+      "reuse_hits": {
+        "compute": 163,
+        "step": 33,
+        "chunk": 64
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 0,
+      "init_id": 2,
+      "seed": 20261131,
+      "success": true,
+      "steps": 469,
+      "initial_state_sha256": "be0c23f82748baf99eea1ecc4ff28eb82163945bc0bfffb509eeef0decced138",
+      "settled_state_sha256": "8f9ecc47dbc120dc222b3ad31baea340c2b221fd84390be40f3c921d3b6521cd",
+      "path": "arms/groot/paired-v1/task-00/D2/t00-i02/episode.json",
+      "reuse_hits": {
+        "compute": 236,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 0,
+      "init_id": 3,
+      "seed": 20261132,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "6929d3090ef9a3431c21b84539c99c3b481b09042bc6f3cf07ea0cc44fb65a70",
+      "settled_state_sha256": "b866eb80b29f599e2bd9afdde63f117661adafe022275f9b342c316120a6f789",
+      "path": "arms/groot/paired-v1/task-00/D1/t00-i03/episode.json",
+      "reuse_hits": {
+        "compute": 163,
+        "step": 33,
+        "chunk": 64
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 0,
+      "init_id": 3,
+      "seed": 20261132,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "6929d3090ef9a3431c21b84539c99c3b481b09042bc6f3cf07ea0cc44fb65a70",
+      "settled_state_sha256": "b866eb80b29f599e2bd9afdde63f117661adafe022275f9b342c316120a6f789",
+      "path": "arms/groot/paired-v1/task-00/D2/t00-i03/episode.json",
+      "reuse_hits": {
+        "compute": 260,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 0,
+      "init_id": 4,
+      "seed": 20261133,
+      "success": true,
+      "steps": 312,
+      "initial_state_sha256": "376f48b75f50d4e1eff9e3f49f307de0bcfc44d2a081f5cb9c124cf985330c41",
+      "settled_state_sha256": "ca5dd9633caec54358de4828eb439af72d25ce740ea16912318347254d5df514",
+      "path": "arms/groot/paired-v1/task-00/D1/t00-i04/episode.json",
+      "reuse_hits": {
+        "compute": 98,
+        "step": 20,
+        "chunk": 38
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 0,
+      "init_id": 4,
+      "seed": 20261133,
+      "success": true,
+      "steps": 313,
+      "initial_state_sha256": "376f48b75f50d4e1eff9e3f49f307de0bcfc44d2a081f5cb9c124cf985330c41",
+      "settled_state_sha256": "ca5dd9633caec54358de4828eb439af72d25ce740ea16912318347254d5df514",
+      "path": "arms/groot/paired-v1/task-00/D2/t00-i04/episode.json",
+      "reuse_hits": {
+        "compute": 160,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 9,
+      "init_id": 0,
+      "seed": 20270129,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "ea7db2b727794199cfa1e42f8d924c5841e4af18716a392adf30d5517114c87f",
+      "settled_state_sha256": "0dde965b86022a64b8882275853d4d556f0274add4733abd10f1ccf4ed3695bd",
+      "path": "arms/groot/paired-v1/task-09/D1/t09-i00/episode.json",
+      "reuse_hits": {
+        "compute": 164,
+        "step": 34,
+        "chunk": 62
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 9,
+      "init_id": 0,
+      "seed": 20270129,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "ea7db2b727794199cfa1e42f8d924c5841e4af18716a392adf30d5517114c87f",
+      "settled_state_sha256": "0dde965b86022a64b8882275853d4d556f0274add4733abd10f1ccf4ed3695bd",
+      "path": "arms/groot/paired-v1/task-09/D2/t09-i00/episode.json",
+      "reuse_hits": {
+        "compute": 260,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 9,
+      "init_id": 1,
+      "seed": 20270130,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "8a1664e433521b5f995c9840cd9d41bf796b38742e57ad57786d67076de8b0cd",
+      "settled_state_sha256": "221e6ad404ef24e33dd09fc2673238e21e9afd2f7b6e9b5e5c37ec47891ba22f",
+      "path": "arms/groot/paired-v1/task-09/D1/t09-i01/episode.json",
+      "reuse_hits": {
+        "compute": 163,
+        "step": 33,
+        "chunk": 64
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 9,
+      "init_id": 1,
+      "seed": 20270130,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "8a1664e433521b5f995c9840cd9d41bf796b38742e57ad57786d67076de8b0cd",
+      "settled_state_sha256": "221e6ad404ef24e33dd09fc2673238e21e9afd2f7b6e9b5e5c37ec47891ba22f",
+      "path": "arms/groot/paired-v1/task-09/D2/t09-i01/episode.json",
+      "reuse_hits": {
+        "compute": 260,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 9,
+      "init_id": 2,
+      "seed": 20270131,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "1cc5eefc998751de4d0e86462742176ed71a470e4846013c1a92ac47cefb9b67",
+      "settled_state_sha256": "f63e6f0157a1a9d1bbdb2baae73b56286d065281f7e722efd42ac66f755e85d6",
+      "path": "arms/groot/paired-v1/task-09/D1/t09-i02/episode.json",
+      "reuse_hits": {
+        "compute": 164,
+        "step": 34,
+        "chunk": 62
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 9,
+      "init_id": 2,
+      "seed": 20270131,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "1cc5eefc998751de4d0e86462742176ed71a470e4846013c1a92ac47cefb9b67",
+      "settled_state_sha256": "f63e6f0157a1a9d1bbdb2baae73b56286d065281f7e722efd42ac66f755e85d6",
+      "path": "arms/groot/paired-v1/task-09/D2/t09-i02/episode.json",
+      "reuse_hits": {
+        "compute": 260,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 9,
+      "init_id": 3,
+      "seed": 20270132,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "ac150060868f6d48b6b53f5d8f07e71e04d3ca8883ff52edae6b0f543c05659a",
+      "settled_state_sha256": "27795423b89fc9903a54f31a7b1741a9cf06d101d33fd6dbf65441c4d697aa62",
+      "path": "arms/groot/paired-v1/task-09/D1/t09-i03/episode.json",
+      "reuse_hits": {
+        "compute": 163,
+        "step": 33,
+        "chunk": 64
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 9,
+      "init_id": 3,
+      "seed": 20270132,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "ac150060868f6d48b6b53f5d8f07e71e04d3ca8883ff52edae6b0f543c05659a",
+      "settled_state_sha256": "27795423b89fc9903a54f31a7b1741a9cf06d101d33fd6dbf65441c4d697aa62",
+      "path": "arms/groot/paired-v1/task-09/D2/t09-i03/episode.json",
+      "reuse_hits": {
+        "compute": 260,
+        "step": 0,
+        "chunk": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "task_id": 9,
+      "init_id": 4,
+      "seed": 20270133,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "e3ba923c504addfab7f0ef464e30c4de9e70f02106fdd714ce793dda722233f7",
+      "settled_state_sha256": "3e560c7b5d1f65af17fa976de2977c53a7e358d1cadceca61c4487f23d9b054e",
+      "path": "arms/groot/paired-v1/task-09/D1/t09-i04/episode.json",
+      "reuse_hits": {
+        "compute": 163,
+        "step": 33,
+        "chunk": 64
+      }
+    },
+    {
+      "arm": "D2",
+      "task_id": 9,
+      "init_id": 4,
+      "seed": 20270133,
+      "success": false,
+      "steps": 520,
+      "initial_state_sha256": "e3ba923c504addfab7f0ef464e30c4de9e70f02106fdd714ce793dda722233f7",
+      "settled_state_sha256": "3e560c7b5d1f65af17fa976de2977c53a7e358d1cadceca61c4487f23d9b054e",
+      "path": "arms/groot/paired-v1/task-09/D2/t09-i04/episode.json",
+      "reuse_hits": {
+        "compute": 260,
+        "step": 0,
+        "chunk": 0
+      }
+    }
+  ],
+  "cupti_warm_trace": {
+    "0": {
+      "D1": {
+        "graph_launches": 5,
+        "gpu_scores": 48,
+        "computed_dit_starts": 2
+      },
+      "D2": {
+        "graph_launches": 5,
+        "gpu_scores": 48,
+        "computed_dit_starts": 4
+      }
+    },
+    "9": {
+      "D1": {
+        "graph_launches": 5,
+        "gpu_scores": 48,
+        "computed_dit_starts": 2
+      },
+      "D2": {
+        "graph_launches": 5,
+        "gpu_scores": 48,
+        "computed_dit_starts": 4
+      }
+    }
+  }
+}

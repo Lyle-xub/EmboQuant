@@ -1,0 +1,96 @@
+{
+  "replay_count": 10,
+  "exact_success_and_step_matches": 10,
+  "rows": [
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i0/D1/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "fa89815ecf29e1528db09132f4e0fecaea119f228abf7a89efe8585d605ca4e4"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i0/D2/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "fa89815ecf29e1528db09132f4e0fecaea119f228abf7a89efe8585d605ca4e4"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i1/D1/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "101afe025c5b994058353c4a67c29e88c8b4f2797bafc5b5804c47d0902e17e6"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i1/D2/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "101afe025c5b994058353c4a67c29e88c8b4f2797bafc5b5804c47d0902e17e6"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i2/D1/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "8f9ecc47dbc120dc222b3ad31baea340c2b221fd84390be40f3c921d3b6521cd"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i2/D2/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "8f9ecc47dbc120dc222b3ad31baea340c2b221fd84390be40f3c921d3b6521cd"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i3/D1/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "b866eb80b29f599e2bd9afdde63f117661adafe022275f9b342c316120a6f789"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i3/D2/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "b866eb80b29f599e2bd9afdde63f117661adafe022275f9b342c316120a6f789"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i4/D1/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "ca5dd9633caec54358de4828eb439af72d25ce740ea16912318347254d5df514"
+    },
+    {
+      "source": "arms/pi05/closed-loop-v1/task0/i4/D2/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": null,
+      "matches": true,
+      "replay_settled_state_sha256": "ca5dd9633caec54358de4828eb439af72d25ce740ea16912318347254d5df514"
+    }
+  ]
+}

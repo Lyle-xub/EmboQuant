@@ -1,0 +1,3 @@
+model,arm,samples,p50_ms,router,raw
+groot,D1,24,20.146148500000002,archived locked dispatch,arms/groot/qmq/D1/samples.json
+groot,D2,24,23.5807005,archived locked dispatch,arms/groot/qmq/D2/samples.json

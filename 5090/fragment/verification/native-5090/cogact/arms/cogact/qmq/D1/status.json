@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "arm": "D1",
+  "actual_mode": "West CogACT SBQ / QG128 NVFP4 and FP8 live CUDA router",
+  "checkpoint_load_s": 18.96270275604911,
+  "quantization_and_stage_setup_s": 24.474471299909055,
+  "timestep_precompute_s": 1.7264167859684676,
+  "shared_fp8_algorithm_cache": true,
+  "total_untimed_preparation_s": 1.9695524461567402,
+  "graph_captures": 3,
+  "graph_replays": 24,
+  "step_hits": 24,
+  "chunk_hits": 60,
+  "n": 24,
+  "p50_ms": 35.982598,
+  "p95_ms": 36.33844555,
+  "min_ms": 35.663288,
+  "max_ms": 36.353552
+}

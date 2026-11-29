@@ -1,0 +1,559 @@
+{
+  "fixture_sha256": "cf339eb3536d32fccc42bea3ac484b0f5c2f3edb571cb13167f053e3a9ef9c5f",
+  "comparison_sha256": "7314f6d555a9d526bfcc7341ffcf35a59b1ca2622114767c950f83b9f4789e2c",
+  "arms": {
+    "pi05/A": {
+      "status": "PASS",
+      "origin": "20261128-v1\\arms\\pi05\\A-native-v3",
+      "samples": "controls/pi05/A/samples.json",
+      "action_verification": {
+        "n": 24,
+        "shape": [
+          10,
+          7
+        ],
+        "temporal_order_verified": true,
+        "repeated_observation_max_abs": 0.0,
+        "normalized_native_camera_and_noise_sha256_verified": true,
+        "prompt_token_ids": [
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ]
+        ]
+      },
+      "latency_field": "wall_ms",
+      "config": {
+        "resident_parameter_dtypes": {
+          "torch.float32": 122,
+          "torch.bfloat16": 689
+        }
+      },
+      "trace": null,
+      "files": {
+        "actions.npz": "9f5696b168b0cb95a98976ea4caa750a86eecb67c8817adf30c37827cadf8ed4",
+        "config.json": "5a016ba3bef160ed130ffe2d334225fb6b72ebab690ebdfe0b1eb018a6d596a6",
+        "inputs-read.json": "f888844d275b8e50ad1114e99ba03933991df1f315908db1590ddcb1f361273f",
+        "run.log": "398cf53911c231ea4d83ca1ce15645bb1a611c58b46777f158d2ee6aa685c801",
+        "samples.json": "f6e326cda3b208b61fd0abf951be866e1dd2ee705796474b2569f547b515e00d"
+      }
+    },
+    "pi05/B": {
+      "status": "PASS",
+      "origin": "20261128-v1\\arms\\pi05\\B-denoise-v5",
+      "samples": "controls/pi05/B/samples.json",
+      "action_verification": {
+        "n": 24,
+        "shape": [
+          10,
+          7
+        ],
+        "temporal_order_verified": true,
+        "repeated_observation_max_abs": 0.0,
+        "normalized_native_camera_and_noise_sha256_verified": true,
+        "prompt_token_ids": [
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ],
+          [
+            2,
+            1065,
+            573,
+            8123,
+            578,
+            2674,
+            24464,
+            575,
+            573,
+            40335,
+            578,
+            3387,
+            665,
+            108
+          ]
+        ]
+      },
+      "latency_field": "wall_ms",
+      "config": {
+        "resident_parameter_dtypes": {
+          "torch.float32": 122,
+          "torch.bfloat16": 689
+        }
+      },
+      "trace": {
+        "file": "graph-trace.json",
+        "graph_launch_apis": {
+          "cudaGraphLaunch": 1
+        },
+        "gpu_kernels": 6467,
+        "explicit_low_bit_kernel_names": []
+      },
+      "files": {
+        "actions.npz": "0b3e576b9587761389af340f4fc73ebebf93e00b8d512bcbdd00724150eb4d44",
+        "captured_prefix.py.txt": "d3a57c95b43bc1862ef4a635aee0595b40624c7be82d6d5a7c6cf78357a0298a",
+        "captured_sampler.py.txt": "a3c54febadb556fa3ca2105e8eff0fc44d72da65c4c7ee1bbe1a5a79ddffd581",
+        "config.json": "0268c696369685b7c58a281b797d6d48239521b2cc3ff6d3f2b1e2ff1188fb64",
+        "graph-trace.json": "738174113eb25d5f5f8815b726b7b33ddc98210f7824379716792ddf3a503188",
+        "inputs-read.json": "f888844d275b8e50ad1114e99ba03933991df1f315908db1590ddcb1f361273f",
+        "run.log": "d9cf52e9de6d6f85ef9d0272f536cc750896b1528759fea2924d1b9e77dc6fd2",
+        "samples.json": "cfe4ef962b950e0645240940c91b167aa55c7dc445f6fff4ed6cf0b54b1c0847"
+      }
+    },
+    "pi05/C": {
+      "status": "PASS",
+      "origin": "20261128-c16-v3\\arms\\pi05\\C16-upstream-fp16-v1",
+      "samples": "controls/pi05/C/samples.json",
+      "action_verification": {
+        "n": 24,
+        "shape": [
+          10,
+          7
+        ],
+        "temporal_order_verified": true,
+        "repeated_observation_max_abs": 0.0
+      },
+      "latency_field": "wall_ms",
+      "config": {
+        "frontend": "Pi05TorchFrontendRtxFP16",
+        "fp16_gemm_dispatch": {
+          "vision_encoder": {
+            "fp16_nn": 109
+          },
+          "transformer_encoder": {
+            "fp16_nn": 87
+          },
+          "transformer_decoder": {
+            "fp16_nn": 740
+          }
+        },
+        "audited_full_graph_replays": 8
+      },
+      "trace": null,
+      "files": {
+        "actions.npz": "dc93486f7cfaa08f128758d375871b33fd3e641e72db3807d9eaf283b89363e2",
+        "actual-config.json": "f241e1ab85110c6bcdfdeccf7a064835334019ab82d3ce98ef19655c8e6e6adc",
+        "gpu-before.log": "ab8645085f9608bdf3bf113e4186499b5191caadc5c76286ed22df7c4b28e792",
+        "input-graph-proof.json": "d657c517b87770ada9639fa10091652bd18435991ec5f73c1ca4f3b017766446",
+        "noise-only-adapter.patch": "beb9dbcc32f7aa11bcc691e2e411bc1636a6f912218b748219ea4c8713625365",
+        "run.log": "e135fb6a354dda97df7d71cd3e25252ce0b76375335ff41c0b2972a3e2560ec2",
+        "samples.csv": "96e85b26373502dbc82132cf4ab06802c8bcb2452d823aec19f412391431f0c2",
+        "samples.json": "5c1343c8b488b7c3472779b28f26a904827f900d462b0367fc8e9e2fb3b63402",
+        "status.json": "d8943144166221199d197101029c7725d6029a43ebac17c2f96d7a556e95027c"
+      }
+    },
+    "groot/A": {
+      "status": "PASS",
+      "origin": "20261128-v1\\arms\\groot\\v1-A\\A",
+      "samples": "controls/groot/A/samples.json",
+      "action_verification": {
+        "n": 24,
+        "shape": [
+          16,
+          7
+        ],
+        "temporal_order_verified": true,
+        "repeated_observation_max_abs": 0.0
+      },
+      "latency_field": "ms",
+      "config": {
+        "dtype": "torch.bfloat16"
+      },
+      "trace": null,
+      "files": {
+        "actions.npz": "77e3479becc722d34fe43d8aaaabfdb208bb7ae55b3c9db541e5fdf59fc37df8",
+        "config.json": "80674cfb7c589feda47b20dc5ade2f5f976637261b6b96b8205be1b009b422b0",
+        "manifest.json": "6ff7d41b8d7acf23063f2509fbe987cffdb346f18d8b02f1fb9632ce205cb0b1",
+        "run.log": "b220fa3eba84ed6cdaaac374da7cd99de84fed00e5d51f5bfcc87c4ab8ebc475",
+        "samples.csv": "92b92e5eb70d9aac54dbb229ca435be63b973eb8c139a25adaded9dca7e17de4",
+        "samples.json": "6b95d88075da5a2fc982596d5e4835f868b0d25657b16f7dd8081f5811a0a31d",
+        "status.json": "f6bb7426e47dc206e67cc436cafd08c7d8acaa52cc8f7a02df770edfa4e1fc80"
+      }
+    },
+    "groot/B": {
+      "status": "PASS",
+      "origin": "20261128-v1\\arms\\groot\\v3-B\\B",
+      "samples": "controls/groot/B/samples.json",
+      "action_verification": {
+        "n": 24,
+        "shape": [
+          16,
+          7
+        ],
+        "temporal_order_verified": true,
+        "repeated_observation_max_abs": 0.0
+      },
+      "latency_field": "ms",
+      "config": {
+        "dtype": "torch.bfloat16",
+        "compile_scope": "native GR00T DiT forward",
+        "graph_scope": "Qwen visual/language backbone and four action denoise steps"
+      },
+      "trace": {
+        "file": "graph-trace.json.gz",
+        "graph_launch_apis": {
+          "cudaGraphLaunch": 1
+        },
+        "gpu_kernels": 3430,
+        "explicit_low_bit_kernel_names": []
+      },
+      "files": {
+        "actions.npz": "3661a748932439944364b7c88699b9b8ec92fa55bc508d8ab9d55568bd42ad31",
+        "config.json": "7341a9752845c3f326f12b09fffb813131f3d5ab96aba179ed278d01cfb8418f",
+        "graph-trace.json.gz": "12c67485e0b01923788e4aac43a559f122dad3018a384210a56fe742812b13a7",
+        "manifest.json": "6ff7d41b8d7acf23063f2509fbe987cffdb346f18d8b02f1fb9632ce205cb0b1",
+        "run.log": "b197d9ab3afd38e333bb31e20d033c3547c3daf6c05e67db60a147a62584e60c",
+        "samples.csv": "323770900435a7c599543709b5dbd1f687b1530e8392ba9f7f64ab92f8b4b63b",
+        "samples.json": "d0bee7685dc473c056863fb2276c5d339dd0787821369aab126b5b2d559be2ff",
+        "status.json": "e0a9c7a6d70a082850c765c834b7476c517b1cb392154530a4f2497f8922fa63"
+      }
+    },
+    "groot/C": {
+      "status": "PASS",
+      "origin": "20261128-c16-v3\\arms\\groot\\c16-v2\\C",
+      "samples": "controls/groot/C/samples.json",
+      "action_verification": {
+        "n": 24,
+        "shape": [
+          16,
+          7
+        ],
+        "temporal_order_verified": true,
+        "repeated_observation_max_abs": 0.2977466583251953
+      },
+      "latency_field": "ms",
+      "config": {
+        "numerics": "FP16 native FlashRT projections and DiT graphs, existing FP32 helper math on input/time/output/cross-KV boundaries and BF16 native Qwen auxiliary input adapter",
+        "exact_source_fp16_matrices": 228,
+        "stock_affected_matrices": 228,
+        "graph_scope": "four public DiT block-stack graphs, one per denoising step"
+      },
+      "trace": {
+        "file": "graph-trace.json.gz",
+        "graph_launch_apis": {
+          "cudaGraphLaunch": 4
+        },
+        "gpu_kernels": 5008,
+        "explicit_low_bit_kernel_names": []
+      },
+      "files": {
+        "actions-vs-A.json": "28ed15b62bab7f354299d788873d6605cb9429416348da53890cc08883f637b1",
+        "actions.npz": "378741ef52631856b732e54bfc7c2a8a7a1d9010f8dce205966f198a368ebf9c",
+        "camera-swap-audit.json": "ffcd07220c9e46f5f2c070fc413c805ee8c94b80ffdea0cfe7e416ad7d659565",
+        "config.json": "b84cbc1b31b068a2dc8148f438f0d2cf0603fb2c630b9756fde09d4194148f62",
+        "graph-trace.json.gz": "46be075eaf8bfea1157f2193eb27e3bfa5dbc7629fde3cc2b4e783cef038af27",
+        "run.log": "1c8205d2163de79e1de5a4704c00d7a8e407892a748230b1c39ecb993458b852",
+        "samples.csv": "6d5e1d7b4d9d71f58ac11a5977891c026e493f42e2ea33e8647071829531b8d8",
+        "samples.json": "fbd4fe313cf0142178c52bc5edbfa10ca0d3ceac3f950806054e2b9a1282b235",
+        "status.json": "77927e076f34efdb38d98d5871e709fce7ef52009639519f86760ecd3383bb8e",
+        "weights.json": "ee2677b43c471a893728842cae1fc09796feac11b7c3767a777ab9957ef64a5f"
+      }
+    },
+    "cogact/A": {
+      "status": "PASS",
+      "origin": "20261128-v1\\arms\\cogact\\A-v1",
+      "samples": "controls/cogact/A/samples.json",
+      "action_verification": {
+        "n": 24,
+        "shape": [
+          16,
+          7
+        ],
+        "temporal_order_verified": true,
+        "repeated_observation_max_abs": 0.0
+      },
+      "latency_field": "ms",
+      "config": {
+        "checkpoint_sha256": "1d35ec754c5c1ed7ab9ac22c9aba478e7269bab7db5b40df2703b2dc1e1009c0",
+        "vlm_dtype": "torch.bfloat16",
+        "dit_dtype": "torch.float32"
+      },
+      "trace": null,
+      "files": {
+        "actions.npz": "74c69407a4f8d11ab66b8a872c99ce682ab92d71d7fce57c1ed1a2425987eb53",
+        "actual-config.json": "46f450c01185ef70415d85f9e8158d795b1d8a9f85da96fe1a1494e49d144541",
+        "checkpoint.json": "6f03e7abd1a859887360ef0abb9a8678a8ed0d50024162ef494e621ebe0c3096",
+        "inputs-read.json": "5e7b45625efbc92f46b4b26e17eeb463904b31c392a4e7486616e1043680a396",
+        "noise-proof.json": "091401f4f9fc66e702e9dbf48e847feb5754ce0971e477c3e29cc137cfd1763f",
+        "samples.json": "80071c121ca65f1c8742d1ba8acb1b6a9ab5a80489b79dc47ec59255c76b34b9",
+        "status.json": "05b96cbc98430bc43407f76befea97bbe6f76aafbade5028f113b95c1951f010"
+      }
+    },
+    "cogact/B": {
+      "status": "PASS",
+      "origin": "20261128-v1\\arms\\cogact\\B-v4",
+      "samples": "controls/cogact/B/samples.json",
+      "action_verification": {
+        "n": 24,
+        "shape": [
+          16,
+          7
+        ],
+        "temporal_order_verified": true,
+        "repeated_observation_max_abs": 0.0
+      },
+      "latency_field": "ms",
+      "config": {
+        "checkpoint_sha256": "1d35ec754c5c1ed7ab9ac22c9aba478e7269bab7db5b40df2703b2dc1e1009c0",
+        "vlm_dtype": "torch.bfloat16",
+        "dit_dtype": "torch.bfloat16"
+      },
+      "trace": {
+        "file": "graph-trace.json.gz",
+        "graph_launch_apis": {
+          "cudaGraphLaunch": 1
+        },
+        "gpu_kernels": 4651,
+        "explicit_low_bit_kernel_names": []
+      },
+      "files": {
+        "actions.npz": "c7854a6f0a119922b2873d98529e1e1cf7ac8f2ada2d715671e2681b1cd40097",
+        "actual-config.json": "36573e46bec688f81b74a8c4d24e4c1e7554088bc46ca27ff60add290de97c33",
+        "compiled-and-captured.json": "3d0d5443f0ec89f2bf9b6dc963085e81f992337568efbd371437ba591dadeb2e",
+        "graph-proof.json": "d18b03b7fada976be51de0eff9795a6ee064e8b65d19937109994631fd3093a1",
+        "graph-trace.json.gz": "afecd9328ddfc800a39395667480b7425b94840c7cd64e0ad2cab4285998e216",
+        "inputs-read.json": "5e7b45625efbc92f46b4b26e17eeb463904b31c392a4e7486616e1043680a396",
+        "noise-proof.json": "7b2bff4354c42d860776bfb6325dcfb4e7fa5a189c3df04671213f9f2d598533",
+        "samples.json": "6730874cfa5c1024da05f75093f3e3f739e531e3f94f956032f1341ce86a78dd",
+        "status.json": "34b962ad8fd3438012ada094abba45a1c3c6121d425422708be377284ca864fa"
+      }
+    },
+    "cogact/C": {
+      "status": "NOT RUN",
+      "reason": "公开 FlashRT 固定提交 f0653da8 的模型注册表在选择前端和精度前拒绝 CogACT。RTX SM120 的公开 FP16 分派和源码树均无 CogACT，亦未找到公开的未量化 BF16 入口。",
+      "evidence": "provenance/cogact-public-16bit-recheck.json"
+    }
+  }
+}

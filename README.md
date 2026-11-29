@@ -1,4 +1,15 @@
-# VLA CUDA kernel 复现
+# QMQ
+
+QMQ 整理了三个 VLA 模型的实时精度调度、CUDA kernel 和 RTX 5090 复现数据。
+
+| 平台 | 入口 |
+| --- | --- |
+| RTX 5090 · SM120 | [5090](5090/) · [实验数据](5090/evidence/index.html) |
+| Jetson AGX Thor · SM110a | [thor](thor/) |
+
+RTX 5090 提供 MoBiQuant → NVFP4 与历史 Fragment CUBIN 两套路径。实时 GPU router 仅供参考，后续需要替换。
+
+## 早期 CUDA kernel 复现
 
 主实现为 **FlashRT 原 A16**。每个物理投影只存一份 QG128 四平面权重，W2、W4、W6、W8 依次取前 1、2、3、4 个平面。矩阵乘使用 BF16 操作数和 FP32 累加。模型运行时可按层或去噪步选择精度。
 

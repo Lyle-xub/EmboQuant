@@ -1,0 +1,39 @@
+{
+  "revision": "f0653da8ed18505d2bd2177c78f9eac6cb6626ee",
+  "method": "Actual public load_model calls in the existing Python environment, CUDA hidden",
+  "api_signature": "(checkpoint, framework='torch', num_views=2, autotune=3, recalibrate=False, weight_cache=True, config='pi05', device=None, decode_cuda_graph=False, decode_graph_steps=80, max_decode_steps=256, hardware='auto', embodiment_tag=None, action_horizon=None, use_fp4=False, use_fp4_decoder=False, use_fp4_encoder_attn=None, use_fp4_siglip_ffn=None, use_fa4=False, fp4_layers=None, use_awq=None, awq_alpha=None, use_p1_split_gu=None, num_steps=None, vision_pool_factor=None, vision_num_layers=None, cache_frames=None, use_fp16=False, use_fp8=True, state_prompt_mode='exact', state_prompt_fixed_max_len=None, precision='auto', xvla_precision='nvfp4', *, mmproj_path=None, backend='cpu', action_steps=None, action_dim=None, lib_path=None, n_ctx=0, n_threads=0, temp=0.8, top_k=40, top_p=0.9, seed=1, max_tokens=512, encoder_p1_combiner=None, encoder_down_variant=7, decoder_gate_up_variant=10, attention=None, fuse=None, compile_mode=None, fuse_image_embeds=None, use_backbone_graph=None)",
+  "source_tree_entries": 3036,
+  "checks": [
+    {
+      "use_fp8": false,
+      "use_fp16": false,
+      "exception": "ValueError",
+      "error": "Unknown config: cogact. Supported: pi05, groot, groot_n15, groot_n17, pi0, pi0fast, lingbot_vla_v2, motus, wan22_ti2v_5b, cosmos3_video, cosmos3_edge, nexn2, qwen36_moe, spark_x25, flint, inkling2, hyvla, xvla, ltx25, dm05, qwen3_4b, lawam, molmoact2, vla_jepa"
+    },
+    {
+      "use_fp8": false,
+      "use_fp16": true,
+      "exception": "ValueError",
+      "error": "Unknown config: cogact. Supported: pi05, groot, groot_n15, groot_n17, pi0, pi0fast, lingbot_vla_v2, motus, wan22_ti2v_5b, cosmos3_video, cosmos3_edge, nexn2, qwen36_moe, spark_x25, flint, inkling2, hyvla, xvla, ltx25, dm05, qwen3_4b, lawam, molmoact2, vla_jepa"
+    }
+  ],
+  "sources": {
+    "flash_rt/api.py": {
+      "sha256": "7b125cdccbe670a66101f118b5048654665538197b0882ac9829eb691c06a459",
+      "cogact_mentions": 0
+    },
+    "README.md": {
+      "sha256": "4f4410034ffa425ba742fb2fae0a8b06652e6856e9aea29a3cea23b9ea86f18d",
+      "cogact_mentions": 0
+    },
+    "USAGE.md": {
+      "sha256": "ce9a4a3ec5d19a0a508a730db32faf2019041cac5bfe23607236d9147c4a3d8c",
+      "cogact_mentions": 0
+    },
+    "docs/stable_api.md": {
+      "sha256": "0af4cbf4bbb15a05481719860889c9d6b8bbba1f06fc5dd3ada36acf1608d29e",
+      "cogact_mentions": 0
+    }
+  },
+  "gpu_used": false
+}

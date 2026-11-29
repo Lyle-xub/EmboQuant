@@ -1,0 +1,1295 @@
+[
+  {
+    "stage": [
+      "prefix"
+    ],
+    "capture_s": 0.14442370482720435,
+    "router": {
+      "labels": [
+        "qwen3vl_vit_forward.0",
+        "qwen3vl_vit_forward.1",
+        "qwen3vl_vit_forward.2",
+        "qwen3vl_vit_forward.3",
+        "qwen3vl_vit_forward.4",
+        "qwen3vl_vit_forward.5",
+        "qwen3vl_vit_forward.6",
+        "qwen3vl_vit_forward.7",
+        "qwen3vl_vit_forward.8",
+        "qwen3vl_vit_forward.9",
+        "qwen3vl_vit_forward.10",
+        "qwen3vl_vit_forward.11",
+        "qwen3vl_vit_forward.12",
+        "qwen3vl_vit_forward.13",
+        "qwen3vl_vit_forward.14",
+        "qwen3vl_vit_forward.15",
+        "qwen3vl_vit_forward.16",
+        "qwen3vl_vit_forward.17",
+        "qwen3vl_vit_forward.18",
+        "qwen3vl_vit_forward.19",
+        "qwen3vl_vit_forward.20",
+        "qwen3vl_vit_forward.21",
+        "qwen3vl_vit_forward.22",
+        "qwen3vl_vit_forward.23",
+        "qwen3vl_llm_forward.0",
+        "qwen3vl_llm_forward.1",
+        "qwen3vl_llm_forward.2",
+        "qwen3vl_llm_forward.3",
+        "qwen3vl_llm_forward.4",
+        "qwen3vl_llm_forward.5",
+        "qwen3vl_llm_forward.6",
+        "qwen3vl_llm_forward.7",
+        "qwen3vl_llm_forward.8",
+        "qwen3vl_llm_forward.9",
+        "qwen3vl_llm_forward.10",
+        "qwen3vl_llm_forward.11",
+        "qwen3vl_llm_forward.12",
+        "qwen3vl_llm_forward.13",
+        "qwen3vl_llm_forward.14",
+        "qwen3vl_llm_forward.15",
+        "vl_self_attn_forward.0",
+        "vl_self_attn_forward.1",
+        "vl_self_attn_forward.2",
+        "vl_self_attn_forward.3"
+      ],
+      "selected": [
+        8,
+        8,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        8,
+        8,
+        8,
+        8,
+        6,
+        4,
+        8
+      ],
+      "feature_rms": 5.131068229675293,
+      "nodes": 246,
+      "branches": [
+        {
+          "slot": "qwen3vl_vit_forward.0",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.0",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.0",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.0",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.1",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.1",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.1",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.1",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.2",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.2",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.2",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.2",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.3",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.3",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.3",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.3",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.4",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.4",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.4",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.4",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.5",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.5",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.5",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.5",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.6",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.6",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.6",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.6",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.7",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.7",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.7",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.7",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.8",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.8",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.8",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.8",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.9",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.9",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.9",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.9",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.10",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.10",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.10",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.10",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.11",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.11",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.11",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.11",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.12",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.12",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.12",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.12",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.13",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.13",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.13",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.13",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.14",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.14",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.14",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.14",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.15",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.15",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.15",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.15",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.16",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.16",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.16",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.16",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.17",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.17",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.17",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.17",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.18",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.18",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.18",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.18",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.19",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.19",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.19",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.19",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.20",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.20",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.20",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.20",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.21",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.21",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.21",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.21",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.22",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.22",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.22",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.22",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_vit_forward.23",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.23",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.23",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_vit_forward.23",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.0",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.0",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.0",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.0",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.1",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.1",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.1",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.1",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.2",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.2",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.2",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.2",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.3",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.3",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.3",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.3",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.4",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.4",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.4",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.4",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.5",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.5",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.5",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.5",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.6",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.6",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.6",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.6",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.7",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.7",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.7",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.7",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.8",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.8",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.8",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.8",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.9",
+          "bits": 2,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.9",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.9",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.9",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.10",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.10",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.10",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.10",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.11",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.11",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.11",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.11",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.12",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.12",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.12",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.12",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.13",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.13",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.13",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.13",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.14",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.14",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.14",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.14",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "qwen3vl_llm_forward.15",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.15",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.15",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "qwen3vl_llm_forward.15",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "vl_self_attn_forward.0",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.0",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.0",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.0",
+          "bits": 8,
+          "table": true
+        },
+        {
+          "slot": "vl_self_attn_forward.1",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.1",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.1",
+          "bits": 6,
+          "table": true
+        },
+        {
+          "slot": "vl_self_attn_forward.1",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.2",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.2",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "vl_self_attn_forward.2",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.2",
+          "bits": 8,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.3",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.3",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.3",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "vl_self_attn_forward.3",
+          "bits": 8,
+          "table": true
+        }
+      ],
+      "dispatch": "preferred",
+      "weight_plan": {
+        "parents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "body": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "worker_captured": true
+      }
+    }
+  },
+  {
+    "stage": [
+      "denoise",
+      0,
+      "compute",
+      true,
+      false
+    ],
+    "capture_s": 0.02823944715783,
+    "router": {
+      "labels": [
+        "denoise.0"
+      ],
+      "selected": [
+        8
+      ],
+      "feature_rms": 137.0154571533203,
+      "nodes": 225,
+      "branches": [
+        {
+          "slot": "denoise.0",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "denoise.0",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "denoise.0",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "denoise.0",
+          "bits": 8,
+          "table": true
+        }
+      ],
+      "dispatch": "preferred",
+      "weight_plan": {
+        "parents": [
+          2,
+          2
+        ],
+        "body": [
+          0
+        ],
+        "worker_captured": true
+      }
+    }
+  },
+  {
+    "stage": [
+      "denoise",
+      1,
+      "compute",
+      true,
+      false
+    ],
+    "capture_s": 0.02655517915263772,
+    "router": {
+      "labels": [
+        "denoise.1"
+      ],
+      "selected": [
+        4
+      ],
+      "feature_rms": 94.5726318359375,
+      "nodes": 209,
+      "branches": [
+        {
+          "slot": "denoise.1",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "denoise.1",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "denoise.1",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "denoise.1",
+          "bits": 8,
+          "table": false
+        }
+      ],
+      "dispatch": "preferred",
+      "weight_plan": {
+        "parents": [
+          2,
+          2
+        ],
+        "body": [
+          0
+        ],
+        "worker_captured": true
+      }
+    }
+  },
+  {
+    "stage": [
+      "denoise",
+      2,
+      "compute",
+      false,
+      false
+    ],
+    "capture_s": 0.02443946013227105,
+    "router": {
+      "labels": [
+        "denoise.2"
+      ],
+      "selected": [
+        4
+      ],
+      "feature_rms": 80.27522277832031,
+      "nodes": 47,
+      "branches": [
+        {
+          "slot": "denoise.2",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "denoise.2",
+          "bits": 4,
+          "table": true
+        },
+        {
+          "slot": "denoise.2",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "denoise.2",
+          "bits": 8,
+          "table": false
+        }
+      ],
+      "dispatch": "preferred",
+      "weight_plan": {
+        "parents": [
+          2,
+          2
+        ],
+        "body": [
+          0
+        ],
+        "worker_captured": true
+      }
+    }
+  },
+  {
+    "stage": [
+      "denoise",
+      3,
+      "compute",
+      true,
+      false
+    ],
+    "capture_s": 0.02739149797707796,
+    "router": {
+      "labels": [
+        "denoise.3"
+      ],
+      "selected": [
+        8
+      ],
+      "feature_rms": 87.29774475097656,
+      "nodes": 225,
+      "branches": [
+        {
+          "slot": "denoise.3",
+          "bits": 2,
+          "table": false
+        },
+        {
+          "slot": "denoise.3",
+          "bits": 4,
+          "table": false
+        },
+        {
+          "slot": "denoise.3",
+          "bits": 6,
+          "table": false
+        },
+        {
+          "slot": "denoise.3",
+          "bits": 8,
+          "table": true
+        }
+      ],
+      "dispatch": "preferred",
+      "weight_plan": {
+        "parents": [
+          2,
+          2
+        ],
+        "body": [
+          0
+        ],
+        "worker_captured": true
+      }
+    }
+  }
+]

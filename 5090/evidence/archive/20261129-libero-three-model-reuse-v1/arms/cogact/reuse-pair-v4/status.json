@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "arms": [
+    "D2",
+    "D1"
+  ],
+  "graph_executor": "cudaGraphLaunch via ir_replay_children"
+}

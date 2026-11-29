@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "design": "alternating arm order within each paired request; isolated controllers",
+  "arms": {
+    "D1": {
+      "n": 64,
+      "p50_ms": 32.3285525,
+      "p95_ms": 32.6537541,
+      "per_position_p50_ms": [
+        32.326955,
+        32.3285525
+      ]
+    },
+    "D2": {
+      "n": 64,
+      "p50_ms": 34.13775,
+      "p95_ms": 34.19017475,
+      "per_position_p50_ms": [
+        34.139401500000005,
+        34.1368925
+      ]
+    }
+  },
+  "pairs": 64,
+  "delta_d1_minus_d2_p50_ms": -1.8493055000000034,
+  "delta_d1_minus_d2_p05_ms": -2.2262086500000025,
+  "delta_d1_minus_d2_p95_ms": -1.4870019999999962,
+  "action_error": {
+    "motion_max_abs": 0.8470214397372329,
+    "motion_mae": 0.17190918568443084,
+    "mae": 0.19227260558665502,
+    "rmse": 0.30465487310106026,
+    "gripper_slots_changed": 322
+  }
+}

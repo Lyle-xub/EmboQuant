@@ -1,0 +1,96 @@
+{
+  "replay_count": 10,
+  "exact_success_and_step_matches": 10,
+  "rows": [
+    {
+      "source": "arms/groot/floor4-v2/task-09/D1/t09-i00/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": 520,
+      "matches": true,
+      "replay_settled_state_sha256": "0dde965b86022a64b8882275853d4d556f0274add4733abd10f1ccf4ed3695bd"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D1/t09-i01/episode.json",
+      "replayed_success": true,
+      "first_success_step": 250,
+      "reported_success": true,
+      "reported_steps": 250,
+      "matches": true,
+      "replay_settled_state_sha256": "221e6ad404ef24e33dd09fc2673238e21e9afd2f7b6e9b5e5c37ec47891ba22f"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D1/t09-i02/episode.json",
+      "replayed_success": true,
+      "first_success_step": 330,
+      "reported_success": true,
+      "reported_steps": 330,
+      "matches": true,
+      "replay_settled_state_sha256": "f63e6f0157a1a9d1bbdb2baae73b56286d065281f7e722efd42ac66f755e85d6"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D1/t09-i03/episode.json",
+      "replayed_success": true,
+      "first_success_step": 247,
+      "reported_success": true,
+      "reported_steps": 247,
+      "matches": true,
+      "replay_settled_state_sha256": "27795423b89fc9903a54f31a7b1741a9cf06d101d33fd6dbf65441c4d697aa62"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D1/t09-i04/episode.json",
+      "replayed_success": true,
+      "first_success_step": 491,
+      "reported_success": true,
+      "reported_steps": 491,
+      "matches": true,
+      "replay_settled_state_sha256": "3e560c7b5d1f65af17fa976de2977c53a7e358d1cadceca61c4487f23d9b054e"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D2/t09-i00/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": 520,
+      "matches": true,
+      "replay_settled_state_sha256": "0dde965b86022a64b8882275853d4d556f0274add4733abd10f1ccf4ed3695bd"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D2/t09-i01/episode.json",
+      "replayed_success": true,
+      "first_success_step": 257,
+      "reported_success": true,
+      "reported_steps": 257,
+      "matches": true,
+      "replay_settled_state_sha256": "221e6ad404ef24e33dd09fc2673238e21e9afd2f7b6e9b5e5c37ec47891ba22f"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D2/t09-i02/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": 520,
+      "matches": true,
+      "replay_settled_state_sha256": "f63e6f0157a1a9d1bbdb2baae73b56286d065281f7e722efd42ac66f755e85d6"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D2/t09-i03/episode.json",
+      "replayed_success": true,
+      "first_success_step": 234,
+      "reported_success": true,
+      "reported_steps": 234,
+      "matches": true,
+      "replay_settled_state_sha256": "27795423b89fc9903a54f31a7b1741a9cf06d101d33fd6dbf65441c4d697aa62"
+    },
+    {
+      "source": "arms/groot/floor4-v2/task-09/D2/t09-i04/episode.json",
+      "replayed_success": false,
+      "first_success_step": null,
+      "reported_success": false,
+      "reported_steps": 520,
+      "matches": true,
+      "replay_settled_state_sha256": "3e560c7b5d1f65af17fa976de2977c53a7e358d1cadceca61c4487f23d9b054e"
+    }
+  ]
+}

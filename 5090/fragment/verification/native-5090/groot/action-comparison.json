@@ -1,0 +1,42 @@
+{
+  "D1": {
+    "archived_xubo_source": "results/mobiquant/comparison_xubo_5090/20261129-libero-three-model-reuse-v1/arms/groot/router-reuse-v1/D1/actions.npz",
+    "requests": 24,
+    "action_shape": [
+      16,
+      7
+    ],
+    "mae": 0.028404286687211695,
+    "rmse": 0.04176614794987112,
+    "max_abs": 0.1657725760305766,
+    "mae_per_channel": [
+      0.03795003052800894,
+      0.050482816460335776,
+      0.03637959932760282,
+      0.03338681629027581,
+      0.01356328196984539,
+      0.024829506505246474,
+      0.0022379557291666665
+    ]
+  },
+  "D2": {
+    "archived_xubo_source": "results/mobiquant/comparison_xubo_5090/20261129-libero-three-model-reuse-v1/arms/groot/router-reuse-v1/D2/actions.npz",
+    "requests": 24,
+    "action_shape": [
+      16,
+      7
+    ],
+    "mae": 0.030047427550793867,
+    "rmse": 0.04445826466762792,
+    "max_abs": 0.16636603393999394,
+    "mae_per_channel": [
+      0.04175231675617397,
+      0.056932292412549636,
+      0.039177177403937925,
+      0.03187891753649197,
+      0.013799358462431114,
+      0.024820367580521936,
+      0.001971562703450521
+    ]
+  }
+}

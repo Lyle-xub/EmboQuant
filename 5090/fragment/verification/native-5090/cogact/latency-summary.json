@@ -1,0 +1,18 @@
+[
+  {
+    "model": "cogact",
+    "arm": "D1",
+    "samples": 24,
+    "p50_ms": 35.982598,
+    "router": "archived locked dispatch",
+    "raw": "arms/cogact/qmq/D1/samples.json"
+  },
+  {
+    "model": "cogact",
+    "arm": "D2",
+    "samples": 24,
+    "p50_ms": 35.926036499999995,
+    "router": "archived locked dispatch",
+    "raw": "arms/cogact/qmq/D2/samples.json"
+  }
+]
