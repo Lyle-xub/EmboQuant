@@ -37,7 +37,7 @@ RTX 5090 上的两种实现分别记为 **QMQ-NV** 和 **QMQ-FC**。
 
 ## 运行
 
-**RTX 5090** 使用 Linux x86-64、CUDA 12.8、Python 3.11+ 和匹配的模型环境。从当前克隆的仓库根目录运行。
+**RTX 5090**
 
 ```bash
 python3 5090/replay.py pi05 --backend nvfp4 --env-file /path/to/5090-env.sh \
@@ -50,19 +50,7 @@ python3 5090/replay.py cogact-libero --env-file /path/to/5090-env.sh \
   --output "$HOME/qmq-runs/cogact-libero"
 ```
 
-π0.5 和 GR00T 均可选 `--backend nvfp4` 或 `--backend fragment`。`--router live` 额外执行实时选档测量。运行入口用当前源码组装运行目录，并校验本仓库固定版本的回放输入、配置和运行库。浅克隆首次运行会按需取回这些 Git 对象。
-
-`--env-file` 读取本机的 Bash 环境配置，每项使用 `export 变量名=/实际路径`。已有匹配环境的用户可以传入现成的配置文件，新机器按实际位置配置以下外部资产。
-
-| 模型 | 配置项 |
-| --- | --- |
-| π0.5 | `CUDA_HOME`、`QMQ_PI05_FLASHRT_ROOT`、`QMQ_PI05_MODEL_ROOT`、`PI05_PLANES_ROOT`。可用 `QMQ_PI05_PYTHON` 指定模型 Python。 |
-| GR00T | `VLA_SHARED_ROOT`、`VLA_NATIVE_RUNTIME`、`VLA_SLICEAWARE_V2_ROOT`、`VLA_CUDA_HOME` 或 `CUDA_HOME`、`VLA_GROOT_MATCHED_ROOT`、`VLA_GROOT_MOBIQUANT_SOURCE`、`VLA_GROOT_CHECKPOINT`。模型环境路径不同可设置 `VLA_GROOT_MODEL_ROOT` 和 `VLA_GROOT_PYTHON`。 |
-| CogACT-LIBERO | `VLA_SHARED_ROOT`、`VLA_NATIVE_RUNTIME`、`VLA_SLICEAWARE_V2_ROOT`、`VLA_CUDA_HOME`、`VLA_FLASHSLICE_ROOT`、`QMQ_COGACT_WEST_ROOT`、`QMQ_COGACT_LIBERO_BUNDLE`。模型环境位置可用 `QMQ_COGACT_MODELS_ROOT` 和 `QMQ_COGACT_PYTHON` 指定。用 `QMQ_CXX` 或 `VLA_TOOLS_ROOT` 指定兼容编译器。 |
-
-Fragment 需要匹配的 FlashRT Fragment 库和 catalog。可用 `QMQ_FRAGMENT_LIBRARY`、`QMQ_FRAGMENT_CATALOG_OVERRIDE` 指定。用 `--stage-only` 可以检查源码、冻结输入和运行计划，无需 GPU 或外部模型资产。
-
-**Jetson AGX Thor** 使用 SM110a、CUDA 13.0 和匹配的模型环境。`--assets` 指向各模型的外部资源 JSON，所需字段见对应入口的 `--help`。
+**Jetson AGX Thor**
 
 ```bash
 python3 Thor/pi05-43ms/replay.py --assets "$HOME/pi05-assets.json" \
@@ -73,5 +61,3 @@ python3 Thor/groot-51ms/replay.py --assets "$HOME/groot-assets.json" \
 ```
 
 [5090 源码](5090/) · [CogACT-LIBERO](5090/cogact/libero/) · [Thor 源码](Thor/) · [第三方许可](5090/shared/licenses/)
-
-当前实时路由为实验性实现。延迟结果基于冻结输入的开环回放。
