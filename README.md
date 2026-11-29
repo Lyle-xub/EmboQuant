@@ -29,7 +29,7 @@ RTX 5090 上的两种实现分别记为 **QMQ-NV** 和 **QMQ-FC**。
 
 ## 运行
 
-**RTX 5090** 使用 Linux x86-64、CUDA 12.8、Python 3.11+ 和匹配的模型环境。以下命令从仓库根目录执行。归档提供完整的启动器、运行时和冻结输入，模型环境仍由原运行机的 `~/Code/docs/operations/paths.sh` 配置。
+**RTX 5090** 使用 Linux x86-64、CUDA 12.8、Python 3.11+ 和匹配的模型环境。
 
 ```bash
 archive="$HOME/qmq-5090-archive"
