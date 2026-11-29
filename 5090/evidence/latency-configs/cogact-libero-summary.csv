@@ -1,0 +1,5 @@
+configuration,model,name,n,p50_ms,p90_ms,speedup_native_eager,speedup_reference,source
+native,CogACT-LIBERO,发布方原生 Eager,100,64.7528385,65.0784665,1.0,,../cogact-libero/controls/libero-reference-v1/timing.csv
+fixed,CogACT-LIBERO,固定语言 FP8 / BF16 DiT,100,30.5712245,30.655662200000002,2.118097641133086,,../cogact-libero/controls/libero-reference-v1/timing.csv
+D2,CogACT-LIBERO,混合路由 D2 · 关复用,100,35.207117,35.331474,1.839197412841273,0.8683251315351951,../cogact-libero/paired/libero-v2/timing.csv
+D1,CogACT-LIBERO,混合路由 D1 · 开复用,100,32.2354155,32.678476,2.0087483749046138,0.9483738312602175,../cogact-libero/paired/libero-v2/timing.csv

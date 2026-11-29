@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CogACT 固定语言 FP8 与动态 MoBiQuant</title><style>
+    :root{color-scheme:light;--ink:#202d3b;--muted:#546473;--line:#d9e0e7;--light:#f3f6f8;--blue:#285179}
+    *{box-sizing:border-box}body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;line-height:1.65;color:var(--ink);margin:0}
+    main{max-width:1030px;padding:54px 26px 72px;margin:auto}h1,h2{line-height:1.22;letter-spacing:-.018em;margin:0 0 9px}
+    h1{font-size:clamp(28px,5vw,42px)}h2{font-size:26px}p{margin:10px 0 18px}.lead{max-width:740px;color:var(--muted)}
+    section{margin:40px 0 0;padding-top:30px;border-top:1px solid var(--line)}.muted{color:var(--muted);font-size:14px}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:19px 0 22px}.facts div{background:var(--light);padding:13px 16px;border-radius:7px}
+    .facts span{display:block;color:var(--muted);font-size:14px}.facts strong{font-size:26px;font-variant-numeric:tabular-nums}
+    .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:12px 0 24px;font-size:14px}
+    th,td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child{text-align:left}
+    thead th{background:var(--light);font-weight:600}tbody th{font-weight:500}figure{margin:25px 0}figure img{display:block;width:100%;max-width:840px}
+    figcaption,.files{font-size:14px;color:var(--muted)}figcaption{padding-top:5px}.files{margin-top:7px}a{color:var(--blue);text-underline-offset:3px}
+    .hash,code{overflow-wrap:anywhere}code{display:block;background:var(--light);padding:8px;margin:4px 0 11px;font-size:12px}
+    @media(max-width:650px){main{padding:32px 17px 48px}.facts{gap:6px}.facts div{padding:8px}.facts strong{font-size:19px}}
+    </style>
+    <main><header><h1>CogACT 固定语言 FP8 与动态 MoBiQuant</h1>
+    <p class="lead">Xubo RTX 5090 · D1 和 D2 使用相同的实时 GPU 路由机制。四条实采序列各取五个按 H8 排列的请求，按检查点分别计时。输入为 CPU 图像、指令、状态和冻结噪声，计时止于同步返回 CPU 动作。</p>
+    <p class="lead">D1 仅复用实际算出的同位宽残差。D2 完整执行十步。回放用于量化延迟与动作变化，闭环任务成功率未在这组计时中测量。</p></header>
+    
+    <section aria-labelledby="libero-v2">
+      <header><h2 id="libero-v2">CogACT-LIBERO</h2><p class="muted">libero-v2 · 100 对 · 已通过原始数据核验</p></header>
+      <div class="facts">
+        <div><span>D1 查询 P50</span><strong>32.235 ms</strong></div>
+        <div><span>D2 查询 P50</span><strong>35.207 ms</strong></div>
+        <div><span>逐对加速比中位数</span><strong>1.093×</strong></div>
+      </div>
+      <figure><img src="libero-v2-latency.svg" alt="D1 和 D2 的 CPU 查询延迟与逐对差值经验分布">
+      <figcaption>柱长为 P50，延伸线末端为 P90。右图为逐对 D2 减 D1，正差表示该对 D1 更快。分位数描述已测样本。</figcaption>
+      <div class="files"><a href="libero-v2-latency.pdf">PDF</a> · <a href="libero-v2-latency.svg">SVG</a></div></figure>
+      <p>逐对 D2 减 D1 的中位数为 2.985 ms，P10 至 P90 为 2.422 至 3.086 ms。</p>
+      <div class="scroll"><table><thead><tr><th>配置</th><th>P50 (ms)</th><th>P90 (ms)</th><th>动作计算</th><th>相邻步复用</th><th>跨查询复用</th></tr></thead>
+      <tbody><tr><th>D1</th><td>32.235</td><td>32.678</td><td>513</td><td>292</td><td>195</td></tr><tr><th>D2</th><td>35.207</td><td>35.331</td><td>1,000</td><td>0</td><td>0</td></tr></tbody></table></div>
+      <figure><img src="libero-v2-widths.svg" alt="W2、W4、W6、W8 的视觉和动作精度分布">
+      <figcaption>柱高按查询归一。视觉的 51 个槽均实际计算。动作柱的总高是选档，实心为执行 DiT 块，斜线和点纹分别为相邻步与跨查询跳过。</figcaption>
+      <div class="files"><a href="libero-v2-widths.pdf">PDF</a> · <a href="libero-v2-widths.svg">SVG</a></div></figure>
+      <div class="scroll"><table><thead><tr><th>计数范围</th><th>W2</th><th>W4</th><th>W6</th><th>W8</th><th>合计</th></tr></thead>
+      <tbody><tr><th>D1 · 视觉选择并计算</th><td>2,126</td><td>225</td><td>68</td><td>2,681</td><td>5,100</td></tr><tr><th>D1 · 动作选档</th><td>12</td><td>3</td><td>3</td><td>982</td><td>1,000</td></tr><tr><th>D1 · 动作实际计算</th><td>12</td><td>3</td><td>3</td><td>495</td><td>513</td></tr><tr><th>D1 · 动作相邻步跳过</th><td>0</td><td>0</td><td>0</td><td>292</td><td>292</td></tr><tr><th>D1 · 动作跨查询跳过</th><td>0</td><td>0</td><td>0</td><td>195</td><td>195</td></tr><tr><th>D2 · 视觉选择并计算</th><td>2,130</td><td>226</td><td>67</td><td>2,677</td><td>5,100</td></tr><tr><th>D2 · 动作选档</th><td>15</td><td>1</td><td>4</td><td>980</td><td>1,000</td></tr><tr><th>D2 · 动作实际计算</th><td>15</td><td>1</td><td>4</td><td>980</td><td>1,000</td></tr><tr><th>D2 · 动作相邻步跳过</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>D2 · 动作跨查询跳过</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+      <p>核验 20 次独立分析回放。每次都发出 61 次实时 GPU 评分，语言段执行 128 次 E4M3 GEMM。32 个语言层各处理完整的 286、287 行，其中含 256 个视觉 token。</p>
+      <p>两组实际选档有 102/5,100 个视觉槽和 6/1,000 个动作槽不同。动作精度统计覆盖按槽路由的 DiT 主干。</p>
+      <p>前八个动作的前六维 MAE 为 0.167160，夹爪差异为 130/800。完整 16 行 MAE 为 0.167012，最大绝对差为 1.548776。</p>
+      <p class="muted hash">checkpoint SHA-256 e8ba4c6d08edc5284727c9650e814e7461265ebdd38fb0a62e1c789fd152c9bd</p>
+      <p class="files"><a href="../paired/libero-v2/timing.csv">计时 CSV</a> · <a href="../paired/libero-v2/actions.npz">CPU 动作</a> · <a href="../paired/libero-v2/events.json">逐槽收据</a> · <a href="../paired/libero-v2/graph-trace.json.gz">CUPTI</a> · <a href="../paired/libero-v2/method.json">配置</a> · <a href="../paired/libero-v2/prompt-proof.json">完整 token</a></p>
+    </section>
+    <section><h2>同输入参考</h2>
+      <p>原生与固定 FP8 在一个进程交替计时，D1 与 D2 在另一个进程交替计时。两批使用相同检查点、20 个观测和冻结噪声，计时范围均为 CPU 到 CPU。每臂包含 100 次查询。动作误差对照相同请求的原生输出，统计前八个控制的前六维及夹爪。</p>
+      <div class="scroll"><table><thead><tr><th>配置</th><th>P50 (ms)</th><th>P90 (ms)</th><th>姿态 MAE</th><th>夹爪差异</th></tr></thead>
+      <tbody><tr><th>发布方原生 eager</th><td>64.753</td><td>65.078</td><td>—</td><td>—</td></tr><tr><th>固定语言 FP8 · 完整 DDIM10</th><td>30.571</td><td>30.656</td><td>0.00298</td><td>0/800</td></tr><tr><th>混合路由 D1</th><td>32.235</td><td>32.678</td><td>0.17147</td><td>138/800</td></tr><tr><th>混合路由 D2</th><td>35.207</td><td>35.331</td><td>0.01007</td><td>8/800</td></tr></tbody></table></div><p class="files"><a href="../controls/libero-reference-v1/timing.csv">原生与固定 FP8 计时</a> · <a href="../controls/libero-reference-v1/actions.npz">原生与固定 FP8 动作</a> · <a href="matched-reference.json">四臂核验</a></p></section><section><h2>同配置重复诊断</h2>
+    <p>每臂有 200 对同请求重复比较。D1/D1 的前八个动作姿态 MAE 为 0.00327，夹爪差异 6/1,600。D2/D2 为 0.00438，夹爪差异 18/1,600。</p>
+    <p>在视觉选档完全相同的 52 对 D1/D2 中，姿态 MAE 为 0.16234，夹爪差异 58/416。</p>
+    <p class="files"><a href="repeatability.json">A/A 原始核验</a></p></section><section><h2>其余尝试</h2><ul><li>libero-v1 · 未通过完整产物验收 · <a href="../logs/libero-v1.log">运行日志</a><code>/home/xubo/Code/experiments/Results/comparison-xubo-5090/20261129-cogact-llama-fp8-mobiquant-live-v1/source/v1/hybrid_router.cu(54): error: identifier &quot;score_threads&quot; is undefined</code></li></ul></section><p class="files"><a href="summary.json">独立核验 JSON</a> · <a href="../inputs/frozen-sequences.json">冻结请求清单</a></p></main></html>

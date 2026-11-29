@@ -22,10 +22,13 @@
   <header>
     <h1>QMQ · RTX 5090 实验证据</h1>
     <p>Xubo 实体 RTX 5090，2026 年 11 月 29 日。D1 开启两级残差复用，D2 执行完整去噪。实时 router 仅供参考，后续需要替换。</p>
-    <p><a href="latency-configs/index.html">三模型四组延迟对照图</a></p>
+    <p><a href="latency-configs/index.html">π0.5、GR00T 与 CogACT-LIBERO 的整查询延迟对照</a></p>
     <p><a href="#flashrt-gr00t-nvfp4">GR00T FlashRT NVFP4 两种计时口径</a></p>
-    <p><a href="cogact-reuse-opt/index.html">CogACT 复用诊断与优化</a></p>
+    <p><a href="cogact-libero/report/index.html">CogACT-LIBERO 混合推理、动作偏差与实际选档</a> · <a href="cogact-reuse-opt/index.html">历史 CogACT-Base Fragment 复用诊断</a></p>
   </header>
+  <figure><img src="latency-configs/latency.svg" alt="RTX 5090 上 π0.5、GR00T 与 CogACT-LIBERO 的 CPU 到 CPU 延迟">
+    <figcaption>CogACT-LIBERO 使用独立检查点和四条冻结序列，各配置 100 个查询。<a href="latency-configs/index.html">样本与计时口径</a> · <a href="latency-configs/latency.pdf">PDF</a></figcaption>
+  </figure>
   <section aria-labelledby="flashrt-gr00t-nvfp4">
     <h2 id="flashrt-gr00t-nvfp4">GR00T N1.7 · FlashRT NVFP4</h2>
     <p>同一实体 RTX 5090、libero_10 checkpoint 和冻结双相机请求。FlashRT 使用 FP8 backbone、NVFP4 动作头及 cross-K/V，并采用 Xubo 的 CUDA 12.8 FP8 TN 兼容层。每种计时口径 24 条样本。</p>
@@ -41,7 +44,7 @@
     <p><a href="flashrt-gr00t-nvfp4/README.md">运行配置和取证</a> · <a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/samples.csv">整查询样本</a> · <a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/gpu-infer-aux-samples.json">CUDA event 样本</a></p>
   </section>
   <section aria-labelledby="latency">
-    <h2 id="latency">三模型冻结请求延迟</h2>
+    <h2 id="latency">历史三模型冻结请求延迟</h2>
     <p>每臂 8 条请求顺序重复 3 遍。从已解码的 CPU 观测计时至 CPU 动作返回。配对位宽锁定，GPU 打分与实际分派仍执行。</p>
     <div class="table"><table>
       <caption>CPU 到 CPU P50，单位 ms。每格 24 条实测。</caption>
@@ -52,10 +55,7 @@
         <tr><th scope="row">CogACT Base</th><td>32.425</td><td>32.029</td></tr>
       </tbody>
     </table></div>
-    <figure>
-      <img src="archive/20261129-libero-three-model-reuse-v1/report/latency.svg" alt="三种模型各组端到端延迟和样本分位范围">
-      <figcaption>原始实测图。图中的线段为 P10–P90。<a href="archive/20261129-libero-three-model-reuse-v1/report/latency.svg">SVG</a> · <a href="archive/20261129-libero-three-model-reuse-v1/report/latency.pdf">PDF</a> · <a href="archive/20261129-libero-three-model-reuse-v1/report/summary.csv">汇总 CSV</a> · <a href="archive/20261129-libero-three-model-reuse-v1/report/samples.csv">样本 CSV</a></figcaption>
-    </figure>
+    <p><a href="archive/20261129-libero-three-model-reuse-v1/report/latency.svg">历史实测图（SVG）</a> · <a href="archive/20261129-libero-three-model-reuse-v1/report/latency.pdf">PDF</a> · <a href="archive/20261129-libero-three-model-reuse-v1/report/summary.csv">汇总 CSV</a> · <a href="archive/20261129-libero-three-model-reuse-v1/report/samples.csv">样本 CSV</a></p>
   </section>
   <section aria-labelledby="verification">
     <h2 id="verification">QMQ 原版复跑</h2>

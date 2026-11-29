@@ -1,5 +1,9 @@
 # QMQ RTX 5090 工程记录
 
+## CogACT-LIBERO 固定语言 FP8 与四档路由
+
+`guanweifan/CogACT-LIBERO` 单独从发布权重生成 QG128 位面。Llama 的七类投影固定 FP8，51 个视觉块和 10 个动作主干步沿用 exact-v8 的打分器与校准表，每次重放记录实际选档。P50 为关复用 35.207 ms、开复用 32.235 ms。前八个动作上两臂有 130/800 次夹爪分歧。主图按各自的模型、参考配置与冻结样本展示延迟，CogACT-Base 的原始与 Fragment 实验仍可通过原入口复现。 [CogACT-LIBERO 源码](cogact-libero/) · [原始证据](evidence/cogact-libero/) · [原 CogACT-Base Fragment](fragment/)
+
 ## 原调度与数据
 
 保留两组 Xubo 闭环源码和原始报告。按原实验的冻结观测、噪声和复用规则重新执行三个模型，计时窗口从 CPU 观测输入到 CPU 动作返回。闭环使用最新观测，单独保留任务成功、运行轨迹和查询计时。开环的冻结输入复跑与未锁定的实时 GPU 分派分别出具采样。

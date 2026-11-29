@@ -1,0 +1,445 @@
+{
+  "status": "PASS",
+  "target_subject": "libero",
+  "input_archive_sha256": "8b4e487c0b47f2bb853ef155be94abf51b7e9f61d14b9421e01af81aaa767b59",
+  "accepted": [
+    {
+      "status": "PASS",
+      "attempt": "libero-v2",
+      "subject": "libero",
+      "checkpoint_sha256": "e8ba4c6d08edc5284727c9650e814e7461265ebdd38fb0a62e1c789fd152c9bd",
+      "pairs": 100,
+      "arms": {
+        "D1": {
+          "p50_ms": 32.2354155,
+          "p90_ms": 32.678476,
+          "computed_steps": 513,
+          "step_hits": 292,
+          "chunk_hits": 195,
+          "widths": {
+            "vision": {
+              "2": 2126,
+              "4": 225,
+              "6": 68,
+              "8": 2681
+            },
+            "action_selected": {
+              "2": 12,
+              "4": 3,
+              "6": 3,
+              "8": 982
+            },
+            "action_compute": {
+              "2": 12,
+              "4": 3,
+              "6": 3,
+              "8": 495
+            },
+            "action_step": {
+              "2": 0,
+              "4": 0,
+              "6": 0,
+              "8": 292
+            },
+            "action_chunk": {
+              "2": 0,
+              "4": 0,
+              "6": 0,
+              "8": 195
+            }
+          }
+        },
+        "D2": {
+          "p50_ms": 35.207117,
+          "p90_ms": 35.331474,
+          "computed_steps": 1000,
+          "step_hits": 0,
+          "chunk_hits": 0,
+          "widths": {
+            "vision": {
+              "2": 2130,
+              "4": 226,
+              "6": 67,
+              "8": 2677
+            },
+            "action_selected": {
+              "2": 15,
+              "4": 1,
+              "6": 4,
+              "8": 980
+            },
+            "action_compute": {
+              "2": 15,
+              "4": 1,
+              "6": 4,
+              "8": 980
+            },
+            "action_step": {
+              "2": 0,
+              "4": 0,
+              "6": 0,
+              "8": 0
+            },
+            "action_chunk": {
+              "2": 0,
+              "4": 0,
+              "6": 0,
+              "8": 0
+            }
+          }
+        }
+      },
+      "paired_speedup": 1.0925812637139731,
+      "p50_ratio": 1.092187473122535,
+      "delta_median_ms": 2.9846245000000025,
+      "delta_p10_ms": 2.4217271999999994,
+      "delta_p90_ms": 3.0860708999999953,
+      "paired_ms": [
+        2.7938450000000046,
+        2.9884190000000004,
+        2.4164189999999977,
+        3.040050000000001,
+        2.3799319999999966,
+        2.988202000000001,
+        2.8997360000000043,
+        2.9490979999999993,
+        2.948886999999999,
+        2.9836150000000004,
+        2.4223169999999996,
+        2.9555390000000017,
+        2.9987819999999985,
+        3.084689999999995,
+        2.9367069999999984,
+        3.098498999999997,
+        2.9856340000000046,
+        2.962446,
+        2.985724999999995,
+        3.022829999999999,
+        2.997746999999997,
+        2.9667230000000018,
+        2.9709019999999953,
+        2.9938609999999954,
+        2.9316100000000063,
+        3.0640179999999972,
+        2.9714310000000026,
+        3.0567350000000033,
+        2.997273,
+        3.036023,
+        3.007365,
+        3.0203540000000046,
+        2.3304550000000006,
+        2.966822999999998,
+        2.4911770000000004,
+        2.413680999999997,
+        2.9795510000000007,
+        3.199691999999999,
+        3.520387999999997,
+        3.3857300000000023,
+        2.8379350000000017,
+        2.8117950000000036,
+        2.9763379999999984,
+        2.9571299999999994,
+        3.0223219999999955,
+        3.1318620000000053,
+        2.9515850000000015,
+        2.990192999999998,
+        2.907669999999996,
+        2.938724999999998,
+        3.051724,
+        2.8506629999999973,
+        2.2370769999999993,
+        2.9067909999999983,
+        2.345148000000002,
+        2.403196000000001,
+        3.3307259999999985,
+        3.0171100000000024,
+        3.6195489999999992,
+        3.1687669999999954,
+        3.023665000000001,
+        3.0298549999999977,
+        3.0150149999999982,
+        2.941265999999999,
+        2.9328509999999994,
+        2.444927,
+        3.040885000000003,
+        2.9610429999999965,
+        2.990195,
+        2.9835330000000013,
+        3.057655000000004,
+        3.0113860000000017,
+        3.0288169999999965,
+        3.057259000000002,
+        3.0009820000000005,
+        3.0241869999999977,
+        2.940686999999997,
+        2.941164999999998,
+        3.011398,
+        2.3945559999999944,
+        2.998123999999997,
+        2.977238,
+        3.0461499999999972,
+        2.872366999999997,
+        3.006959000000002,
+        3.109231000000001,
+        2.937057000000003,
+        2.9823510000000013,
+        3.051805999999999,
+        2.9534930000000017,
+        2.356186000000001,
+        2.9787820000000025,
+        3.1128149999999977,
+        3.030450000000002,
+        3.0045029999999997,
+        3.0458030000000065,
+        2.9268880000000053,
+        2.9833069999999964,
+        2.9919480000000007,
+        2.393246000000005
+      ],
+      "pose_mae": 0.16701188513998602,
+      "pose_max": 1.5487762812360408,
+      "first8_pose_mae": 0.16716024211733901,
+      "first8_gripper_mismatches": 130,
+      "first8_gripper_commands": 800,
+      "language_rows": [
+        286,
+        287
+      ],
+      "different_vision_choices": 102,
+      "different_action_choices": 6,
+      "physical_profiles": [
+        {
+          "name": "hybrid/D1/t0-e0/0",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 138,
+          "compute_steps": 6
+        },
+        {
+          "name": "hybrid/D1/t0-e0/1",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D1/t0-e0/2",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D1/t0-e0/3",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D1/t0-e0/4",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D2/t0-e0/0",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D2/t0-e0/1",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D2/t0-e0/2",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D2/t0-e0/3",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D2/t0-e0/4",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D1/t9-e0/0",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D1/t9-e0/1",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D1/t9-e0/2",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D1/t9-e0/3",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D1/t9-e0/4",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 115,
+          "compute_steps": 5
+        },
+        {
+          "name": "hybrid/D2/t9-e0/0",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D2/t9-e0/1",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D2/t9-e0/2",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D2/t9-e0/3",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        },
+        {
+          "name": "hybrid/D2/t9-e0/4",
+          "graph_replays": 1,
+          "fixed_fp8": 128,
+          "live_scorers": 61,
+          "actual_dit_norms": 230,
+          "compute_steps": 10
+        }
+      ],
+      "raw_dir": "paired/libero-v2"
+    }
+  ],
+  "other_attempts": [
+    {
+      "attempt": "libero-v1",
+      "status": "FAILED",
+      "reason": "未通过完整产物验收",
+      "raw_dir": "paired/libero-v1",
+      "log": "logs/libero-v1.log",
+      "excerpt": "/home/xubo/Code/experiments/Results/comparison-xubo-5090/20261129-cogact-llama-fp8-mobiquant-live-v1/source/v1/hybrid_router.cu(54): error: identifier \"score_threads\" is undefined"
+    }
+  ],
+  "matched_reference": {
+    "pairs_per_arm": 100,
+    "checkpoint_sha256": "e8ba4c6d08edc5284727c9650e814e7461265ebdd38fb0a62e1c789fd152c9bd",
+    "fixture_sha256": "8b4e487c0b47f2bb853ef155be94abf51b7e9f61d14b9421e01af81aaa767b59",
+    "measurement": "Native and fixed are interleaved within the control process. D1 and D2 are interleaved within the hybrid process. Comparisons across processes share inputs, noise, and the CPU query boundary.",
+    "arms": {
+      "native": {
+        "p50_ms": 64.7528385,
+        "p90_ms": 65.0784665,
+        "native_p50_over_arm": 1.0
+      },
+      "fixed": {
+        "p50_ms": 30.5712245,
+        "p90_ms": 30.655662200000002,
+        "native_p50_over_arm": 2.118097641133086,
+        "physical_first8_mae_vs_native": 0.00298231855693043,
+        "physical_first8_max_vs_native": 0.04462042338140293,
+        "first8_gripper_mismatches_vs_native": 0,
+        "first8_gripper_checks": 800
+      },
+      "D1": {
+        "p50_ms": 32.2354155,
+        "p90_ms": 32.678476,
+        "native_p50_over_arm": 2.0087483749046138,
+        "physical_first8_mae_vs_native": 0.17146831902778015,
+        "physical_first8_max_vs_native": 1.5287061153406913,
+        "first8_gripper_mismatches_vs_native": 138,
+        "first8_gripper_checks": 800
+      },
+      "D2": {
+        "p50_ms": 35.207117,
+        "p90_ms": 35.331474,
+        "native_p50_over_arm": 1.839197412841273,
+        "physical_first8_mae_vs_native": 0.010069177650987866,
+        "physical_first8_max_vs_native": 0.14629416560283914,
+        "first8_gripper_mismatches_vs_native": 8,
+        "first8_gripper_checks": 800
+      }
+    }
+  },
+  "repeatability": {
+    "D1/D1": {
+      "n": 200,
+      "first8_pose_mae_mean": 0.0032708774637397924,
+      "first8_gripper_mismatches": 6,
+      "first8_gripper_denominator": 1600
+    },
+    "D2/D2": {
+      "n": 200,
+      "first8_pose_mae_mean": 0.004378495553869088,
+      "first8_gripper_mismatches": 18,
+      "first8_gripper_denominator": 1600
+    },
+    "cross_identical_vision": {
+      "n": 52,
+      "first8_pose_mae_mean": 0.16234387152191168,
+      "first8_gripper_mismatches": 58,
+      "first8_gripper_denominator": 416
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "model_id": "guanweifan/CogACT-LIBERO",
+  "revision": "a7075237d6fbb8e6c26596e38b7912eaa4276cb3",
+  "checkpoint_sha256": "e8ba4c6d08edc5284727c9650e814e7461265ebdd38fb0a62e1c789fd152c9bd",
+  "checkpoint_path": "/home/xubo/Code/dependencies/mobiquant-vla/models_native/weights/cogact-libero-guanweifan/checkpoints/cogact-libero.pt",
+  "unnorm_key": "libero_10_no_noops",
+  "bank_source": "New QG128 planes independently derived from the verified LIBERO model weights",
+  "id": "guanweifan/CogACT-LIBERO",
+  "run_root": "/home/xubo/Code/experiments/Results/comparison-xubo-5090/20261129-cogact-llama-fp8-mobiquant-live-v1",
+  "projection_groups": 261,
+  "language_groups_excluded": 128,
+  "west_geometry_sha256": "9599dbcd5127754f00d49760e7e0f98c05a2b7fd639eaa329c98b5781b77f3c9",
+  "canonical_manifest_sha256": "3ec32bb32e7a636962b4800d3273fc1dadc6d6a6a1c7f1bba208176ac76d6cf3"
+}

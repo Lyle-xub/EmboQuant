@@ -1,6 +1,8 @@
 # QMQ RTX 5090 实验数据
 
-[查看网页](index.html) · [四组延迟对照](latency-configs/index.html) · [闭环逐查询计时 CSV](closed-loop-query-timings.csv)
+[查看网页](index.html) · [整查询延迟对照](latency-configs/) · [闭环逐查询计时 CSV](closed-loop-query-timings.csv)
+
+主图展示 π0.5、GR00T 与 CogACT-LIBERO。CogACT-LIBERO 有 20 条真实观测，每条配对测量五次。原 CogACT-Base 的 24 条冻结请求复测及后续 Fragment 缓存实验独立归档。 [CogACT-LIBERO 计时、动作和实际分派](cogact-libero/) · [CogACT-Base Fragment 记录](cogact-reuse-opt/)
 
 `archive/` 保留 Xubo 报告文件、原始开环计时样本和对应核验凭据。每组 `included.sha256` 核验此处随附的文件。两组闭环目录另外提供 `mirror.sha256`，记录本地镜像的完整实验文件指纹，排除 Python 字节码缓存。逐回合动作、轨迹和完整 GPU 取证可按目录名从 Xubo 原始档案查阅。归档报告中指向完整实验的链接按原样保留。
 

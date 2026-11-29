@@ -1,0 +1,40 @@
+{
+  "pairs_per_arm": 100,
+  "checkpoint_sha256": "e8ba4c6d08edc5284727c9650e814e7461265ebdd38fb0a62e1c789fd152c9bd",
+  "fixture_sha256": "8b4e487c0b47f2bb853ef155be94abf51b7e9f61d14b9421e01af81aaa767b59",
+  "measurement": "Native and fixed are interleaved within the control process. D1 and D2 are interleaved within the hybrid process. Comparisons across processes share inputs, noise, and the CPU query boundary.",
+  "arms": {
+    "native": {
+      "p50_ms": 64.7528385,
+      "p90_ms": 65.0784665,
+      "native_p50_over_arm": 1.0
+    },
+    "fixed": {
+      "p50_ms": 30.5712245,
+      "p90_ms": 30.655662200000002,
+      "native_p50_over_arm": 2.118097641133086,
+      "physical_first8_mae_vs_native": 0.00298231855693043,
+      "physical_first8_max_vs_native": 0.04462042338140293,
+      "first8_gripper_mismatches_vs_native": 0,
+      "first8_gripper_checks": 800
+    },
+    "D1": {
+      "p50_ms": 32.2354155,
+      "p90_ms": 32.678476,
+      "native_p50_over_arm": 2.0087483749046138,
+      "physical_first8_mae_vs_native": 0.17146831902778015,
+      "physical_first8_max_vs_native": 1.5287061153406913,
+      "first8_gripper_mismatches_vs_native": 138,
+      "first8_gripper_checks": 800
+    },
+    "D2": {
+      "p50_ms": 35.207117,
+      "p90_ms": 35.331474,
+      "native_p50_over_arm": 1.839197412841273,
+      "physical_first8_mae_vs_native": 0.010069177650987866,
+      "physical_first8_max_vs_native": 0.14629416560283914,
+      "first8_gripper_mismatches_vs_native": 8,
+      "first8_gripper_checks": 800
+    }
+  }
+}

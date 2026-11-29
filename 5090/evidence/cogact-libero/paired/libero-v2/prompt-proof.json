@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "task": 0,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "tokenizer_truncation": false,
+      "prompt_tokens": 30,
+      "total_language_rows": 286,
+      "expected_ids_sha256": "7fd9ef4dfd5ac9e6e8b3971765277c1de41131016980dc3a7f3ed4bd3756b0ca",
+      "native_prepare_ids_sha256": "7fd9ef4dfd5ac9e6e8b3971765277c1de41131016980dc3a7f3ed4bd3756b0ca",
+      "assistant_cognition_suffix": [
+        29871,
+        2
+      ]
+    },
+    {
+      "task": 9,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "tokenizer_truncation": false,
+      "prompt_tokens": 31,
+      "total_language_rows": 287,
+      "expected_ids_sha256": "856b3268e504100d8f302c895d88d06d60b2f895fe984c304e78dd606d7a7e60",
+      "native_prepare_ids_sha256": "856b3268e504100d8f302c895d88d06d60b2f895fe984c304e78dd606d7a7e60",
+      "assistant_cognition_suffix": [
+        29871,
+        2
+      ]
+    }
+  ]
+}

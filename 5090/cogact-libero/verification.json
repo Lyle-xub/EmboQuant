@@ -1,0 +1,122 @@
+{
+  "purpose": "Release integration check only; the report uses the separately archived 100-pair run.",
+  "cpu_smoke": {
+    "status": "PASS",
+    "checked_sha256_dependencies": 39,
+    "distinct_simulator_observations": 20,
+    "ordered_sequences": 4,
+    "checked_fresh_git_archive_with_proposed_source_input_overlay": true
+  },
+  "gpu_release_check": {
+    "remote_output": "/home/xubo/qmq-cogact-repro-kDLIMy/qa/gpu",
+    "process_status": 0,
+    "command": "bash 5090/cogact-libero/run.sh hybrid <fresh-output> --repetitions 3",
+    "measured": {
+      "status": "PASS",
+      "paired_samples": 60,
+      "arms": {
+        "D1": {
+          "p50_ms": 32.241215499999996,
+          "p90_ms": 32.7240673,
+          "computed_steps": 309,
+          "step_hits": 174,
+          "chunk_hits": 117,
+          "actual_vision_width_histogram": {
+            "8": 1610,
+            "2": 1275,
+            "4": 132,
+            "6": 43
+          },
+          "actual_action_width_histogram": {
+            "8": 588,
+            "6": 2,
+            "2": 8,
+            "4": 2
+          }
+        },
+        "D2": {
+          "p50_ms": 35.2007895,
+          "p90_ms": 35.3684094,
+          "computed_steps": 600,
+          "step_hits": 0,
+          "chunk_hits": 0,
+          "actual_vision_width_histogram": {
+            "8": 1607,
+            "2": 1281,
+            "4": 131,
+            "6": 41
+          },
+          "actual_action_width_histogram": {
+            "8": 588,
+            "6": 3,
+            "2": 8,
+            "4": 1
+          }
+        }
+      },
+      "p50_speedup": 1.091794740182795,
+      "median_paired_speedup": 1.0924281444789183,
+      "first8_pose_mae": 0.1672491960000408,
+      "first8_gripper_mismatches": 78,
+      "different_vision_choices": 52,
+      "different_action_choices": 3,
+      "model_subject": "libero",
+      "checkpoint": {
+        "model_id": "guanweifan/CogACT-LIBERO",
+        "revision": "a7075237d6fbb8e6c26596e38b7912eaa4276cb3",
+        "checkpoint_sha256": "e8ba4c6d08edc5284727c9650e814e7461265ebdd38fb0a62e1c789fd152c9bd",
+        "checkpoint_path": "/home/xubo/Code/dependencies/mobiquant-vla/models_native/weights/cogact-libero-guanweifan/checkpoints/cogact-libero.pt",
+        "unnorm_key": "libero_10_no_noops",
+        "bank_source": "New QG128 planes independently derived from the verified LIBERO model weights",
+        "id": "guanweifan/CogACT-LIBERO",
+        "run_root": "/home/xubo/qmq-cogact-repro-kDLIMy/qa/gpu",
+        "projection_groups": 261,
+        "language_groups_excluded": 128,
+        "west_geometry_sha256": "9599dbcd5127754f00d49760e7e0f98c05a2b7fd639eaa329c98b5781b77f3c9",
+        "canonical_manifest_sha256": "3ec32bb32e7a636962b4800d3273fc1dadc6d6a6a1c7f1bba208176ac76d6cf3"
+      },
+      "repetitions": 3,
+      "order_seed": 20261129
+    },
+    "compiled_router_sha256": "15a0031dd3079ec4c859f7820a165ee9da78fa13ff9fe4323dc7b4ae6f1662ab",
+    "raw_trace_sha256": "779768defcc36d4d2d016b079bff7c917c6e9286a2cf6f5538f91937fa7cfc88",
+    "profile_graph_replays": 20,
+    "physical_llama_fp8_gemms_per_replay": [
+      128
+    ],
+    "actual_scored_vision_slots_per_replay": [
+      51
+    ],
+    "actual_scored_action_slots_per_replay": [
+      10
+    ],
+    "no_clipping_prompts": [
+      {
+        "task": 0,
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "tokenizer_truncation": false,
+        "prompt_tokens": 30,
+        "total_language_rows": 286,
+        "expected_ids_sha256": "7fd9ef4dfd5ac9e6e8b3971765277c1de41131016980dc3a7f3ed4bd3756b0ca",
+        "native_prepare_ids_sha256": "7fd9ef4dfd5ac9e6e8b3971765277c1de41131016980dc3a7f3ed4bd3756b0ca",
+        "assistant_cognition_suffix": [
+          29871,
+          2
+        ]
+      },
+      {
+        "task": 9,
+        "instruction": "put the yellow and white mug in the microwave and close it",
+        "tokenizer_truncation": false,
+        "prompt_tokens": 31,
+        "total_language_rows": 287,
+        "expected_ids_sha256": "856b3268e504100d8f302c895d88d06d60b2f895fe984c304e78dd606d7a7e60",
+        "native_prepare_ids_sha256": "856b3268e504100d8f302c895d88d06d60b2f895fe984c304e78dd606d7a7e60",
+        "assistant_cognition_suffix": [
+          29871,
+          2
+        ]
+      }
+    ]
+  }
+}

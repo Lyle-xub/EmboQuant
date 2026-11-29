@@ -1,0 +1,24 @@
+{
+  "publisher": {
+    "checkpoint_bytes": 30521308170,
+    "checkpoint_sha256": "e8ba4c6d08edc5284727c9650e814e7461265ebdd38fb0a62e1c789fd152c9bd",
+    "downloaded_bytes": 30521308170,
+    "elapsed_s": 8594.16,
+    "pid": 944760,
+    "publisher_manifest_sha256": "fae86ef9145d79ef7ff50a624c9cc5d79f0e1e448029ee71d90652153e9579ba",
+    "repo": "guanweifan/CogACT-LIBERO",
+    "revision": "a7075237d6fbb8e6c26596e38b7912eaa4276cb3",
+    "status": "PASS",
+    "verified_checkpoint_path": "/home/xubo/Code/dependencies/mobiquant-vla/models_native/weights/cogact-libero-guanweifan/checkpoints/cogact-libero.pt",
+    "verified_files": 16
+  },
+  "component_groups": [
+    "action_model",
+    "llm_backbone",
+    "projector",
+    "vision_backbone"
+  ],
+  "crosschecked_dit": 110,
+  "compared_to": "20261129-cogact-libero-dit-preflight-v1/attempts/extract-v1/manifest.json",
+  "bytes": 355947548
+}

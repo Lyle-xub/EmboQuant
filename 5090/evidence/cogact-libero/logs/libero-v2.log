@@ -1,0 +1,56 @@
+2026-11-29T13:59:04+08:00
+Dell-Pro-Max-Tower-T2
+name, uuid, driver_version, pci.bus_id
+NVIDIA GeForce RTX 5090, GPU-e1d37592-a5c9-2e69-c72f-3af90515d951, 615.71.09, 00000000:02:00.0
+11/29 [13:59:21] INFO     | >>     |=> Building empty llama2 LLM base_llm.py:134
+                          from                                                  
+                          `/home/xubo/Code/dependencies/mobiquan                
+                          t-vla/models_native/weights/cogact-lib                
+                          ero-guanweifan/tokenizer`                             
+11/29 [13:59:47] INFO     | >>     |=> Loading llama2 (Fast)     base_llm.py:151
+                          Tokenizer via the AutoTokenizer API                   
+W1129 14:00:02.832000 973459 site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1129 14:00:02.832000 973459 site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+In file included from /home/xubo/Code/dependencies/AnyBCQ/envs/repro/include/python3.11/Python.h:12,
+                 from /tmp/tmp6gh9symi/cuda_utils.c:5:
+/home/xubo/Code/dependencies/AnyBCQ/envs/repro/include/python3.11/pyconfig.h:1793:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1793 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/xubo/Code/dependencies/AnyBCQ/envs/repro/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmp6gh9symi/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/xubo/Code/dependencies/AnyBCQ/envs/repro/include/python3.11/Python.h:12,
+                 from /tmp/tmpb60co9dx/__triton_launcher.c:4:
+/home/xubo/Code/dependencies/AnyBCQ/envs/repro/include/python3.11/pyconfig.h:1793:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1793 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/xubo/Code/dependencies/AnyBCQ/envs/repro/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpb60co9dx/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+QG128 FP8 tune M/N/K (261, 3072, 1024)
+  autotune: tested 8 algos, best=1 (8.5344 us)
+QG128 FP8 tune M/N/K (261, 1024, 1024)
+  autotune: tested 8 algos, best=1 (4.4288 us)
+QG128 FP8 tune M/N/K (261, 4096, 1024)
+  autotune: tested 8 algos, best=1 (8.7968 us)
+QG128 FP8 tune M/N/K (261, 1024, 4096)
+  autotune: tested 8 algos, best=0 (11.1712 us)
+QG128 FP8 tune M/N/K (256, 3456, 1152)
+  autotune: tested 8 algos, best=1 (9.2704 us)
+QG128 FP8 tune M/N/K (256, 1152, 1152)
+  autotune: tested 8 algos, best=1 (4.9088 us)
+QG128 FP8 tune M/N/K (256, 8704, 2176)
+  autotune: tested 8 algos, best=0 (28.3456 us)
+QG128 FP8 tune M/N/K (256, 4096, 8704)
+  autotune: tested 8 algos, best=1 (50.4192 us)
+QG128 FP8 tune M/N/K (256, 4096, 4096)
+  autotune: tested 8 algos, best=0 (26.1184 us)
+{'status': 'PASS', 'paired_samples': 100, 'arms': {'D1': {'p50_ms': 32.2354155, 'p90_ms': 32.678476, 'computed_steps': 513, 'step_hits': 292, 'chunk_hits': 195, 'actual_vision_width_histogram': {8: 2681, 2: 2126, 4: 225, 6: 68}, 'actual_action_width_histogram': {8: 982, 6: 3, 2: 12, 4: 3}}, 'D2': {'p50_ms': 35.207117, 'p90_ms': 35.331474, 'computed_steps': 1000, 'step_hits': 0, 'chunk_hits': 0, 'actual_vision_width_histogram': {8: 2677, 2: 2130, 4: 226, 6: 67}, 'actual_action_width_histogram': {8: 980, 4: 1, 2: 15, 6: 4}}}, 'p50_speedup': 1.092187473122535, 'median_paired_speedup': 1.0925812637139731, 'first8_pose_mae': 0.16716024211733901, 'first8_gripper_mismatches': 130, 'different_vision_choices': 102, 'different_action_choices': 6}

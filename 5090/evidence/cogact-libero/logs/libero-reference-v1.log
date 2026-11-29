@@ -1,0 +1,20 @@
+2026-11-29T14:00:32+08:00
+source/v1/policy.py: OK
+source/v1/config.json: OK
+source/v1/measure.py: OK
+source/v1/accelerated.py: OK
+source/v1/fp8_linear.py: OK
+source/v1/solver.py: OK
+source/v1/run_acceleration.sh: OK
+provenance/protocol.json: OK
+provenance/simulator-preflight.json: OK
+name, uuid, driver_version, pci.bus_id
+NVIDIA GeForce RTX 5090, GPU-e1d37592-a5c9-2e69-c72f-3af90515d951, 615.71.09, 00000000:02:00.0
+11/29 [14:00:46] INFO     | >>     |=> Building empty llama2 LLM base_llm.py:134
+                          from                                                  
+                          `/home/xubo/Code/dependencies/mobiquan                
+                          t-vla/models_native/weights/cogact-lib                
+                          ero-guanweifan/tokenizer`                             
+11/29 [14:01:12] INFO     | >>     |=> Loading llama2 (Fast)     base_llm.py:151
+                          Tokenizer via the AutoTokenizer API                   
+libero 100 same checkpoint controls, P50s [64.7528385, 30.5712245]
