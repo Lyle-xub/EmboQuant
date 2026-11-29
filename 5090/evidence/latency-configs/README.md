@@ -4,11 +4,11 @@
 
 [原生 CUDA Graph 单独复测](../cuda-graph-only/) 单独记录关掉 `torch.compile` 后的端到端延迟。
 
-![RTX 5090 上 π0.5、GR00T 与 CogACT-LIBERO 在同一坐标轴上的四组延迟](latency.png)
+![RTX 5090 上 π0.5、GR00T 与 CogACT 的四组整查询延迟](latency.png)
 
-图中四组为原生 Eager、参考加速、关复用 D2 和开复用 D1。参考组的 π0.5 与 GR00T 使用原生 CUDA Graph，CogACT-LIBERO 使用固定语言 FP8 和 BF16 DiT。D1/D2 中，π0.5 与 GR00T 走 Fragment，CogACT-LIBERO 走实时混合路由。
+图中四组为原生 Eager、参考加速、关复用 D2 和开复用 D1。参考组使用原生 CUDA Graph，CogACT 柱取自 24 条 CogACT-Base 计时。其余三组的 CogACT 柱使用 CogACT-LIBERO；D1/D2 中，π0.5 与 GR00T 走 Fragment，CogACT-LIBERO 走实时混合路由。[CogACT 参考组原始计时](raw/native/cogact/B/samples.json)
 
-π0.5 与 GR00T 沿用 Xubo `qmq-chart-20261129.2` 的实测，每组 8 个冻结请求各测 3 遍。`guanweifan/CogACT-LIBERO` 用自己的检查点，每组 20 个冻结请求各测 5 遍。所有延迟都是 CPU 到 CPU，柱高和刻线分别表示 P50 和 P90，单位为毫秒。[历史模型配置表](../archive/20261129-libero-three-model-reuse-v1/provenance/models.md) · [CogACT-LIBERO 证据](../cogact-libero/) · [CogACT-LIBERO 汇总 CSV](cogact-libero-summary.csv)
+π0.5、GR00T 及 CogACT-Base 的参考值沿用 Xubo `qmq-chart-20261129.2` 的实测，每组 8 个冻结请求各测 3 遍。`guanweifan/CogACT-LIBERO` 的三组图示值各取 20 个冻结请求，每个请求测 5 遍。所有延迟都是 CPU 到 CPU，柱高和刻线分别表示 P50 和 P90，单位为毫秒。[历史模型配置表](../archive/20261129-libero-three-model-reuse-v1/provenance/models.md) · [CogACT-LIBERO 证据](../cogact-libero/) · [CogACT-LIBERO 完整实验汇总 CSV](cogact-libero-summary.csv)
 
 CogACT-LIBERO 的原生 Eager 与固定语言 FP8 在一个进程交错计时，混合 D1 和 D2 在另一个进程交错计时。`configuration.json` 固定执行配置、样本路径及冻结输入 SHA-256。`raw/` 与 `provenance/` 保存历史样本、设备证据、命令和重试记录。生成器核对各自的冻结输入与逐查询身份，再重算分位数。
 

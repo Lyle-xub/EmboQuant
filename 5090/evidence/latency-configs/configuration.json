@@ -85,7 +85,7 @@
   },
   "notes": [
     "π0.5 和 GR00T 的计时从已解码的 CPU 观测到 CPU 动作返回。权重载入、编译、Graph 捕获和预热在计时窗口外。",
-    "参考配置中，π0.5 编译去噪，GR00T 将编译后的 BF16 DiT 纳入模型 Graph。CogACT-LIBERO 使用固定语言 FP8 和 BF16 DiT。",
+    "参考组使用原生 CUDA Graph 测量，π0.5、GR00T 和 CogACT-Base 各 24 个样本。CogACT 的 Eager、D2 和 D1 使用 CogACT-LIBERO，各 100 个样本。图中倍数仅在相同检查点的测量间计算。",
     "π0.5 与 GR00T 的 Fragment 两臂执行实时 GPU 打分并共用冻结位宽。CogACT-LIBERO 的 D1 和 D2 保持实时选档。"
   ]
 }

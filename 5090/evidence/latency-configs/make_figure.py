@@ -31,7 +31,6 @@ MODELS = (
     ("cogact", "CogACT", TEAL, "/"),
 )
 ARMS = ("A", "B", "D2", "D1")
-DISPLAY_MODELS = (*MODELS[:2], ("cogact_libero", "CogACT-LIBERO", TEAL, "/"))
 LIBERO_ARMS = ("native", "fixed", "D2", "D1")
 
 
@@ -157,15 +156,24 @@ def load_cogact_libero(spec):
 
 def display_rows(configuration, measurements, libero):
     by_group = {}
-    for group, libero_row in zip(ARMS, libero["results"], strict=True):
-        for model, _, _, _ in DISPLAY_MODELS[:2]:
-            previous = measurements[group, model]
-            by_group[group, model] = {**previous, "speedup_reference": previous["speedup_graph_reference"],
-                                      "execution": configuration["arms"][group]["execution"]}
-        new_arm = libero_row["configuration"]
-        by_group[group, "cogact_libero"] = {**libero_row, "name": libero["model"],
-            "speedup_eager": libero_row["speedup_native_eager"] if new_arm != "native" else None,
-            "execution": configuration["cogact_libero"]["arms"][new_arm]["execution"]}
+    libero_rows = {row["configuration"]: row for row in libero["results"]}
+    for group in ARMS:
+        for model, _, _, _ in MODELS:
+            if model == "cogact" and group != "B":
+                arm = "native" if group == "A" else group
+                row = libero_rows[arm]
+                by_group[group, model] = {
+                    **row, "name": libero["model"], "speedup_reference": None,
+                    "speedup_eager": row["speedup_native_eager"] if group != "A" else None,
+                    "execution": configuration["cogact_libero"]["arms"][arm]["execution"],
+                }
+            else:
+                row = measurements[group, model]
+                by_group[group, model] = {
+                    **row, "name": "CogACT-Base" if model == "cogact" else row["name"],
+                    "speedup_reference": row["speedup_graph_reference"],
+                    "execution": configuration["arms"][group]["execution"],
+                }
     return by_group
 
 
@@ -181,11 +189,11 @@ def plot(configuration, measurements, out, font_file):
         raise RuntimeError("Install a Chinese serif font, or pass --font /path/to/font.ttf or .otf")
     plt.rcParams.update({"font.family": ["STIXGeneral", cjk_face],
                          "svg.fonttype": "path", "savefig.facecolor": "white", "hatch.linewidth": 0.6})
-    fig, axis = plt.subplots(figsize=(12.8, 5.7))
+    fig, axis = plt.subplots(figsize=(12.8, 4.5))
     maximum = max(row["p90_ms"] for row in measurements.values())
     height = maximum * 1.16
     positions = np.arange(len(ARMS)) * 1.12
-    for i, (model, title, color, hatch) in enumerate(DISPLAY_MODELS):
+    for i, (model, title, color, hatch) in enumerate(MODELS):
         offsets = positions + (i - 1) * 0.305
         bars = [measurements[arm, model] for arm in ARMS]
         axis.bar(offsets, [row["p50_ms"] for row in bars], 0.245, label=title,
@@ -211,18 +219,9 @@ def plot(configuration, measurements, out, font_file):
     axis.tick_params(axis="y", labelsize=12, width=0.7, length=4)
     axis.tick_params(axis="x", length=0, pad=10)
     paper_axis(axis)
-    fig.subplots_adjust(left=.082, right=.987, bottom=.235, top=.865)
-    fig.text(.082, .948, "QMQ · RTX 5090", fontsize=17, color=INK, va="center")
-    fig.text(.083, .906, "柱高 P50 · 刻线 P90 · 每组 π0.5 与 GR00T 24 次，CogACT-LIBERO 100 次", fontsize=11, color=INK)
-    axis.legend(loc="upper right", bbox_to_anchor=(1, 1.142), ncol=3, frameon=False,
+    fig.subplots_adjust(left=.082, right=.987, bottom=.115, top=.91)
+    axis.legend(loc="lower right", bbox_to_anchor=(1, 1.015), ncol=3, frameon=False,
                 fontsize=12, handlelength=1.4, columnspacing=1.15, borderaxespad=0)
-
-    fig.text(.082, .115, "参考组中，π0.5 与 GR00T 使用原生 CUDA Graph，CogACT-LIBERO 使用固定语言 FP8 和 BF16 DiT。",
-             fontsize=11, color=INK)
-    fig.text(.082, .074, "D1/D2 中，π0.5 与 GR00T 使用 Fragment，CogACT-LIBERO 使用实时混合路由。",
-             fontsize=11, color=INK)
-    fig.text(.082, .033, "倍数取各自模型的 Eager 或参考 P50 除以本组 P50。",
-             fontsize=11, color=INK)
     for ext in ("svg", "png"):
         fig.savefig(out / f"latency.{ext}", dpi=300)
     save_paper(fig, out / "latency")
@@ -259,9 +258,9 @@ caption{{text-align:left;font-weight:650;padding:.35rem 0}}th,td{{text-align:lef
 td{{font-variant-numeric:tabular-nums}}footer{{border-top:1px solid #dce2e8;margin-top:2rem;padding-top:.8rem}}
 </style></head><body><main>
 <h1>QMQ · RTX 5090 延迟配置对照</h1>
-<p>三种模型均采用 batch size 1，计时从 CPU 观测到 CPU 动作。π0.5 与 GR00T 各测 8 个冻结请求、每请求 3 遍。CogACT-LIBERO 使用自己的检查点及 20 个冻结请求、每请求 5 遍。</p>
-<figure><img src="latency.svg" alt="π0.5、GR00T 与 CogACT-LIBERO 在同一坐标轴上的四个配置组，柱高为 P50、刻线为 P90">
-<figcaption>柱高为 P50，刻线为 P90。参考组中，π0.5 与 GR00T 使用原生 CUDA Graph，CogACT-LIBERO 使用固定语言 FP8 和 BF16 DiT。D1/D2 中，前两者走 Fragment，CogACT-LIBERO 走实时混合路由。倍数各取同一模型的 Eager 或参考 P50 除以本组 P50。<a href="latency.svg">SVG</a> · <a href="latency.pdf">PDF</a> · <a href="latency.png">PNG</a></figcaption></figure>
+<p>三种模型均采用 batch size 1，计时从 CPU 观测到 CPU 动作。各柱的检查点、样本数和实际配置列在表中。</p>
+<figure><img src="latency.svg" alt="π0.5、GR00T 与 CogACT 的四组整查询延迟；柱高为 P50，刻线为 P90">
+<figcaption><a href="latency.svg">SVG</a> · <a href="latency.pdf">PDF</a> · <a href="latency.png">PNG</a></figcaption></figure>
 {timing_table}
 {notes}
 <p>CogACT-LIBERO 的两批回放共享检查点、观测和噪声。原生 Eager 与固定语言 FP8 在一个进程交错计时，混合 D1 与 D2 在另一个进程交错计时。混合 D1 相对 D2 的逐对加速中位数为 {libero['paired_speedup']:.3f}×。这些数据来自冻结请求回放。</p>
