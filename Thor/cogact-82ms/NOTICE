@@ -1,0 +1,22 @@
+Third-party notices for the CogACT Thor kernels and scheduler
+
+FlashRT
+Copyright 2026 Liang Su and the FlashRT contributors.
+The native kernel adapters use the version identified in config.json.
+donors/original_norm_quant.cu extracts the FP8 normalization reference from
+FlashRT. See ../core/licenses/FlashRT-LICENSE and ../core/licenses/FlashRT-NOTICE.
+
+NVIDIA CUTLASS
+The kernel templates are compiled against the CUTLASS version identified in
+config.json. See ../core/licenses/CUTLASS-LICENSE.
+
+CogACT
+The frontend integrates the Microsoft CogACT policy. See licenses/CogACT-LICENSE.
+
+MoBiQuant
+The external QG128 quantizer uses the MoBiQuant project, revision
+e2f54d197b401b13f9c636a6b29e9ef3ac7720d5. See ../core/licenses/MoBiQuant-LICENSE.
+
+Pillow
+The CUDA bicubic resampler follows Pillow 12.0.0's 8-bit resampling arithmetic.
+See licenses/Pillow-LICENSE.

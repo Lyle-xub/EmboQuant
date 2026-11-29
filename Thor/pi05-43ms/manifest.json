@@ -1,0 +1,34 @@
+{
+  "model": "pi05",
+  "hardware": "NVIDIA Thor SM110a",
+  "upstream": {
+    "FlashRT": "f0653da8ed18505d2bd2177c78f9eac6cb6626ee",
+    "CUTLASS": "da5e086dab31d63815acafdac9a9c5893b1c69e2"
+  },
+  "shared_kernels": [
+    "bank_fast.cu",
+    "dense_2sm.cu",
+    "pack_nk_window.cu",
+    "single_bank.cu"
+  ],
+  "native_libraries": [
+    "libaction_cast.so",
+    "libaction_io.so",
+    "libbank_fast.so",
+    "libcompact_gate_scalar.so",
+    "libdense_2sm.so",
+    "libgemm_window.so",
+    "liblive_route.so",
+    "libpack_nk_window.so",
+    "libprefix_qg128_nvfp4_palette.so",
+    "librouter_fp16.so",
+    "libsingle_bank.so",
+    "libthor_action_register.so",
+    "libthor_gate_pack_tiled.so",
+    "libthor_pack_e4m3.so",
+    "libthor_skinny_a16.so",
+    "libvisual_tail.so",
+    "libvisual_up.so",
+    "prefix-cache.so"
+  ]
+}

@@ -4,13 +4,12 @@ QMQ 是面向 VLA 模型的混合精度推理内核。其优化包括激活驱�
 
 ## Jetson AGX Thor
 
-环境：Jetson AGX Thor（SM110a）、CUDA 13.0，以及 `~/Xubo` 中的模型、检查点和 NGC 运行环境。
+环境要求为 Jetson AGX Thor（SM110a）、CUDA 13.0 和对应的模型推理环境。共享源码位于 `Thor/core/`，各模型入口通过 `--assets` 读取外部资源路径。
 
 ```bash
-# 复现 CogACT 的 24 条冻结查询
-python3 thor/cogact-82ms/replay.py \
-  --run "$HOME/Xubo/qmq-thor-replay-01" \
-  --reuse-reference
+python3 Thor/pi05-43ms/replay.py --help
+python3 Thor/groot-51ms/replay.py --help
+python3 Thor/cogact-82ms/replay.py --help
 ```
 
 ## RTX 5090
