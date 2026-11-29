@@ -2,6 +2,17 @@
 
 QMQ 是面向 VLA 模型的混合精度推理内核。其优化包括激活驱动的内核选派（kernel selection）、基于 CUDA Graph 的调度优化，以及面向投影与后处理的算子融合（kernel fusion）。
 
+## Jetson AGX Thor
+
+环境：Jetson AGX Thor（SM110a）、CUDA 13.0，以及 `~/Xubo` 中的模型、检查点和 NGC 运行环境。
+
+```bash
+# 复现 CogACT 的 24 条冻结查询
+python3 thor/cogact-82ms/replay.py \
+  --run "$HOME/Xubo/qmq-thor-replay-01" \
+  --reuse-reference
+```
+
 ## RTX 5090
 
 ### 核心优化
