@@ -23,7 +23,22 @@
     <h1>QMQ · RTX 5090 实验证据</h1>
     <p>Xubo 实体 RTX 5090，2026 年 11 月 29 日。D1 开启两级残差复用，D2 执行完整去噪。实时 router 仅供参考，后续需要替换。</p>
     <p><a href="latency-configs/index.html">三模型四组延迟对照图</a></p>
+    <p><a href="#flashrt-gr00t-nvfp4">GR00T FlashRT NVFP4 两种计时口径</a></p>
   </header>
+  <section aria-labelledby="flashrt-gr00t-nvfp4">
+    <h2 id="flashrt-gr00t-nvfp4">GR00T N1.7 · FlashRT NVFP4</h2>
+    <p>同一实体 RTX 5090、libero_10 checkpoint 和冻结双相机请求。FlashRT 使用 FP8 backbone、NVFP4 动作头及 cross-K/V，并采用 Xubo 的 CUDA 12.8 FP8 TN 兼容层。每种计时口径 24 条样本。</p>
+    <div class="table"><table>
+      <caption>实测 GR00T P50（ms）</caption>
+      <thead><tr><th scope="col">配置</th><th scope="col">计时窗口</th><th scope="col">P50</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">原生 BF16 CUDA Graph</th><td>CPU 观测到 CPU 动作</td><td>28.247</td></tr>
+        <tr><th scope="row">FlashRT NVFP4</th><td>CPU 观测到 CPU 动作</td><td>18.040</td></tr>
+        <tr><th scope="row">FlashRT NVFP4</th><td>已准备 CUDA aux 到 GPU 动作</td><td>7.725</td></tr>
+      </tbody>
+    </table></div>
+    <p><a href="flashrt-gr00t-nvfp4/README.md">运行配置和取证</a> · <a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/samples.csv">整查询样本</a> · <a href="flashrt-gr00t-nvfp4/arms/groot/upstream-fp4-tn/C/gpu-infer-aux-samples.json">CUDA event 样本</a></p>
+  </section>
   <section aria-labelledby="latency">
     <h2 id="latency">三模型冻结请求延迟</h2>
     <p>每臂 8 条请求顺序重复 3 遍。从已解码的 CPU 观测计时至 CPU 动作返回。配对位宽锁定，GPU 打分与实际分派仍执行。</p>

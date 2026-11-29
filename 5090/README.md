@@ -7,6 +7,7 @@
 | [数据与核验](evidence/) | 原始 JSON/CSV、闭环报告、冻结输入配对延迟及硬件验证记录。 |
 | [四组延迟对照](evidence/latency-configs/) | 三模型的原生 Eager、原生 Graph 参考、QMQ Fragment 关复用和开复用。 |
 | [纯 CUDA Graph 复测](evidence/cuda-graph-only/) | 三模型关闭 `torch.compile` 的端到端延迟和 Graph 取证。 |
+| [FlashRT GR00T NVFP4](evidence/flashrt-gr00t-nvfp4/) | 同一冻结输入的 CPU 到 CPU 延迟和已准备 aux 的 GPU 延迟。 |
 | [工程记录](DECISIONS.md) | 内核选择、Graph 和计时口径。 |
 
 三个模型为 π0.5 LIBERO、GR00T N1.7 LIBERO、CogACT Base。每个实验输出到新目录。模型环境、检查点与仿真资产通过 Xubo 的现有环境提供。

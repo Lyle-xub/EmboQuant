@@ -1,0 +1,272 @@
+{
+  "upstream_revision": "f0653da8ed18505d2bd2177c78f9eac6cb6626ee",
+  "upstream_cuda128_nvfp4_compatibility_patch_sha256": "c0c315c119a58407abef87239e110916da643564db4a01f68f0424b7107be6ce",
+  "implementation": "GrootN17TorchFrontendRtxFP4",
+  "libero_request_archive_sha256": "cf339eb3536d32fccc42bea3ac484b0f5c2f3edb571cb13167f053e3a9ef9c5f",
+  "observation_hashes": [
+    {
+      "index": 0,
+      "sequence": "2",
+      "query": 0,
+      "frame": 24,
+      "stride": 1,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "embodiment": "libero_sim",
+      "seed": 2026113024,
+      "rgb_sha256": {
+        "image": "cfd781d6468f45efaa270c0619cda66f22c9b45e62220b9a06563652b7b9425f",
+        "wrist_image": "973f5f45bbc6bb8398e9bc5dcd8f35381522781b61024824b37b728dc5a9f237"
+      },
+      "state_sha256": "afb928ee7bfdf05d436410b5acd0c44d1e5d98a5ae094df3ecc2f8976abd7d9a",
+      "state_fields_sha256": {
+        "x": "7d0dcfa2b38b600107c1c9e66c9f1a3bfdc9ed99a2cb0bd7cb2ef60d4524210b",
+        "y": "2c67be2268b34ac4cc68ad973926d7d2ab4b4a769854ed74d6202ea2b55b18ae",
+        "z": "92db033bc36fce1459e77fe6f63393d34ea7ea33a040030ec46e5f148f5c58e2",
+        "roll": "80e5e76696819cf15e9aff3dc54785b7ff68be7ac44e930722703c16c76e9878",
+        "pitch": "864da0d33cb8bdb53bcb86b36d3141959661e03a499583ab82424e75c3194e50",
+        "yaw": "548acc81590bb7023b4596aea89cf4ea0118cd5e26565bd993ab11207a6ec7b7",
+        "gripper": "760a68966b1ab49dbe0099bac07455fecb80edcc6f6500414cf2f5d82cab6069"
+      },
+      "instruction_sha256": "9f1272e843cc79a90096e10205cb36a98a9ddce3646580782979b0c89173cea4",
+      "noise_fp32_sha256": "7cbbac73849935ae6a8ea64abc6e4d03184ce16c279a5ff562cde494bbde1929",
+      "noise_bf16_sha256": "5df759e059e1f8f24c646d4a609f673717ca08e71c7d941cd36987d2c5571575"
+    },
+    {
+      "index": 1,
+      "sequence": "2",
+      "query": 1,
+      "frame": 25,
+      "stride": 1,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "embodiment": "libero_sim",
+      "seed": 2026113025,
+      "rgb_sha256": {
+        "image": "2c8ca3519f452519cafa5f51f7c42b0541f9e6c72dbcffb9b7049404e2ca2fdc",
+        "wrist_image": "72475ca4812972882ada1a49336b3cc84f858753641f346960bf8fab3bd17917"
+      },
+      "state_sha256": "4adeeecb3683917d7bdd5906a8327dad2904b0de76cd1ca3598f8744483d5175",
+      "state_fields_sha256": {
+        "x": "a47a3ba1b26c8303e20b1179ee0e42a5207f57075a78f731b051a9f597334681",
+        "y": "504b0a8239d9029a01a09a207e86d4b7f657903ee94c9c667edaa3b4d535175a",
+        "z": "fb2a1daf32b6a6e4cb8347340e6665f9c50542670213f6802b0fdaa5c96977bd",
+        "roll": "16841eedd0f4c63ef41d58e4042c6d1bfb81201303dbeba1311c19d7ba123bfa",
+        "pitch": "fdd83aaab543da6a2d35a40e47c1c871c39ffd1e6c30f6e49937d01ac3888254",
+        "yaw": "9bcb25d4ecd0c235eab972d376ab101dab45235afeebd1c82c4886329c1d0414",
+        "gripper": "1be5ced37f7a5a0a5e9cfa247f5cf0bdc7d535235043491024a5957e047b04db"
+      },
+      "instruction_sha256": "9f1272e843cc79a90096e10205cb36a98a9ddce3646580782979b0c89173cea4",
+      "noise_fp32_sha256": "1d6c0c842fee3c0fb79eb284e5d7245e27021224a2e40eba2eca28d08f183424",
+      "noise_bf16_sha256": "8238b30acb6165f4085dfa357d9f5ef139e0fac1d128c838ce6a821367e6e4ab"
+    },
+    {
+      "index": 2,
+      "sequence": "2",
+      "query": 2,
+      "frame": 26,
+      "stride": 1,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "embodiment": "libero_sim",
+      "seed": 2026113026,
+      "rgb_sha256": {
+        "image": "5d9c36de7834cdb2143f68dd0df1481717ed0bef451d920df0c0f8ffe6e5ffe8",
+        "wrist_image": "4dd44342ab29cd07b0c47c90809035da45774a430eda2591b18f7a1831ffe58b"
+      },
+      "state_sha256": "c426a5b69898eda1d572fa1df3006cd4faadf5db4fece14295e9b581e4ab90ba",
+      "state_fields_sha256": {
+        "x": "5f361d63aa6b4fca4eeca25190801be0d0772b661cafd73ef267c8e7fe84258b",
+        "y": "5ec78bb509293c854f73ed46573317fd4c4e6ae3703e661def312bf4658f2c0d",
+        "z": "1be74afc4d84b06e122fb4033402f39ae3843ba926704dad25beaaedf6a2a533",
+        "roll": "d0f48e2f54332d9f34a29a612d54b94ca3bc0b960e4c5b7bf3bb2fa204151941",
+        "pitch": "a1deb50bb5c72ab8c00521e6e86d55f182e97fb116e1a38a2c170abc723504d8",
+        "yaw": "df011e3b46b5318f8444a460472255dad6dfa51229130485a76614e573be10e2",
+        "gripper": "b10cde9e6f81b01b1bf299d8a0841c34de8de4ad7f1538bcad66c7a85c71ea52"
+      },
+      "instruction_sha256": "9f1272e843cc79a90096e10205cb36a98a9ddce3646580782979b0c89173cea4",
+      "noise_fp32_sha256": "531ea0975116055a5006c4c216a41adf0d9a614733d39abb3fe0816fee3c9d2a",
+      "noise_bf16_sha256": "c9b2b5061584124c4a0fd72418a96c586c9fe5de495ca179af92b222bab46e9d"
+    },
+    {
+      "index": 3,
+      "sequence": "2",
+      "query": 3,
+      "frame": 27,
+      "stride": 1,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "embodiment": "libero_sim",
+      "seed": 2026113027,
+      "rgb_sha256": {
+        "image": "a53105ac930bf3b4d077683e668758732aeb6b9c3f048ae4018cf0d088bc6d35",
+        "wrist_image": "6db6db8bfa151aa6762d249ff4f192d1e6429d909176e5de5b183e6f4c944a25"
+      },
+      "state_sha256": "2aca595a4b879ffea041da8531ca67cf9996299991726a2032378a64a6e23eb6",
+      "state_fields_sha256": {
+        "x": "245c7c8ca6e1b1af524e915837c4e5bdd2827d58bf68da66d7774b4ef58f9a22",
+        "y": "acf32540cc7a5cbf9e014df485fc47d5b26b31f59e2f45b368f11c37e1ed7de1",
+        "z": "df19d2ab7ca9624c59c26c04960e584716ecb48a270cd0a6286cfa9ade70cf73",
+        "roll": "0c36ac46ffcb28adfd964d11cef57c8565d6380b2a2cd90f8638a07e3cadb43e",
+        "pitch": "f2fb7286c93ecafa9ab655d8f58243ac608c6babb82e621ba291b8b51da33948",
+        "yaw": "65fa545cce595e8cc43384c923306601bb672a94fb769b1667686b2ee87d7a49",
+        "gripper": "1a70e3c733a680fb8ff6916ef9b7b73a2d887ce8dc96635851956c63da1d4487"
+      },
+      "instruction_sha256": "9f1272e843cc79a90096e10205cb36a98a9ddce3646580782979b0c89173cea4",
+      "noise_fp32_sha256": "9656f780ffb33aec804c5262ba2681e79887d454882338deacff57a02c868209",
+      "noise_bf16_sha256": "f5dec51634752889d6a46ea400f3c9841668da4191e36b9366e88d60a55e0772"
+    },
+    {
+      "index": 4,
+      "sequence": "3",
+      "query": 0,
+      "frame": 24,
+      "stride": 1,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "embodiment": "libero_sim",
+      "seed": 2026113124,
+      "rgb_sha256": {
+        "image": "3fbfc9fd685a319c2c7b468d9736cac47893c69a5aa78dd6d1e9ac059195bbbe",
+        "wrist_image": "d7530111da9ffc911c2a8a0bd6c733d654e3e865c0b93c98059567f34d291b46"
+      },
+      "state_sha256": "59ef9b17dcb667e582a85f37e737d058d45f947b5cebd02ed4bbf96937da249a",
+      "state_fields_sha256": {
+        "x": "bcc06b1be89fe9d2eaf6c0ecd06a63095182689b6a55a950aa14500c17ad6fdc",
+        "y": "e51e68c779907067bc4c253d8cc140092ffe63e6a975c2cb7b1343b6e0907215",
+        "z": "a1810c2ef8e11c3a026e52c10d3a08e9240ca1b71442f61f0553bd30d3dfcef4",
+        "roll": "707e99664d01febe5f90fda92c61d43b7f2d6d0ad4e9961fa2d95a8222d5b1c1",
+        "pitch": "8145fadfc55192809ef1e3e9e197bd5f4f46434ea42b5434351420c29f001b64",
+        "yaw": "0a10af665ad4fbf85f8ca7146a8f8d01d51fd9d4e56fff104db32dde444b43cd",
+        "gripper": "d4281b63db88b373d941183ec33b63d2db0eba4d5403b823140a0537225872c3"
+      },
+      "instruction_sha256": "9f1272e843cc79a90096e10205cb36a98a9ddce3646580782979b0c89173cea4",
+      "noise_fp32_sha256": "f258218f896607bf838040fd5f7763d337ae4dc00ac9452e33bae8b1207c7f7e",
+      "noise_bf16_sha256": "d2b73ee0bff685c21d8c088c9767ca8630cd5d8724fb9267e071ca9fab1746b6"
+    },
+    {
+      "index": 5,
+      "sequence": "3",
+      "query": 1,
+      "frame": 25,
+      "stride": 1,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "embodiment": "libero_sim",
+      "seed": 2026113125,
+      "rgb_sha256": {
+        "image": "22a2b74ff3daade9c29e69967cc26436533d571aded0a4e923fe26f9d472807d",
+        "wrist_image": "acb9e7ea57a67efb0a99f0d7808085e5b1bda4dc680c2113a7f81537f950d8d8"
+      },
+      "state_sha256": "20ecc60a38d50dcbd13888754c5bb02dc57e0e8ea50f5bfb94d90760e15a57d5",
+      "state_fields_sha256": {
+        "x": "0b41a227351e48cd4c78ae7c09e97cff93543c2a0ab1b8472e7606dcdf3045fc",
+        "y": "c900ff9b91b27458bad8c201191931642580ff01365c382f007f66a1039e2c6b",
+        "z": "ef5b14a6eaa81d28930823ca91b821188ead4c1afd1151801fd159474fcdb4c6",
+        "roll": "4241172a5d283d4f44465ac57601bc800fedce51af25306230a0591bb0a7870a",
+        "pitch": "a131e3cf9e99898cd196bc056761ece96b478927a82b5641b51c2704c5683498",
+        "yaw": "3d318673852b0497dfd117d8c6dc10c583dd27de40c5ac4dcd5d58cfc5f19277",
+        "gripper": "b2ca365789d5977342184a03c7c1693cfc147676f5c379ab1765225ba4549b01"
+      },
+      "instruction_sha256": "9f1272e843cc79a90096e10205cb36a98a9ddce3646580782979b0c89173cea4",
+      "noise_fp32_sha256": "a62b7117ea1e42bd58e1306dedb58fbc8cc9b80fbf37347545571cf7431bd7c9",
+      "noise_bf16_sha256": "096a51ffdb5596eb9b6f88c25ed052692b281ac56690fef689bd639518d70c3c"
+    },
+    {
+      "index": 6,
+      "sequence": "3",
+      "query": 2,
+      "frame": 26,
+      "stride": 1,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "embodiment": "libero_sim",
+      "seed": 2026113126,
+      "rgb_sha256": {
+        "image": "ab2f041072b3a59d1b6028b776b8e263ae7a0fc9b710215c0ffcfa3cf7cbd53c",
+        "wrist_image": "858f818c41d99b3a868a67923b8569800bdd074ae03d7acf712571defc82b950"
+      },
+      "state_sha256": "9b6b92780420c5844ea8083fba5e01afddd9948c271705e47b82e963241a31c1",
+      "state_fields_sha256": {
+        "x": "490c9bb5916dbcdbac8f2a84346de5877fad51a043016eb5abafe7b46269ea5b",
+        "y": "397dbfb44ed27e136bc726c3cd172e36424399184fd3ddc7d49f7a4e92a757d1",
+        "z": "f3002642710b23c4c51d39cf2e24fd5ec85cdd950558bb970ee684c50ae8cc95",
+        "roll": "747f81da30a9dae7ace2faf86053e27a771007913c76ac7b84233ed0e3cc360a",
+        "pitch": "efcd0e03ae0eb861935be4e64cca3312ebed6747da8fa2e33e9f509a73965349",
+        "yaw": "2c359980f6322d727799d73439b7fc3841485a9e70034669fa85df08c7c8a95e",
+        "gripper": "6641b5a1d826e0c6ee158bca88d2344a91ab485c1042409a7e2cdb35b98da119"
+      },
+      "instruction_sha256": "9f1272e843cc79a90096e10205cb36a98a9ddce3646580782979b0c89173cea4",
+      "noise_fp32_sha256": "3d67bdc4f8e9bec9a6ebe7904d2216843840bee167afe2ef0cdda5ffb56d2d39",
+      "noise_bf16_sha256": "d59869797363a9bed254897cf1e21fa6158f66be90ee272e69074672bfc334dc"
+    },
+    {
+      "index": 7,
+      "sequence": "3",
+      "query": 3,
+      "frame": 27,
+      "stride": 1,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "embodiment": "libero_sim",
+      "seed": 2026113127,
+      "rgb_sha256": {
+        "image": "a37fe6c15cc5c68309401b2919ae20e71bdd81741ed997f2833033c723d5e519",
+        "wrist_image": "ca1b7029a3e7c0a6177d2c87ffb160165afd513fa2503761fd5e8b515ca59dcb"
+      },
+      "state_sha256": "0b3c7728b74f4aaae2a033c5d48e75165204e29a388cbb94fb38505bb721e66c",
+      "state_fields_sha256": {
+        "x": "193a43ec50b6e262184db102ab1fab0d760da07635cca5f643e48c0bb810becc",
+        "y": "681af336a1eea0474d9d53b39e1e29e50d39934f2a557bba9533c86f7e87f6d6",
+        "z": "1835f561c5bba083cd14172797bf52907dd2712b3c6de9dc85a9dcc069577c4e",
+        "roll": "ed105c9f785ed26b1d3c8872783637bdbcfab5bbdaf6bf9eda7077324c83c01d",
+        "pitch": "8b5b9cbcdca865520e058217843ba49dac48fa6cb7ef9e3c08d0eb1f3d77d692",
+        "yaw": "89e7fd07e1f8ddaa3c9986ad813de48a45e7b52996a88c0986cc8d76721a8c38",
+        "gripper": "00f040443a24b87cadd058103ecae17c16242b69d2e41aff4632ff78eed93188"
+      },
+      "instruction_sha256": "9f1272e843cc79a90096e10205cb36a98a9ddce3646580782979b0c89173cea4",
+      "noise_fp32_sha256": "10f8aa886b93d0400e333e10ecae717ff64c46e7d8e0c187796eaa83a645c774",
+      "noise_bf16_sha256": "bdfc69b97c459bdc1642437a02ec3d09720a2ed63675eb4154fef11c4aa4b32c"
+    }
+  ],
+  "checkpoint_manifest_sha256": "6ff7d41b8d7acf23063f2509fbe987cffdb346f18d8b02f1fb9632ce205cb0b1",
+  "calibration_aux_shapes": {
+    "input_ids": [
+      1,
+      149
+    ],
+    "llm_input_embeds": [
+      1,
+      149,
+      2048
+    ],
+    "pixel_features": [
+      512,
+      1024
+    ],
+    "grid_thw": [
+      2,
+      3
+    ],
+    "visual_pos_masks": [
+      1,
+      149
+    ],
+    "rope_cos": [
+      1,
+      149,
+      128
+    ],
+    "rope_sin": [
+      1,
+      149,
+      128
+    ]
+  },
+  "calibration_views_grid": [
+    [
+      1,
+      16,
+      16
+    ],
+    [
+      1,
+      16,
+      16
+    ]
+  ],
+  "fused_backbone_flag": "1",
+  "fp8_tn_compatibility": true
+}
