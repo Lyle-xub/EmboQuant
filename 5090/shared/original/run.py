@@ -218,6 +218,7 @@ def main():
         if not args.stage_only:
             check_device()
         environment = load_environment()
+        environment["QMQ_STAGE_ONLY"] = "1" if args.stage_only else "0"
         prepare = launch_extension(args.extension)
         run, entries = stage(output, args.campaign, models, args.attempt, prepare, args.router, environment)
         plan = {

@@ -21,6 +21,29 @@ def prepare_native(*, campaign, model, run, source, launcher, env):
 
     env["QMQ_FRAGMENT_MODEL"] = model
     env["QMQ_FRAGMENT_RECEIPT"] = str(run / "provenance" / f"{model}-fragment-dispatch.json")
+    if env.get("QMQ_STAGE_ONLY") != "1":
+        configure_library(run, env)
+    for name in ("qmq_native_fragment.py", "qmq_fragment.py"):
+        shutil.copyfile(HERE / name, source / name)
+    native.write_bytes(native.read_bytes() + b"\nfrom qmq_native_fragment import install as _qmq_install\n_qmq_install(NativePort, PortBank)\n")
+
+    text = graph.read_text(encoding="utf-8")
+    signature = "    def capture(self,f):\n"
+    if text.count(signature) != 1:
+        raise ValueError(f"The archived CUDA Graph capture boundary changed at {graph}")
+    graph.write_text(text.replace(signature, signature +
+                     "        self.port.qmq_prepare_capture_stream(self.raw)\n"), encoding="utf-8")
+
+    text = prefetch.read_text(encoding="utf-8")
+    declaration = "        self.port,self.plan=port,tuple(plan)\n"
+    if text.count(declaration) != 1:
+        raise ValueError(f"The archived weight prefetch boundary changed at {prefetch}")
+    prefetch.write_text(text.replace(declaration, "        self.port = port\n"
+        "        self.plan = tuple(item for item in plan\n"
+        "                          if item[1] > 4 or not hasattr(item[0], 'qmq_fragment'))\n"), encoding="utf-8")
+
+
+def configure_library(run, env):
     if not env.get("QMQ_FRAGMENT_LIBRARY"):
         if not env.get("VLA_NATIVE_RUNTIME"):
             raise ValueError("Set QMQ_FRAGMENT_LIBRARY or VLA_NATIVE_RUNTIME for the Fragment loader")
@@ -45,21 +68,3 @@ def prepare_native(*, campaign, model, run, source, launcher, env):
         cmd += [str(HERE / "native_ingress.cu"), "-o", str(library)]
         subprocess.run(cmd, env=env, check=True)
     env["QMQ_FRAGMENT_GLUE"] = str(library)
-    for name in ("qmq_native_fragment.py", "qmq_fragment.py"):
-        shutil.copyfile(HERE / name, source / name)
-    native.write_bytes(native.read_bytes() + b"\nfrom qmq_native_fragment import install as _qmq_install\n_qmq_install(NativePort, PortBank)\n")
-
-    text = graph.read_text(encoding="utf-8")
-    signature = "    def capture(self,f):\n"
-    if text.count(signature) != 1:
-        raise ValueError(f"The archived CUDA Graph capture boundary changed at {graph}")
-    graph.write_text(text.replace(signature, signature +
-                     "        self.port.qmq_prepare_capture_stream(self.raw)\n"), encoding="utf-8")
-
-    text = prefetch.read_text(encoding="utf-8")
-    declaration = "        self.port,self.plan=port,tuple(plan)\n"
-    if text.count(declaration) != 1:
-        raise ValueError(f"The archived weight prefetch boundary changed at {prefetch}")
-    prefetch.write_text(text.replace(declaration, "        self.port = port\n"
-        "        self.plan = tuple(item for item in plan\n"
-        "                          if item[1] > 4 or not hasattr(item[0], 'qmq_fragment'))\n"), encoding="utf-8")

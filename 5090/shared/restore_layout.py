@@ -1,98 +1,145 @@
 #!/usr/bin/env python3
-"""Restore the original QMQ 5090 paths in a fresh directory.
-
-Supply --assets-from with a full checkout of the pinned QMQ revision to
-link its runtime configuration, replay fixtures and compiled libraries.
-The original launchers still require their Linux/RTX 5090 model environment.
-"""
+"""Assemble a disposable RTX 5090 runtime from the current QMQ source layout."""
 
 import argparse
 import hashlib
 from pathlib import Path
 import shutil
+import subprocess
 import sys
-from tempfile import TemporaryDirectory
+import tarfile
+from tempfile import TemporaryDirectory, TemporaryFile
 
-sys.dont_write_bytecode = True
-from source_layout import QMQ_REVISION, SOURCE_PATHS
+if __package__:
+    from .source_layout import SOURCE_PATHS
+else:
+    from source_layout import SOURCE_PATHS
 
 
 BUNDLE = Path(__file__).resolve().parents[1]
+REPO = BUNDLE.parent
+# This is the last release with all 332 runtime manifest entries. Its blobs
+# supply frozen inputs, measured runtime libraries and support files.
+ASSET_REVISION = "5ba4859e35469c161e6f2f876f2859e7a1693c65"
+MANIFESTS = {
+    "5090/original/runtime.sha256": "5090/original/runtime",
+    "5090/cogact-libero/dependencies.sha256": "5090",
+}
+REFERENCE_PATHS = (
+    *MANIFESTS,
+    "5090/original/runtime",
+    "5090/cogact-libero/src/libero-profile.json",
+    "5090/cogact-libero/src/west-banks.json",
+    "5090/evidence/cogact-libero/inputs/frozen-sequences.json",
+    "5090/evidence/cogact-libero/inputs/frozen-sequences.npz",
+    "5090/fragment/pi05-image-route.json",
+)
 
 
-def link_assets(base, target):
-    """Link the rest of the QMQ tree without replacing restored source files."""
-    for source in base.iterdir():
-        destination = target / source.name
-        if not destination.exists():
-            destination.symlink_to(source, target_is_directory=source.is_dir())
-        elif destination.is_dir() and source.is_dir():
-            link_assets(source, destination)
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def update_source_checksums(tree, manifest, prefix):
-    """Retain the checksums of external assets and update only bundled sources."""
-    rows = []
-    for row in (tree / manifest).read_text(encoding="utf-8").splitlines():
-        expected, name = row.split("  ", 1)
-        relative = (Path(prefix) / name).as_posix()
-        path = tree / relative
-        if relative in SOURCE_PATHS:
-            with path.open("rb") as stream:
-                expected = hashlib.file_digest(stream, "sha256").hexdigest()
-        elif path.suffix == ".md" and not path.exists():
-            # The upstream runtime manifest also lists retired documentation.
-            continue
-        rows.append(f"{expected}  {name}")
-    manifest_path = tree / manifest
-    manifest_path.unlink()
-    manifest_path.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+def git(*args):
+    return ["git", "-C", str(REPO), *args]
+
+
+def copy_git_assets(target):
+    # A full clone already has these objects. A shallow clone downloads the
+    # fixed commit once, without checking it out or switching branches.
+    present = subprocess.run(
+        git("cat-file", "-e", f"{ASSET_REVISION}^{{tree}}"), capture_output=True
+    ).returncode == 0
+    if not present:
+        subprocess.run(
+            git("fetch", "--no-tags", "--depth=1", "origin", ASSET_REVISION), check=True
+        )
+    with TemporaryFile() as archive:
+        subprocess.run(
+            git("archive", "--format=tar", ASSET_REVISION, "--", *REFERENCE_PATHS),
+            stdout=archive, check=True,
+        )
+        archive.seek(0)
+        with tarfile.open(fileobj=archive, mode="r:") as contents:
+            for item in contents:
+                if not item.isfile() or item.name in SOURCE_PATHS:
+                    continue
+                destination = target / item.name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                with contents.extractfile(item) as source, destination.open("wb") as out:
+                    shutil.copyfileobj(source, out)
+
+
+def copy_external_assets(checkout, target):
+    """Accept the same pinned files from an explicitly supplied offline checkout."""
+    for relative in REFERENCE_PATHS:
+        source = checkout / relative
+        if source.is_dir():
+            shutil.copytree(source, target / relative, dirs_exist_ok=True)
+        else:
+            destination = target / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, destination)
+
+
+def verify_manifests(tree):
+    """Check frozen files and record the hashes of the current mapped sources."""
+    for manifest, prefix in MANIFESTS.items():
+        manifest_path = tree / manifest
+        rows = []
+        for row in manifest_path.read_text(encoding="utf-8").splitlines():
+            expected, name = row.split("  ", 1)
+            relative = (Path(prefix) / name).as_posix()
+            path = tree / relative
+            # Removed historical documentation is not a runtime dependency.
+            if not path.is_file() and path.suffix == ".md":
+                continue
+            actual = digest(path)
+            if relative not in SOURCE_PATHS and actual != expected:
+                raise ValueError(f"Pinned RTX 5090 dependency SHA-256 differs: {relative}")
+            rows.append(f"{actual}  {name}")
+        manifest_path.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+
+
+def restore(output, assets_from=None):
+    output = output.expanduser().absolute()
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"Use a new output directory: {output}")
+    output = output.resolve()
+    if output.is_relative_to(BUNDLE):
+        raise ValueError("Choose an output directory outside the 5090 source tree")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".qmq-5090-", dir=output.parent) as temporary:
+        tree = Path(temporary) / "tree"
+        if assets_from is None:
+            copy_git_assets(tree)
+        else:
+            copy_external_assets(assets_from.expanduser().resolve(strict=True), tree)
+        for relative, local in SOURCE_PATHS.items():
+            if not relative.startswith(("5090/original/", "5090/fragment/", "5090/cogact-libero/")):
+                continue
+            destination = tree / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(BUNDLE / local, destination)
+        verify_manifests(tree)
+        tree.rename(output)
+    return output
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="Fresh directory for the 5090 tree")
-    parser.add_argument(
-        "--assets-from", type=Path, metavar="QMQ_CHECKOUT",
-        help=f"Link runtime files from QMQ {QMQ_REVISION[:7]} on a symlink-enabled filesystem",
-    )
+    parser.add_argument("output", type=Path, help="Fresh directory for the runnable 5090 tree")
+    parser.add_argument("--assets-from", type=Path, metavar="QMQ_CHECKOUT",
+                        help="Offline checkout containing the pinned RTX 5090 runtime files")
     args = parser.parse_args()
-    output = args.output.absolute()
-    if output.exists() or output.is_symlink():
-        parser.error(f"Output already exists: {output}")
-    output = output.resolve()
-    if output.is_relative_to(BUNDLE):
-        parser.error("Choose an output directory outside the source bundle")
-
-    assets = None
-    if args.assets_from is not None:
-        assets = args.assets_from.resolve() / "5090"
-        if not (assets / "original/runtime.sha256").is_file():
-            parser.error(f"Expected a full QMQ checkout at {assets.parent}")
-        if output.is_relative_to(assets):
-            parser.error("Choose an output directory outside the checkout's 5090 tree")
-
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".qmq-5090-", dir=output.parent) as temporary:
-        restored = Path(temporary) / "tree"
-        for relative, local in SOURCE_PATHS.items():
-            destination = restored / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(BUNDLE / local, destination)
-        if assets is not None:
-            link_assets(assets, restored / "5090")
-            update_source_checksums(
-                restored, "5090/original/runtime.sha256", "5090/original/runtime",
-            )
-            update_source_checksums(
-                restored, "5090/cogact-libero/dependencies.sha256", "5090",
-            )
-        if output.exists() or output.is_symlink():
-            parser.error(f"Output already exists: {output}")
-        restored.rename(output)
-    print(output)
+    try:
+        print(restore(args.output, args.assets_from))
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"QMQ: {error}\n")
     return 0
 
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True
     raise SystemExit(main())

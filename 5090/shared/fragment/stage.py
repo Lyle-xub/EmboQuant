@@ -34,7 +34,7 @@ def prepare(*, campaign, model, run, source, launcher, env):
                  "pi05-image-route.json"):
         shutil.copyfile(HERE / name, source / name)
     env["PI05_HISTORICAL_AUDIT"] = str(source / "pi05-image-route.json")
-    if env.get("QMQ_PI05_PAI") == "1":
+    if env.get("QMQ_PI05_PAI") == "1" and env.get("QMQ_STAGE_ONLY") != "1":
         library = run / "provenance" / "libqmq_pi05_pai.so"
         subprocess.run(["bash", str(HERE / "build_pi05_pai.sh"), str(library)], env=env, check=True)
         env["QMQ_PI05_PAI_LIBRARY"] = str(library)
