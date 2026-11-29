@@ -1,0 +1,50 @@
+[
+  {
+    "model": "pi05",
+    "arm": "D1",
+    "samples": 24,
+    "p50_ms": 17.514457,
+    "router": "archived locked dispatch",
+    "raw": "arms/pi05/qmq/samples.json"
+  },
+  {
+    "model": "pi05",
+    "arm": "D2",
+    "samples": 24,
+    "p50_ms": 20.129502000000002,
+    "router": "archived locked dispatch",
+    "raw": "arms/pi05/qmq/samples.json"
+  },
+  {
+    "model": "groot",
+    "arm": "D1",
+    "samples": 24,
+    "p50_ms": 19.9258945,
+    "router": "archived locked dispatch",
+    "raw": "arms/groot/qmq/D1/samples.json"
+  },
+  {
+    "model": "groot",
+    "arm": "D2",
+    "samples": 24,
+    "p50_ms": 23.620818,
+    "router": "archived locked dispatch",
+    "raw": "arms/groot/qmq/D2/samples.json"
+  },
+  {
+    "model": "cogact",
+    "arm": "D1",
+    "samples": 24,
+    "p50_ms": 36.02405,
+    "router": "archived locked dispatch",
+    "raw": "arms/cogact/qmq/D1/samples.json"
+  },
+  {
+    "model": "cogact",
+    "arm": "D2",
+    "samples": 24,
+    "p50_ms": 35.972865999999996,
+    "router": "archived locked dispatch",
+    "raw": "arms/cogact/qmq/D2/samples.json"
+  }
+]

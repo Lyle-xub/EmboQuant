@@ -1,0 +1,35 @@
+CogACT B B-retry at 2026-11-29T11:45:52+08:00
+2026-11-29T11:46:48+08:00
+11/29 [11:46:49] INFO     | >> [*] Loading from local checkpoint     load.py:132
+                          path                                                  
+                          `/home/xubo/Code/dependencies/mobiquant-vl            
+                          a/models_native/weights/cogact/checkpoints            
+                          /CogACT-Base.pt`                                      
+                 INFO     | >> [*] Found Config =>> Loading &        load.py:180
+                          Freezing prism-dinosiglip-224px+7b with:              
+                                       Vision Backbone =>>                      
+                          dinosiglip-vit-so-224px                               
+                                       LLM Backbone    =>>                      
+                          llama2-7b-pure                                        
+                                       Arch Specifier  =>>                      
+                          no-align+fused-gelu-mlp                               
+                                       Checkpoint Path =>>                      
+                          `/home/xubo/Code/dependencies/mobiquant-vl            
+                          a/models_native/weights/cogact/checkpoints            
+                          /CogACT-Base.pt`                                      
+                 INFO     | >> [*] Loading Vision Backbone           load.py:189
+                          dinosiglip-vit-so-224px                               
+11/29 [11:46:51] INFO     | >> [*] Loading Pretrained LLM            load.py:196
+                          llama2-7b-pure via HF Transformers                    
+                 INFO     | >>     |=> Building empty llama2 LLM base_llm.py:134
+                          from                                                  
+                          `/home/xubo/Code/dependencies/mobiquan                
+                          t-vla/models_native/assets/cog_tokeniz                
+                          er`                                                   
+                 INFO     | >>     |=> Loading llama2 (Fast)     base_llm.py:151
+                          Tokenizer via the AutoTokenizer API                   
+11/29 [11:46:52] INFO     | >> [*] Loading VLA                       load.py:205
+                          prism-dinosiglip-224px+7b from Checkpoint             
+CogACT B 8 queries checkpoint loaded in 13.0s
+Compiling CogACT DiT graph with 384 FX nodes
+Capturing native CogACT resident graph for prompt shape (1, 31)

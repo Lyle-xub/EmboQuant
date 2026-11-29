@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "device": "NVIDIA GeForce RTX 5090",
+  "frozen_requests_sha256": "cf339eb3536d32fccc42bea3ac484b0f5c2f3edb571cb13167f053e3a9ef9c5f",
+  "rows": {
+    "native/pi05/A": {
+      "p50_ms": 96.69281050000001,
+      "n": 24,
+      "samples": "raw/native/pi05/A/samples.json"
+    },
+    "native/pi05/B": {
+      "p50_ms": 53.7854325,
+      "n": 24,
+      "samples": "raw/native/pi05/B/samples.json",
+      "trace": {
+        "graph_launch_apis": {
+          "cudaGraphLaunch": 1
+        },
+        "gpu_kernels": 6467,
+        "explicit_low_bit_kernel_names": []
+      }
+    },
+    "native/groot/A": {
+      "p50_ms": 43.77849,
+      "n": 24,
+      "samples": "raw/native/groot/A/samples.json"
+    },
+    "native/groot/B": {
+      "p50_ms": 28.894951499999998,
+      "n": 24,
+      "samples": "raw/native/groot/B/samples.json",
+      "trace": {
+        "graph_launch_apis": {
+          "cudaGraphLaunch": 1
+        },
+        "gpu_kernels": 3430,
+        "explicit_low_bit_kernel_names": []
+      }
+    },
+    "native/cogact/A": {
+      "p50_ms": 64.137181,
+      "n": 24,
+      "samples": "raw/native/cogact/A/samples.json"
+    },
+    "native/cogact/B": {
+      "p50_ms": 49.591556,
+      "n": 24,
+      "samples": "raw/native/cogact/B/samples.json",
+      "trace": {
+        "graph_launch_apis": {
+          "cudaGraphLaunch": 1
+        },
+        "gpu_kernels": 4651,
+        "explicit_low_bit_kernel_names": []
+      }
+    },
+    "fragment/pi05/D1": {
+      "p50_ms": 17.514457,
+      "n": 24,
+      "samples": "raw/fragment/pi05/samples.json"
+    },
+    "fragment/pi05/D2": {
+      "p50_ms": 20.129502000000002,
+      "n": 24,
+      "samples": "raw/fragment/pi05/samples.json"
+    },
+    "fragment/groot/D1": {
+      "p50_ms": 19.9258945,
+      "n": 24,
+      "samples": "raw/fragment/groot/D1/samples.json"
+    },
+    "fragment/groot/D2": {
+      "p50_ms": 23.620818,
+      "n": 24,
+      "samples": "raw/fragment/groot/D2/samples.json"
+    },
+    "fragment/cogact/D1": {
+      "p50_ms": 36.02405,
+      "n": 24,
+      "samples": "raw/fragment/cogact/D1/samples.json"
+    },
+    "fragment/cogact/D2": {
+      "p50_ms": 35.972865999999996,
+      "n": 24,
+      "samples": "raw/fragment/cogact/D2/samples.json"
+    },
+    "nvfp4/pi05/D1": {
+      "p50_ms": 14.7416315,
+      "n": 24,
+      "samples": "raw/nvfp4/pi05/samples.json"
+    },
+    "nvfp4/pi05/D2": {
+      "p50_ms": 16.785477,
+      "n": 24,
+      "samples": "raw/nvfp4/pi05/samples.json"
+    },
+    "nvfp4/groot/D1": {
+      "p50_ms": 20.023111,
+      "n": 24,
+      "samples": "raw/nvfp4/groot/D1/samples.json"
+    },
+    "nvfp4/groot/D2": {
+      "p50_ms": 23.939004,
+      "n": 24,
+      "samples": "raw/nvfp4/groot/D2/samples.json"
+    },
+    "nvfp4/cogact/D1": {
+      "p50_ms": 32.281739,
+      "n": 24,
+      "samples": "raw/nvfp4/cogact/D1/samples.json"
+    },
+    "nvfp4/cogact/D2": {
+      "p50_ms": 32.059222,
+      "n": 24,
+      "samples": "raw/nvfp4/cogact/D2/samples.json"
+    }
+  }
+}

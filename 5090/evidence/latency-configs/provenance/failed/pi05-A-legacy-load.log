@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/qmq-chart-20261129.2/native/source/pi05_native.py", line 239, in <module>
+    main()
+  File "/home/xubo/Code/dependencies/AnyBCQ/envs/repro/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/qmq-chart-20261129.2/native/source/pi05_native.py", line 143, in main
+    policy = create_trained_policy(spec, args.checkpoint, norm_stats=normalize.load(args.norm_dir),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xubo/Code/dependencies/native-graph/matched-platform/openpi_local_policy_config.py", line 54, in create_trained_policy
+    model = train_config.model.load_pytorch(train_config, weight_path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xubo/Code/dependencies/native-graph/assets/src-openpi/src/openpi/models/model.py", line 246, in load_pytorch
+    safetensors.torch.load_model(model, weight_path)
+  File "/home/xubo/Code/dependencies/AnyBCQ/envs/repro/lib/python3.11/site-packages/safetensors/torch.py", line 249, in load_model
+    raise RuntimeError(error)
+RuntimeError: Error(s) in loading state_dict for PI0Pytorch:
+    Missing key(s) in state_dict: "paligemma_with_expert.gemma_expert.lm_head.weight"

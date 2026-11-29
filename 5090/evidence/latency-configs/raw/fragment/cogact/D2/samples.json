@@ -1,0 +1,3770 @@
+[
+  {
+    "rep": 0,
+    "index": 0,
+    "sequence": "2",
+    "frame": 24,
+    "seed": 2026113024,
+    "ms": 35.918071,
+    "action": "r0-q0",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "f7f43cd9e676ef70c414421dd4e2224965c4e4b59c994506e7a539570ad6d10a",
+    "raw_normalized_gripper": [
+      1.0192509889602661,
+      1.0264339447021484,
+      1.0218287706375122,
+      1.0165663957595825,
+      1.0246814489364624,
+      1.0174583196640015,
+      1.017629623413086,
+      1.0199040174484253,
+      1.0217481851577759,
+      1.020506739616394,
+      1.0294861793518066,
+      1.02193021774292,
+      1.023012399673462,
+      1.018660068511963,
+      1.0132108926773071,
+      1.0135453939437866
+    ]
+  },
+  {
+    "rep": 0,
+    "index": 1,
+    "sequence": "2",
+    "frame": 25,
+    "seed": 2026113025,
+    "ms": 35.886528,
+    "action": "r0-q1",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "a27eb78cd1e28f735db7d0fec06b02e3770121b399e50acfaf56acf84fee32cb",
+    "raw_normalized_gripper": [
+      1.01767098903656,
+      1.0229336023330688,
+      1.0182520151138306,
+      1.0178155899047852,
+      1.0203441381454468,
+      1.0107542276382446,
+      1.0173076391220093,
+      1.0100699663162231,
+      1.0118565559387207,
+      1.0055615901947021,
+      1.0046719312667847,
+      1.0107643604278564,
+      1.0037041902542114,
+      1.012926697731018,
+      1.0128709077835083,
+      1.0127919912338257
+    ]
+  },
+  {
+    "rep": 0,
+    "index": 2,
+    "sequence": "2",
+    "frame": 26,
+    "seed": 2026113026,
+    "ms": 35.932725,
+    "action": "r0-q2",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "50e1ddc6279a03c9d302147e40635a7f44987feae4eafbbadc66a60fd939592d",
+    "raw_normalized_gripper": [
+      1.041357398033142,
+      1.0278871059417725,
+      1.0278370380401611,
+      1.0218851566314697,
+      1.0210018157958984,
+      1.023070216178894,
+      1.0190298557281494,
+      1.0193157196044922,
+      1.0101104974746704,
+      1.0111136436462402,
+      1.007021188735962,
+      1.0070825815200806,
+      1.0135552883148193,
+      1.0146876573562622,
+      1.016512393951416,
+      1.0094727277755737
+    ]
+  },
+  {
+    "rep": 0,
+    "index": 3,
+    "sequence": "2",
+    "frame": 27,
+    "seed": 2026113027,
+    "ms": 36.027774,
+    "action": "r0-q3",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "0023075369952aadaf4105514fea7d765f977b21c3fdcd92da6df7d1e2f4ce88",
+    "raw_normalized_gripper": [
+      1.0240259170532227,
+      1.0344340801239014,
+      1.0138849020004272,
+      1.029088020324707,
+      1.0268993377685547,
+      1.009315848350525,
+      1.0236843824386597,
+      1.028484582901001,
+      1.024011492729187,
+      1.0255134105682373,
+      1.0253745317459106,
+      1.017343521118164,
+      1.0120444297790527,
+      1.0152918100357056,
+      1.01482093334198,
+      1.0200594663619995
+    ]
+  },
+  {
+    "rep": 0,
+    "index": 4,
+    "sequence": "3",
+    "frame": 24,
+    "seed": 2026113124,
+    "ms": 36.097819,
+    "action": "r0-q4",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "360ab30e07383fa7e21396cb2e01faa0aaa57f7bc9942d2b9887695fe4fd4b83",
+    "raw_normalized_gripper": [
+      1.0200682878494263,
+      1.0178767442703247,
+      1.0077154636383057,
+      1.0241949558258057,
+      1.024073839187622,
+      1.036794900894165,
+      1.0447826385498047,
+      1.0289217233657837,
+      1.034976601600647,
+      1.0214067697525024,
+      1.0071066617965698,
+      1.0323747396469116,
+      1.0222681760787964,
+      1.0218769311904907,
+      1.028146743774414,
+      1.0234276056289673
+    ]
+  },
+  {
+    "rep": 0,
+    "index": 5,
+    "sequence": "3",
+    "frame": 25,
+    "seed": 2026113125,
+    "ms": 35.940071,
+    "action": "r0-q5",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "48bf3471e6ad3ad6464d3c12cfe1c147e1c8a0aa6c957759401edcc985023843",
+    "raw_normalized_gripper": [
+      1.0323147773742676,
+      1.0261337757110596,
+      1.023958444595337,
+      1.023524284362793,
+      1.0258234739303589,
+      1.0343451499938965,
+      1.0279438495635986,
+      1.0185966491699219,
+      1.0216221809387207,
+      1.0270195007324219,
+      1.016226887702942,
+      1.0219720602035522,
+      1.0217158794403076,
+      1.0193711519241333,
+      1.0228114128112793,
+      1.0175495147705078
+    ]
+  },
+  {
+    "rep": 0,
+    "index": 6,
+    "sequence": "3",
+    "frame": 26,
+    "seed": 2026113126,
+    "ms": 35.98484,
+    "action": "r0-q6",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "ce8f2d61df13b376428b565ec38c45dfdeb2a3e05a332148094603d3f3ed1908",
+    "raw_normalized_gripper": [
+      1.0250414609909058,
+      1.0286918878555298,
+      1.0120412111282349,
+      1.0277560949325562,
+      1.0293048620224,
+      1.0129914283752441,
+      1.0296356678009033,
+      1.0213702917099,
+      1.0241234302520752,
+      1.0109281539916992,
+      1.0152363777160645,
+      1.0122613906860352,
+      1.0112675428390503,
+      1.0144197940826416,
+      1.0110042095184326,
+      1.0133192539215088
+    ]
+  },
+  {
+    "rep": 0,
+    "index": 7,
+    "sequence": "3",
+    "frame": 27,
+    "seed": 2026113127,
+    "ms": 35.91217,
+    "action": "r0-q7",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "c3eb739a81d02376c4034bb74166a1aac6b56ea82f6404a18c94e157f74e045b",
+    "raw_normalized_gripper": [
+      1.0119355916976929,
+      1.0226980447769165,
+      1.0176554918289185,
+      1.0246440172195435,
+      1.0161433219909668,
+      1.0180354118347168,
+      1.0205978155136108,
+      1.0191442966461182,
+      1.022569179534912,
+      1.0251721143722534,
+      1.0286784172058105,
+      1.0245060920715332,
+      1.035925030708313,
+      1.0182819366455078,
+      1.032292366027832,
+      1.0181798934936523
+    ]
+  },
+  {
+    "rep": 1,
+    "index": 0,
+    "sequence": "2",
+    "frame": 24,
+    "seed": 2026113024,
+    "ms": 36.036232,
+    "action": "r1-q0",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "27db13168d227022b4d1619e1c86101e631980a2e27f7dcc57f6a738805a37f3",
+    "raw_normalized_gripper": [
+      1.0187580585479736,
+      1.0236568450927734,
+      1.0164086818695068,
+      1.0211119651794434,
+      1.0233290195465088,
+      1.0164029598236084,
+      1.0167590379714966,
+      1.0207768678665161,
+      1.0181902647018433,
+      1.020682692527771,
+      1.0289812088012695,
+      1.0198310613632202,
+      1.0197033882141113,
+      1.0208930969238281,
+      1.0120617151260376,
+      1.0095638036727905
+    ]
+  },
+  {
+    "rep": 1,
+    "index": 1,
+    "sequence": "2",
+    "frame": 25,
+    "seed": 2026113025,
+    "ms": 36.097683,
+    "action": "r1-q1",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "27cc9e07ac1e3a64cf1a46f48c4bf4e9e600fc525d3776685767b8b9ad355127",
+    "raw_normalized_gripper": [
+      1.0162005424499512,
+      1.0224608182907104,
+      1.021920084953308,
+      1.02120840549469,
+      1.0220091342926025,
+      1.0098962783813477,
+      1.013782262802124,
+      1.0115838050842285,
+      1.0100079774856567,
+      1.0016002655029297,
+      1.003991961479187,
+      1.0105268955230713,
+      1.0042551755905151,
+      1.0169000625610352,
+      1.0055915117263794,
+      1.012087106704712
+    ]
+  },
+  {
+    "rep": 1,
+    "index": 2,
+    "sequence": "2",
+    "frame": 26,
+    "seed": 2026113026,
+    "ms": 36.066257,
+    "action": "r1-q2",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "36667486f0f40c11d9ee050965f50acf5c288f1cd1c173306c0280ca84f567ce",
+    "raw_normalized_gripper": [
+      1.0443347692489624,
+      1.0294855833053589,
+      1.0276174545288086,
+      1.0170382261276245,
+      1.0185538530349731,
+      1.0186830759048462,
+      1.0232828855514526,
+      1.0228806734085083,
+      1.0135098695755005,
+      1.0128929615020752,
+      1.005523681640625,
+      1.0085222721099854,
+      1.0163203477859497,
+      1.0151950120925903,
+      1.0209330320358276,
+      1.0152051448822021
+    ]
+  },
+  {
+    "rep": 1,
+    "index": 3,
+    "sequence": "2",
+    "frame": 27,
+    "seed": 2026113027,
+    "ms": 35.927178,
+    "action": "r1-q3",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "c3526eea7e64158ffb2ba3766ad21d9619170a1f1eb45255634fc2c88ae52ae7",
+    "raw_normalized_gripper": [
+      1.0256662368774414,
+      1.0336010456085205,
+      1.0153087377548218,
+      1.0297247171401978,
+      1.0303510427474976,
+      1.0070796012878418,
+      1.0284652709960938,
+      1.0270740985870361,
+      1.01863694190979,
+      1.0264334678649902,
+      1.0235062837600708,
+      1.0140175819396973,
+      1.0186874866485596,
+      1.0182243585586548,
+      1.0185046195983887,
+      1.0179247856140137
+    ]
+  },
+  {
+    "rep": 1,
+    "index": 4,
+    "sequence": "3",
+    "frame": 24,
+    "seed": 2026113124,
+    "ms": 35.93292,
+    "action": "r1-q4",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "2b0594a7922d2bfc013f31a65d565b9f0033d9a913e849a6b3a5005f6e7b7d82",
+    "raw_normalized_gripper": [
+      1.0194334983825684,
+      1.0152705907821655,
+      1.0074338912963867,
+      1.024597406387329,
+      1.0257772207260132,
+      1.0373194217681885,
+      1.041576623916626,
+      1.0319631099700928,
+      1.037825107574463,
+      1.0238391160964966,
+      1.0024855136871338,
+      1.0351327657699585,
+      1.0234825611114502,
+      1.0224074125289917,
+      1.024442434310913,
+      1.022161841392517
+    ]
+  },
+  {
+    "rep": 1,
+    "index": 5,
+    "sequence": "3",
+    "frame": 25,
+    "seed": 2026113125,
+    "ms": 36.023573,
+    "action": "r1-q5",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "5dc557d944256cda6b03f76b9bcc949846cafeb4049a54b2e407ce420dd57aa1",
+    "raw_normalized_gripper": [
+      1.0272479057312012,
+      1.0275018215179443,
+      1.0221407413482666,
+      1.0273946523666382,
+      1.0279711484909058,
+      1.028834581375122,
+      1.0289030075073242,
+      1.0244498252868652,
+      1.0203571319580078,
+      1.0249619483947754,
+      1.0154200792312622,
+      1.0212112665176392,
+      1.0209550857543945,
+      1.0204108953475952,
+      1.0230909585952759,
+      1.015546202659607
+    ]
+  },
+  {
+    "rep": 1,
+    "index": 6,
+    "sequence": "3",
+    "frame": 26,
+    "seed": 2026113126,
+    "ms": 36.044677,
+    "action": "r1-q6",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "5046913154cd7698e9d6148a1bc40e01ad04ae9e2583d9334431301e1e99f6b7",
+    "raw_normalized_gripper": [
+      1.0273370742797852,
+      1.026974081993103,
+      1.01406729221344,
+      1.0289678573608398,
+      1.02782142162323,
+      1.0131064653396606,
+      1.0264148712158203,
+      1.0192663669586182,
+      1.0170124769210815,
+      1.0106911659240723,
+      1.0157084465026855,
+      1.0160462856292725,
+      1.0135812759399414,
+      1.0147864818572998,
+      1.0132659673690796,
+      1.013595461845398
+    ]
+  },
+  {
+    "rep": 1,
+    "index": 7,
+    "sequence": "3",
+    "frame": 27,
+    "seed": 2026113127,
+    "ms": 36.138302,
+    "action": "r1-q7",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "4ab9fd37ddbfcf3acafc09ef6b5cb8b21437681be036ec12ab0d8d3a2cd81113",
+    "raw_normalized_gripper": [
+      1.0093181133270264,
+      1.0166125297546387,
+      1.019822120666504,
+      1.0200014114379883,
+      1.0206454992294312,
+      1.0189683437347412,
+      1.0188179016113281,
+      1.0204997062683105,
+      1.0214563608169556,
+      1.0258095264434814,
+      1.0255296230316162,
+      1.0236351490020752,
+      1.0355079174041748,
+      1.0238999128341675,
+      1.0264098644256592,
+      1.0177083015441895
+    ]
+  },
+  {
+    "rep": 2,
+    "index": 0,
+    "sequence": "2",
+    "frame": 24,
+    "seed": 2026113024,
+    "ms": 35.960892,
+    "action": "r2-q0",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "d8696d95275ef4952675489d6ef45b6a5311d9d653ca9803d7c92cc37a73e78f",
+    "raw_normalized_gripper": [
+      1.022594928741455,
+      1.0211858749389648,
+      1.0203584432601929,
+      1.0195127725601196,
+      1.0247162580490112,
+      1.0138776302337646,
+      1.0178731679916382,
+      1.0244462490081787,
+      1.02128267288208,
+      1.0228407382965088,
+      1.0288920402526855,
+      1.0216516256332397,
+      1.024223804473877,
+      1.0156804323196411,
+      1.0140162706375122,
+      1.008828043937683
+    ]
+  },
+  {
+    "rep": 2,
+    "index": 1,
+    "sequence": "2",
+    "frame": 25,
+    "seed": 2026113025,
+    "ms": 35.917164,
+    "action": "r2-q1",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "7a2d44c2dd410979228fb5e619006de5fbe863441c0f438fc8d509929c9c7e80",
+    "raw_normalized_gripper": [
+      1.0178675651550293,
+      1.0220438241958618,
+      1.0230026245117188,
+      1.0217658281326294,
+      1.0182695388793945,
+      1.0096055269241333,
+      1.0141491889953613,
+      1.012022852897644,
+      1.0125397443771362,
+      1.0018424987792969,
+      1.003867745399475,
+      1.0098966360092163,
+      1.0049606561660767,
+      1.0135995149612427,
+      1.0096451044082642,
+      1.013161063194275
+    ]
+  },
+  {
+    "rep": 2,
+    "index": 2,
+    "sequence": "2",
+    "frame": 26,
+    "seed": 2026113026,
+    "ms": 36.126496,
+    "action": "r2-q2",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "9fc2b98a6f8084b2b5753ed876fef5cb8bf8ef70f3c147d8d3b5dd2dc6015efc",
+    "raw_normalized_gripper": [
+      1.041489839553833,
+      1.0266040563583374,
+      1.0288283824920654,
+      1.0203726291656494,
+      1.0199790000915527,
+      1.0195115804672241,
+      1.0214803218841553,
+      1.018990397453308,
+      1.0144972801208496,
+      1.0099329948425293,
+      1.0065925121307373,
+      1.0080851316452026,
+      1.0097877979278564,
+      1.0168782472610474,
+      1.0215004682540894,
+      1.012059211730957
+    ]
+  },
+  {
+    "rep": 2,
+    "index": 3,
+    "sequence": "2",
+    "frame": 27,
+    "seed": 2026113027,
+    "ms": 36.068418,
+    "action": "r2-q3",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "b147bba0ff6d8dd588da748aba51958ecc821e54b28ca6fdc8b0f8f52f960c81",
+    "raw_normalized_gripper": [
+      1.0234527587890625,
+      1.0364123582839966,
+      1.0178900957107544,
+      1.0294512510299683,
+      1.029033899307251,
+      1.0059525966644287,
+      1.0262929201126099,
+      1.0297369956970215,
+      1.017896056175232,
+      1.0266622304916382,
+      1.0276463031768799,
+      1.0141695737838745,
+      1.0185527801513672,
+      1.0104867219924927,
+      1.0180481672286987,
+      1.014292597770691
+    ]
+  },
+  {
+    "rep": 2,
+    "index": 4,
+    "sequence": "3",
+    "frame": 24,
+    "seed": 2026113124,
+    "ms": 36.152287,
+    "action": "r2-q4",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "5c3f945fd363834af0756207d4cb0f01aafba02c3812deb53cf4c0091ea49f48",
+    "raw_normalized_gripper": [
+      1.015666127204895,
+      1.0165218114852905,
+      1.0075799226760864,
+      1.0217872858047485,
+      1.0259674787521362,
+      1.0403704643249512,
+      1.0475056171417236,
+      1.0288755893707275,
+      1.0334203243255615,
+      1.0190104246139526,
+      1.004478931427002,
+      1.034439206123352,
+      1.0231666564941406,
+      1.0248774290084839,
+      1.0232142210006714,
+      1.0242713689804077
+    ]
+  },
+  {
+    "rep": 2,
+    "index": 5,
+    "sequence": "3",
+    "frame": 25,
+    "seed": 2026113125,
+    "ms": 35.949861,
+    "action": "r2-q5",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "87aec77a46c7f3764c115d78dc13b3db88ff4c10469b5237cfa25b8af3a7fdac",
+    "raw_normalized_gripper": [
+      1.0271092653274536,
+      1.0253444910049438,
+      1.022573709487915,
+      1.0276212692260742,
+      1.027423620223999,
+      1.0364540815353394,
+      1.0301992893218994,
+      1.0228663682937622,
+      1.021132469177246,
+      1.0231404304504395,
+      1.0177395343780518,
+      1.0180782079696655,
+      1.019668459892273,
+      1.0233713388442993,
+      1.02103590965271,
+      1.0150017738342285
+    ]
+  },
+  {
+    "rep": 2,
+    "index": 6,
+    "sequence": "3",
+    "frame": 26,
+    "seed": 2026113126,
+    "ms": 35.912679,
+    "action": "r2-q6",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "08c4119761efa57828bc461fb8bf02e6876b5d33fe49a21009b144311fb20fc1",
+    "raw_normalized_gripper": [
+      1.024257779121399,
+      1.0319801568984985,
+      1.0146968364715576,
+      1.030961275100708,
+      1.0251461267471313,
+      1.0150915384292603,
+      1.028048038482666,
+      1.021095871925354,
+      1.0169110298156738,
+      1.0098037719726562,
+      1.0159918069839478,
+      1.0140193700790405,
+      1.0131407976150513,
+      1.01833975315094,
+      1.0116287469863892,
+      1.0125216245651245
+    ]
+  },
+  {
+    "rep": 2,
+    "index": 7,
+    "sequence": "3",
+    "frame": 27,
+    "seed": 2026113127,
+    "ms": 35.941966,
+    "action": "r2-q7",
+    "routes": [
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute",
+      "compute"
+    ],
+    "bits": [
+      8,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      4,
+      6,
+      8
+    ],
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 1,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 2,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 3,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 4,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 5,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 6,
+        "bits": 2,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 7,
+        "bits": 4,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 8,
+        "bits": 6,
+        "route": "compute",
+        "executed_blocks": 12
+      },
+      {
+        "step": 9,
+        "bits": 8,
+        "route": "compute",
+        "executed_blocks": 12
+      }
+    ],
+    "graph_replays": 1,
+    "chunk_distance": null,
+    "step_hits": 0,
+    "chunk_hits": 0,
+    "computed_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "action_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "output_shape": [
+      16,
+      7
+    ],
+    "internal_action_shape": [
+      1,
+      16,
+      7
+    ],
+    "output_sha256": "77c1f52a7c2ce603924ee48ddb9ed7d2d1ea1a2a241b15e7dd9d40caec27f3e4",
+    "raw_normalized_gripper": [
+      1.0132110118865967,
+      1.0179779529571533,
+      1.0222324132919312,
+      1.0203194618225098,
+      1.015474557876587,
+      1.0156548023223877,
+      1.0200265645980835,
+      1.0218658447265625,
+      1.0180063247680664,
+      1.0229870080947876,
+      1.0297352075576782,
+      1.023531198501587,
+      1.0388243198394775,
+      1.0200501680374146,
+      1.0295735597610474,
+      1.0182539224624634
+    ]
+  }
+]

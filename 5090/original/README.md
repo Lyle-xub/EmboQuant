@@ -37,6 +37,7 @@ python3 5090/original/run.py --campaign floor4 \
 | 路径定义和环境激活 | `$HOME/Code/docs/operations/paths.sh` 和 `$VLA_SHARED_ROOT/humming_lab/activate.sh` |
 | π0.5、GR00T、CogACT Python | `$VLA_SHARED_ROOT/routing_lab/env/bin/python`、`$VLA_SHARED_ROOT/models_native/grenv/bin/python`、`$VLA_SHARED_ROOT/models_native/cogenv/bin/python` |
 | 匹配前端、量化配置、π0.5 检查点及 tokenizer | `$VLA_CURRENT_ROOT/west-a16-matched-side-20261128` |
+| GR00T、CogACT 冻结前端依赖 | `$VLA_CURRENT_ROOT/original-a16-release-side-20261128/repo/flashrt_a16/full_policy`（[归档版本](https://github.com/Lyle-xub/QMQ/tree/453dbcaeae150cfd709436c28db62359fdfb8af5/flashrt_a16/full_policy)） |
 | π0.5 MoBiQuant 权重导出 | `$VLA_ARCHIVE_ROOT/vla_native_kernels_20261126/mobi` |
 | GR00T N1.7 LIBERO 检查点 | `$HOME/Code/experiments/Results/comparison-xubo-5090/20261128-v1/checkpoints/groot-libero_10` |
 | CogACT Base 检查点及资产 | `$VLA_SHARED_ROOT/models_native/weights/cogact/checkpoints/CogACT-Base.pt` 和 `$VLA_SHARED_ROOT/models_native/assets` |

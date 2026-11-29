@@ -1,0 +1,8354 @@
+[
+  {
+    "index": 0,
+    "sequence": "2",
+    "query": 0,
+    "frame": 24,
+    "seed": 2026113024,
+    "rep": 0,
+    "ms": 23.687864,
+    "action": "r0_q0",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.001734899806974864
+  },
+  {
+    "index": 1,
+    "sequence": "2",
+    "query": 1,
+    "frame": 25,
+    "seed": 2026113025,
+    "rep": 0,
+    "ms": 23.718205,
+    "action": "r0_q1",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.006520460881452956
+  },
+  {
+    "index": 2,
+    "sequence": "2",
+    "query": 2,
+    "frame": 26,
+    "seed": 2026113026,
+    "rep": 0,
+    "ms": 23.668633,
+    "action": "r0_q2",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.013080378991677577
+  },
+  {
+    "index": 3,
+    "sequence": "2",
+    "query": 3,
+    "frame": 27,
+    "seed": 2026113027,
+    "rep": 0,
+    "ms": 23.63011,
+    "action": "r0_q3",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.003540536284528376
+  },
+  {
+    "index": 4,
+    "sequence": "3",
+    "query": 0,
+    "frame": 24,
+    "seed": 2026113124,
+    "rep": 0,
+    "ms": 23.617044,
+    "action": "r0_q4",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.004893294882923068
+  },
+  {
+    "index": 5,
+    "sequence": "3",
+    "query": 1,
+    "frame": 25,
+    "seed": 2026113125,
+    "rep": 0,
+    "ms": 23.63164,
+    "action": "r0_q5",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.0036384886184025944
+  },
+  {
+    "index": 6,
+    "sequence": "3",
+    "query": 2,
+    "frame": 26,
+    "seed": 2026113126,
+    "rep": 0,
+    "ms": 23.642822,
+    "action": "r0_q6",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.002845296987678531
+  },
+  {
+    "index": 7,
+    "sequence": "3",
+    "query": 3,
+    "frame": 27,
+    "seed": 2026113127,
+    "rep": 0,
+    "ms": 23.675132,
+    "action": "r0_q7",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.003789688881072704
+  },
+  {
+    "index": 0,
+    "sequence": "2",
+    "query": 0,
+    "frame": 24,
+    "seed": 2026113024,
+    "rep": 1,
+    "ms": 23.640497,
+    "action": "r1_q0",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.0034136871243905125
+  },
+  {
+    "index": 1,
+    "sequence": "2",
+    "query": 1,
+    "frame": 25,
+    "seed": 2026113025,
+    "rep": 1,
+    "ms": 23.638231,
+    "action": "r1_q1",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.004974484374847472
+  },
+  {
+    "index": 2,
+    "sequence": "2",
+    "query": 2,
+    "frame": 26,
+    "seed": 2026113026,
+    "rep": 1,
+    "ms": 23.60455,
+    "action": "r1_q2",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.007631779476939065
+  },
+  {
+    "index": 3,
+    "sequence": "2",
+    "query": 3,
+    "frame": 27,
+    "seed": 2026113027,
+    "rep": 1,
+    "ms": 23.600873,
+    "action": "r1_q3",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.005814331416453504
+  },
+  {
+    "index": 4,
+    "sequence": "3",
+    "query": 0,
+    "frame": 24,
+    "seed": 2026113124,
+    "rep": 1,
+    "ms": 23.648314,
+    "action": "r1_q4",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.003946232935423463
+  },
+  {
+    "index": 5,
+    "sequence": "3",
+    "query": 1,
+    "frame": 25,
+    "seed": 2026113125,
+    "rep": 1,
+    "ms": 23.654024,
+    "action": "r1_q5",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.0022760715582990088
+  },
+  {
+    "index": 6,
+    "sequence": "3",
+    "query": 2,
+    "frame": 26,
+    "seed": 2026113126,
+    "rep": 1,
+    "ms": 23.624592,
+    "action": "r1_q6",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.0027400793383744065
+  },
+  {
+    "index": 7,
+    "sequence": "3",
+    "query": 3,
+    "frame": 27,
+    "seed": 2026113127,
+    "rep": 1,
+    "ms": 23.564153,
+    "action": "r1_q7",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.004258816779546188
+  },
+  {
+    "index": 0,
+    "sequence": "2",
+    "query": 0,
+    "frame": 24,
+    "seed": 2026113024,
+    "rep": 2,
+    "ms": 23.591359,
+    "action": "r2_q0",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.0042172791120123065
+  },
+  {
+    "index": 1,
+    "sequence": "2",
+    "query": 1,
+    "frame": 25,
+    "seed": 2026113025,
+    "rep": 2,
+    "ms": 23.571151,
+    "action": "r2_q1",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.005557533018195012
+  },
+  {
+    "index": 2,
+    "sequence": "2",
+    "query": 2,
+    "frame": 26,
+    "seed": 2026113026,
+    "rep": 2,
+    "ms": 23.552865,
+    "action": "r2_q2",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.005179022955740972
+  },
+  {
+    "index": 3,
+    "sequence": "2",
+    "query": 3,
+    "frame": 27,
+    "seed": 2026113027,
+    "rep": 2,
+    "ms": 23.593398,
+    "action": "r2_q3",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.003682135456788923
+  },
+  {
+    "index": 4,
+    "sequence": "3",
+    "query": 0,
+    "frame": 24,
+    "seed": 2026113124,
+    "rep": 2,
+    "ms": 23.57773,
+    "action": "r2_q4",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.004238489199743916
+  },
+  {
+    "index": 5,
+    "sequence": "3",
+    "query": 1,
+    "frame": 25,
+    "seed": 2026113125,
+    "rep": 2,
+    "ms": 23.569628,
+    "action": "r2_q5",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.003465126431690026
+  },
+  {
+    "index": 6,
+    "sequence": "3",
+    "query": 2,
+    "frame": 26,
+    "seed": 2026113126,
+    "rep": 2,
+    "ms": 23.573291,
+    "action": "r2_q6",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.0019086813153990079
+  },
+  {
+    "index": 7,
+    "sequence": "3",
+    "query": 3,
+    "frame": 27,
+    "seed": 2026113127,
+    "rep": 2,
+    "ms": 23.549353,
+    "action": "r2_q7",
+    "events": [
+      {
+        "step": 0,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 1,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      },
+      {
+        "step": 2,
+        "bits": 4,
+        "route": "compute",
+        "source": null,
+        "signature": "29324c6e75c35e1580f75e92cb95973bf7b1f3e29f84a185c71509686056c2c7",
+        "cross_kv_refresh": false,
+        "computed_blocks": 32
+      },
+      {
+        "step": 3,
+        "bits": 8,
+        "route": "compute",
+        "source": null,
+        "signature": "a90b4813e826cac609e0dd9c66fbe39f72e7048d2eb55548a4ef6a54796ba70e",
+        "cross_kv_refresh": true,
+        "computed_blocks": 32
+      }
+    ],
+    "chunk_gate": false,
+    "chunk_distance": null,
+    "action_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fresh_dit_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "internal_action_shape": [
+      40,
+      132
+    ],
+    "graph_replay_count": 5,
+    "graph_replay_plan": [
+      [
+        "prefix"
+      ],
+      [
+        "denoise",
+        0,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        1,
+        "compute",
+        true,
+        false
+      ],
+      [
+        "denoise",
+        2,
+        "compute",
+        false,
+        false
+      ],
+      [
+        "denoise",
+        3,
+        "compute",
+        true,
+        false
+      ]
+    ],
+    "decoded_action_shape": [
+      16,
+      7
+    ],
+    "gpu_routed_slots": [
+      {
+        "slot": "qwen3vl_vit_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.6",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.7",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.8",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.10",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.11",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.12",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.13",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.14",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.15",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.16",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.17",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.18",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.19",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.20",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.21",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.22",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_vit_forward.23",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.1",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.2",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.3",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.4",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.5",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.6",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.7",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.8",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.9",
+        "bits": 2,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.10",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.11",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.12",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.13",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.14",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "qwen3vl_llm_forward.15",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.1",
+        "bits": 6,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "vl_self_attn_forward.3",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.0",
+        "bits": 8,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.1",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.2",
+        "bits": 4,
+        "execution": "model_compute"
+      },
+      {
+        "slot": "denoise.3",
+        "bits": 8,
+        "execution": "model_compute"
+      }
+    ],
+    "gpu_routed_slot_count": 48,
+    "action_audit_repeat_mae": 0.0026711027162816337
+  }
+]

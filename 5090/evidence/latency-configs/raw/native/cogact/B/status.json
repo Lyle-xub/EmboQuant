@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "arm": "B",
+  "checkpoint_load_s": 13.042648049071431,
+  "actual_mode": "native BF16, TorchInductor for the DiT forward, whole-device CUDA Graph",
+  "parameter_dtype": "torch.bfloat16",
+  "compile_scope": "CogACT.action_model.net.forward",
+  "graph_scope": "vision, language prefill, CFG, all 10 DDIM steps",
+  "compiled_graphs": 1,
+  "graph_captures": 1,
+  "compile_s": 0.9250777431298047,
+  "graph_capture_preparation_s": 0.2917682209517807,
+  "total_untimed_preparation_s": 10.039753187913448,
+  "n": 24,
+  "p50_ms": 49.591556,
+  "p95_ms": 49.85168195,
+  "min_ms": 49.289968,
+  "max_ms": 49.864729
+}

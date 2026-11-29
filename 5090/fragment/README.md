@@ -18,7 +18,7 @@ python3 5090/original/run.py --model all --campaign floor4 \
   --extension 5090/fragment/stage.py --output /tmp/qmq-fragment-floor4
 ```
 
-`--campaign original` 复用原闭环协议。向延迟命令添加 `--router live` 时，另测无强制路线的 D2，并保留每槽实际分派标记。使用 `QMQ_PI05_FRAGMENT_MODE=historical` 选择分立 Gate/Up，或用 `QMQ_FRAGMENT_LIBRARY` 和 `QMQ_FRAGMENT_CATALOG_OVERRIDE` 指定兼容的 CUDA Driver 加载器和原版 CUBIN 目录。从源码重建目录的命令见 [FlashRT A16](../../flashrt_a16/README.md)。这套 x86_64 Linux 调度针对 RTX 5090，Thor 分开追踪。
+`--campaign original` 复用原闭环协议。向延迟命令添加 `--router live` 时，另测无强制路线的 D2，并保留每槽实际分派标记。使用 `QMQ_PI05_FRAGMENT_MODE=historical` 选择分立 Gate/Up，或用 `QMQ_FRAGMENT_LIBRARY` 和 `QMQ_FRAGMENT_CATALOG_OVERRIDE` 指定兼容的 CUDA Driver 加载器和原版 CUBIN 目录。运行入口默认读取 Xubo 环境的已构建驱动和编译目录。从源码重建时，在单独工作目录检出归档提交，再按其说明编译和核验。 [Fragment 驱动与 CUBIN 重建说明](https://github.com/Lyle-xub/QMQ/blob/453dbcaeae150cfd709436c28db62359fdfb8af5/flashrt_a16/README.md)
 
 π0.5 同进程 D2 比较冻结同一份权重、8 个输入、55 槽路线和原初始化 style，测完 3 轮。`QMQ_FRAGMENT_ROUTE=live` 可解除比较脚本中的路线覆盖。`QMQ_PI05_PAI=1` 启用受 Xubo FlashRT-PAI 启发的 BF16 门控残差与 AdaRMS 融合，并在整模捕获前核对融合与分立算子的输出位模式。这个可选消费者改动独立于 CUBIN 来源。
 

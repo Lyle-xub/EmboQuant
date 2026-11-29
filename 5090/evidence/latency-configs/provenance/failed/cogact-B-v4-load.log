@@ -1,0 +1,60 @@
+CogACT B B at 2026-11-29T11:44:38+08:00
+2026-11-29T11:44:38+08:00
+11/29 [11:44:39] INFO     | >> [*] Loading from local checkpoint     load.py:132
+                          path                                                  
+                          `/home/xubo/Code/dependencies/mobiquant-vl            
+                          a/models_native/weights/cogact/checkpoints            
+                          /CogACT-Base.pt`                                      
+                 INFO     | >> [*] Found Config =>> Loading &        load.py:180
+                          Freezing prism-dinosiglip-224px+7b with:              
+                                       Vision Backbone =>>                      
+                          dinosiglip-vit-so-224px                               
+                                       LLM Backbone    =>>                      
+                          llama2-7b-pure                                        
+                                       Arch Specifier  =>>                      
+                          no-align+fused-gelu-mlp                               
+                                       Checkpoint Path =>>                      
+                          `/home/xubo/Code/dependencies/mobiquant-vl            
+                          a/models_native/weights/cogact/checkpoints            
+                          /CogACT-Base.pt`                                      
+                 INFO     | >> [*] Loading Vision Backbone           load.py:189
+                          dinosiglip-vit-so-224px                               
+11/29 [11:44:41] INFO     | >> [*] Loading Pretrained LLM            load.py:196
+                          llama2-7b-pure via HF Transformers                    
+                 INFO     | >>     |=> Building empty llama2 LLM base_llm.py:134
+                          from                                                  
+                          `/home/xubo/Code/dependencies/mobiquan                
+                          t-vla/models_native/assets/cog_tokeniz                
+                          er`                                                   
+                 INFO     | >>     |=> Loading llama2 (Fast)     base_llm.py:151
+                          Tokenizer via the AutoTokenizer API                   
+11/29 [11:44:42] INFO     | >> [*] Loading VLA                       load.py:205
+                          prism-dinosiglip-224px+7b from Checkpoint             
+CogACT B 8 queries checkpoint loaded in 10.1s
+Compiling CogACT DiT graph with 384 FX nodes
+In file included from /home/xubo/Code/dependencies/AnyBCQ/envs/repro/include/python3.11/Python.h:12,
+                 from /tmp/tmpypbfussq/cuda_utils.c:5:
+/home/xubo/Code/dependencies/AnyBCQ/envs/repro/include/python3.11/pyconfig.h:1793:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1793 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/xubo/Code/dependencies/AnyBCQ/envs/repro/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpypbfussq/cuda_utils.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+Capturing native CogACT resident graph for prompt shape (1, 31)
+Traceback (most recent call last):
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/20261128-v1/source/cogact-v4/cogact.py", line 476, in <module>
+    main()
+  File "/home/xubo/Code/dependencies/AnyBCQ/envs/repro/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/20261128-v1/source/cogact-v4/cogact.py", line 470, in main
+    stats = function(core, args.out, requests, args.reps)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xubo/Code/experiments/Results/comparison-xubo-5090/20261128-v1/source/cogact-v4/cogact.py", line 293, in run_b
+    assert plain.shape == replay.shape == native.shape == (16, 7), (plain.shape, replay.shape, native.shape)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ((7,), (7,), (16, 7))

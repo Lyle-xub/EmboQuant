@@ -1,0 +1,9 @@
+{
+  "model": "groot",
+  "arm": "A",
+  "status": "PASS",
+  "reason": null,
+  "n": 24,
+  "p50_ms": 43.77849,
+  "p95_ms": 44.077471450000004
+}
