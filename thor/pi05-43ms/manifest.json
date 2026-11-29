@@ -1,0 +1,227 @@
+{
+  "selected_run": "from50-both-02",
+  "independent_confirmation": "from50-both-confirm",
+  "source_origin_sha256": {
+    "schedule/action_io.py": "a9d11fe11cb3b019624032d8bc55530f85442b5b03aebc12a01d0c2864aa83f3",
+    "schedule/action_packed.py": "29171db269da435114267e29513162f06db1c3bd1641f5528a39bfb33efa4ced",
+    "schedule/bank_fast.py": "98e7ed9dfba879bf4ac01f906ec35e1cc889ecd5d26c0935f63e66d23dce3277",
+    "schedule/bench_live_router.py": "f65e48d06279b5410f57d66ee50e4eda3cc575012f9fb14400cde5d9a14d4b4c",
+    "schedule/bench_vision_prefix.py": "5bed5d534199c93008101fa4e936098933c230b86aa009d307e56354547112dd",
+    "schedule/compact_gate.py": "987329dcdd68acf35f4df9191bc18355224a0aaa09ccc00f4447d40e28bcdcdc",
+    "schedule/dense_gemm.py": "18c518da6adf514b92e36621e7de60a519799df1e8b2e8154e8b0460b5fbf06f",
+    "schedule/live_nvfp4.py": "97ee15a58f961d7389d8702342474be4f21bd6cb3d4271486bb5b0e824b9fc91",
+    "schedule/live_router.py": "f6805cb6d1b9b6991b2be54d908e241f0e76e70d740017cdfaa9e5172a130874",
+    "schedule/live_vision_bank.py": "7a87575d3ec2619de52e4c9e4c7b8209b2dfabb5edbfc9b8a937f210bfa944e4",
+    "schedule/native_router.py": "aa6e60b87c8299b71efca2bf5a03aae9107c1d6a739a4e2dd0899ea0ae655a6a",
+    "schedule/overlap_dense.py": "2ae25d73e2a7c4b9aa8f3cedae5aec61918a8d324dcdfee3cb3970820dba7c29",
+    "schedule/prefix_live_nvfp4.py": "dc5b78cc6123596029bc33172612a39c0ff95c9c6a41433719b9fe3ebee58337",
+    "schedule/prefix_overlap.py": "b44c0b61bca6d23b815622ef67780035e17b7878c10d64fd65ac277fcc88af54",
+    "schedule/prefix_rope.py": "fa89de5aebd7ddd5646574f057b3bd9bc7f1a2114b9b3d112dcd5a71c8f35b63",
+    "schedule/single_bank.py": "95d8b33e800dfe95dcb27c0dc9ba60b707495faaea77dfcb1d7fb4e682abc81d",
+    "schedule/stage_times.py": "eaaabd3c9be27385fc4893a6d60d4f54dd57ce2f28aac0c9e76f73bc16005a71",
+    "schedule/upstream_bench.py": "66f8ad796590d6a629847b781956b68827db89320de23d257e13adbf953f2306",
+    "schedule/visual_tail.py": "fa3e2ed017937169e0ad41776d7e7ff0a00ca6faf5923d9c864293b49ed3cc07",
+    "schedule/visual_up.py": "5808dfb2f3bd860e274ffed6dd10e9f3a14b747e753da78f11e646e464d7927f",
+    "schedule/weight_arena.py": "bda3c29064f640e5404836271273cfd5ef4d0521815500856c66f9de14be1e1d",
+    "schedule/optimize_current.py": "18d0ca485e32d78117baf60dd5ab6d9f9be3790b9ed561dbbdce48cf688338d4",
+    "kernels/action_cast.cu": "c7eb7299078841d5a3e3975efbe2b81edc50ec9997b6035ff2bf1311f7b73578",
+    "kernels/action_io.cuh": "7059413a863a759796633da1afcd38ae9bdca778da0d60b22009551880c7892b",
+    "kernels/bank_fast.cu": "c7276c2cf87b72d3e414c0b091c4eae90bd38300d795c9635e9cee3ef62bb3fe",
+    "kernels/compact_gate.cu": "2f04a9b46d41b56dad62b9de07139e7329151d8c393f91f88afd87b89488f6ab",
+    "kernels/dense_2sm.cu": "b1b1becacfae7aee9a69ad854c438ed2f07ca5e606ec0678107b06a481144918",
+    "kernels/gemm_window.cu": "801dc6b52262103479b1757dbe0625c70d8d6620494dc1d55986d03629b70a61",
+    "kernels/live_route.cu": "b4626452eb84cdab293d69b97f7d6a73989a25c821090a9b3a76cfb1905394f5",
+    "kernels/pack_nk_window.cu": "6697daf4e368bf3f9fec724e74b3864f4087378cdfb3d37895e51df43b9f6e57",
+    "kernels/prefix_qg128_nvfp4.cu": "0ff9085ef8154a34e9de7b890fa3cf9addb55ee2abb6ed9cbccc0d5f07283016",
+    "kernels/router_fp16.cu": "85766a67fcc804e7ac630b0c8b515f253e22dc4e552a83e6ba241812d6e745dd",
+    "kernels/single_bank.cu": "b5a96dbc5f9827ec4101df11af042da280868eab580b609babd82a24bdcd436f",
+    "kernels/visual_tail.cu": "c7223720a11d6cbca42d8e44dd729e94c172e8e2fa43da987e4cedd70c2934e6",
+    "kernels/visual_up.cu": "973ac230f2f401edd56cb212c34fec74e25370ad6b8c850e03fd441eeb2c9623",
+    "kernels/pack_fp8_thor.cu": "80de0ef0c3492fe4c339c2ec215a9bfc47450b9ce441fb746855a895861398a3",
+    "kernels/action_register_sm110.cu": "6057eaacf96856ca7b5e26f47cadc0c3c6fea2e3e785ded3aed03662640153f0",
+    "kernels/gate_pack_tiled.cu": "e74f61ff25d3c083931928684d458ea0e79c1690b2a8aaf71ea4c77eda435f61",
+    "kernels/skinny_slice_a16_sm120.cu": "fc8105e137893c47f8cac7040492698e7f957dbe3a86ada2c734464106189649",
+    "kernels/slice_aware_sm120.cu": "d682122eec831d3d6bc5914889d945b844166f09f15f3c4bf2b4b4414d836d01",
+    "kernels/fp4/nvfp4_skinny_common.cuh": "7ab2c6eec75f839d135bbb55b22c49efd2798127710b085e5ba90c9b305731b2",
+    "kernels/prefix_cache.cu": "50e586253dbbd3ee1319a1f77dff734c2684c6b9c26ae20262e012af7013c9d4",
+    "tools/action_prepare.py": "f47567c46e1937e125b94045d1750d9b16827523f7633c5f405ff90742a69652"
+  },
+  "reference_binaries": {
+    "prefix-cache.so": {
+      "sha256": "6933b3432062f7ad2b47a38d495fdcbbf49c12d14218baa2613bf8cce81f005c",
+      "reference": "live-slices-three-model-20261129-r1/pi05/from50-both-02/prefix-cache.so"
+    },
+    "build/libaction_cast.so": {
+      "sha256": "108866dbcab8d96626cad67d692c4c87177f356f8537b6adef0534c6a23e1405",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libaction_cast.so"
+    },
+    "build/libaction_io.so": {
+      "sha256": "c33e238feeca2b6d6416aa9dc93073d72f741579fc0f76d0c30e0003bd536e96",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libaction_io.so"
+    },
+    "build/libbank_fast.so": {
+      "sha256": "f9e7e73c087a43df08a58c64a1cc9dd3b1bab9beb07947db689d6d330f5cddca",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libbank_fast.so"
+    },
+    "build/libcompact_gate_scalar.so": {
+      "sha256": "4b3b9bdfdfaebc287a75bc178fb90fd624e7ee485cea38554525444bce1f4b1f",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libcompact_gate_scalar.so"
+    },
+    "build/libdense_2sm.so": {
+      "sha256": "ff75da0bc357052f73c10992ee749cd59c97a22582a4cfa345ed7c593b662a6e",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libdense_2sm.so"
+    },
+    "build/libgemm_window.so": {
+      "sha256": "41269baf854041545f9bf024bfc9d2666c857ffa491f05d025b4176518a3b2fb",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libgemm_window.so"
+    },
+    "build/liblive_route.so": {
+      "sha256": "b818527022addb71f5a5aa3fff4499193a4df3844fd0da1442c4f5ca06a641ff",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/liblive_route.so"
+    },
+    "build/libpack_nk_window.so": {
+      "sha256": "3185393d55d35e52c0ea5e9c808eeb659ba21019df381ea80a0d91fb5f7b6cd0",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libpack_nk_window.so"
+    },
+    "build/libprefix_qg128_nvfp4_palette.so": {
+      "sha256": "bd9584a1a9a7355f93127a431b778eedf397a579ceb6fa3c8b75af7ebc184102",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libprefix_qg128_nvfp4_palette.so"
+    },
+    "build/librouter_fp16.so": {
+      "sha256": "16be63909de4d2e909647f5e1df7c6b13d48344ae3937bd9dff035ffe08664a6",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/librouter_fp16.so"
+    },
+    "build/libsingle_bank.so": {
+      "sha256": "6dbf6f9a50dd2b6d04d6aa37c90194bd5ed328932a281b5f4d40247d8982b13e",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libsingle_bank.so"
+    },
+    "build/libvisual_tail.so": {
+      "sha256": "611973997ecf34880f5f576bef6a0c05852328499dd9a5af5f4dbed295fba758",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libvisual_tail.so"
+    },
+    "build/libvisual_up.so": {
+      "sha256": "e97561b04b165d0140c970ab173d64ab50a5fe414896a3edf4c4f6c9ce517aa2",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/build/libvisual_up.so"
+    },
+    "source/libthor_action_register.so": {
+      "sha256": "2d00d2aaf3dc61e97354237af58cbd5f61dd4812f498b10e155ddda1b0a241df",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/source/libthor_action_register.so"
+    },
+    "source/libthor_gate_pack_tiled.so": {
+      "sha256": "b8bd0273edbf8e62fd21b42a8592903fb20234daf587d9fa22fcf81f03308ad9",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/source/libthor_gate_pack_tiled.so"
+    },
+    "source/libthor_pack_e4m3.so": {
+      "sha256": "6d3954c3db6031798702769952f5464f606db689c47c57cafae51c7d13141fa1",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/source/libthor_pack_e4m3.so"
+    },
+    "source/libthor_skinny_a16.so": {
+      "sha256": "a57c24f14934ce44846d30b6a8fa49f1bb4c9d6175c86c4b4963808dbfbe3d22",
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-live-router-d-v3/source/libthor_skinny_a16.so"
+    }
+  },
+  "external_inputs": {
+    "frozen-d/actual-config.json": {
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-thor-flashrt-literature-opt/provenance/xubo/actual-config.json",
+      "sha256": "fdf163058cd48bc2b8afa9e091135c6d938d88207b2016950a936e5b698bb65a"
+    },
+    "inputs/manifest.json": {
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-thor-flashrt-literature-opt/inputs/manifest.json",
+      "sha256": "18523dbebc411451084105ca0fb71591cdb7da67fd42e6481d23812902711bfc"
+    },
+    "inputs/requests.npz": {
+      "reference": "vla-full-query-20261128/Results/comparison-thor/20261129-pi05-thor-flashrt-literature-opt/inputs/requests.npz",
+      "sha256": "cf339eb3536d32fccc42bea3ac484b0f5c2f3edb571cb13167f053e3a9ef9c5f"
+    }
+  },
+  "reference_runs": {
+    "from50-both-02": {
+      "warm_ms": {
+        "p10": 39.3780205,
+        "p50": 42.8891425,
+        "p90": 46.9772807,
+        "p95": 47.39732815
+      },
+      "query_count": 24,
+      "widths_sha256": "4ca7651492bb16770b07e5b130a3e34e7e852eb610a17cf67911c5e9a0e492b8",
+      "actions_sha256": "75fd04ad5f1770efd06409c50d7aecad87f85793220bafcc59afe3b30c290294",
+      "forced_actions_sha256": "0f0d1cf143bbf07b55f9c2d2713c2a1319e5f565558b9472ba686c44126feea9"
+    },
+    "from50-both-confirm": {
+      "warm_ms": {
+        "p10": 39.112610600000004,
+        "p50": 42.772726,
+        "p90": 46.7856811,
+        "p95": 47.161392899999996
+      },
+      "query_count": 24,
+      "widths_sha256": "4ca7651492bb16770b07e5b130a3e34e7e852eb610a17cf67911c5e9a0e492b8",
+      "actions_sha256": "75fd04ad5f1770efd06409c50d7aecad87f85793220bafcc59afe3b30c290294",
+      "forced_actions_sha256": "0f0d1cf143bbf07b55f9c2d2713c2a1319e5f565558b9472ba686c44126feea9"
+    }
+  },
+  "device": "NVIDIA Thor SM110a",
+  "torch": "2.9.0a0+145a3a7bda.nv25.10",
+  "cuda": "13.0",
+  "FlashRT": "f0653da8ed18505d2bd2177c78f9eac6cb6626ee",
+  "CUTLASS": "da5e086dab31d63815acafdac9a9c5893b1c69e2",
+  "shared_cogact_files": {
+    "cogact/router_helpers.py": "400f98e3db2b7260a9435d04f978acaa45c9d53af31fa71bcbfdef6cddb03d72",
+    "cogact/mlp-weights.npz": "4a4d7ebb8c544438b412c8a383e1763bdfa847c44ff75bb1109ab70adf80ec34"
+  },
+  "sha256": {
+    "build.sh": "35adc1e3ed43bf1938c2c94ebfbf45d4984334efce0bc440ed4c94d54a888a80",
+    "config/action.json": "5b29d4e98cc524716b17949261864953ad3266923c9d6f4cd028c8c6b82b6059",
+    "config/dispatch.json": "2337449d3999dba336d9edcf898359d33822f9ea0ec9cc2da7c05cdb7deab427",
+    "config/pack.json": "f0d01aa443e6b2edd8ef2db21d213ee55ed38b72d377d44510f3daa89fc14070",
+    "config/router.json": "4247cfa1ef48605ca6129bd4ebfae17544a05ac5dbc8b0ec1643452ecfc1d10a",
+    "config/selection.json": "80e7cda89db2b3017191c7612829054f2379904ae001f12f06623d9d783c5fc3",
+    "kernels/action_cast.cu": "c7eb7299078841d5a3e3975efbe2b81edc50ec9997b6035ff2bf1311f7b73578",
+    "kernels/action_io.cuh": "7059413a863a759796633da1afcd38ae9bdca778da0d60b22009551880c7892b",
+    "kernels/action_register_sm110.cu": "6057eaacf96856ca7b5e26f47cadc0c3c6fea2e3e785ded3aed03662640153f0",
+    "kernels/bank_fast.cu": "c7276c2cf87b72d3e414c0b091c4eae90bd38300d795c9635e9cee3ef62bb3fe",
+    "kernels/capture_if.cuh": "20aff051375399e97ab4fa972d9a30d9d0fa098959fbf057145f8ebafb86ac7b",
+    "kernels/compact_gate.cu": "2f04a9b46d41b56dad62b9de07139e7329151d8c393f91f88afd87b89488f6ab",
+    "kernels/dense_2sm.cu": "b1b1becacfae7aee9a69ad854c438ed2f07ca5e606ec0678107b06a481144918",
+    "kernels/fp4/nvfp4_skinny_common.cuh": "7ab2c6eec75f839d135bbb55b22c49efd2798127710b085e5ba90c9b305731b2",
+    "kernels/gate_pack_tiled.cu": "e74f61ff25d3c083931928684d458ea0e79c1690b2a8aaf71ea4c77eda435f61",
+    "kernels/gemm_window.cu": "801dc6b52262103479b1757dbe0625c70d8d6620494dc1d55986d03629b70a61",
+    "kernels/live_route.cu": "b4626452eb84cdab293d69b97f7d6a73989a25c821090a9b3a76cfb1905394f5",
+    "kernels/pack_fp8_thor.cu": "80de0ef0c3492fe4c339c2ec215a9bfc47450b9ce441fb746855a895861398a3",
+    "kernels/pack_nk_window.cu": "6697daf4e368bf3f9fec724e74b3864f4087378cdfb3d37895e51df43b9f6e57",
+    "kernels/prefix_cache.cu": "08f4d62f0bcabfe791944acf374497dd1bf4c4ad2b13b27bb4c8153052bcf3a8",
+    "kernels/prefix_qg128_nvfp4.cu": "0ff9085ef8154a34e9de7b890fa3cf9addb55ee2abb6ed9cbccc0d5f07283016",
+    "kernels/router_fp16.cu": "85766a67fcc804e7ac630b0c8b515f253e22dc4e552a83e6ba241812d6e745dd",
+    "kernels/single_bank.cu": "b5a96dbc5f9827ec4101df11af042da280868eab580b609babd82a24bdcd436f",
+    "kernels/skinny_slice_a16_sm120.cu": "fc8105e137893c47f8cac7040492698e7f957dbe3a86ada2c734464106189649",
+    "kernels/slice_aware_sm120.cu": "d682122eec831d3d6bc5914889d945b844166f09f15f3c4bf2b4b4414d836d01",
+    "kernels/visual_tail.cu": "c7223720a11d6cbca42d8e44dd729e94c172e8e2fa43da987e4cedd70c2934e6",
+    "kernels/visual_up.cu": "973ac230f2f401edd56cb212c34fec74e25370ad6b8c850e03fd441eeb2c9623",
+    "replay.py": "f34bf1313b375aabaaa4ab9ba44b962a1435f97c643c169279ff862183684a4b",
+    "schedule/action_io.py": "a9d11fe11cb3b019624032d8bc55530f85442b5b03aebc12a01d0c2864aa83f3",
+    "schedule/action_packed.py": "0ac61e9195f243cab97870000593e9f8a82a4a45959a3e60d7b9b504d3383356",
+    "schedule/bank_fast.py": "98e7ed9dfba879bf4ac01f906ec35e1cc889ecd5d26c0935f63e66d23dce3277",
+    "schedule/bench_live_router.py": "15e6c72e585941c9496afea1fba8183551c6aefc88d825cd0cacb0c16195bc53",
+    "schedule/bench_vision_prefix.py": "e7dd184e54ab07c935229a83f2c98f540446243674f9c2daeb19b31df30730dd",
+    "schedule/compact_gate.py": "987329dcdd68acf35f4df9191bc18355224a0aaa09ccc00f4447d40e28bcdcdc",
+    "schedule/dense_gemm.py": "18c518da6adf514b92e36621e7de60a519799df1e8b2e8154e8b0460b5fbf06f",
+    "schedule/live_nvfp4.py": "ce1535f2a6cf6f2ade025c00a63d8ad44890d5942b6a6cf452eb1b4838c404e2",
+    "schedule/live_router.py": "f6805cb6d1b9b6991b2be54d908e241f0e76e70d740017cdfaa9e5172a130874",
+    "schedule/live_vision_bank.py": "7a87575d3ec2619de52e4c9e4c7b8209b2dfabb5edbfc9b8a937f210bfa944e4",
+    "schedule/native_inputs.py": "62ac69ae770e44d8add39594342494509e9777120deb291f33d37fe307f7ce4e",
+    "schedule/native_router.py": "aa6e60b87c8299b71efca2bf5a03aae9107c1d6a739a4e2dd0899ea0ae655a6a",
+    "schedule/optimize_current.py": "db39b0c26ae4a89d06d5a312c2bb1446eaf11b1f37525c910a00d1c4b1351d3c",
+    "schedule/overlap_dense.py": "1388e0674b2fdfb71fdc51e36cb39017f8026198360fa864ddd2b58c21c092c2",
+    "schedule/prefix_live_nvfp4.py": "c2bcf6c7231ea49b5204e7ed47cad422ea8a1e3166631b52969df6af7032f3b5",
+    "schedule/prefix_overlap.py": "b44c0b61bca6d23b815622ef67780035e17b7878c10d64fd65ac277fcc88af54",
+    "schedule/prefix_rope.py": "fa89de5aebd7ddd5646574f057b3bd9bc7f1a2114b9b3d112dcd5a71c8f35b63",
+    "schedule/run_flashrt_c.py": "deffa535cc356f5feca06de7830056f27ad69add82d870b8d911904a6f34c677",
+    "schedule/single_bank.py": "95d8b33e800dfe95dcb27c0dc9ba60b707495faaea77dfcb1d7fb4e682abc81d",
+    "schedule/stage_times.py": "eaaabd3c9be27385fc4893a6d60d4f54dd57ce2f28aac0c9e76f73bc16005a71",
+    "schedule/upstream_bench.py": "67248908a85c207efb5d979119ea33d7431db80620fe04c46b8595e6fbb67961",
+    "schedule/visual_tail.py": "fa3e2ed017937169e0ad41776d7e7ff0a00ca6faf5923d9c864293b49ed3cc07",
+    "schedule/visual_up.py": "5808dfb2f3bd860e274ffed6dd10e9f3a14b747e753da78f11e646e464d7927f",
+    "schedule/weight_arena.py": "bda3c29064f640e5404836271273cfd5ef4d0521815500856c66f9de14be1e1d",
+    "tools/action_prepare.py": "f47567c46e1937e125b94045d1750d9b16827523f7633c5f405ff90742a69652"
+  }
+}

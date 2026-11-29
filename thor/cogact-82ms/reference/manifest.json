@@ -89,7 +89,6 @@
     "cogact_ffn/rtx_low.cu": "29c2f176a679386d6abf32bbff41abde344647e0e2147f72787e87d8594307f1",
     "cogact_ffn/rtx_low.py": "dd814901f38093b2f933474d2d0b6c1af1326930a52019364082deba9ad8d382",
     "cogact_fp8_fusion/compact.cuh": "45bdcb65a6ba2c32f4b9a627163e4b39bcde5d49813c7f4b35d924d4295dc6d6",
-    "cogact_fp8_fusion/extract_norm.py": "398fad6e901b4acf4e530e96d081c0b82db506fa63efc1084affe95146f8d371",
     "cogact_fp8_fusion/gate.cu": "7c286954a2490181756b1740089142978a7b5cc4d05712064ec0ec069f7ec565",
     "cogact_fp8_fusion/native.py": "f8d689ff0f837efdbd8940ba1be6d4db007df7d05bdeeb12d34f5242d564c895",
     "cogact_fp8_fusion/norm.cu": "b5b8b9ef40ae0f9dc8be62bf6010366ca02d1e9583410fb6bc1ea757ba337a6b",
