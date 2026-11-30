@@ -13,7 +13,7 @@ import numpy as np
 import torch
 
 from pi05_dynamic_consumer_bank import Consumer, DynamicBank, WIDTHS
-from pi05_sbq_opt_v2 import patch_method
+from release_stages import bind_decoder
 from pi05_uniform_w4a4_fused import STAGES, SplitKV, full, install_consumers, load_model
 from pi05_w4a4_chain import SCALES
 from router_helpers import ConditionalBackend, ConditionalGraph
@@ -47,22 +47,7 @@ class Router:
         pipe = self.pipe
         for stage, method, buffer, _ in LAYERS:
             setattr(pipe, method, self.wrap(stage, getattr(pipe,method), pipe.bufs[buffer]))
-        before = ("            for i in range(DEC_L):\n"
-                  "                skip_c1 = ((fused or self.use_int8_decoder) and i > 0) or skinny_step\n"
-                  "                self._decoder_layer(i, step, enc_seq, ds, skip_c1, stream)")
-        final = ('                fvk.ada_rms_norm_style(\n'
-                 '                    B["decoder_x"].ptr.value, self._rms_ones_dec.ptr.value,\n'
-                 '                    self._style_slice_ptr("decoder_style_final", step),\n'
-                 '                    B["x_normed_buf"].ptr.value, B["gate_buf"].ptr.value,\n'
-                 '                    ds, DEC_D, 1e-6, stream=stream)\n')
-
-        def rewrite(src):
-            if src.count(before) != 1 or src.count(final) != 1:
-                raise ValueError("The decoder stack or final norm call changed")
-            return src.replace(before, "            self._dynamic_step(step, enc_seq, ds, stream)").replace(final, "")
-
-        pipe._dynamic_step = self.action_step
-        patch_method(pipe, "transformer_decoder", rewrite)
+        bind_decoder(pipe, self.action_step)
 
     def wrap(self, stage, original, buffer):
         def run(*args, **kwargs):
@@ -249,7 +234,7 @@ def run_set(args):
             raise ValueError("The π0.5 Fragment path requires the shared two-band weight schedule")
         gate_epilogue = gate_band or os.environ.get("PI05_QG128_GATE_EPILOGUE", "0") == "1"
         prefix_opt = gate_epilogue or os.environ.get("PI05_QG128_PREFIX_OPT", "0") == "1"
-        encoder_hook = None
+        prefix_geglu = False
         extra_bank_args = {}
         bank_args = (pipe,fvk,builds/"libpi05_w4a4_fused.so",ae,events,builds/"libpi05_denoise_consumers.so")
         if use_shared_planes:
@@ -257,7 +242,7 @@ def run_set(args):
             if tile_ffn:
                 from pi05_qg128_tile_ffn import TileFFNBank as QG128Bank
             elif prefix_opt:
-                from pi05_qg128_prefix_opt import PrefixBank as QG128Bank, rewrite_encoder
+                from pi05_qg128_prefix_opt import PrefixBank as QG128Bank
                 if gate_band:
                     if fragment:
                         from pi05_qmq_fragment import QMQFragmentBank as QG128Bank
@@ -266,7 +251,7 @@ def run_set(args):
                     extra_bank_args["band_lib"] = builds/"libpi05_qg128_gate_band.so"
                 elif gate_epilogue:
                     from pi05_qg128_gate_epilogue import EpilogueBank as QG128Bank
-                encoder_hook = rewrite_encoder
+                prefix_geglu = True
                 extra_bank_args["prefix_lib"] = builds/"libpi05_qg128_prefix_geglu.so"
             QG128Bank.archived = DynamicBank.archived
             bank=QG128Bank(*bank_args,builds/"libpi05_qg128_stream.so",os.environ.get("PI05_QG128_PREFETCH", "0")=="1",
@@ -277,7 +262,7 @@ def run_set(args):
         bank.original_bits, bank.mode = width_map, "selective-pdl"
         runtime=full.FullPointerQuery(model,bank,stream,bounds)
         decoder=pipe._decoder_layer
-        full.configure_vision(model,encoder_hook) if encoder_hook is not None else full.configure_vision(model)
+        full.configure_vision(model, prefix_geglu=prefix_geglu)
         full.install(model,bank)
         pipe._decoder_layer=decoder
         install_consumers(pipe,split_kv=True,fused_rope=True)

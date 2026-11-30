@@ -15,7 +15,6 @@ import torch
 
 import pi05_sbq_v3 as sbq
 from pi05_prefix_opt import frozen_request, qualify, run_query
-from pi05_sbq_opt_v2 import joined_method, patch_method
 
 
 VISION_HIDDEN = 4352
@@ -91,8 +90,9 @@ class NVFP4:
         self.launch(site, activation, output, rows, stream)
 
 
-def configure_vision(model, encoder_hook=None):
+def configure_vision(model, prefix_geglu=False):
     from flash_rt.core.cuda_buffer import CudaBuffer
+    from release_stages import bind_layers
 
     pipe = model.pipeline
     bias = model._ckpt_bf16["vision_ffn_up_b"]
@@ -100,14 +100,7 @@ def configure_vision(model, encoder_hook=None):
     pipe._w4a4_vision_bias = bias
     pipe.weights["vision_ffn_up_b"] = [row.data_ptr() for row in bias]
     pipe.bufs["vision_hidden"] = CudaBuffer.device_empty(pipe.vision_seq * VISION_HIDDEN, np.uint16)
-    for method in ("vision_encoder", "_vision_layer"):
-        patch_method(pipe, method, lambda source: source, {"VIS_H": VISION_HIDDEN})
-    def encoder(source):
-        merged = joined_method(source, "encoder", "seq", "ENC_H", "ENC_D", "encoder_x_norm")
-        return encoder_hook(merged) if encoder_hook is not None else merged
-
-    patch_method(pipe, "_encoder_layer", encoder)
-    patch_method(pipe, "_decoder_layer", lambda s: joined_method(s, "decoder", "ds", "DEC_H", "DEC_D", "x_normed_buf"))
+    bind_layers(pipe, prefix_geglu=prefix_geglu)
 
 
 def install(model, bank):

@@ -161,6 +161,20 @@ def groot_fusions(runtime):
                              producer=(0,2) if activated else None,consumer=consume)
         runtime.port_project_norm=project_norm
 
+    if port.band_gate and port.hybrid_action and port.action_chain and port.action_qkv and port.action_bf16_norm:
+        from groot_fused_stages import dit_forward, qwen3vl_llm_forward
+
+        for stage in (qwen3vl_llm_forward, dit_forward):
+            name = stage.__name__
+            runtime.ops[name] = (stage, runtime.ops[name][1])
+        return
+    _install_historical_groot_stages(runtime)
+
+
+def _install_historical_groot_stages(runtime):
+    """Support the archived fusion experiments outside the released schedule."""
+    port = runtime.native_port
+
     def replace(s,pattern,value):
         out,n=re.subn(pattern,value,s,flags=re.MULTILINE)
         if n!=1:

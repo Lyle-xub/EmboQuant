@@ -79,4 +79,6 @@ Thor 原生对照和独立的历史配置从同一资源 JSON 读取各自的参
 
 Thor 的 π0.5、GR00T、CogACT 和 5090 的 SM120 投影消费者使用 `Kernal/bindings/` 的 CPython C++ 绑定。模型初始化时链接已有的 CUDA 库，需要 C++17 编译器和对应 Python 的开发头文件。选择外部库和参考环境的方法见相应平台的运行入口。 [公共内核](Kernal/README.md)
 
+5090 发布版 π0.5 和 GR00T 的路由层、融合阶段采用仓库内的固定实现。旧实验配置仍通过原兼容接口运行。
+
 [5090 源码](5090/) · [Thor 源码](Thor/) · [共享内核](Kernal/) · [5090 第三方许可](5090/shared/licenses/) · [Thor 第三方许可](Kernal/licenses/)
