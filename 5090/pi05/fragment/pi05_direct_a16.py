@@ -1,11 +1,12 @@
 """One-bank direct BF16 MoBiQuant branches for the anchored π0.5 two-band D2."""
 
-import ctypes as ct
 import hashlib
 import os
 from pathlib import Path
 
 import torch
+
+from rtx_pi05 import library as native_library
 
 from pi05_qg128_gate_band import BandBank
 
@@ -45,11 +46,8 @@ class DirectA16Bank(BandBank):
             raise ValueError("The verified native slice kernel or executable changed")
         self.direct_a16_library=library
         self.direct_a16_cubin=cubin
-        self.direct_a16_backend=ct.CDLL(str(library))
-        self.direct_a16_kernel=getattr(self.direct_a16_backend,STREAM_OP)
-        p,i=ct.c_void_p,ct.c_int
-        self.direct_a16_kernel.argtypes=[p]*6+[i]*5+[p,i]
-        self.direct_a16_kernel.restype=i
+        self.direct_a16_backend = native_library("direct", library)
+        self.direct_a16_kernel = self.direct_a16_backend.flashrt_slice_bf16_variant
         self.direct_a16_scope="disabled"
         self.direct_capture_receipts=None
 

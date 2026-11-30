@@ -2,6 +2,29 @@
 
 QMQ 是面向 VLA 模型的混合精度推理内核。其优化包括激活驱动的内核选派（kernel selection）、基于 CUDA Graph 的调度优化，以及面向投影与后处理的算子融合（kernel fusion）。
 
+## Python 推理
+
+在 QMQ 检出目录运行。将 `QMQ_ASSETS` 设为平台资产配置，或直接传入 `assets=`。5090 使用 Bash 环境配置，Thor 使用模型资产 JSON。用配置中的模型环境加载权重和 CUDA Graph，每个会话可执行多次推理。
+
+```python
+import qmq
+
+with qmq.load_model(
+    "/path/to/GR00T-N1.7-LIBERO",
+    framework="torch",
+    config="groot_n17",
+    hardware="rtx_sm120",
+    num_views=2,
+    embodiment_tag="libero_sim",
+) as model:
+    model.set_prompt(prompt, aux=aux)
+    actions = model.infer(state_normalized, aux=aux, initial_noise=initial_noise)
+```
+
+GR00T 的 `aux` 是预处理后的模型输入，`infer` 返回归一化动作。发布的模型资产配置使用 `libero_sim`。Thor 用 `hardware="thor"` 和对应的 JSON 资产配置，提示随校准配置载入，可用 `predict(observation, initial_noise=...)` 输入原始 LIBERO 观测并获取解码后的动作。两个平台的 π0.5 会话接收 `image`、`wrist_image`、`state` 字段。CogACT Base 以 `config="cogact"`、`num_views=1` 加载，5090 的 LIBERO 变体使用 `config="cogact_libero"`。
+
+SDK 使用 QMQ 的 D2 路径。5090 可传 `backend="nvfp4"`，默认使用 Fragment 的模型可用 `backend="fragment"` 显式选择。会话保留配置中声明的提示、形状和精度边界。成对测量 D1/D2 使用下方命令行。模型环境中的原生依赖与运行方式参考了 FlashRT 的加载和推理接口。 [FlashRT-PAI 上游接口](https://github.com/flashrt-project/FlashRT#readme)
+
 ## 实现
 
 | 优化 | 简述 |
@@ -40,9 +63,7 @@ python3 qmq.py list --platform thor --model pi05 --json
 | --- | --- |
 | `A` | 原生未量化模型 Eager |
 | `B` | 原生模型的 TorchInductor 与 CUDA Graph 参考 |
-| `G` | 5090 原生 CUDA Graph，使用 Eager 基线对应的精度配置 |
 | `C` | Thor 的 FlashRT 上游 16-bit 参考 |
-| `C-W8` | Thor 的 FlashRT 上游 W8A8 参考 |
 | `D2` | QMQ CUDA Graph 完整去噪 |
 | `D1` | QMQ CUDA Graph 启用相邻步及同序列跨查询残差复用 |
 | `D2-W2` | 前缀的合格 W2 投影使用专用实现，其他档位沿用既有路径 |

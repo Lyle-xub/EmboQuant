@@ -1,11 +1,12 @@
 """Calibrated consumer ablations for the fixed W4A4 skinny decoder."""
 
-import ctypes as ct
 import hashlib
 import json
 
 import numpy as np
 import torch
+
+from rtx_pi05 import library as native_library
 
 from pi05_uniform_w4a4_fused import ATTN_OUT, DOWN, GATE, full
 
@@ -25,12 +26,7 @@ class Chain:
     def __init__(self, bank, native):
         self.bank = bank
         self.arm, self.calibrating = BASELINE, False
-        self.lib = lib = ct.CDLL(str(native))
-        p, i = ct.c_void_p, ct.c_int
-        lib.pi05_chain_rope.argtypes = [p]*8 + [i, i, p]
-        lib.pi05_chain_geglu.argtypes = [p]*6 + [i, p]
-        lib.pi05_chain_residual.argtypes = [p]*5 + [i, i, p]
-        lib.pi05_chain_peak.argtypes = [p, p, i, p]
+        self.lib = native_library("chain", native)
         self.peaks = torch.zeros((len(SCALES), 10, 18), device="cuda", dtype=torch.float32)
         self.scales = None
         self.config = dict(chain_sha256=full.sbq.file_sha(native),

@@ -1,6 +1,5 @@
 """Replace only the low-depth NativePort path used in GR00T and CogACT."""
 
-import ctypes as ct
 import atexit
 from functools import wraps
 import json
@@ -11,6 +10,7 @@ from weakref import WeakSet
 import torch
 
 from qmq_fragment import FragmentProjection
+from fragment_api import library as native_library
 
 
 def install(port_type, bank_type):
@@ -18,10 +18,7 @@ def install(port_type, bank_type):
     if model not in {"groot", "cogact"}:
         raise ValueError(f"Unknown NativePort model {model}")
 
-    library = ct.CDLL(os.environ["QMQ_FRAGMENT_GLUE"])
-    activate = library.qmq_fragment_activate
-    activate.argtypes = [ct.c_void_p] * 3 + [ct.c_int] * 2 + [ct.c_void_p]
-    activate.restype = ct.c_int
+    activate = native_library(os.environ["QMQ_FRAGMENT_GLUE"], "ingress").activate
     make = port_type.make
     join_pair = port_type.join_pair
     launch_into = bank_type.launch_into

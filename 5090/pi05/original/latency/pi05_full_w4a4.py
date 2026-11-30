@@ -2,7 +2,6 @@
 
 import argparse
 from collections import Counter
-import ctypes
 import json
 import os
 from pathlib import Path
@@ -13,6 +12,8 @@ import time
 import numpy as np
 import torch
 
+from rtx_pi05 import CudaGraph, check, cudart
+
 import pi05_sbq_v3 as sbq
 from pi05_prefix_opt import frozen_request, qualify, run_query
 
@@ -22,12 +23,11 @@ VISION_HIDDEN = 4352
 
 class FullPointerQuery(sbq.PointerQuery):
     def __init__(self, model, bank, stream, norm):
-        from flash_rt.core.cuda_graph import CUDAGraph, _check
-
         self.model, self.pipe, self.bank = model, model.pipeline, bank
         self.stream, self.norm = stream, norm
-        self.raw = ctypes.c_void_p(stream.cuda_stream)
-        self.graph_class, self.check = CUDAGraph, _check
+        self.raw = stream.cuda_stream
+        self.graph_class, self.check = CudaGraph, check
+        self.cuda = cudart()
         self.output = torch.empty((10, 32), device="cuda", dtype=torch.bfloat16)
         self.graphs, self.capture_evidence = {}, {}
 
@@ -37,10 +37,7 @@ class NVFP4:
         self.pipe, self.fvk = pipe, fvk
         self.bank, self.scratch, self.zeros = {}, {}, {}
         self.record = None
-        self.copy_rows = pipe._cudart.cudaMemcpy2DAsync
-        self.copy_rows.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t,
-                                   ctypes.c_size_t, ctypes.c_size_t, ctypes.c_int, ctypes.c_void_p]
-        self.copy_rows.restype = ctypes.c_int
+        self.copy_rows = cudart().copy_rows
 
     def pack(self, weight, name, layer=None):
         k, n = weight.shape
@@ -67,7 +64,7 @@ class NVFP4:
             self.scratch[key] = (staged, prepared, scales)
         staged, prepared, scales = self.scratch[key]
         if staged is not None:
-            if self.copy_rows(staged.data_ptr(), 2 * pk, activation, 2 * k, 2 * k, rows, 3, ctypes.c_void_p(stream)):
+            if self.copy_rows(staged.data_ptr(), 2 * pk, activation, 2 * k, 2 * k, rows, 3, stream):
                 raise RuntimeError(f"Activation staging failed for {name}")
             activation = staged.data_ptr()
         self.fvk.quantize_bf16_to_nvfp4_swizzled_v2(

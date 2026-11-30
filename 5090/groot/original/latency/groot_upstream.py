@@ -1,7 +1,6 @@
 """Attach the pinned public FlashRT GR00T default to the common CPU observation."""
 
 import argparse
-import ctypes
 import hashlib
 import os
 from pathlib import Path
@@ -134,11 +133,11 @@ def diagnose_fp8_vit(kernels, pixels):
             exact = bool((output == inner).all())
             result[name] = {"status": "PASS" if exact else "FAILED", "expected_all_output_values": inner,
                             "actual_first_output": float(output[0, 0]), "matches_reference": exact}
-    lib = ctypes.CDLL("libcublasLt.so.12")
-    lib.cublasLtGetVersion.restype = ctypes.c_size_t
+    from rtx_groot import cublaslt_version
+
     return {
         "M_N_K": [rows, cols, inner],
-        "cublaslt_version": int(lib.cublasLtGetVersion()),
+        "cublaslt_version": cublaslt_version(),
         "loaded_libraries": sorted({
             row.split()[-1] for row in Path("/proc/self/maps").read_text().splitlines()
             if "libcublas" in row
@@ -152,18 +151,13 @@ class CompatibleFp8Gemm:
     """Keep the frontend FP8 operands and FP16 result on a supported TN layout."""
 
     def __init__(self, underlying, library):
-        self.underlying=underlying
-        self.library=ctypes.CDLL(str(library))
-        self.weights={}
-        self.calls={}
-        self.handle=ctypes.c_void_p()
-        p,i=ctypes.c_void_p,ctypes.c_int
-        specs={"flashrt_tn_create":[ctypes.POINTER(p)],"flashrt_tn_transpose":[p,p,i,i,p],
-               "flashrt_tn_fp16":[p,p,p,p,i,i,i,p,p,p]}
-        for name,args in specs.items():
-            function=getattr(self.library,name)
-            function.argtypes,function.restype=args,i
-        self.call("flashrt_tn_create",ctypes.byref(self.handle))
+        from rtx_groot import fp8_tn
+
+        self.underlying = underlying
+        self.library = fp8_tn(library)
+        self.weights = {}
+        self.calls = {}
+        self.handle = self.library.create()
 
     def __getattr__(self, name):
         return getattr(self.underlying,name)

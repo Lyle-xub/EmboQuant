@@ -98,18 +98,32 @@ class Pipeline:
         self.action()
 
     def __call__(self, q):
-        m = self.runtime
         observation = groot_observation(q, self.policy.language_key)
+        return self.predict(observation, initial_noise=q.noise)
+
+    @torch.inference_mode()
+    def predict(self, observation, *, initial_noise=None):
         data = self.inputs(self.policy, observation)
-        if not torch.equal(data["input_ids"], self.aux["input_ids"]) or not torch.equal(
-                data["image_grid_thw"], self.aux["grid_thw"]):
-            raise ValueError(f"{q.id} changed the archived GR00T prompt/geometry")
-        m.raw_pixel.copy_(data["pixel_values"])
-        m.state.copy_(data["state"].reshape_as(m.state))
-        m.raw_noise.copy_(torch.from_numpy(q.noise).bfloat16().reshape_as(m.raw_noise))
+        result = self.infer(data["state"], aux=data, initial_noise=initial_noise)
+        return groot_actions(self.policy.processor.decode_action(result, self.policy.embodiment_tag, observation["state"]))
+
+    @torch.inference_mode()
+    def infer(self, state, *, aux, initial_noise=None):
+        m = self.runtime
+        grid = aux.get("image_grid_thw", aux.get("grid_thw"))
+        for actual, expected in ((aux["input_ids"], self.aux["input_ids"]), (grid, self.aux["grid_thw"])):
+            if not torch.equal(torch.as_tensor(actual, device=expected.device), expected):
+                raise ValueError("Input must match the GR00T session prompt and camera grid")
+        m.raw_pixel.copy_(torch.as_tensor(aux["pixel_values"], device=m.raw_pixel.device))
+        m.state.copy_(torch.as_tensor(state, device=m.state.device).reshape_as(m.state))
+        noise = (torch.randn_like(m.raw_noise) if initial_noise is None
+                 else torch.as_tensor(initial_noise, device=m.raw_noise.device).reshape_as(m.raw_noise))
+        m.raw_noise.copy_(noise)
         self.stages.call("query",self.whole)
-        result = m.live_actions.float().cpu().numpy().reshape(1,40,132)
-        return groot_actions(self.policy.processor.decode_action(result,self.policy.embodiment_tag,observation["state"]))
+        return m.live_actions.float().cpu().numpy().reshape(1,40,132)
+
+    def close(self):
+        self.stages.close()
 
 def cache_type(parent, build):
     class CachedGR00T(runtime_type(parent)):

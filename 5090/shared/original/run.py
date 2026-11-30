@@ -16,27 +16,11 @@ import sys
 HERE = Path(__file__).resolve().parent
 RUNTIME = HERE / "runtime"
 GPU = "NVIDIA GeForce RTX 5090"
-CAMPAIGNS = {
-    "latency": "20261129-libero-three-model-reuse-v1",
-    "original": "20261129-libero-d1d2-task-success-v1",
-    "floor4": "20261129-libero-d1d2-vlm-floor4-v1",
-}
+RELEASE = "20261129-libero-three-model-reuse-v1"
 LAUNCHERS = {
-    "latency": {
-        "pi05": "pi05/v2/run_pi05_reuse.sh",
-        "groot": "groot/run-pair.sh",
-        "cogact": "cogact-v3/run_reuse_pair.sh",
-    },
-    "original": {
-        "pi05": "pi05/run_pi05_task_success.sh",
-        "groot": "groot/run.sh",
-        "cogact": "cogact-v2/run.sh",
-    },
-    "floor4": {
-        "pi05": "pi05/run_pi05_task_success.sh",
-        "groot": "groot-v2/run.sh",
-        "cogact": "cogact-v2/run.sh",
-    },
+    "pi05": "pi05/v2/run_pi05_reuse.sh",
+    "groot": "groot/run-pair.sh",
+    "cogact": "cogact-v3/run_reuse_pair.sh",
 }
 
 
@@ -51,8 +35,8 @@ def launch_extension(path):
     return module.prepare
 
 
-def load_environment():
-    env = os.environ.copy()
+def load_environment(additions=None, *, runtime=RUNTIME):
+    env = {**os.environ, **(additions or {})}
     if settings := env.get("QMQ_ENV_FILE"):
         settings = str(Path(settings).resolve(strict=True))
         result = subprocess.check_output(
@@ -61,25 +45,26 @@ def load_environment():
         )
         env = dict(os.fsdecode(item).split("=", 1) for item in result.split(b"\0") if item)
         env["QMQ_ENV_FILE"] = settings
-    env["QMQ_RUNTIME_ROOT"] = str(RUNTIME)
-    env.setdefault("QMQ_ASSET_ROOT", str(HERE.parent.parent))
+    env.update(additions or {})
+    env["QMQ_RUNTIME_ROOT"] = str(runtime)
+    env.setdefault("QMQ_ASSET_ROOT", str(runtime.parents[2]))
     return env
 
 
-def stage(output, campaign, models, attempt, prepare, router, environment):
+def stage(output, models, attempt, prepare, router, environment, *, runtime=RUNTIME, helper=HERE):
     run = output / "run"
     output.mkdir(parents=True)
-    for dependency in RUNTIME.iterdir():
+    for dependency in runtime.iterdir():
         if dependency.is_dir():
             (output / dependency.name).symlink_to(dependency, target_is_directory=True)
     (run / "source").mkdir(parents=True)
     (run / "provenance").mkdir()
-    (run / "inputs").symlink_to(RUNTIME / CAMPAIGNS["latency"] / "inputs", target_is_directory=True)
+    (run / "inputs").symlink_to(runtime / RELEASE / "inputs", target_is_directory=True)
     entries = []
     for model in models:
-        relative = Path(LAUNCHERS[campaign][model])
+        relative = Path(LAUNCHERS[model])
         source = run / "source" / relative.parent
-        shutil.copytree(RUNTIME / CAMPAIGNS[campaign] / "source" / relative.parent, source)
+        shutil.copytree(runtime / RELEASE / "source" / relative.parent, source)
         launcher = source / relative.name
         env = environment.copy()
         env["CUDA_VISIBLE_DEVICES"] = "0"
@@ -87,12 +72,11 @@ def stage(output, campaign, models, attempt, prepare, router, environment):
         env["QMQ_BACKEND"] = "nvfp4"
         env.pop("QMQ_FRAGMENT_MODEL", None)
         if prepare is not None:
-            prepare(campaign=campaign, model=model, run=run, source=source, launcher=launcher, env=env)
+            prepare(model=model, run=run, source=source, env=env)
         if router == "live":
-            shutil.copy2(HERE / "live_probe.py", source)
+            shutil.copy2(helper / "live_probe.py", source)
         base = ["bash", str(launcher), str(run), attempt]
-        commands = [base + [task] for task in ("0", "9")] if model == "groot" and campaign != "latency" else [base]
-        entries.append((model, commands, env))
+        entries.append((model, base, env))
     return run, entries
 
 
@@ -105,14 +89,6 @@ def check_device():
     ).strip()
     if physical != f"{GPU}, 12.0":
         raise ValueError(f"Expected GPU index 0 to be {GPU} (SM 12.0), found {physical}")
-
-
-def check_pi05_rollout(run, attempt):
-    root = run / "arms/pi05" / attempt
-    for task in (0, 9):
-        marker = root / f"task{task}/exit-status.txt"
-        if not marker.exists() or marker.read_text().strip() != "0":
-            raise RuntimeError(f"π0.5 task {task} failed; see {root / f'task{task}' / 'run.log'}")
 
 
 def latency_summary(run, models, attempt, router):
@@ -154,8 +130,7 @@ def latency_summary(run, models, attempt, router):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--campaign", choices=CAMPAIGNS, default="latency")
-    parser.add_argument("--model", choices=(*LAUNCHERS["latency"], "all"), default="all")
+    parser.add_argument("--model", choices=(*LAUNCHERS, "all"), default="all")
     parser.add_argument("--output", type=Path, required=True, help="New directory, created by the launcher")
     parser.add_argument("--attempt", default="qmq", help="Basename for model evidence inside the new directory")
     parser.add_argument("--router", choices=("archived", "live"), default="archived",
@@ -165,11 +140,8 @@ def main():
     args = parser.parse_args()
     if Path(args.attempt).name != args.attempt or args.attempt in (".", "..", ""):
         parser.error("--attempt must be a nonempty basename")
-    if args.router == "live" and args.campaign != "latency":
-        parser.error("--router live is available for the frozen-query latency campaign")
-
     output = args.output.resolve()
-    models = list(LAUNCHERS[args.campaign]) if args.model == "all" else [args.model]
+    models = list(LAUNCHERS) if args.model == "all" else [args.model]
     if output.exists():
         parser.error(f"--output already exists: {output}")
     try:
@@ -178,29 +150,24 @@ def main():
         environment = load_environment()
         environment["QMQ_STAGE_ONLY"] = "1" if args.stage_only else "0"
         prepare = launch_extension(args.extension)
-        run, entries = stage(output, args.campaign, models, args.attempt, prepare, args.router, environment)
+        run, entries = stage(output, models, args.attempt, prepare, args.router, environment)
         plan = {
             "name": "QMQ",
             "device": GPU,
-            "campaign": args.campaign,
-            "archive": CAMPAIGNS[args.campaign],
+            "fixture": RELEASE,
             "backend": "MoBiQuant NVFP4/FP8 with archived A16 boundaries" if prepare is None else args.extension.name,
             "router": args.router,
             "router_note": "Experimental reference GPU router. Replace before deployment.",
-            "models": {model: commands for model, commands, _ in entries},
+            "models": {model: command for model, command, _ in entries},
         }
         (output / "run-plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
-        print(f"QMQ {args.campaign}: {output}", flush=True)
+        print(f"QMQ replay: {output}", flush=True)
         if args.stage_only:
             return 0
-        for model, commands, env in entries:
+        for model, command, env in entries:
             print(f"Running {model}", flush=True)
-            for command in commands:
-                subprocess.run(command, cwd=run, env=env, check=True)
-            if model == "pi05" and args.campaign != "latency":
-                check_pi05_rollout(run, args.attempt)
-        if args.campaign == "latency":
-            latency_summary(run, models, args.attempt, args.router)
+            subprocess.run(command, cwd=run, env=env, check=True)
+        latency_summary(run, models, args.attempt, args.router)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"QMQ: {error}", file=sys.stderr)
         return 1

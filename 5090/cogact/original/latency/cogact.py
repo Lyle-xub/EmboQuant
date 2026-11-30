@@ -1,6 +1,7 @@
 """Run CogACT Base on frozen LIBERO inputs on RTX 5090."""
 
 import argparse
+from collections.abc import Mapping
 from contextlib import ExitStack, contextmanager
 import hashlib
 import json
@@ -87,14 +88,96 @@ def checkpoint_identity():
     return actual
 
 
-def load_policy():
-    core = load_checkpoint(MODELS, CHECKPOINT)
+def load_policy(checkpoint=CHECKPOINT):
+    core = load_checkpoint(MODELS, Path(checkpoint))
     model_checkpoint = next(parameter for parameter in core.action_model.net.parameters())
     assert model_checkpoint.dtype == torch.float32
     core.action_model.create_ddim(ddim_step=STEPS)
     assert core.action_model.ddim_diffusion.num_timesteps == STEPS
     assert (core.future_action_window_size + 1, core.action_model.in_channels) == (16, 7)
     return core
+
+
+class NativeSession:
+    """Keep the published eager or compiled-Graph model resident across requests."""
+
+    def __init__(self, core, arm):
+        self.core, self.arm = core, arm
+        self.prompt = None
+        self.eager = native_predict(core)
+        self.graphs = {}
+        if arm == "B":
+            from cogact_graph import source_functions
+
+            self.net = core.action_model.net.to(dtype=torch.bfloat16)
+            self.prepare, self.resident = source_functions(core)
+            self.denoiser = torch.compile(self.net.forward, fullgraph=True, dynamic=False)
+
+    def set_prompt(self, instruction):
+        if not isinstance(instruction, str) or not instruction.strip():
+            raise ValueError("Supply a CogACT task instruction")
+        self.prompt = instruction
+
+    def _denoise(self, x, t, z):
+        with torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
+            return self.denoiser(x, t, z)
+
+    @torch.inference_mode()
+    def infer(self, observation, instruction=None, *, initial_noise=None):
+        if isinstance(observation, Mapping):
+            instruction = observation.get("instruction", instruction)
+            observation = observation["front"]
+        instruction = self.prompt if instruction is None else instruction
+        if not isinstance(instruction, str) or not instruction.strip():
+            raise ValueError("Supply a CogACT task instruction")
+        rgb = np.asarray(observation)
+        if rgb.ndim != 3 or rgb.shape[-1] != 3 or rgb.dtype != np.uint8 or not rgb.size:
+            raise ValueError("Expected a nonempty uint8 RGB camera image")
+        image = Image.fromarray(np.ascontiguousarray(rgb))
+        if initial_noise is not None:
+            initial_noise = torch.as_tensor(initial_noise)
+            if initial_noise.shape == (16, 7):
+                initial_noise = initial_noise.unsqueeze(0)
+            if initial_noise.dtype != torch.float32 or initial_noise.shape != (1, 16, 7):
+                raise ValueError("Expected FP32 CogACT initial noise shaped [16,7] or [1,16,7]")
+        if self.arm == "A":
+            return self.eager(image, instruction, unnorm_key=UNNORM, cfg_scale=CFG, use_ddim=True,
+                              num_ddim_steps=STEPS, initial_noise=initial_noise)[0]
+
+        from cogact_graph import all_camera_prefill, decode, freeze_solver_constants
+        from native_graph import Captured, signature
+
+        device = next(self.net.parameters()).device
+        noise = torch.randn((1, 16, 7), device=device) if initial_noise is None else initial_noise.to(device)
+        values = (*self.prepare(image, instruction), noise)
+        key = signature(values)
+        if key not in self.graphs:
+            with (patch.object(self.net, "forward", self._denoise), freeze_solver_constants(self.core) as resources,
+                  all_camera_prefill(self.core), torch._inductor.config.patch({"triton.cudagraphs": False})):
+                embedder = self.net.t_embedder
+                embedder.timestep_embedding(torch.zeros(2, dtype=torch.long, device=device),
+                                             embedder.frequency_embedding_size)
+                self.graphs[key] = Captured(self.resident, values), resources
+        graph, _ = self.graphs[key]
+        return decode(self.core, graph(values).float())
+
+    __call__ = infer
+    forward = infer
+    predict = infer
+
+    def close(self):
+        self.graphs.clear()
+        self.core = self.eager = self.net = self.prepare = self.resident = self.denoiser = None
+
+
+def load_session(spec):
+    arm = spec.get("arm", spec["config"]).upper()
+    if arm not in ("A", "B"):
+        raise ValueError("Native CogACT session requires A or B")
+    checkpoint = Path(spec["checkpoint"])
+    if checkpoint.is_dir():
+        checkpoint = checkpoint / "checkpoints/CogACT-Base.pt"
+    return NativeSession(load_policy(checkpoint), arm)
 
 
 def protocol(core):

@@ -1,8 +1,9 @@
 """Two-slot FP8 Gate/Up bands in the QG128 router, with a full-shape Down GEMM."""
 
-import ctypes as ct
 
 import torch
+
+from rtx_pi05 import library as native_library
 
 from pi05_qg128_gate_epilogue import A4,GATE,HIDDEN,INPUT,ROWS,EpilogueBank
 
@@ -15,10 +16,7 @@ BANDS={BASE:1,TWO:2,FOUR:4}
 class BandBank(EpilogueBank):
     def __init__(self,*args,band_lib,**kwargs):
         super().__init__(*args,**kwargs)
-        self.band_native=ct.CDLL(str(band_lib))
-        p,i=ct.c_void_p,ct.c_int
-        self.band_native.pi05_gate_band_geglu_a8.argtypes=[p]*3+[i]*4+[p]
-        self.native.pi05_qg128_gate_band_transcode.argtypes=[p]*5+[i]*5+[p]
+        self.band_native = native_library("band", band_lib)
         self.band_arm=BASE
         self.band_bf16=torch.empty((ROWS,HIDDEN),dtype=torch.bfloat16,device="cuda")
 

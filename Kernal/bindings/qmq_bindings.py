@@ -27,9 +27,10 @@ def extension(module, source, libraries, defines=()):
     with TemporaryDirectory(prefix="qmq-binding-") as directory:
         target = Path(directory) / (module + sysconfig.get_config_var("EXT_SUFFIX"))
         include = sysconfig.get_path("include")
+        link_dirs = dict.fromkeys(str(Path(path).parent) for path in libraries if Path(path).is_absolute())
         command = [*compiler, "-std=c++17", "-O2", "-shared", "-fPIC", "-I", include,
                    *(f"-D{name}" for name in defines), str(SOURCE / source),
-                   *libraries, "-o", str(target)]
+                   *libraries, *(f"-Wl,-rpath,{directory}" for directory in link_dirs), "-o", str(target)]
         subprocess.run(command, check=True)
         spec = importlib.util.spec_from_file_location(module, target)
         native = importlib.util.module_from_spec(spec)
@@ -57,6 +58,7 @@ def pi05(directory, *, palette=True):
     return extension("_qmq_pi05", "pi05.cpp", tuple(str(root / name) for name in names))
 
 
-def router(library):
+def router(library, features=("preferred", "device_tail", "depth", "timer")):
     path = str(Path(library).resolve(strict=True))
-    return extension("_qmq_router", "router.cpp", (path,))
+    defines = tuple(f"QMQ_ROUTER_{feature.upper()}" for feature in features)
+    return extension("_qmq_router", "router.cpp", (path,), defines)

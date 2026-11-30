@@ -33,6 +33,41 @@ def verify_source():
             raise FileNotFoundError(path)
 
 
+def build(assets, work):
+    cutlass = assets.path("cutlass")
+    nvcc = assets.path("nvcc", required=False) or os.environ.get("NVCC") or shutil.which("nvcc")
+    if not nvcc:
+        raise ValueError("Supply nvcc in the asset configuration, NVCC or PATH")
+    subprocess.run(["bash", str(MODEL / "build.sh"), str(work), str(cutlass), str(nvcc)], check=True)
+
+
+def runtime_environment(assets, work):
+    flashrt = assets.path("flashrt_runtime")
+    paths = [MODEL / "runtime", CORE, flashrt, *assets.paths("python_paths")]
+    return {
+        "PYTHONPATH": os.pathsep.join(map(str, paths)),
+        "FLASHRT_FRAGMENT_CATALOG": str(assets.path("fragment_catalog")),
+        "LINGBOT_FA4_SRC": str(assets.path("fa4_source")),
+        "CUTE_DSL_ARCH": "sm_101a",
+        "TRITON_CACHE_DIR": str(work / "triton"),
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "NO_ALBUMENTATIONS_UPDATE": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "OMP_NUM_THREADS": "2",
+    }
+
+
+def prepare_session(assets, work):
+    native = assets.path("native_dir", required=False)
+    if native is None:
+        build(assets, work)
+    else:
+        (work / "build").symlink_to(native, target_is_directory=True)
+    return MODEL / "runtime/serve.py", runtime_environment(assets, work)
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -50,8 +85,8 @@ def main():
     ap.add_argument("--verify-only", action="store_true", help="validate repository sources and dispatch configuration")
     ap.add_argument("--build-only", action="store_true")
     args = ap.parse_args()
-    verify_source()
     if args.verify_only:
+        verify_source()
         print("Verified GR00T source and dispatch configuration.")
         return
     if args.assets is None or args.work_dir is None:
@@ -59,35 +94,12 @@ def main():
     config = args.assets.resolve(strict=True)
     assets = Assets.load(config)
     work = args.work_dir.resolve()
-    cutlass = assets.path("cutlass")
-    if not (cutlass / "include/cutlass/cutlass.h").is_file():
-        raise FileNotFoundError(cutlass / "include/cutlass/cutlass.h")
-    nvcc = assets.path("nvcc", required=False) or os.environ.get("NVCC") or shutil.which("nvcc")
-    if not nvcc:
-        raise ValueError("Supply nvcc in the asset configuration, NVCC or PATH")
     work.mkdir(parents=True, exist_ok=False)
-    subprocess.run(["bash", str(MODEL / "build.sh"), str(work), str(cutlass), str(nvcc)], check=True)
     if args.build_only:
+        build(assets, work)
         return
-    flashrt = assets.path("flashrt_runtime")
-    for rel in ("flash_rt/core/fragment_slice.py", "flash_rt/models/groot_n17/slice_pipeline.py"):
-        if not (flashrt / rel).is_file():
-            raise FileNotFoundError(f"Missing SM110a FlashRT module: {flashrt / rel}")
-    paths = [MODEL / "runtime", CORE, flashrt, *assets.paths("python_paths")]
-    env = {
-        "PYTHONPATH": os.pathsep.join(map(str,paths)),
-        "FLASHRT_FRAGMENT_CATALOG": str(assets.path("fragment_catalog")),
-        "LINGBOT_FA4_SRC": str(assets.path("fa4_source")),
-        "CUTE_DSL_ARCH": "sm_101a",
-        "TRITON_CACHE_DIR": str(work / "triton"),
-        "PYTHONDONTWRITEBYTECODE": "1",
-        "HF_HUB_OFFLINE": "1",
-        "TRANSFORMERS_OFFLINE": "1",
-        "NO_ALBUMENTATIONS_UPDATE": "1",
-        "TOKENIZERS_PARALLELISM": "false",
-        "OMP_NUM_THREADS": "2",
-    }
-    assets.run_python(MODEL / "runtime/serve.py", [str(config), str(work), str(args.query_index)], env)
+    script, env = prepare_session(assets, work)
+    assets.run_python(script, (config, work, args.query_index), env)
 
 
 if __name__ == "__main__":

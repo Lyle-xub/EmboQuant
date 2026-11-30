@@ -1,10 +1,11 @@
 """Bounded prefix weight lookahead and FlashRT-style GeGLU activation output."""
 
-import ctypes as ct
 from statistics import median
 
 import numpy as np
 import torch
+
+from rtx_pi05 import library as native_library
 
 from pi05_qg128_stream import CUTLASS,FP8,QG128Bank
 
@@ -19,21 +20,10 @@ GATE="encoder_ffn_gate_up_w"
 DOWN="encoder_ffn_down_w"
 
 
-def rewrite_encoder(source):
-    origin=('fvk.gate_geglu_merged(B["encoder_gate_merged"].ptr.value, '
-            'B["encoder_hidden"].ptr.value, seq, ENC_H, stream=stream)')
-    native=('self._w4a4_bank.prefix_geglu(i, B["encoder_gate_merged"].ptr.value, '
-            'B["encoder_hidden"].ptr.value, seq, ENC_H, stream)')
-    if source.count(origin)!=1:
-        raise ValueError("The checked language prefix GeGLU call changed")
-    return source.replace(origin,native)
-
-
 class PrefixBank(QG128Bank):
     def __init__(self,*args,prefix_lib):
         super().__init__(*args)
-        self.prefix_native=ct.CDLL(str(prefix_lib))
-        self.prefix_native.pi05_prefix_geglu_pack.argtypes=[ct.c_void_p]*4+[ct.c_int]*3+[ct.c_void_p]
+        self.prefix_native = native_library("prefix", prefix_lib)
         self.prefix_arm=BASE
         self.early=False
         self.ffn_worker=torch.cuda.Stream()

@@ -1,11 +1,12 @@
 """π0.5 BF16 Fragment replacements on the two-band QMQ execution graph."""
 
-import ctypes as ct
 import json
 import os
 from pathlib import Path
 
 import torch
+
+from rtx_pi05 import library as native_library
 
 from pi05_direct_a16 import DirectA16Bank
 from pi05_qg128_gate_band import BandBank
@@ -47,9 +48,7 @@ class QMQFragmentBank(DirectA16Bank):
         self.pending_fragment_residual = None
         self.pai = None
         if path := os.environ.get("QMQ_PI05_PAI_LIBRARY"):
-            self.pai = ct.CDLL(path).qmq_pai_bf16_gate_norm
-            self.pai.argtypes = [ct.c_void_p] * 7 + [ct.c_int, ct.c_float, ct.c_void_p]
-            self.pai.restype = ct.c_int
+            self.pai = native_library("pai", path).qmq_pai_bf16_gate_norm
 
     def _switch_direct(self, name, bits):
         if self.direct_a16_scope == "disabled" or bits > 4:

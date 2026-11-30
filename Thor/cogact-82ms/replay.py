@@ -51,6 +51,29 @@ def verify_build(dest):
             raise FileNotFoundError(dest / name)
 
 
+def prepared_native(assets, run, build=None):
+    build = build or assets.path("native_dir", required=False)
+    if build is None:
+        build = run / "build"
+        build_native(assets, build)
+    else:
+        verify_build(build)
+    return build
+
+
+def runtime_environment(assets, build):
+    pythonpath = [CORE, PACKAGE / "frontend", PACKAGE, assets.path("flashrt"), *assets.paths("python_paths")]
+    return {"PYTHONPATH": os.pathsep.join(map(str, pythonpath)), "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
+            "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "4",
+            "QMQ_POLICY_KERNEL_LIB": str(build / "libqmq_slice_policy_sm110a.so"),
+            "QG128_ROUTER_GRAPH_LIBRARY": str(build / "router.so")}
+
+
+def prepare_session(assets, work):
+    native = prepared_native(assets, work)
+    return PACKAGE / "cogact/run_model.py", {**runtime_environment(assets, native), "QMQ_COGACT_NATIVE": str(native)}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__,epilog="Asset JSON keys: checkpoint, tokenizer, cogact_source, openvla_source, request_manifest, flashrt and cutlass. Optional keys: nvcc, python_paths, launcher, python and gpu_lock. Paths are relative to the JSON file unless absolute. The launcher must mount the checkout, asset paths and output directory at the same paths.")
     actions=parser.add_mutually_exclusive_group(required=True)
@@ -72,15 +95,8 @@ def main():
     for key in REQUIRED:
         assets.path(key)
     run=args.run.expanduser().resolve();run.mkdir(parents=True,exist_ok=False)
-    if args.built:
-        build=args.built.expanduser().resolve(strict=True);verify_build(build)
-    else:
-        build=run/"build";build_native(assets,build)
-    pythonpath=[CORE,PACKAGE/"frontend",PACKAGE,assets.path("flashrt"),*assets.paths("python_paths")]
-    env={"PYTHONPATH":os.pathsep.join(map(str,pythonpath)),"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1",
-         "PYTHONDONTWRITEBYTECODE":"1","OMP_NUM_THREADS":"4","QMQ_POLICY_KERNEL_LIB":str(build/"libqmq_slice_policy_sm110a.so"),
-         "QG128_ROUTER_GRAPH_LIBRARY":str(build/"router.so")}
-    assets.run_python(PACKAGE/"cogact/run_model.py",[assets.file,run,build],env)
+    build = prepared_native(assets, run, args.built.expanduser().resolve(strict=True) if args.built else None)
+    assets.run_python(PACKAGE / "cogact/run_model.py", (assets.file, run, build), runtime_environment(assets, build))
     result=json.loads((run/"strict-precision.json").read_bytes())
     if result["wrong_tier_receipts"] or result["total_unforced_slots"]!=93*result["timed_queries"]:
         raise ValueError("Strict native receipts failed")

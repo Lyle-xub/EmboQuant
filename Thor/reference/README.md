@@ -5,7 +5,7 @@
 | 配置 | 资源对象 | 外部入口与资源 |
 | --- | --- | --- |
 | `A`、`B` | `native_reference` | `script` 指向原三模型 `native.py`。填写 `request_manifest`、`checkpoint` 和 `xubo_root`。可填 `checkpoint_receipt`。GR00T、CogACT 的 B 还需 `graph_source` 指向含 `native-graph-fa2-metadata-runtime/runtime.py` 的目录。π0.5 的 B 还需脚本相邻的 `native_openpi.py` 及其 OpenPI 环境。 |
-| `C`、`C-W8` | `flashrt_reference` | `script` 指向原 `run_flashrt_c.py`。填写 `request_manifest`、`checkpoint`、`xubo_root` 和固定版本 FlashRT `upstream`。C 选择 `16-bit`，C-W8 选择 `thor-default`。 |
+| `C` | `flashrt_reference` | `script` 指向上游 16-bit runner。填写 `request_manifest`、`checkpoint`、`xubo_root` 和 FlashRT `upstream`。 |
 | `D1-D2`（π0.5）、`D1`（GR00T、CogACT） | `residual_reference` | `script` 指向 `live-slices-three-model-20261129-r1` 下对应模型的历史 `run.sh`。CogACT 选择包含 `actgroup-gelua8-d1` 的源快照，将其模型根目录填入 `campaign_dir`。 |
 | `D2-W2` | `width_reference` | `script` 指向 v4 `launch.py`，`campaign_dir` 指向 v4 完整运行目录，`matrix` 指向对应的 `thor_matrix.json`。 |
 

@@ -1,8 +1,6 @@
 """Attach fused activation and residual consumers at the native model boundaries."""
 
-import inspect
 import re
-import textwrap
 
 import torch
 
@@ -11,6 +9,9 @@ from qg128_native_port import PortBank,call
 
 def groot_fusions(runtime):
     port=runtime.native_port
+    if not (port.band_gate and port.hybrid_action and port.action_chain
+            and port.action_qkv and port.action_bf16_norm):
+        raise ValueError("The fixed GR00T fused stages require the released QMQ projection configuration")
     if port.action_chain:
         stock=runtime.ops["dit_forward"][1]["fvk"]
 
@@ -161,97 +162,11 @@ def groot_fusions(runtime):
                              producer=(0,2) if activated else None,consumer=consume)
         runtime.port_project_norm=project_norm
 
-    if port.band_gate and port.hybrid_action and port.action_chain and port.action_qkv and port.action_bf16_norm:
-        from groot_fused_stages import dit_forward, qwen3vl_llm_forward
+    from groot_fused_stages import dit_forward, qwen3vl_llm_forward
 
-        for stage in (qwen3vl_llm_forward, dit_forward):
-            name = stage.__name__
-            runtime.ops[name] = (stage, runtime.ops[name][1])
-        return
-    _install_historical_groot_stages(runtime)
-
-
-def _install_historical_groot_stages(runtime):
-    """Support the archived fusion experiments outside the released schedule."""
-    port = runtime.native_port
-
-    def replace(s,pattern,value):
-        out,n=re.subn(pattern,value,s,flags=re.MULTILINE)
-        if n!=1:
-            raise ValueError(f"Verified West fusion boundary changed: {pattern}")
-        return out
-
-    llm="qwen3vl_llm_forward"
-    action="dit_forward"
-    for name in ((llm,) if port.hybrid_action and not port.action_chain else (llm,action)):
-        method,args=runtime.ops[name]
-        source=textwrap.dedent(inspect.getsource(method))
-        if name==llm:
-            source=replace(source,r"^        fvk\.residual_add_fp16\(h_ptr, o_out_ptr, S \* D, int\(stream\)\)\n\s*# ── Pre-FFN RMSNorm[^\n]*\n        fvk\.rms_norm_fp16\([\s\S]*?^        \)",
-                '        gemm.port_norm(h_ptr, o_out_ptr, 0, int(weights["post_ln_w"][li]), 0, 0, xn_ptr, S, D, True, 1e-6, int(stream))')
-            source=replace(source,r"^        fvk\.silu_inplace_fp16\(gate_ptr, S \* FF, int\(stream\)\)\n        fvk\.mul_fp16\(gate_ptr, up_ptr, gate_ptr, S \* FF, int\(stream\)\)\n\s*# ── down GEMM[^\n]*\n        gemm\.fp16_nn\(gate_ptr, int\(weights\[\"down_w\"\]\[li\]\), o_out_ptr,\n\s*S, D, FF, int\(stream\)\)",
-                '        gemm.port_producer(gate_ptr, up_ptr, int(weights["down_w"][li]), o_out_ptr, S, D, FF, int(stream))')
-            if runtime.native_port.band_gate:
-                source=replace(source,r'^        gemm\.fp16_nn\(xn_ptr, int\(weights\["gate_w"\]\[li\]\), gate_ptr,\n\s*S, FF, D, int\(stream\)\)\n        gemm\.fp16_nn\(xn_ptr, int\(weights\["up_w"\]\[li\]\), up_ptr,\n\s*S, FF, D, int\(stream\)\)[\s\S]+?^        gemm\.port_producer[^\n]+',
-                    '        gemm.port_band_mlp(xn_ptr,int(weights["gate_w"][li]),int(weights["up_w"][li]),'
-                    'gate_ptr,up_ptr,int(weights["down_w"][li]),o_out_ptr,S,D,FF,int(stream))')
-        else:
-            source=replace(source,r"^        fvk\.ada_layer_norm_fp16\([\s\S]*?^        \)",
-                lambda m:'        if li == 0 or layers_subset is not None:\n'+textwrap.indent(m[0],"    "))
-            source=replace(source,r'^        fvk\.add_bias_fp16\(o_out_ptr, int\(weights\["o_b"\]\[li\]\),\n\s*Sa, D, int\(stream\)\)\n        fvk\.residual_add_fp16\(h_ptr, o_out_ptr, Sa \* D, int\(stream\)\)\n\s*# ── Pre-FF LayerNorm[^\n]*\n        fvk\.layer_norm_no_affine_fp16\([\s\S]*?^        \)',
-                '        gemm.port_norm(h_ptr, o_out_ptr, int(weights["o_b"][li]), 0, 0, 0, xn_ptr, Sa, D, False, 1e-5, int(stream))')
-            if port.action_chain:
-                for symbol,ptr in (("q","Q"),("k","K"),("v","V"),("ff_proj","ff_out")):
-                    gelu=symbol=="ff_proj"
-                    dims="Sa, FF, D" if gelu else "Sa, D, D"
-                    source=replace(source,rf'^( +)gemm\.fp16_nn\(xn_ptr, int\(weights\["{symbol}_w"\]\[li\]\),\n\s*{ptr}_ptr, {dims}, int\(stream\)\)\n\s*fvk\.add_bias_fp16\({ptr}_ptr, int\(weights\["{symbol}_b"\]\[li\]\),\n\s*Sa, (?:D|FF), int\(stream\)\)'+
-                        (r'\n        fvk\.gelu_inplace_fp16\(ff_out_ptr, Sa \* FF, int\(stream\)\)' if gelu else ''),
-                        rf'\1gemm.port_action_epilogue(xn_ptr,int(weights["{symbol}_w"][li]),int(weights["{symbol}_b"][li]),{ptr}_ptr,{dims},int(stream),{gelu})')
-                if port.action_qkv:
-                    source=replace(source,r'^        (gemm\.port_action_epilogue\(xn_ptr,int\(weights\["q_w"\][^\n]+)\n\n'
-                        r'        if is_self:\n            gemm\.port_action_epilogue[^\n]+\n'
-                        r'            gemm\.port_action_epilogue[^\n]+\n(            attn.run\("dit_self"[^\n]+)\n'
-                        r'        else:',
-                        r'        if is_self:\n'
-                        r'            gemm.port_action_qkv(xn_ptr,tuple(int(weights[s+"_w"][li]) for s in ("q","k","v")),\n'
-                        r'                tuple(int(weights[s+"_b"][li]) for s in ("q","k","v")),(Q_ptr,K_ptr,V_ptr),Sa,D,int(stream))\n'
-                        r'\2\n        else:\n            \1')
-            else:
-                source=replace(source,r'^        fvk\.gelu_inplace_fp16\(ff_out_ptr, Sa \* FF, int\(stream\)\)\n        gemm\.fp16_nn\(ff_out_ptr, int\(weights\["ff_down_w"\]\[li\]\),\n\s*o_out_ptr, Sa, D, FF, int\(stream\)\)',
-                    '        gemm.port_producer(ff_out_ptr, 0, int(weights["ff_down_w"][li]), o_out_ptr, Sa, D, FF, int(stream))')
-            source=replace(source,r'^        fvk\.add_bias_fp16\(o_out_ptr, int\(weights\["ff_down_b"\]\[li\]\),\n\s*Sa, D, int\(stream\)\)\n        fvk\.residual_add_fp16\(h_ptr, o_out_ptr, Sa \* D, int\(stream\)\)',
-                '        if li+1 < 32 and layers_subset is None:\n'
-                '            gemm.port_norm(h_ptr, o_out_ptr, int(weights["ff_down_b"][li]), 0, '
-                'int(weights["scale_msa"][li+1]), int(weights["shift_msa"][li+1]),xn_ptr,Sa,D,False,1e-5,int(stream))\n'
-                '        else:\n'
-                '            fvk.add_bias_fp16(o_out_ptr,int(weights["ff_down_b"][li]),Sa,D,int(stream))\n'
-                '            fvk.residual_add_fp16(h_ptr,o_out_ptr,Sa*D,int(stream))')
-            if port.action_bf16_norm:
-                source=replace(source,r'^        gemm\.fp16_nn\(O_ptr, int\(weights\["o_w"\]\[li\]\),\n\s*o_out_ptr, Sa, D, D, int\(stream\)\)\n        gemm\.port_norm[^\n]+',
-                    '        gemm.port_bf16_project_norm(O_ptr,int(weights["o_w"][li]),h_ptr,int(weights["o_b"][li]),'
-                    '0,0,xn_ptr,Sa,D,D,int(stream))')
-                source=replace(source,r'^        gemm\.fp16_nn\(ff_out_ptr, int\(weights\["ff_down_w"\]\[li\]\),\n\s*o_out_ptr, Sa, D, FF, int\(stream\)\)\n        if li\+1 < 32 and layers_subset is None:[\s\S]+?^            fvk\.residual_add_fp16[^\n]+',
-                    '        if li+1 < 32 and layers_subset is None:\n'
-                    '            scale,shift=int(weights["scale_msa"][li+1]),int(weights["shift_msa"][li+1])\n'
-                    '            next_norm=xn_ptr\n'
-                    '        else:\n'
-                    '            scale=shift=next_norm=0\n'
-                    '        gemm.port_bf16_project_norm(ff_out_ptr,int(weights["ff_down_w"][li]),h_ptr,'
-                    'int(weights["ff_down_b"][li]),scale,shift,next_norm,Sa,D,FF,int(stream))')
-            if port.split_consumers and not port.hybrid_action:
-                source=replace(source,r'^        gemm\.fp16_nn\(O_ptr, int\(weights\["o_w"\]\[li\]\),\n\s*o_out_ptr, Sa, D, D, int\(stream\)\)\n        gemm\.port_norm[^\n]+',
-                    '        gemm.port_project_norm(O_ptr,int(weights["o_w"][li]),h_ptr,int(weights["o_b"][li]),0,0,xn_ptr,Sa,D,D,int(stream))')
-                source=replace(source,r'^        gemm\.port_producer\(ff_out_ptr[^\n]+\n        if li\+1 < 32 and layers_subset is None:\n[\s\S]+?^            fvk\.residual_add_fp16[^\n]+',
-                    '        if li+1 < 32 and layers_subset is None:\n'
-                    '            scale,shift=int(weights["scale_msa"][li+1]),int(weights["shift_msa"][li+1])\n'
-                    '            normed=xn_ptr\n'
-                    '        else:\n'
-                    '            scale=shift=normed=0\n'
-                    '        gemm.port_project_norm(ff_out_ptr,int(weights["ff_down_w"][li]),h_ptr,'
-                    'int(weights["ff_down_b"][li]),scale,shift,normed,Sa,D,FF,int(stream),True)')
-        scope=dict(method.__globals__)
-        exec(compile(source,inspect.getfile(method), "exec"),scope)
-        runtime.ops[name]=(scope[method.__name__],args)
+    for stage in (qwen3vl_llm_forward, dit_forward):
+        name = stage.__name__
+        runtime.ops[name] = (stage, runtime.ops[name][1])
 
 
 def cogact_fusions(engine):

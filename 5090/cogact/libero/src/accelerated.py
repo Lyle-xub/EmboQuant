@@ -2,57 +2,16 @@
 
 from contextlib import ExitStack, contextmanager, nullcontext
 from copy import deepcopy
-import inspect
-from pathlib import Path
-import sys
-from textwrap import dedent
+from functools import partial
 from time import perf_counter
-from types import MethodType, SimpleNamespace
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
 import torch
-
-
-def _archived_graph_helpers():
-    root = Path(__file__).with_name("reference-native-graph")
-    prior = str(root.resolve(strict=True))
-    sys.path.insert(0, prior)
-    try:
-        import cogact_graph
-        import native_graph
-    finally:
-        sys.path.remove(prior)
-    for mod in (cogact_graph, native_graph):
-        if Path(mod.__file__).resolve().parent != root.resolve():
-            raise ValueError(f"Expected the archived native CUDA Graph helper {mod.__name__}")
-    return native_graph, cogact_graph.freeze_solver_constants
-
-
-def _native_entry_points(model):
-    """Split the publisher preprocessing and expose fixed noise in its eager entry."""
-    original = inspect.unwrap(model.predict_action.__func__)
-    source = dedent(inspect.getsource(original))
-    namespace = dict(original.__globals__)
-    start = source.index("    image_transform, tokenizer =")
-    middle = source.index("    # Preprocess Image", start)
-    stop = source.index("    # Invoke super().generate", middle)
-    prompt = "def prepare_prompt(self, instruction):\n" + source[start:middle] + "    return input_ids\n"
-    image = ("def prepare_image(self, image):\n"
-             "    image_transform = self.vlm.vision_backbone.image_transform\n"
-             + source[middle:stop] + "    return pixel_values\n")
-    signature = "        **kwargs: str\n" if "        **kwargs: str\n" in source else "    **kwargs: str\n"
-    noise = ("torch.randn(B, self.future_action_window_size+1, self.action_model.in_channels, "
-             "device=cognition_features.device).to(model_dtype)")
-    if source.count(signature) != 1 or source.count(noise) != 1:
-        raise ValueError("The native CogACT frozen-noise boundary changed")
-    reference = (source.replace(signature, "    *, initial_noise,\n" + signature)
-                 .replace(noise, "initial_noise.to(device=cognition_features.device, dtype=model_dtype)"))
-    filename = inspect.getsourcefile(original)
-    for code in (prompt, image, reference):
-        exec(compile(code, filename, "exec"), namespace)
-    return tuple(MethodType(namespace[name], model) for name in ("prepare_prompt", "prepare_image", "predict_action"))
+from cogact_base import freeze_solver_constants, native_predict, prepare_image, prepare_prompt
+import native_graph
 
 
 class AcceleratedCogACTLiberoPolicy:
@@ -85,14 +44,18 @@ class AcceleratedCogACTLiberoPolicy:
         self.action_model = original_action if action_dtype == "float32" else deepcopy(original_action).to(dtype=self.model_dtype)
         self.net = self.action_model.net
         self.prefill_context = prefill_context
-        self.native_graph, self.freeze_solver = _archived_graph_helpers()
-        self.prepare_prompt, self.prepare_image, self.fixed_eager = _native_entry_points(self.model)
+        self.native_graph = native_graph
+        self.freeze_solver = freeze_solver_constants
+        self.prepare_prompt = partial(prepare_prompt, self.model)
+        self.prepare_image = partial(prepare_image, self.model)
+        self.fixed_eager = native_predict(self.model)
         self.captures = {}
         self.prompts = {}
         self.prompt_records = {}
         self.capture_records = []
         self.graph_replays = 0
         self.last_graph = None
+        self.prompt = None
         self._dit_calls = 0
         self._closed = False
         self._stats = {suite: self._action_stats(key) for suite, key in self.settings["action_statistics_keys"].items()}
@@ -278,6 +241,27 @@ class AcceleratedCogACTLiberoPolicy:
     def fast(self, observation, instruction, suite=None, *, initial_noise=None):
         """Prepare raw observation, replay the whole device Graph and return CPU controls."""
         return self._run(observation, instruction, suite, initial_noise, probe_prompt=False)
+
+    def set_prompt(self, instruction):
+        if not isinstance(instruction, str) or not instruction.strip():
+            raise ValueError("Supply a CogACT task instruction")
+        self.prompt = instruction
+
+    def infer(self, observation, instruction=None, *, initial_noise=None):
+        from collections.abc import Mapping
+
+        if isinstance(observation, Mapping):
+            instruction = observation.get("instruction", instruction)
+        else:
+            observation = {self.settings["camera"]: observation}
+        instruction = self.prompt if instruction is None else instruction
+        if not isinstance(instruction, str) or not instruction.strip():
+            raise ValueError("Supply a CogACT task instruction")
+        return self.fast(observation, instruction, initial_noise=initial_noise)
+
+    __call__ = infer
+    forward = infer
+    predict = infer
 
     def warmup(self, observation, instruction, suite=None, *, initial_noise=None):
         return self._run(observation, instruction, suite, initial_noise, probe_prompt=True)

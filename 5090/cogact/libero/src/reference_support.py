@@ -6,7 +6,7 @@ import numpy as np
 
 from accelerated import AcceleratedCogACTLiberoPolicy
 from fp8_linear import FP8LlamaProjectionBank
-from libero_policy import load_policy
+from libero_policy import load_policy, validate_session_checkpoint
 
 
 def load_subject(args):
@@ -21,6 +21,12 @@ def build(base, variant):
     bank = FP8LlamaProjectionBank(base.model.vlm.llm_backbone.llm.model, scope="all", mode="fp8", scaling="tensor")
     return AcceleratedCogACTLiberoPolicy(base, compile_dit=True, action_dtype="bfloat16", ddim_steps=10,
                                          prefill_context=bank.installed), bank
+
+
+def load_session(spec):
+    validate_session_checkpoint(spec["checkpoint"])
+    engine, _ = build(load_policy(), "fp8-all-bf16")
+    return engine
 
 
 def measures(reference, actual):

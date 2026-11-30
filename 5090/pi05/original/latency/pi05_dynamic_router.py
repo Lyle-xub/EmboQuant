@@ -2,21 +2,21 @@
 
 import argparse
 from collections import Counter
-import ctypes as ct
 import json
 import os
 from pathlib import Path
 import sys
 import time
+from types import SimpleNamespace
 
 import numpy as np
 import torch
 
 from pi05_dynamic_consumer_bank import Consumer, DynamicBank, WIDTHS
-from release_stages import bind_decoder
-from pi05_uniform_w4a4_fused import STAGES, SplitKV, full, install_consumers, load_model
+from release_stages import bind_action_consumers, bind_decoder
+from pi05_uniform_w4a4_fused import STAGES, SplitKV, full, load_model
 from pi05_w4a4_chain import SCALES
-from router_helpers import ConditionalBackend, ConditionalGraph
+from rtx_pi05 import ConditionalBackend, ConditionalGraph
 
 
 FIXED, SCHEDULED, MATCHED, ROUTED = "fixed-w4", "scheduled-depth", "matched-no-router", "live-router"
@@ -31,9 +31,6 @@ class Router:
         self.runtime, self.bank, self.pipe = runtime, runtime.bank, runtime.pipe
         self.stream = runtime.stream.cuda_stream
         self.api = ConditionalBackend(library)
-        p = ct.c_void_p
-        self.api.lib.ir_activation_mlp_switch.argtypes = [p,p,ct.c_int,p,p,p,ct.c_int,p,p,p,ct.POINTER(p)]
-        self.api.lib.ir_activation_mlp_switch.restype = ct.c_int
         self.score = torch.empty(len(SLOTS), device="cuda")
         self.diagnostic = torch.empty((len(SLOTS),8), device="cuda")
         self.desired = torch.empty(len(SLOTS), device="cuda", dtype=torch.int32)
@@ -151,11 +148,10 @@ class Router:
 
         def choose(stage, layer, slot, tensor, call):
             graph.stop()
-            children = (ct.c_void_p*4)()
             force_ptr=self.forced.data_ptr() + (4*slot if self.forced.numel()>1 else 0)
-            api("ir_activation_mlp_switch",graph.handle,tensor.ptr.value,tensor.nbytes//2,self.weights.data_ptr(),
+            children = api.lib.split_activation(graph.handle,tensor.ptr.value,tensor.nbytes//2,self.weights.data_ptr(),
                 self.device_scales.data_ptr(),self.bias.data_ptr(),slot,self.desired.data_ptr(),
-                self.diagnostic.data_ptr() if audit else None,force_ptr,children)
+                self.diagnostic.data_ptr() if audit else None,force_ptr)
             initial = bank.next_act
             next_act = []
             for bits, child in zip(WIDTHS,children,strict=True):
@@ -195,7 +191,7 @@ def get_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def run_set(args):
+def run_set(args, *, on_release=None):
     from torch.profiler import ProfilerActivity, profile
 
     save = full.sbq.save
@@ -261,11 +257,9 @@ def run_set(args):
             bank=DynamicBank(*bank_args)
         bank.original_bits, bank.mode = width_map, "selective-pdl"
         runtime=full.FullPointerQuery(model,bank,stream,bounds)
-        decoder=pipe._decoder_layer
         full.configure_vision(model, prefix_geglu=prefix_geglu)
         full.install(model,bank)
-        pipe._decoder_layer=decoder
-        install_consumers(pipe,split_kv=True,fused_rope=True)
+        bind_action_consumers(pipe)
         pipe._split_kv = SplitKV(pipe,builds/"libpi05_denoise_consumers.so")
         pipe._split_kv.enabled=True
         pipe.gemm,pipe._w4a4_bank=bank,bank
@@ -341,6 +335,8 @@ def run_set(args):
                     details=dict(activation="native FP8 Gate/Up with band GeGLU only for W6/W8; full Down and the A4 epilogue",
                                  original_prefix_scales_sha256=full.sbq.file_sha(reference/"prefix-calibration.json"),
                                  extra_bf16_band_bytes=bank.band_bf16.nbytes)
+                    if on_release is not None:
+                        return on_release(router, data)
                     from pi05_reuse_campaign import run_reuse_campaign
                     run_reuse_campaign(args,router,data,manifest,ids,identity,details)
                     return
@@ -495,15 +491,83 @@ def run_set(args):
     print({arm:{k:float(np.median([r[k] for r in samples if r["arm"]==arm])) for k in ("wall_ms","decoder_ms")} for arm in ARMS},flush=True)
 
 
+def initialize_process():
+    if torch.cuda.device_count()!=1 or torch.cuda.get_device_name()!="NVIDIA GeForce RTX 5090":
+        raise ValueError("Expected one physical RTX 5090")
+    torch.set_num_threads(1);torch.set_num_interop_threads(1)
+    sys.path.insert(0,os.environ["PI05_PLANES_ROOT"])
+
+
+class Pi05Session:
+    def __init__(self, router, data):
+        from pi05_qg128_gate_band import TWO
+        from pi05_reuse_campaign import ActionResiduals
+
+        self.router = router
+        self.runtime = router.runtime
+        self.prompt = str(data["instruction"][0])
+        self.rng = np.random.default_rng()
+        self.router.bank.band_arm = TWO
+        self.router.action_residuals = ActionResiduals(self.runtime)
+        self.runtime.feed(*full.frozen_request(data, 0))
+        self.runtime.stream.synchronize()
+        self.graph, _ = self.router.conditional_graph(audit=True)
+
+    def set_prompt(self, instruction):
+        if instruction != self.prompt:
+            raise ValueError("The released RTX π0.5 policy uses its calibrated instruction")
+
+    @torch.inference_mode()
+    def infer(self, observation, instruction=None, *, state=None, initial_noise=None, sequence=None, frame=None):
+        prompt = instruction if instruction is not None else observation.get("instruction", observation.get("prompt"))
+        if prompt is not None:
+            self.set_prompt(prompt)
+        front = np.asarray(observation["image"])
+        wrist = np.asarray(observation["wrist_image"])
+        if any(image.shape != (224, 224, 3) or image.dtype != np.uint8 for image in (front, wrist)):
+            raise ValueError("π0.5 expects two 224×224 RGB uint8 images")
+        if initial_noise is None:
+            initial_noise = observation.get("noise")
+        if initial_noise is None:
+            noise = self.rng.standard_normal((10, 32), dtype=np.float32)
+        else:
+            noise = np.asarray(initial_noise, dtype=np.float32)
+            if noise.shape == (1, 10, 32):
+                noise = noise[0]
+            if noise.shape != (10, 32) or not np.isfinite(noise).all():
+                raise ValueError("π0.5 expects finite initial noise with shape (10, 32)")
+        with torch.cuda.stream(self.runtime.stream):
+            self.router.forced.fill_(-1)
+            self.runtime.feed(front, wrist, np.ascontiguousarray(noise))
+            self.graph.replay(self.runtime.raw)
+            actions = self.runtime.read()
+        if actions.shape != (10, 7) or not np.isfinite(actions).all():
+            raise RuntimeError("π0.5 did not return a finite (10, 7) action chunk")
+        return {"actions": actions}
+
+
+@torch.inference_mode()
+def load_session(spec):
+    if spec.get("arm", "D2") != "D2" or spec.get("num_views", 2) != 2:
+        raise ValueError("The RTX π0.5 SDK supports two-camera QMQ D2")
+    model_root = Path(os.environ["QMQ_PI05_MODEL_ROOT"]).resolve(strict=True)
+    weights = (model_root / "downloads/pi05").resolve(strict=True)
+    checkpoint = Path(spec["checkpoint"]).resolve(strict=True)
+    if checkpoint not in (weights, (weights / "model.safetensors").resolve(strict=True)):
+        raise ValueError(f"Select the checkpoint exported for the matched π0.5 runtime: {weights}")
+    initialize_process()
+    out = Path(spec["work_dir"]) / "pi05-prepare"
+    out.mkdir()
+    args = SimpleNamespace(run=Path(spec["run"]), out=out, model_root=model_root)
+    return run_set(args, on_release=Pi05Session)
+
+
 @torch.inference_mode()
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("run","out","model_root"): parser.add_argument(name,type=Path)
     args=parser.parse_args()
-    if torch.cuda.device_count()!=1 or torch.cuda.get_device_name()!="NVIDIA GeForce RTX 5090":
-        raise ValueError("Expected one physical RTX 5090")
-    torch.set_num_threads(1);torch.set_num_interop_threads(1)
-    sys.path.insert(0,os.environ["PI05_PLANES_ROOT"])
+    initialize_process()
     run_set(args)
 
 

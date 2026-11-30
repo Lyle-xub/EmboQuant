@@ -4,8 +4,8 @@ set -euo pipefail
 run=${1:?comparison run root}
 attempt=${2:?new CogACT attempt name}
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
-if [[ -n "${QMQ_ENV_FILE:-}" ]]; then source "$QMQ_ENV_FILE"; fi
-source "${QMQ_HUMMING_ACTIVATE:-${VLA_SHARED_ROOT:?set VLA_SHARED_ROOT}/humming_lab/activate.sh}"
+if [[ -n "${QMQ_ENV_FILE:-}" ]]; then source "$QMQ_ENV_FILE" >&2; fi
+source "${QMQ_HUMMING_ACTIVATE:-${VLA_SHARED_ROOT:?set VLA_SHARED_ROOT}/humming_lab/activate.sh}" >&2
 export QMQ_COGACT_MODELS_ROOT="${QMQ_COGACT_MODELS_ROOT:-$VLA_SHARED_ROOT/models_native}"
 export QMQ_COGACT_WEST_ROOT="${QMQ_COGACT_WEST_ROOT:-${VLA_CURRENT_ROOT:?set QMQ_COGACT_WEST_ROOT or VLA_CURRENT_ROOT}/west-a16-matched-side-20261128}"
 west="$QMQ_COGACT_WEST_ROOT"
@@ -26,14 +26,20 @@ log="$run/logs/cogact-$attempt.log"
     set -o noclobber
     printf '%s\n' "CogACT SBQ $attempt queued at $(date --iso-8601=seconds)" > "$log"
 )
-exec >>"$log" 2>&1
 python="${QMQ_COGACT_PYTHON:-$QMQ_COGACT_MODELS_ROOT/cogenv/bin/python}"
+if [[ -n "${QMQ_SESSION_SPEC:-}" ]]; then
+    exec 2>>"$log"
+    args=("$python" -B "${QMQ_SESSION_WORKER:?}" "$QMQ_SESSION_SPEC" "$here/cogact_sbq.py")
+else
+    exec >>"$log" 2>&1
+    args=("$python" -u "$here/cogact_sbq.py" --inputs "$run/inputs/requests.npz" --out "$run/arms/cogact/$attempt")
+fi
 exec flock "$VLA_SHARED_ROOT/gpu-bench.lock" flock "$VLA_NATIVE_RUNTIME/gpu.lock" \
     bash -ec '
       if nvidia-smi --query-compute-apps=pid --format=csv,noheader | grep -q "[0-9]"; then
           printf "A CUDA process outside the shared locks is active.\n" >&2
           exit 75
       fi
-      date --iso-8601=seconds
+      date --iso-8601=seconds >&2
       exec "$@"
-    ' bash "$python" -u "$here/cogact_sbq.py" --inputs "$run/inputs/requests.npz" --out "$run/arms/cogact/$attempt"
+    ' bash "${args[@]}"

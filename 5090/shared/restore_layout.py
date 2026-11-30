@@ -17,6 +17,8 @@ BUNDLE = Path(__file__).resolve().parents[1]
 ASSETS = BUNDLE / "assets"
 ASSET_PATHS = {
     "5090/cogact-libero/src/libero-profile.json": "cogact-libero/libero-profile.json",
+    "5090/cogact-libero/src/mlp-weights.npz": "cogact-libero/mlp-weights.npz",
+    "5090/cogact-libero/src/router-calibration-exact-v8.json": "cogact-libero/router-calibration-exact-v8.json",
     "5090/cogact-libero/src/west-banks.json": "cogact-libero/west-banks.json",
     "5090/evidence/cogact-libero/inputs/frozen-sequences.json": "cogact-libero/fixtures/frozen-sequences.json",
     "5090/evidence/cogact-libero/inputs/frozen-sequences.npz": "cogact-libero/fixtures/frozen-sequences.npz",

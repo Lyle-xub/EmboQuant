@@ -1,6 +1,5 @@
 """Portable QG128-to-native projection backend for isolated SBQ comparisons."""
 
-import ctypes as ct
 from functools import partial
 from pathlib import Path
 import os
@@ -12,22 +11,13 @@ import torch
 from torch import nn
 
 from qmq_bindings import sm120
-
-
-P,I,F,B=ct.c_void_p,ct.c_int,ct.c_float,ct.c_bool
+from rtx_qg128 import cuda_runtime, library as native_library
 
 
 class NativeLaunchError(RuntimeError):
     def __init__(self,name,status):
         super().__init__(name,status)
         self.status=status
-
-
-def symbol(lib,name,args,restype=I):
-    entry=getattr(lib,name)
-    entry.argtypes=args
-    entry.restype=restype
-    return entry
 
 
 def call(entry,*args):
@@ -53,11 +43,13 @@ class NativePort:
         self.run=self.fvk.GemmRunner()
         consumers = sm120(nvfp4=root / "build/upstream.so",
                           fp8=root / "build/libpi05_denoise_consumers.so", prefill=True)
-        transcode=ct.CDLL(os.environ.get("QG128_WEIGHT_TRANSCODE_LIBRARY",str(root/"build/libpi05_qg128_stream.so")))
-        self.convert=symbol(transcode,"pi05_qg128_transcode",[P]*6+[I]*6+[P])
-        self.convert_band=symbol(transcode,"pi05_qg128_gate_band_transcode",[P]*5+[I]*5+[P])
+        transcode=native_library(os.environ.get("QG128_WEIGHT_TRANSCODE_LIBRARY",
+                                                str(root/"build/libpi05_qg128_stream.so")), "transcode")
+        self.convert=transcode.pi05_qg128_transcode
+        self.convert_band=transcode.pi05_qg128_gate_band_transcode
         self.fp8_trials=int(os.environ.get("QG128_FP8_GEMM_ALGOS","0"))
         self.fp8_shapes=set()
+        self.fp8_frozen=False
         self.nvfp4 = consumers.nvfp4_gemm
         self.a4 = consumers.nvfp4_quantize
         self.skinny4 = consumers.nvfp4_skinny_gemm_bf16
@@ -70,9 +62,9 @@ class NativePort:
         )
         for width, supports, chunk, count in formats:
             self.cfg[width] = (supports, [(i, chunk(i)) for i in range(count())])
-        glue=ct.CDLL(str(root/"build/libqg128_native_port.so"))
-        self.reduce=symbol(glue,"qg128_native_reduce",[P]*5+[I]*3+[P])
-        self.finish=symbol(glue,"qg128_native_finish",[P]*3+[I]*3+[P])
+        glue=native_library(root/"build/libqg128_native_port.so", "glue")
+        self.reduce=glue.qg128_native_reduce
+        self.finish=glue.qg128_native_finish
         self.layers=[]
         self.buffers={}
         self.max_weight=self.max_sf=self.max_out=0
@@ -84,7 +76,7 @@ class NativePort:
         self.depth_route=None
         if self.device_depth:
             depth_library=os.environ.get("QG128_DEVICE_DEPTH_LIBRARY",str(root/"build/libqg128_device_depth.so"))
-            self.convert_depth=symbol(ct.CDLL(depth_library),"qg128_device_depth_fp8",[P]*8+[I]*4+[P])
+            self.convert_depth=native_library(depth_library, "depth").qg128_device_depth_fp8
         self.fused=os.environ.get("QG128_PORT_FUSIONS")=="1"
         self.pdl=os.environ.get("QG128_PORT_PDL","1")=="1"
         self.denoise_mode=os.environ.get("QG128_DENOISE_MODE","")
@@ -117,11 +109,13 @@ class NativePort:
         if self.action_chain:
             if not self.hybrid_action or not self.fused:
                 raise ValueError("The action-chain experiment uses the fused hybrid A16 path")
-            action=ct.CDLL(os.environ.get("QG128_ACTION_CHAIN_LIBRARY",str(root/"build/libqg128_action_chain.so")))
-            self.cogact_resnorm=symbol(action,"qg128_cogact_resnorm",[P]*6+[I]*8+[F,P])
-            self.groot_epilogue=symbol(action,"qg128_groot_epilogue",[P]*3+[I]*2+[B,P])
+            action_path=os.environ.get("QG128_ACTION_CHAIN_LIBRARY",str(root/"build/libqg128_action_chain.so"))
+            action_groups=("action", "groot_qkv") if self.action_qkv else ("action",)
+            action=native_library(action_path, *action_groups)
+            self.cogact_resnorm=action.qg128_cogact_resnorm
+            self.groot_epilogue=action.qg128_groot_epilogue
             if self.action_qkv:
-                self.groot_qkv=symbol(action,"qg128_groot_qkv",[P]*9+[I]*2+[P])
+                self.groot_qkv=action.qg128_groot_qkv
         self.prefix_dispatch=os.environ.get("QG128_PREFIX_DISPATCH","native")
         if self.prefix_dispatch not in ("native","low-a16","vision-a16"):
             raise ValueError("Unsupported prefix projection dispatch")
@@ -134,9 +128,9 @@ class NativePort:
         self.band_checks={}
         self.frozen_tuning=None
         if self.band_gate:
-            band_lib=ct.CDLL(str(root/"build/libqg128_port_banded_gate.so"))
-            self.swiglu_band=symbol(band_lib,"qg128_swiglu_band",[P]*3+[I]*4+[P])
-            self.swiglu_packet=symbol(band_lib,"qg128_swiglu_packet",[P]*4+[I,P])
+            band_lib=native_library(root/"build/libqg128_port_banded_gate.so", "band")
+            self.swiglu_band=band_lib.qg128_swiglu_band
+            self.swiglu_packet=band_lib.qg128_swiglu_packet
         selected=os.environ.get("QG128_PORT_SKINNY_TABLE")
         if selected:
             path=Path(selected)
@@ -150,19 +144,20 @@ class NativePort:
             self.frozen_tuning=dict(sha256=hashlib.sha256(raw).hexdigest(),path=str(path),
                                     choices=len(self.skinny_choices))
         if self.denoise_mode=="tune":
-            self.last_cuda_error=symbol(ct.CDLL("libcudart.so"),"cudaGetLastError",[])
+            self.last_cuda_error=cuda_runtime().cudaGetLastError
         self.sites={}
         if self.fused:
             library=os.environ.get("QG128_PORT_CONSUMER_LIB",str(root/"build/libqg128_port_consumers.so"))
-            lib=ct.CDLL(library)
-            self.produce=symbol(lib,"qg128_port_produce",[P]*5+[I]*5+[P])
-            self.resnorm=symbol(lib,"qg128_port_resnorm",[P]*9+[I]*4+[F,P])
+            groups=("consumers", "split_norm") if self.split_consumers else ("consumers",)
+            lib=native_library(library, *groups)
+            self.produce=lib.qg128_port_produce
+            self.resnorm=lib.qg128_port_resnorm
             if self.action_bf16_norm:
-                groot_fusion=ct.CDLL(os.environ.get("QG128_GROOT_BF16_RESNORM_LIBRARY",
-                                                   str(root/"build/libqg128_bf16_resnorm.so")))
-                self.groot_bf16_resnorm=symbol(groot_fusion,"qg128_groot_bf16_resnorm",[P]*6+[I]*2+[F,P])
+                fusion_path=os.environ.get("QG128_GROOT_BF16_RESNORM_LIBRARY", str(root/"build/libqg128_bf16_resnorm.so"))
+                groot_fusion=native_library(fusion_path, "bf16_resnorm")
+                self.groot_bf16_resnorm=groot_fusion.qg128_groot_bf16_resnorm
             if self.split_consumers:
-                self.split_resnorm=symbol(lib,"qg128_port_split_resnorm",[P]*12+[I]*4+[F,P])
+                self.split_resnorm=lib.qg128_port_split_resnorm
         self.unit=torch.ones(1,device="cuda",dtype=torch.float32)
 
     def make(self,name,words,scale,zero,k,bias,widths,*,skinny=False,bands=False):
@@ -218,6 +213,8 @@ class NativePort:
     def fp8_gemm(self,x,weights,y,rows,n,k,act_gain,weight_gain,stream):
         shape=(rows,n,k)
         if self.fp8_trials and shape not in self.fp8_shapes:
+            if self.fp8_frozen:
+                raise ValueError(f"FP8 shape was absent from the frozen same-process cache: {shape}")
             if torch.cuda.is_current_stream_capturing():
                 raise ValueError(f"FP8 shape was not tuned before capture: {shape}")
             torch.cuda.synchronize()

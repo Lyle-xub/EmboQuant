@@ -2,7 +2,6 @@
 
 import argparse
 from collections import Counter
-import ctypes
 import hashlib
 import json
 import os
@@ -12,6 +11,8 @@ import time
 
 import numpy as np
 import torch
+
+from rtx_pi05 import CudaGraph, address, check, cudart, library
 
 from sbq_reuse import ResidualSchedule
 
@@ -74,19 +75,19 @@ def install_matched_bank(model, routes):
 class PointerQuery:
     def __init__(self, model, bank, stream, norm):
         from flash_rt.core.cuda_buffer import CudaBuffer
-        from flash_rt.core.cuda_graph import CUDAGraph, _check
-        from flash_rt.models.pi05.slice_residual import residual_library
+        from flash_rt.models.pi05 import slice_residual
 
         self.model = model
         self.pipe = model.pipeline
         self.bank = bank
         self.stream = stream
-        self.raw = ctypes.c_void_p(stream.cuda_stream)
+        self.raw = stream.cuda_stream
         self.norm = norm
-        self.graph_class = CUDAGraph
-        self.check = _check
+        self.graph_class, self.check = CudaGraph, check
+        self.cuda = cudart()
         self.output = torch.empty((10, 32), device="cuda", dtype=torch.bfloat16)
-        self.residual_lib = residual_library()
+        default_residual = Path(slice_residual.__file__).resolve().parents[2] / "libflashrt_slice_residual.so"
+        self.residual_lib = library("residual", os.environ.get("FLASHRT_SLICE_RESIDUAL_LIBRARY", default_residual))
         self.width = 10 * 1024
         self.before = CudaBuffer.empty(self.width, np.uint16, managed=False)
         self.residuals = [CudaBuffer.empty(self.width, np.uint16, managed=False) for _ in range(10)]
@@ -96,7 +97,7 @@ class PointerQuery:
         self.launches = Counter()
 
     def copy_ptr(self, dst, src, size, stream, operation):
-        self.check(self.pipe._cudart.cudaMemcpyAsync(dst, src, size, 3, stream), operation)
+        self.check(self.cuda.copy(address(dst), address(src), size, 3, address(stream)), operation)
 
     def feed(self, front, wrist, noise):
         self.model._fill_img_buf({"image": front, "wrist_image": wrist})
@@ -112,7 +113,7 @@ class PointerQuery:
         images = torch.empty_like(self.model._img_buf)
         eps = torch.empty_like(self.output)
         for value, buffer in ((images, self.pipe.input_images_buf), (eps, self.pipe.input_noise_buf)):
-            self.copy_ptr(ctypes.c_void_p(value.data_ptr()), buffer.ptr, value.nbytes, self.raw,
+            self.copy_ptr(value.data_ptr(), buffer.ptr, value.nbytes, self.raw,
                           "audit actual SBQ input buffer")
         expected = torch.from_numpy(noise).to("cuda", dtype=torch.bfloat16)
         if not torch.equal(images, self.model._img_buf) or not torch.equal(eps, expected):
@@ -133,12 +134,12 @@ class PointerQuery:
                     self.pipe.fvk.residual_add(ptr.value, self.residuals[source].ptr.value, self.width, stream=stream)
                 return
             if step in needed and i == 0:
-                self.copy_ptr(self.before.ptr, ptr, self.width * 2, ctypes.c_void_p(stream),
+                self.copy_ptr(self.before.ptr, ptr, self.width * 2, stream,
                               "save measured stack input")
             self.original_layer(i, step, enc_seq, ds, skip_c1, stream)
             if step in needed and i == 17:
                 self.check(self.residual_lib.flashrt_stack_delta(
-                    ptr, self.before.ptr, self.residuals[step].ptr, self.width, ctypes.c_void_p(stream),
+                    ptr.value, self.before.ptr.value, self.residuals[step].ptr.value, self.width, stream,
                 ), "publish computed stack residual")
 
         self.pipe._decoder_layer = layer
@@ -163,10 +164,7 @@ class PointerQuery:
         finally:
             self.bank.record = None
         elapsed = time.perf_counter() - started
-        nodes = ctypes.c_size_t()
-        self.check(self.pipe._cudart.cudaGraphGetNodes(graph._graph, None, ctypes.byref(nodes)),
-                   "read SBQ Graph nodes")
-        if not graph.captured or nodes.value < 1:
+        if not graph.captured or graph.nodes < 1:
             raise ValueError("Empty SBQ full-query Graph")
         decoder_blocks = {step for name, _, step, _, _ in calls if name == "decoder_attn_qkv_w"}
         if decoder_blocks != {i for i, (route, _) in enumerate(signature) if route == "compute"}:
@@ -175,14 +173,14 @@ class PointerQuery:
         if not {"vision_attn_qkv_w", "encoder_attn_qkv_w"}.issubset(static_prefix):
             raise ValueError("SBQ Graph missed visual or language prefix projections")
         self.graphs[key] = graph
-        self.capture_evidence[key] = dict(nodes=nodes.value, capture_seconds=elapsed,
+        self.capture_evidence[key] = dict(nodes=graph.nodes, capture_seconds=elapsed,
                                           physical_projected_calls=calls, executed_body_steps=sorted(decoder_blocks))
         return graph
 
     def read(self):
         from common.inputs import normalized_cpu_action
 
-        self.copy_ptr(ctypes.c_void_p(self.output.data_ptr()), self.pipe.input_noise_buf.ptr,
+        self.copy_ptr(self.output.data_ptr(), self.pipe.input_noise_buf.ptr,
                       self.output.nbytes, self.raw, "read SBQ full action")
         raw = self.output.float().cpu().numpy()
         if raw.shape != (10, 32):

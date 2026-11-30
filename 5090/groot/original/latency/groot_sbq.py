@@ -63,6 +63,7 @@ class Graphs:
         self.use_audit=False
         self.calibration_by_slot={}
         self.query_audits=[]
+        self.live = False
         self.timing=bool(os.environ.get("QG128_DENOISE_MODE")) and os.environ.get("QG128_DENOISE_TIMING","1")=="1"
         self.denoise_events={}
 
@@ -161,8 +162,11 @@ class Graphs:
                 cuts=[self.calibration_by_slot[slot] for slot in timed.labels]
                 timed.calibrate(cuts)
                 audited.calibrate(cuts)
+            if self.live:
+                timed.pin(False)
+                audited.pin(False)
             audited.replay()
-            proof=audited.check()
+            proof=audited.check(locked=not self.live)
             self.route_proofs.append(audited)
             self.audit_by_label[label]=audited
             self.captures.append(dict(stage=list(label),capture_s=time.perf_counter()-started,router=proof))
@@ -500,6 +504,17 @@ class Controller:
                 "normalized_state_sha256": digest(m.state.cpu().view(torch.uint16).numpy()),
                 "noise_fp16_sha256": digest(consumed.view(torch.uint16).numpy()),
             }
+        self.solve(meta, rep, observation, robot_state)
+        normalized = m.live_actions.float().cpu().numpy().reshape(1, 40, 132)
+        decoded = self.policy.processor.decode_action(normalized, self.policy.embodiment_tag, observation["state"])
+        action = action_array(self.policy, decoded)
+        self.last_events["decoded_action_shape"] = list(action.shape)
+        return action
+
+
+    def solve(self, meta, rep, observation=None, robot_state=None):
+        """Execute one preprocessed query through the shared prefix and denoising graphs."""
+        m = self.runtime
         self.graphs.call(("prefix",), m.prefix_fwd)
         graph_labels = [["prefix"]]
         ctrl = self.last
@@ -563,11 +578,6 @@ class Controller:
                             "fresh_dit_slots": [event["step"] for event in events if event["route"] == "compute"],
                             "internal_action_shape": list(m.live_actions.shape),
                             "graph_replay_count": len(graph_labels), "graph_replay_plan": graph_labels}
-        normalized = m.live_actions.float().cpu().numpy().reshape(1, 40, 132)
-        decoded = self.policy.processor.decode_action(normalized, self.policy.embodiment_tag, observation["state"])
-        action = action_array(self.policy, decoded)
-        self.last_events["decoded_action_shape"] = list(action.shape)
-        return action
 
 
 def paired_measure(session, payload, outputs, capture_count):
@@ -670,24 +680,8 @@ def trace_query(path, session, payload, index):
             "events": session.last_events["events"]}
 
 
-@torch.inference_mode()
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path)
-    parser.add_argument("attempt", type=Path)
-    a = parser.parse_args()
-    if torch.cuda.get_device_name() != "NVIDIA GeForce RTX 5090":
-        raise ValueError("The GR00T SBQ adapter requires a physical RTX 5090")
-    torch.set_num_threads(1)
-    start = time.perf_counter()
-    policy, load_info = load_policy(CHECKPOINT)
-    payload, archive_hash = requests(a.run, policy)
-    source_load = time.perf_counter() - start
-    begin = time.perf_counter()
-    aux = release_aux(policy, payload[0][1])
-    policy.model = None
-    torch.cuda.empty_cache()
-    aux_s = time.perf_counter() - begin
+def prepare_runtime(checkpoint, aux, *, audit_output=None):
+    """Build the same QG128 banks and frontend used by the released replay."""
     plan = json.loads(PLAN_PATH.read_text())
     encodings = []
     from flash_rt.frontends.torch.groot_n17_rtx_fp16 import GrootN17TorchFrontendRtxFP16
@@ -719,7 +713,7 @@ def main():
     with patch.object(frontend_cls, "__init__", timed(frontend_cls.__init__, "west_weight_load_s")), patch.object(
         frontend_cls, "set_prompt", timed(frontend_cls.set_prompt, "west_native_setup_s")
     ):
-        runtime = session_class()(CHECKPOINT, aux, plan, bank_factory(encodings,native_port))
+        runtime = session_class()(checkpoint, aux, plan, bank_factory(encodings,native_port))
     if native_port is not None:
         if os.environ.get("QG128_PORT_GROUP_GATE")=="1":
             runtime.prepare_gate_pairs(native_port)
@@ -741,12 +735,148 @@ def main():
                 banks.setdefault(id(bank),(name,bank))
         original=Path(os.environ["QG128_PORT"])/"build/libpi05_qg128_stream.so"
         comparisons=verify_banks(banks.values(),original)
-        save(a.attempt/"real-vector-packets.json",comparisons)
+        if audit_output is not None:
+            save(audit_output/"real-vector-packets.json",comparisons)
         if any(row["weight_mismatches"] or row["scale_mismatches"] for row in comparisons):
             raise ValueError("Real QG128 vector packets differ from the archived transcode")
     setup_times.update(quantization_and_prebind_s=runtime.quantization_and_prebind_s,
                        precompute_s=time.perf_counter() - precompute)
     prepare = time.perf_counter() - begin
+    return runtime, plan, encodings, setup_times, prepare
+
+
+class GrootSession:
+    """Run the released, complete QMQ denoising path for one fixed prompt."""
+
+    REQUIRED_AUX = (
+        "input_ids", "llm_input_embeds", "pixel_features", "grid_thw",
+        "visual_pos_masks", "rope_cos", "rope_sin", "pixel_values", "interpolated_pos",
+        "state_normalized",
+    )
+
+    def __init__(self, spec):
+        tag = spec.get("embodiment_tag") or "libero_sim"
+        if tag != "libero_sim":
+            raise ValueError(f"RTX GR00T supports the qualified libero_sim embodiment, got {tag!r}")
+        if spec.get("num_views", 2) != 2:
+            raise ValueError("RTX GR00T requires the qualified two-camera geometry")
+        if spec.get("arm", "D2") != "D2":
+            raise ValueError("GR00T SDK takes normalized model inputs and requires the full D2 denoising arm")
+        self.checkpoint = Path(spec["checkpoint"]).resolve(strict=True)
+        if not self.checkpoint.is_dir():
+            raise ValueError("GR00T checkpoint must be a local model directory")
+        backend = "fragment" if os.environ.get("QMQ_FRAGMENT_MODEL") == "groot" else "nvfp4"
+        if spec.get("backend", backend) != backend:
+            raise ValueError(f"GR00T staged {backend}, but the session requested {spec['backend']}")
+        router = spec.get("router", "archived")
+        if router not in ("archived", "live"):
+            raise ValueError(f"Unknown GR00T router mode {router!r}")
+        self.live = router == "live"
+        self.calibration = {}
+        if self.live:
+            if not spec.get("router_calibration"):
+                raise ValueError("Live GR00T routing requires a matching router_calibration receipt")
+            table = json.loads(Path(spec["router_calibration"]).read_text(encoding="utf-8"))
+            for labels, cuts in zip(table["graph_labels"], table["cuts"], strict=True):
+                for label, row in zip(labels, cuts, strict=True):
+                    if label in self.calibration or len(row) != 3:
+                        raise ValueError("Invalid GR00T router calibration slot")
+                    self.calibration[label] = row
+            if len(self.calibration) != 48:
+                raise ValueError("GR00T router calibration must supply 48 physical route slots")
+        self.controller = None
+        self.prompt = None
+        self.queries = 0
+
+    @torch.inference_mode()
+    def set_prompt(self, prompt=None, *, aux=None):
+        if aux is None:
+            raise ValueError("GR00T set_prompt requires model-ready camera, prompt and state auxiliaries")
+        prompt = prompt if prompt is not None else aux.get("metadata", {}).get("instruction")
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("Supply the prompt or aux['metadata']['instruction']")
+        missing = [field for field in self.REQUIRED_AUX if field not in aux]
+        if missing:
+            raise ValueError(f"Missing GR00T model auxiliaries: {', '.join(missing)}")
+        packets = {field: torch.as_tensor(aux[field]) for field in self.REQUIRED_AUX}
+        if tuple(packets["grid_thw"].shape) != (2, 3):
+            raise ValueError("GR00T expects two [time, height, width] camera grids")
+        if tuple(packets["state_normalized"].shape) != (1, 1, 132):
+            raise ValueError("GR00T expects one normalized state tensor of shape [1, 1, 132]")
+        if self.controller is not None:
+            if prompt != self.prompt:
+                raise ValueError("Create a new GR00T session to capture a different prompt")
+            self.verify_prompt(packets)
+            return
+        packets["metadata"] = {"instruction": prompt}
+        runtime, _, _, _, _ = prepare_runtime(self.checkpoint, packets)
+        self.controller = Controller(None, runtime, packets, enabled=False)
+        self.controller.graphs.calibration_by_slot.update(self.calibration)
+        self.controller.graphs.live = self.live
+        self.prompt = prompt
+        self.input_ids = packets["input_ids"].detach().cpu().clone()
+        self.grid = packets["grid_thw"].detach().cpu().clone()
+
+    def verify_prompt(self, aux):
+        if "input_ids" not in aux or "grid_thw" not in aux:
+            raise ValueError("GR00T query requires input_ids and grid_thw auxiliaries")
+        if not torch.equal(torch.as_tensor(aux["input_ids"]).cpu(), self.input_ids) or not torch.equal(
+                torch.as_tensor(aux["grid_thw"]).cpu(), self.grid):
+            raise ValueError("GR00T query must preserve the captured prompt token IDs and camera grid")
+        if aux.get("metadata", {}).get("instruction", self.prompt) != self.prompt:
+            raise ValueError("GR00T query instruction differs from the captured prompt")
+
+    @torch.inference_mode()
+    def infer(self, state, *, aux, initial_noise=None):
+        normalized = torch.as_tensor(state)
+        if tuple(normalized.shape) != (1, 1, 132):
+            raise ValueError("GR00T expects one normalized state tensor of shape [1, 1, 132]")
+        if self.controller is None:
+            self.set_prompt(aux={**aux, "state_normalized": normalized})
+        self.verify_prompt(aux)
+        runtime = self.controller.runtime
+        pixels = torch.as_tensor(aux["pixel_values"])
+        if pixels.shape != runtime.raw_pixel.shape:
+            raise ValueError("GR00T query camera patches differ from the captured geometry")
+        if initial_noise is None:
+            noise = torch.randn((1, 40, 132), device=runtime.raw_noise.device, dtype=torch.float32)
+        else:
+            noise = torch.as_tensor(initial_noise)
+            if tuple(noise.shape) not in ((40, 132), (1, 40, 132)):
+                raise ValueError("GR00T initial_noise must have shape [40, 132] or [1, 40, 132]")
+        runtime.raw_pixel.copy_(pixels)
+        runtime.state.copy_(normalized.reshape_as(runtime.state))
+        runtime.raw_noise.copy_(noise.bfloat16().reshape_as(runtime.raw_noise))
+        meta = {"sequence": "SDK", "instruction": self.prompt, "query": self.queries, "frame": self.queries}
+        self.controller.solve(meta, 0)
+        self.queries += 1
+        return runtime.live_actions.reshape(1, 40, 132).float().cpu()
+
+
+def load_session(spec):
+    return GrootSession(spec)
+
+
+@torch.inference_mode()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("attempt", type=Path)
+    a = parser.parse_args()
+    if torch.cuda.get_device_name() != "NVIDIA GeForce RTX 5090":
+        raise ValueError("The GR00T SBQ adapter requires a physical RTX 5090")
+    torch.set_num_threads(1)
+    start = time.perf_counter()
+    policy, load_info = load_policy(CHECKPOINT)
+    payload, archive_hash = requests(a.run, policy)
+    source_load = time.perf_counter() - start
+    begin = time.perf_counter()
+    aux = release_aux(policy, payload[0][1])
+    policy.model = None
+    torch.cuda.empty_cache()
+    aux_s = time.perf_counter() - begin
+    runtime, plan, encodings, setup_times, prepare = prepare_runtime(CHECKPOINT, aux, audit_output=a.attempt)
+    native_port = runtime.native_port
     west_pipeline = WEST_SOURCE / "flash_rt/models/groot_n17/slice_pipeline.py"
     installation = {
         "workspace": str(WEST),

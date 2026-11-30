@@ -1,11 +1,11 @@
 """Fuse O/Down residual and the next row-scaled AdaRMSNorm in fixed W4A4."""
 
-import ctypes as ct
 import json
 
 import torch
 
-from pi05_sbq_opt_v2 import patch_method
+from rtx_pi05 import library as native_library
+
 from pi05_w4a4_chain import ATTN_OUT, DOWN, GEGLU, O, QKV, SCALES, Chain, full
 
 
@@ -17,22 +17,11 @@ ARMS = (BASELINE, FUSED_O, FUSED_DOWN, FUSED_BOTH)
 FUSIONS = {BASELINE: (), FUSED_O: (ATTN_OUT,), FUSED_DOWN: (DOWN,), FUSED_BOTH: (ATTN_OUT, DOWN)}
 
 
-def patch_final_norm(pipe):
-    def rewrite(source):
-        anchor = "fvk.ada_rms_norm_style("
-        if source.count(anchor) != 1:
-            raise ValueError("Unexpected final AdaRMSNorm dispatch")
-        return source.replace(anchor, "self._w4a4_bank.residual_norm.final_norm(")
-
-    patch_method(pipe, "transformer_decoder", rewrite)
-
-
 class ResidualChain(Chain):
     def __init__(self, bank, native):
         super().__init__(bank, native)
         path = native.with_name("libpi05_w4a4_residual_norm.so")
-        self.fused = ct.CDLL(str(path)).pi05_w4_residual_norm
-        self.fused.argtypes = [ct.c_void_p]*10 + [ct.c_int, ct.c_float, ct.c_void_p]
+        self.fused = native_library("resnorm", path).pi05_w4_residual_norm
         self.arm, self.pending = BASELINE, None
         bank.residual_norm = self
         self.config.update(chain={arm: [QKV, O, GEGLU] for arm in ARMS},

@@ -22,7 +22,7 @@ def command(args, bundle, output):
     else:
         result = [
             sys.executable, "-B", str(tree / "original/run.py"),
-            "--campaign", "latency", "--model", args.model, "--router", args.router,
+            "--model", args.model, "--router", args.router,
             "--output", str(output),
         ]
         if args.backend == "fragment":
@@ -38,8 +38,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True,
                         help="New result directory")
     parser.add_argument("--env-file", type=Path, help="Shell configuration for external model assets")
-    parser.add_argument("--baseline", choices=("A", "B", "G"),
-                        help="Native eager (A), torch.compile + CUDA Graph (B), or CUDA Graph-only (G)")
+    parser.add_argument("--baseline", choices=("A", "B"),
+                        help="Native eager (A) or torch.compile + CUDA Graph (B)")
     parser.add_argument("--backend", choices=("nvfp4", "fragment"),
                         help="π0.5, GR00T and CogACT backend (default: nvfp4)")
     parser.add_argument("--router", choices=("archived", "live"),

@@ -28,11 +28,6 @@ unset QG128_COGACT_MATCHED_STATIC QG128_COGACT_TEST_PARTITIONS QG128_COGACT_PREF
 
 (
     set -o noclobber
-    sha256sum "$run/inputs/requests.npz" "$anchor/experiments-v8.sh" "$here/"*.py \
-        "$here/"*.sh "$here/"*.npz "$here/router-calibration-exact-v8.json" \
-        "$QG128_ACTION_CHAIN_LIBRARY" "$QG128_ROUTER_GRAPH_LIBRARY" "$QG128_WEIGHT_TRANSCODE_LIBRARY" \
-        "$QG128_PORT_SKINNY_TABLE" "$runtime/build/"{upstream,libpi05_denoise_consumers,libpi05_qg128_stream,libqg128_native_port,libqg128_port_banded_gate,libqg128_port_consumers}.so \
-        >"$run/provenance/cogact/sha256-$attempt.txt"
     env | LC_ALL=C sort | awk '/^QG128_/' >"$run/provenance/cogact/config-$attempt.txt"
 )
 exec bash "$here/cogact_sbq.sh" "$run" "$attempt"

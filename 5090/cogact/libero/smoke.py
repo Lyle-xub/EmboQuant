@@ -27,6 +27,12 @@ def sha_file(path):
 
 def check_dependencies():
     source = HERE / "src"
+    required = ("cogact.py", "cogact_base.py", "cogact_sbq.py", "native_graph.py", "qg128_native_port.py",
+                "qg128_port_graph.py", "qg128_port_model_fusions.py", "router_helpers.py", "slice_dit.py",
+                "mlp-weights.npz", "router-calibration-exact-v8.json")
+    for name in required:
+        if not (source / name).is_file():
+            raise FileNotFoundError(f"Missing CogACT-LIBERO dependency: {name}")
     for path in source.rglob("*.py"):
         compile(path.read_bytes(), str(path), "exec")
     geometry = json.loads((source / "west-banks.json").read_text(encoding="utf-8"))

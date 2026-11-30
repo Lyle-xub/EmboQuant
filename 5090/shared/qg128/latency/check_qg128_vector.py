@@ -1,19 +1,19 @@
 """Compare the vector QG128 packer byte-for-byte against the archived packer."""
 
 import argparse
-import ctypes as ct
 import json
 from pathlib import Path
 
 import torch
 
-from qg128_native_port import I, P, call, sf_size, symbol
+from qg128_native_port import call, sf_size
+from rtx_qg128 import library
 
 
 def verify(old, new):
-    libs = [ct.CDLL(str(path)) for path in (old,new)]
-    fixed = [symbol(lib,"pi05_qg128_transcode",[P]*6+[I]*6+[P]) for lib in libs]
-    band = [symbol(lib,"pi05_qg128_gate_band_transcode",[P]*5+[I]*5+[P]) for lib in libs]
+    libs = [library(path, "transcode") for path in (old,new)]
+    fixed = [lib.pi05_qg128_transcode for lib in libs]
+    band = [lib.pi05_qg128_gate_band_transcode for lib in libs]
     torch.manual_seed(432577)
     cases=[]
     stream=torch.cuda.current_stream().cuda_stream
@@ -45,9 +45,9 @@ def verify(old, new):
 
 
 def verify_banks(banks, original):
-    lib=ct.CDLL(str(original))
-    fixed=symbol(lib,"pi05_qg128_transcode",[P]*6+[I]*6+[P])
-    band=symbol(lib,"pi05_qg128_gate_band_transcode",[P]*5+[I]*5+[P])
+    lib=library(original, "transcode")
+    fixed=lib.pi05_qg128_transcode
+    band=lib.pi05_qg128_gate_band_transcode
     stream=torch.cuda.current_stream().cuda_stream
     report=[]
     for name,bank in banks:

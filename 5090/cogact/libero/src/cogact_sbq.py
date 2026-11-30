@@ -21,7 +21,7 @@ from cogact import (UNNORM, digest, load_policy, load_requests, measure,
                     protocol, sha, write)
 from flash_rt.core.interop_graph import StageGraph
 from flash_rt.models.cogact.pipeline import CogACTPipeline
-from flash_rt.models.cogact.slice_dit import install_policy_stages
+from slice_dit import install_policy_stages
 
 
 WEST = Path(os.environ["QMQ_COGACT_WEST_ROOT"])

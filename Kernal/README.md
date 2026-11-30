@@ -6,4 +6,6 @@
 
 SM120 的历史 Fragment CUBIN 按原目录表绑定。目录中的内核标识与二进制身份是复现所需的资产信息。上游 API 与许可沿用 CUTLASS、FlashRT 和 MoBiQuant 的原名称。 [许可](licenses/)
 
+如需构建 SM120 的 Fragment 装载库，可运行 `bash Kernal/kernels/fragment/build.sh /path/to/libqmq_fragment_sm120.so`，再在 5090 资产配置中设置 `QMQ_FRAGMENT_LIBRARY`。
+
 5090 原生 π0.5 图的捕获函数改编自 OpenPI PyTorch 模型。 [OpenPI](https://github.com/Physical-Intelligence/openpi) · [OpenPI 许可](licenses/OpenPI-LICENSE)

@@ -1,18 +1,14 @@
 """Uniform MoBiQuant W4A4 with shape-specific VLM and fused skinny actions."""
 
-import argparse
-import ctypes as ct
-import json
 import os
 from pathlib import Path
-import sys
-import time
 
 import numpy as np
 import torch
 
+from rtx_pi05 import library as native_library
+
 import pi05_full_w4a4 as full
-from pi05_sbq_opt_v2 import joined_method, patch_method
 from pi05_w4a4_all_skinny import AllSkinnyBank, load_model
 from pi05_w4a4_skinny import TARGETS
 
@@ -27,41 +23,10 @@ ATTN_OUT = "decoder_attn_o_w"
 SPLIT_ARMS = ("selective-pdl", "selective-pdl-split-kv")
 
 
-def install_consumers(pipe, split_kv=False, fused_rope=False):
-    def rewrite(source):
-        s = joined_method(source, "decoder", "ds", "DEC_H", "DEC_D", "x_normed_buf")
-        replacements = (("fvk.ada_rms_norm_style(", "self._w4a4_bank.norm(", 2),
-                        ("fvk.gate_mul_residual(", "self._w4a4_bank.residual(", 2),
-                        ("fvk.gate_geglu_merged(", "self._w4a4_bank.geglu(", 2))
-        for old, new, count in replacements:
-            # The original stage includes an unused FP8 GeGLU branch. Only
-            # the runtime BF16 branch is active in all three configurations.
-            if s.count(old) != count:
-                raise ValueError(f"Unexpected number of decoder consumers for {old}: {s.count(old)}")
-            s = s.replace(old, new)
-        if split_kv:
-            if s.count("self.attn.run(") != 1:
-                raise ValueError("Unexpected decoder attention entry")
-            s = s.replace("self.attn.run(", "self._split_kv.run(")
-        if fused_rope:
-            for name in ("qkv_split_rope", "qkv_split_rope_devpos"):
-                anchor = f"fvk.{name}("
-                if s.count(anchor) != 1:
-                    raise ValueError(f"Unexpected decoder {name} dispatch")
-                s = s.replace(anchor, f"self._w4a4_bank.chain.{name}(")
-        return s
-
-    patch_method(pipe, "_decoder_layer", rewrite)
-
-
 class SplitKV:
     def __init__(self, pipe, path):
         self.pipe, self.enabled = pipe, False
-        self.lib = lib = ct.CDLL(str(path))
-        p, i = ct.c_void_p, ct.c_int
-        lib.pi05_split_kv.argtypes = [p, p, p, p, i, i, p, p, p]
-        lib.pi05_split_kv_workspace.argtypes = [i]
-        lib.pi05_split_kv_workspace.restype = ct.c_size_t
+        self.lib = lib = native_library("split", path)
         self.max_kv = pipe.encoder_seq_len + 10
         self.scratch = torch.empty(lib.pi05_split_kv_workspace(self.max_kv), device="cuda", dtype=torch.float32)
 
@@ -84,17 +49,9 @@ class SplitKV:
 class Bank(AllSkinnyBank):
     def __init__(self, pipe, fvk, bridge, raw_pack, events):
         super().__init__(pipe, fvk)
-        self.bridge = ct.CDLL(str(bridge))
-        self.raw = ct.CDLL(str(raw_pack))
-        self.events = ct.CDLL(str(events))
-        p, i = ct.c_void_p, ct.c_int
-        self.raw.ae_tiered_pack.argtypes = [p]*4 + [i]*4 + [p]
-        self.bridge.pi05_w4_norm_pack.argtypes = [p]*7 + [i, i, ct.c_float, p]
-        self.bridge.pi05_w4_geglu_pack.argtypes = [p]*6 + [i]*3 + [p]
-        self.bridge.pi05_w4_reduce.argtypes = [p]*5 + [i]*3 + [p]
-        self.events.pi05_event_new.argtypes = [ct.POINTER(p)]
-        self.events.pi05_event_mark.argtypes = [p, p]
-        self.events.pi05_event_ms.argtypes = [ct.POINTER(ct.c_float), p, p]
+        self.bridge = native_library("bridge", bridge)
+        self.raw = native_library("pack", raw_pack)
+        self.events = native_library("events", events)
         self.q = torch.empty((10, 4096//2), device="cuda", dtype=torch.uint8)
         self.sf = torch.empty((10, 4096//16), device="cuda", dtype=torch.uint8)
         self.scales = [torch.empty(10, device="cuda", dtype=torch.float32) for _ in range(2)]
@@ -111,7 +68,7 @@ class Bank(AllSkinnyBank):
             if (k, pk, rows) != (32, 128, 10):
                 raise ValueError("Unexpected action boundary padding")
             self.check_native(self.copy_rows(self.padded_action.data_ptr(), 2*pk, x, 2*k, 2*k, rows, 3,
-                                             ct.c_void_p(stream)), "pad the 32-component action")
+                                             stream), "pad the 32-component action")
             x = self.padded_action.data_ptr()
         self.call(self.raw.ae_tiered_pack, x, self.q.data_ptr(), self.sf.data_ptr(),
                   self.scales[0].data_ptr(), rows, pk, 4, 0, stream)
@@ -223,10 +180,7 @@ class Bank(AllSkinnyBank):
     def create_timing(self):
         output = {}
         for label in STAGES:
-            a, b = ct.c_void_p(), ct.c_void_p()
-            self.call(self.events.pi05_event_new, ct.byref(a))
-            self.call(self.events.pi05_event_new, ct.byref(b))
-            output[label] = a, b
+            output[label] = self.events.create_event(), self.events.create_event()
         return output
 
     def stamp(self, label, original):
@@ -243,175 +197,5 @@ class Bank(AllSkinnyBank):
     def elapsed(self, stamps):
         result = []
         for label in STAGES:
-            ms = ct.c_float()
-            self.call(self.events.pi05_event_ms, ct.byref(ms), *stamps[label])
-            result.append(ms.value)
+            result.append(self.events.elapsed(*stamps[label]))
         return result
-
-
-@torch.inference_mode()
-def main():
-    from flash_rt import flash_rt_kernels as fvk
-    from torch.profiler import ProfilerActivity, profile
-
-    parser = argparse.ArgumentParser(description=__doc__)
-    for field in ("run", "out", "model_root"):
-        parser.add_argument(field, type=Path)
-    args = parser.parse_args()
-    residual_norm_test = os.environ.get("PI05_W4A4_RES_NORM", "0") == "1"
-    chain_test = residual_norm_test or os.environ.get("PI05_W4A4_CHAIN", "0") == "1"
-    split_kv_test = chain_test or os.environ.get("PI05_W4A4_SPLIT_KV", "0") == "1"
-    if residual_norm_test:
-        from pi05_w4a4_residual_norm import ARMS as chain_arms, ResidualChain as Chain, patch_final_norm
-        arms = chain_arms
-    elif chain_test:
-        from pi05_w4a4_chain import ARMS as chain_arms, Chain
-        arms = chain_arms
-    else:
-        arms = SPLIT_ARMS if split_kv_test else ARMS
-    if torch.cuda.device_count() != 1 or torch.cuda.get_device_name() != "NVIDIA GeForce RTX 5090":
-        raise ValueError("Expected a physical RTX 5090")
-    torch.set_num_threads(1)
-    torch.set_num_interop_threads(1)
-    sys.path.insert(0, os.environ["PI05_PLANES_ROOT"])
-    base = args.run.parent
-    prior = base / "20261128-pi05-all-skinny-w4a4/arms/pi05/paired-v1"
-    old = json.loads((prior / "actual-config.json").read_text())
-    previous = json.loads((prior / "graph-proof.json").read_text())
-    established = previous["capture"]["all-skinny"]["physical_projected_calls"]
-    frozen = json.loads((prior / "inputs-read.json").read_text())["all-skinny"]
-    tune = json.loads((prior / "tuning.json").read_text())
-    original = json.loads((base / "20261128-pi05-d2-uniform-w2/arms/pi05/paired-v1/installation.json").read_text())
-    Bank.archived = {(row["name"], row["layer"]): row["planes_sha256"] for row in original["banks"]}
-    archive = args.run / "inputs/requests.npz"
-    manifest = json.loads(archive.with_name("manifest.json").read_text())
-    if full.sbq.file_sha(archive) != manifest["archive_sha256"] or manifest["archive_sha256"] != old["fixture_sha256"]:
-        raise ValueError("Frozen fixture hash differs")
-    with np.load(archive, allow_pickle=False) as value:
-        data = dict(value)
-    model, bounds, ids, checkpoint = load_model(args.model_root, data)
-    if full.sbq.file_sha(Path(fvk.__file__)) != old["native_kernel_sha256"] or checkpoint != old["checkpoint_sha256"]:
-        raise ValueError("Model or binary has changed")
-    save = full.sbq.save
-    pipe = model.pipeline
-    stream = torch.cuda.Stream()
-    torch.cuda.synchronize()
-    bridge = args.run / "build/libpi05_w4a4_fused.so"
-    split_kv_lib = args.run / "build/libpi05_denoise_consumers.so"
-    bank = Bank(pipe, fvk, bridge, base/"20261128-pi05-ae-slice-tiered/build/libpi05_ae_tiered.so",
-                base/"20261128-pi05-one-block-pdl/build-v3/libpi05_skinny_pdl.so")
-    runtime = full.FullPointerQuery(model, bank, stream, bounds)
-    signature = tuple(("compute", None) for _ in range(10))
-
-    with torch.cuda.stream(stream):
-        decoder = pipe._decoder_layer
-        full.configure_vision(model)
-        full.install(model, bank)
-        pipe._decoder_layer = decoder
-        install_consumers(pipe, split_kv=split_kv_test, fused_rope=chain_test)
-        if residual_norm_test:
-            patch_final_norm(pipe)
-        if split_kv_test:
-            pipe._split_kv = SplitKV(pipe, split_kv_lib)
-        pipe.gemm, pipe._w4a4_bank = bank, bank
-        for label in STAGES:
-            setattr(pipe, label, bank.stamp(label, getattr(pipe, label)))
-        decoder_calls = [row for row in established if row[0].startswith("decoder_")]
-        sites = bank.shapes_for(decoder_calls)
-        shapes = bank.prepare_native(sites, stream.cuda_stream)
-        bank.chosen = {(r["rows"], r["n"], r["padded_k"]): r["selected"] for r in tune if r["rows"] == 10}
-        if any(bank.chosen[shape] not in cfg for shape,cfg in shapes.items()):
-            raise ValueError("Archived small-row tuning has incompatible shapes")
-        with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
-            styles = full.prepare_styles(model, bank)
-            stream.synchronize()
-        if len(styles) != 390 or sum(item.count for item in prof.key_averages()
-                                     if "GemmUniversal" in item.key and "float_e2m1" in item.key) != 390:
-            raise ValueError("Expected all 390 time and AdaRMS projections to execute W4A4")
-        prof.export_chrome_trace(str(args.out / "style-trace.json.gz"))
-        if bank.evidence != json.loads((prior / "weight-source-proof.json").read_text()):
-            raise ValueError("MoBiQuant W4 source differs")
-        save(args.out / "weight-source-proof.json", bank.evidence)
-        if chain_test:
-            bank.mode = "selective-pdl"
-            pipe._split_kv.enabled = True
-            bank.chain = Chain(bank, args.run / "build/libpi05_w4a4_chain.so")
-            bank.chain.calibrate(args, runtime, data, signature)
-
-        graphs, timing, dispatch, audits = {}, {}, {}, {}
-        for arm in arms:
-            bank.mode = "selective-pdl" if split_kv_test else arm
-            if split_kv_test:
-                pipe._split_kv.enabled = chain_test or arm == SPLIT_ARMS[1]
-            if chain_test:
-                bank.chain.arm = arm
-            runtime.feed(*full.frozen_request(data, 0))
-            runtime.body(signature, set())
-            runtime.read()
-            timing[arm] = bank.stamps = bank.create_timing()
-            bank.dispatch = []
-            runtime.feed(*full.frozen_request(data, 0))
-            graphs[arm] = runtime.graph_for(arm, signature, set())
-            dispatch[arm], bank.dispatch, bank.stamps = bank.dispatch, None, None
-            audits[arm] = full.qualify(runtime, data, manifest, ids, graphs[arm])
-            record = runtime.capture_evidence[arm]
-            if (bank.partial is not None or bank.next_act is not None
-                    or (residual_norm_test and bank.residual_norm.pending is not None)
-                    or json.loads(json.dumps(record["physical_projected_calls"])) != established
-                    or audits[arm] != frozen or record["executed_body_steps"] != list(range(10))
-                    or sum(r["skinny_cfg"] is not None for r in dispatch[arm]) != (360 if arm == OLD_TWO else 740)):
-                raise ValueError(f"Unexpected actual W4A4 route in {arm}")
-        if split_kv_test and any(record != dispatch[arms[0]] for record in dispatch.values()):
-            raise ValueError("W4A4 projection or PDL dispatch changed with split-KV")
-        save(args.out / "graph-proof.json", dict(capture=runtime.capture_evidence, dispatch=dispatch, style=styles))
-        save(args.out / "inputs-read.json", audits)
-
-        for rep in range(2):
-            for index in range(8):
-                for arm in arms:
-                    full.run_query(runtime, graphs[arm], data, index)
-        samples, actions = [], {arm: {} for arm in arms}
-        for rep in range(manifest["repetitions"]):
-            for index, row in enumerate(manifest["observations"]):
-                shift = (rep+index) % len(arms)
-                for rank, arm in enumerate(arms[shift:]+arms[:shift]):
-                    stream.synchronize()
-                    begin = time.perf_counter_ns()
-                    output = full.run_query(runtime, graphs[arm], data, index)
-                    ms = (time.perf_counter_ns() - begin)/1e6
-                    if output.shape != (10, 7) or not np.isfinite(output).all():
-                        raise ValueError(f"Invalid actions in {arm}")
-                    filename = f"r{rep}-q{index}"
-                    actions[arm][filename] = output
-                    stream.synchronize()
-                    a, b, c = bank.elapsed(timing[arm])
-                    samples.append(dict(variant=arm, rep=rep, index=index, sequence=row["sequence"], frame=row["frame"],
-                                        seed=row["seed"], order=rank, action=filename, wall_ms=ms, vision_ms=a,
-                                        prefix_ms=b, decoder_ms=c, vlm_ms=a+b))
-        order = [dict(index=index, variant=arm) for index in (0, 2, 4, 6) for arm in arms]
-        with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
-            for row in order:
-                full.run_query(runtime, graphs[row["variant"]], data, row["index"])
-            stream.synchronize()
-        prof.export_chrome_trace(str(args.out / "graph-trace.json.gz"))
-        if sum(e.count for e in prof.key_averages() if "GraphLaunch" in e.key) != len(order):
-            raise ValueError("Expected full Graph diagnostic replays")
-    save(args.out / "profile-order.json", order)
-    save(args.out / "samples.json", samples)
-    for arm in arms:
-        np.savez_compressed(args.out / f"actions-{arm}.npz", **actions[arm])
-    config = dict(status="PASS", variants=arms, n_per_arm=24, reuse=False,
-        activation_bits=4, weight_bits=4, weight_source="MoBiQuant W4 prefix (two planes), cached NVFP4 at loading",
-        fingerprint=manifest["archive_sha256"], checkpoint_sha256=checkpoint, fused_library_sha256=full.sbq.file_sha(bridge))
-    if split_kv_test:
-        config.update(pdl=True, split_kv_sha256=full.sbq.file_sha(split_kv_lib), decoder_attention={
-            arm: "dedicated split-KV" if chain_test or arm == SPLIT_ARMS[1] else "FA2" for arm in arms})
-    if chain_test:
-        config.update(bank.chain.config)
-    save(args.out / "actual-config.json", config)
-    print({arm: {key: float(np.median([row[key] for row in samples if row["variant"] == arm]))
-                 for key in ("wall_ms", "vision_ms", "prefix_ms", "decoder_ms")} for arm in arms}, flush=True)
-
-
-if __name__ == "__main__":
-    main()

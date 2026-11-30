@@ -4,6 +4,7 @@ import csv
 from contextlib import ExitStack
 import gc
 import json
+import os
 from pathlib import Path
 import time
 
@@ -22,7 +23,7 @@ from prefix_rope import PrefixRope
 from router_weights import load_router_weights
 from single_bank import SingleBankDense
 from stage_times import StageEvents
-from query import invoke_with_noise
+from query import infer_with_noise, invoke_with_noise
 from visual_up import VisualCompactUp
 from weight_arena import LoadArena
 
@@ -91,7 +92,7 @@ def cpu_route(router):
 
 
 @torch.inference_mode()
-def run(native, out, checkpoint, request_manifest, audit=False):
+def prepare_model(native, checkpoint, queries, *, timing=True):
     import flash_rt
     from flash_rt.frontends.torch.pi05_thor import Pi05TorchFrontendThor
 
@@ -100,7 +101,6 @@ def run(native, out, checkpoint, request_manifest, audit=False):
     torch.backends.cuda.matmul.allow_tf32=False
     if torch.cuda.get_device_capability()!=(11,0):
         raise ValueError("Expected NVIDIA Thor SM110")
-    manifest,queries=load_queries(request_manifest,"pi05")
     if len({q.instruction for q in queries})!=1:
         raise ValueError("This captured prefix requires the same instruction throughout a run")
     dispatch=read(CONFIG/"dispatch.json")
@@ -153,17 +153,59 @@ def run(native, out, checkpoint, request_manifest, audit=False):
     gc.collect()
     torch.cuda.empty_cache()
 
-    clock=StageEvents()
+    clock = StageEvents() if timing else None
     with ExitStack() as hooks:
-        hooks.enter_context(clock.wrap(frontend,routed=True))
+        if clock is not None:
+            hooks.enter_context(clock.wrap(frontend, routed=True))
         hooks.enter_context(dense.compact_capture(router))
         hooks.enter_context(prefix.capture(router))
         hooks.enter_context(rope.capture(router))
         hooks.enter_context(dense.visual_tail.capture(router))
         dense.prefix_payloads=PrefixPayloads(router,native)
         router.capture_pipeline()
-    if len(clock.count)!=6 or any(n!=1 for n in clock.count.values()):
+    if clock is not None and (len(clock.count) != 6 or any(n != 1 for n in clock.count.values())):
         raise ValueError("Unexpected graph stage boundaries")
+    # Native graph nodes retain addresses, so their allocation owners must outlive capture.
+    router.model_allocations = loader, prefix
+    return model, router, clock, prefix
+
+
+class Pi05Session:
+    def __init__(self, model, router, prompt):
+        self.model, self.router, self.prompt = model, router, prompt
+
+    def set_prompt(self, prompt):
+        if prompt != self.prompt:
+            raise ValueError("The Thor PI0.5 session uses the prompt from its calibration profile")
+
+    @torch.inference_mode()
+    def infer(self, observation, *, initial_noise=None):
+        self.router.force.fill_(-1)
+        return infer_with_noise(self.model, observation, initial_noise)
+
+    predict = infer
+
+    def close(self):
+        for graph in self.router.graphs:
+            graph.close()
+
+
+def load_session(spec):
+    from workspace import Assets
+
+    assets = Assets.load(spec["assets"])
+    _, queries = load_queries(assets.path("request_manifest"), "pi05")
+    model, router, _, _ = prepare_model(Path(os.environ["QMQ_PI05_NATIVE"]), Path(spec["checkpoint"]), queries, timing=False)
+    first = queries[0]
+    session = Pi05Session(model, router, first.instruction)
+    session.infer(dict(image=first.front224, wrist_image=first.wrist224, state=first.state), initial_noise=first.noise)
+    return session
+
+
+@torch.inference_mode()
+def run(native, out, checkpoint, request_manifest, audit=False):
+    manifest, queries = load_queries(request_manifest, "pi05")
+    model, router, clock, prefix = prepare_model(native, checkpoint, queries)
 
     def replay(index,force=None,timed=False):
         router.force.fill_(-1 if force is None else force//2-1)

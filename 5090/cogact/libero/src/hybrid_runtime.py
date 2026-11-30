@@ -1,6 +1,5 @@
 """Live CogACT vision/DiT QG128 routing with source-qualified GPU reuse."""
 
-import ctypes as ct
 from dataclasses import dataclass
 import hashlib
 import json
@@ -12,10 +11,12 @@ import numpy as np
 import torch
 
 from cogact_sbq import CHUNK_STEPS, OBSERVATION_LIMIT, STATE_LIMIT, STEPS, PairedCogACTPipeline
-from flash_rt.models.cogact.slice_dit import install_policy_stages
+from cogact_base import CogACTSession
+from slice_dit import install_policy_stages
 from hybrid_banks import install_non_language
 from hybrid_checkpoint import load_checkpoint
 from language_fp8 import FixedLanguageFP8, is_fixed_language_group
+from qmq_bindings import extension
 from qg128_native_port import NativePort
 from qg128_port_graph import RoutedCapture, WIDTHS, allocate, copy_tensors
 
@@ -88,16 +89,8 @@ class HybridCapture(RoutedCapture):
         super().__init__(port, stream, audit=True)
         if self.dispatch != "preferred" or self.partitions or not self.conditional:
             raise ValueError("Hybrid action capture requires the original single-graph preferred vision dispatch")
-        pointer, integer = ct.c_void_p, ct.c_int
-        shapes = {
-            "ir_hybrid_action": [pointer, pointer, integer, pointer, pointer, pointer, integer, integer,
-                                 pointer, pointer, pointer, pointer, pointer, pointer, ct.POINTER(pointer)],
-            "ir_hybrid_receipt": [pointer, pointer, pointer, pointer, integer, integer, integer, integer, pointer],
-        }
-        for name, args in shapes.items():
-            entry = getattr(self.api.lib, name)
-            entry.argtypes = args
-            entry.restype = integer
+        self.hybrid_graph = extension("_qmq_rtx_hybrid_graph", "rtx_hybrid_graph.cpp",
+                                      (str(self.api.library),))
         self.reuse_enabled = torch.zeros(1, dtype=torch.int32, device="cuda")
         self.incoming_widths = torch.full((DENOISE,), -1, dtype=torch.int32, device="cuda")
         self.fresh_widths = torch.full_like(self.incoming_widths, -1)
@@ -114,11 +107,12 @@ class HybridCapture(RoutedCapture):
             raise ValueError("The physical action router slots do not follow all 51 vision blocks")
         values = hidden.to(torch.bfloat16).contiguous()
         self.stop_parent()
-        children = (ct.c_void_p * 6)()
-        self.api("ir_hybrid_action", self.handle, values.data_ptr(), values.numel(), self.weights.data_ptr(),
-                 self.scale.data_ptr(), self.bias.data_ptr(), slot, step, self.desired.data_ptr(),
-                 self.features.data_ptr(), self.forced.data_ptr() + slot * 4, self.reuse_enabled.data_ptr(),
-                 self.incoming_widths.data_ptr(), self.fresh_widths.data_ptr(), children)
+        children = self.hybrid_graph.split(
+            self.handle, values.data_ptr(), values.numel(), self.weights.data_ptr(),
+            self.scale.data_ptr(), self.bias.data_ptr(), slot, step, self.desired.data_ptr(),
+            self.features.data_ptr(), self.forced.data_ptr() + slot * 4, self.reuse_enabled.data_ptr(),
+            self.incoming_widths.data_ptr(), self.fresh_widths.data_ptr(),
+        )
 
         output = allocate(hidden)
         for branch, child in enumerate(children):
@@ -139,8 +133,12 @@ class HybridCapture(RoutedCapture):
                     value = hidden + self.incoming[step]
                     bits, kind = -1, 2 if branch == 5 else 1
                 copy_tensors(output, value)
-                self.api("ir_hybrid_receipt", self.desired.data_ptr(), self.executed.data_ptr(),
-                         self.fresh_widths.data_ptr(), self.route_kinds.data_ptr(), slot, step, bits, kind, self.raw)
+                status = self.hybrid_graph.ir_hybrid_receipt(
+                    self.desired.data_ptr(), self.executed.data_ptr(), self.fresh_widths.data_ptr(),
+                    self.route_kinds.data_ptr(), slot, step, bits, kind, self.raw,
+                )
+                if status:
+                    raise RuntimeError(f"Hybrid action receipt failed: {self.api.native.cuda_error(status)}")
             finally:
                 self.api("ir_branch_stop", self.raw)
             self.branches.append(dict(slot=f"denoise.{step}", bits=bits if bits > 0 else None,
@@ -369,3 +367,14 @@ def build_runtime(run, out, model="installed-base", bank_manifest=None):
     runtime.setup = setup
     (out / "hybrid-installation.json").write_text(json.dumps(setup, indent=2, allow_nan=False) + "\n")
     return runtime
+
+
+def load_session(spec):
+    arm = spec.get("arm", "D2")
+    if arm not in ("D1", "D2"):
+        raise ValueError("CogACT-LIBERO hybrid session requires D1 or D2")
+    from libero_policy import validate_session_checkpoint
+
+    validate_session_checkpoint(spec["checkpoint"])
+    runtime = build_runtime(spec["run"], Path(spec["work_dir"]) / "cogact-libero", model="libero")
+    return CogACTSession(runtime, lambda: runtime.new_session(arm), "agentview_image", libero=True)

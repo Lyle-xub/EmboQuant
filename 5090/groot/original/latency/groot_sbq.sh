@@ -31,22 +31,27 @@ export HUMMING_USE_TORCH_STABLE_API=0
 export TORCH_EXTENSIONS_DIR="$run/arms/groot/cache/torch"
 export TRITON_CACHE_DIR="$run/arms/groot/cache/triton"
 export HUMMING_CACHE_DIR="$run/arms/groot/cache/humming"
-exec >"$out/run.log" 2>&1
+command=("$python" -u "$here/groot_sbq.py" "$run" "$out")
+if [[ -n "${QMQ_SESSION_SPEC:-}" ]]; then
+    command=("$python" -B "${QMQ_SESSION_WORKER:?set QMQ_SESSION_WORKER}" "$QMQ_SESSION_SPEC" "$here/groot_sbq.py")
+else
+    exec >"$out/run.log" 2>&1
+fi
 
 set +e
 flock "$VLA_SHARED_ROOT/gpu-bench.lock" flock "$VLA_NATIVE_RUNTIME/gpu.lock" \
     bash -c '
         if nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits | grep -q "[0-9]"; then
-            nvidia-smi
+            nvidia-smi >&2
             printf "Another CUDA compute process is active.\n" >&2
             exit 75
         fi
-        printf "started with both GPU locks at %s\n" "$(date --iso-8601=seconds)"
-        nvidia-smi --query-gpu=name,driver_version,clocks.current.sm,temperature.gpu --format=csv
+        printf "started with both GPU locks at %s\n" "$(date --iso-8601=seconds)" >&2
+        nvidia-smi --query-gpu=name,driver_version,clocks.current.sm,temperature.gpu --format=csv >&2
         exec "$@"
-    ' bash "$python" -u "$here/groot_sbq.py" "$run" "$out"
+    ' bash "${command[@]}"
 status=$?
 set -e
 printf '%s\n' "$status" >"$out/exit-code"
-printf 'finished with status %s at %s\n' "$status" "$(date --iso-8601=seconds)"
+printf 'finished with status %s at %s\n' "$status" "$(date --iso-8601=seconds)" >&2
 exit "$status"

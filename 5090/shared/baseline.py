@@ -7,7 +7,7 @@ from .restore_layout import ASSETS, BUNDLE
 
 
 def run(model, baseline, output, env, stage_only):
-    source = BUNDLE / model / "graph-only"
+    source = BUNDLE / model / "native"
     inputs = ASSETS / "runtime/20261129-libero-three-model-reuse-v1/inputs"
     run_root = output / "results"
     for file in ("requests.npz", "manifest.json"):
@@ -16,9 +16,9 @@ def run(model, baseline, output, env, stage_only):
     if model == "pi05":
         command = ["bash", str(source / "run_pi05.sh"), str(run_root), str(inputs), baseline]
     elif model == "groot":
-        command = ["bash", str(source / "groot_run.sh"), str(run_root), baseline, "native"]
+        command = ["bash", str(BUNDLE / "groot/native/replay.sh"), str(run_root), baseline, "native"]
     else:
-        command = ["bash", str(source / "run_graph_only.sh"), "fp32" if baseline == "G" else baseline,
+        command = ["bash", str(BUNDLE / "cogact/native/replay.sh"), baseline,
                    str(run_root), "native"]
     subprocess.run(["bash", "-n", command[1]], check=True)
     plan = {"model": model, "baseline": baseline, "stage_only": stage_only, "command": command}

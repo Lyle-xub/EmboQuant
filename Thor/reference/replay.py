@@ -20,7 +20,7 @@ COGACT_D1 = (
 )
 SECTIONS = {
     "A": "native_reference", "B": "native_reference", "C": "flashrt_reference",
-    "C-W8": "flashrt_reference", "D1": "residual_reference", "D1-D2": "residual_reference",
+    "D1": "residual_reference", "D1-D2": "residual_reference",
     "D2-W2": "width_reference",
 }
 
@@ -91,7 +91,7 @@ def flashrt_run(profile, model, config, output):
     script = file_asset(profile, "script")
     args = [model, "--manifest", request_manifest(profile), "--checkpoint", profile.path("checkpoint"),
             "--xubo", directory_asset(profile, "xubo_root"), "--upstream", directory_asset(profile, "upstream"),
-            "--output", output, "--tier", "16-bit" if config == "C" else "thor-default"]
+            "--output", output, "--tier", "16-bit"]
     return script, args
 
 

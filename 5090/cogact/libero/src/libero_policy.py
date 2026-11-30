@@ -18,6 +18,14 @@ def read_profile(path=CONFIG_PATH):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def validate_session_checkpoint(checkpoint):
+    path = Path(checkpoint).resolve(strict=True)
+    bundle = Path(os.environ["QMQ_COGACT_LIBERO_BUNDLE"]).resolve(strict=True)
+    expected = (bundle / read_profile()["model"]["checkpoint"]).resolve(strict=True)
+    if path not in (bundle, expected):
+        raise ValueError("CogACT-LIBERO uses the checkpoint in its configured publisher bundle")
+
+
 def _sha(path):
     with path.open("rb") as source:
         return file_digest(source, "sha256").hexdigest()

@@ -64,6 +64,7 @@ PyObject* instantiate_graph(PyObject*, PyObject* graph_object) {
     return PyLong_FromSize_t(nodes);
 }
 
+#ifdef QMQ_ROUTER_DEVICE_TAIL
 PyObject* upload_graph(PyObject*, PyObject* graph_object) {
     auto graph = qmq::unbox<RoutedGraph*>(graph_object);
     if (PyErr_Occurred()) return nullptr;
@@ -73,6 +74,7 @@ PyObject* upload_graph(PyObject*, PyObject* graph_object) {
     return Py_BuildValue("(KK)", reinterpret_cast<unsigned long long>(executable),
                          static_cast<unsigned long long>(nodes));
 }
+#endif
 
 template<bool Prefer>
 PyObject* activation_branches(PyObject*, PyObject* args) {
@@ -113,9 +115,10 @@ PyObject* cuda_error(PyObject*, PyObject* status) {
 PyMethodDef ops[] = {
     {"create", create_graph, METH_O, nullptr},
     {"instantiate", instantiate_graph, METH_O, nullptr},
-    {"upload", upload_graph, METH_O, nullptr},
     {"split", activation_branches<false>, METH_VARARGS, nullptr},
+#ifdef QMQ_ROUTER_PREFERRED
     {"split_preferred", activation_branches<true>, METH_VARARGS, nullptr},
+#endif
     {"cuda_error", cuda_error, METH_O, nullptr},
     QMQ_ENTRY("ir_start", ir_start),
     QMQ_ENTRY("ir_stop", ir_stop),
@@ -123,10 +126,17 @@ PyMethodDef ops[] = {
     QMQ_ENTRY("ir_branch_stop", ir_branch_stop),
     QMQ_ENTRY("ir_record", ir_record),
     QMQ_ENTRY("ir_replay_children", ir_replay_children),
+#ifdef QMQ_ROUTER_DEVICE_TAIL
+    {"upload", upload_graph, METH_O, nullptr},
     QMQ_ENTRY("ir_device_tail", ir_device_tail),
     QMQ_ENTRY("ir_device_append", ir_device_append),
+#endif
+#ifdef QMQ_ROUTER_DEPTH
     QMQ_ENTRY("ir_score_depth", ir_score_depth),
+#endif
+#ifdef QMQ_ROUTER_TIMER
     QMQ_ENTRY("ir_stamp_prefix", ir_stamp_prefix),
+#endif
     {nullptr, nullptr, 0, nullptr}
 };
 

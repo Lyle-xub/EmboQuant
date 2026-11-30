@@ -15,7 +15,7 @@ build="$run/build/pi05"
 mkdir -p "$build" "$run/arms/pi05"
 out="$run/arms/pi05/$attempt"
 mkdir "$out"
-exec >"$out/run.log" 2>&1
+if [[ -z ${QMQ_SESSION_SPEC:-} ]]; then exec >"$out/run.log" 2>&1; fi
 
 for file in "$anchor/source/"*.py "$anchor/source/mlp-weights.npz" "$anchor/calibration/calibration.npz"; do
     name=${file##*/}
@@ -46,9 +46,14 @@ locks=(flock -w 3600 -E 75 "$gpu_lock")
 if [[ -n ${QMQ_GPU_LOCK_SECONDARY:-} && $QMQ_GPU_LOCK_SECONDARY != "$gpu_lock" ]]; then
     locks+=(flock -w 3600 -E 75 "$QMQ_GPU_LOCK_SECONDARY")
 fi
+if [[ -n ${QMQ_SESSION_SPEC:-} ]]; then
+    launch=("$python" -B "${QMQ_SESSION_WORKER:?session worker}" "$QMQ_SESSION_SPEC" "$runtime_source/pi05_dynamic_router.py")
+else
+    launch=("$python" -u "$runtime_source/pi05_dynamic_router.py" "$run" "$out" "$west")
+fi
 exec "${locks[@]}" \
     bash -ec '
         if nvidia-smi --query-compute-apps=pid --format=csv,noheader | grep -q "[0-9]"; then exit 75; fi
-        nvidia-smi --query-gpu=name,compute_cap --format=csv
+        nvidia-smi --query-gpu=name,compute_cap --format=csv >&2
         exec "$@"
-    ' bash "$python" -u "$runtime_source/pi05_dynamic_router.py" "$run" "$out" "$west"
+    ' bash "${launch[@]}"

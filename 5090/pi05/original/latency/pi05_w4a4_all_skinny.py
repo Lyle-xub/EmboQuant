@@ -2,7 +2,6 @@
 
 import argparse
 from collections import Counter
-import ctypes as ct
 import json
 import os
 from pathlib import Path
@@ -100,7 +99,7 @@ class AllSkinnyBank(MoBiQuantW4Bank):
         padded, data, sf, flat = self.activation_scratch[key]
         if padded is not None:
             self.check_native(self.copy_rows(padded.data_ptr(), 2 * pk, activation, 2 * k, 2 * k,
-                                             rows, 3, ct.c_void_p(stream)), "skinny activation padding")
+                                             rows, 3, stream), "skinny activation padding")
             activation = padded.data_ptr()
         self.fvk.quantize_bf16_to_nvfp4_swizzled_v2(activation, data.data_ptr(), sf.data_ptr(), rows, pk, stream)
         linear_scales(sf, flat, rows, pk)

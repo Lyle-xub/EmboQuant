@@ -9,7 +9,7 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 
 
-def prepare_native(*, campaign, model, run, source, launcher, env):
+def prepare_native(*, model, run, source, env):
     if model not in {"groot", "cogact"}:
         raise ValueError(f"Unexpected NativePort model {model}")
     native = source / "qg128_native_port.py"
@@ -25,28 +25,6 @@ def prepare_native(*, campaign, model, run, source, launcher, env):
         configure_library(run, env)
     for name in ("qmq_native_fragment.py", "qmq_fragment.py"):
         shutil.copyfile(HERE / name, source / name)
-
-    if campaign == "latency":
-        return
-
-    # The historical closed-loop launcher keeps its archived overlay.
-    native.write_bytes(native.read_bytes() + b"\nfrom qmq_native_fragment import install as _qmq_install\n_qmq_install(NativePort, PortBank)\n")
-
-    text = graph.read_text(encoding="utf-8")
-    signature = "    def capture(self,f):\n"
-    if text.count(signature) != 1:
-        raise ValueError(f"The archived CUDA Graph capture boundary changed at {graph}")
-    graph.write_text(text.replace(signature, signature +
-                     "        self.port.qmq_prepare_capture_stream(self.raw)\n"), encoding="utf-8")
-
-    text = prefetch.read_text(encoding="utf-8")
-    declaration = "        self.port,self.plan=port,tuple(plan)\n"
-    if text.count(declaration) != 1:
-        raise ValueError(f"The archived weight prefetch boundary changed at {prefetch}")
-    prefetch.write_text(text.replace(declaration, "        self.port = port\n"
-        "        self.plan = tuple(item for item in plan\n"
-        "                          if item[1] > 4 or not hasattr(item[0], 'qmq_fragment'))\n"), encoding="utf-8")
-
 
 def configure_library(run, env):
     if not env.get("QMQ_FRAGMENT_LIBRARY"):

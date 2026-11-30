@@ -15,10 +15,15 @@ PADDED_VIS_H = 4352
 def bind_layers(pipeline, *, prefix_geglu=False):
     """Install the padded SigLIP stages and the joined Gate/Up layers."""
     pipeline._qmq_prefix_geglu = bool(prefix_geglu)
+    pipeline._qmq_decoder_consumers = False
     pipeline.vision_encoder = MethodType(vision_encoder, pipeline)
     pipeline._vision_layer = MethodType(_vision_layer, pipeline)
     pipeline._encoder_layer = MethodType(_encoder_layer, pipeline)
     pipeline._decoder_layer = MethodType(_decoder_layer, pipeline)
+
+
+def bind_action_consumers(pipeline):
+    pipeline._qmq_decoder_consumers = True
 
 
 def bind_decoder(pipeline, action_step):
@@ -588,6 +593,15 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
                    skip_c1: bool, stream: int) -> None:
     """One Gemma-300M decoder layer."""
     fvk = self.fvk
+    if self._qmq_decoder_consumers:
+        bank = self._w4a4_bank
+        norm, residual, geglu = bank.norm, bank.residual, bank.geglu
+        rope, rope_devpos = bank.chain.qkv_split_rope, bank.chain.qkv_split_rope_devpos
+        attention = self._split_kv.run
+    else:
+        norm, residual, geglu = fvk.ada_rms_norm_style, fvk.gate_mul_residual, fvk.gate_geglu_merged
+        rope, rope_devpos = fvk.qkv_split_rope, fvk.qkv_split_rope_devpos
+        attention = self.attn.run
     gemm = self.gemm
     W = self.weights
     B = self.bufs
@@ -623,7 +637,7 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
                     act_i8_ptr, B["gate_buf"].ptr.value,
                     ds, DEC_D, 1e-6, act_scale_qkv, stream=stream)
         else:
-            fvk.ada_rms_norm_style(
+            norm(
                 B["decoder_x"].ptr.value, self._rms_ones_dec.ptr.value,
                 self._style_slice_ptr("decoder_style_attn", step, i),
                 B["x_normed_buf"].ptr.value, B["gate_buf"].ptr.value,
@@ -652,7 +666,7 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
         # (runtime row offset = devpos), so cross-attn over [0:valid+chunk]
         # is one contiguous (seqused) call. K/V pointers are cache base.
         k_base, v_base = self._enc_kv_layer_ptrs(i, offset_tokens=0)
-        fvk.qkv_split_rope_devpos(
+        rope_devpos(
             B["decoder_QKV"].ptr.value,
             B["decoder_rope_weights"].ptr.value,
             attn_ptrs["dec_Q"],
@@ -661,7 +675,7 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
             DEC_HD, stream=stream)
     else:
         k_ptr, v_ptr = self._enc_kv_layer_ptrs(i, offset_tokens=enc_seq)
-        fvk.qkv_split_rope(
+        rope(
             B["decoder_QKV"].ptr.value,
             B["decoder_rope_weights"].ptr.value,
             attn_ptrs["dec_Q"],
@@ -670,7 +684,7 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
             DEC_HD, stream=stream)
 
     # C3: Cross-attention (decoder Q over enc+dec K/V cache) — returns ptr.
-    dec_o_ptr = self.attn.run(
+    dec_o_ptr = attention(
         "decoder", i,
         q_seq=ds,
         kv_seq=enc_seq + ds,
@@ -725,10 +739,10 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
                 act_i8_ptr, B["gate_buf"].ptr.value,
                 ds, DEC_D, 1e-6, act_scale_gate, stream=stream)
         else:
-            fvk.gate_mul_residual(
+            residual(
                 B["decoder_x"].ptr.value, B["x_normed_buf"].ptr.value,
                 B["gate_buf"].ptr.value, ds * DEC_D, stream=stream)
-            fvk.ada_rms_norm_style(
+            norm(
                 B["decoder_x"].ptr.value, self._rms_ones_dec.ptr.value,
                 self._style_slice_ptr("decoder_style_ffn", step, i),
                 B["x_normed_buf"].ptr.value, B["gate_buf"].ptr.value,
@@ -771,7 +785,7 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
             B["x_normed_buf"].ptr.value,
             ds, DEC_D, DEC_H, act_scale_down, stream)
     elif self.use_fp8_decoder:
-        fvk.gate_geglu_merged(
+        geglu(
             B["decoder_gate_merged"].ptr.value,
             B["decoder_hidden"].ptr.value,
             ds, DEC_H, stream=stream)
@@ -789,7 +803,7 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
             B["x_normed_buf"].ptr.value,
             ds, DEC_D, DEC_H, stream)
     else:
-        fvk.gate_geglu_merged(B["decoder_gate_merged"].ptr.value, B["decoder_hidden"].ptr.value, ds, DEC_H, stream=stream)
+        geglu(B["decoder_gate_merged"].ptr.value, B["decoder_hidden"].ptr.value, ds, DEC_H, stream=stream)
         gemm.bf16_nn(
             B["decoder_hidden"].ptr.value, W["decoder_ffn_down_w"][i],
             B["x_normed_buf"].ptr.value,
@@ -817,7 +831,7 @@ def _decoder_layer(self, i: int, step: int, enc_seq: int, ds: int,
             B["dec_act_int8"].ptr.value, B["gate_buf"].ptr.value,
             ds, DEC_D, 1e-6, act_scale_next, stream=stream)
     else:
-        fvk.gate_mul_residual(
+        residual(
             B["decoder_x"].ptr.value, B["x_normed_buf"].ptr.value,
             B["gate_buf"].ptr.value, ds * DEC_D, stream=stream)
 

@@ -1,8 +1,9 @@
 """Real MoBiQuant 2/4/6/8-bit prefixes with NVFP4/FP8 fused consumers."""
 
-import ctypes as ct
 
 import torch
+
+from rtx_pi05 import library as native_library
 
 from qmq_bindings import sm120
 
@@ -151,10 +152,8 @@ class Consumer(ResidualChain):
         # Install the same calibrated consumers, with extra FP8 entry points.
         super().__init__(bank, dynamic_chain)
         self.arm = FUSED_BOTH
-        self.lib.pi05_fp8_geglu.argtypes = [ct.c_void_p]*6 + [ct.c_int, ct.c_void_p]
         self.fp4_fused = self.fused
-        self.fp8_fused = ct.CDLL(str(dynamic_residual)).pi05_fp8_residual_norm
-        self.fp8_fused.argtypes = self.fp4_fused.argtypes
+        self.fp8_fused = native_library("resnorm_fp8", dynamic_residual).pi05_fp8_residual_norm
         self.fused = self.emit_norm
 
     def emit_norm(self, parts, a, w, x, gate, weight, style, packet, local, scale, splits, eps, stream):

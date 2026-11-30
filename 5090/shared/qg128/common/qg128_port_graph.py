@@ -1,6 +1,5 @@
 """Allocator-aware child graphs for the MoBiQuant activation router."""
 
-import ctypes as ct
 from pathlib import Path
 import os
 from contextlib import contextmanager,nullcontext
@@ -8,7 +7,7 @@ from contextlib import contextmanager,nullcontext
 import numpy as np
 import torch
 
-from router_helpers import ConditionalBackend
+from router_helpers import PortGraphBackend
 
 
 WIDTHS=(2,4,6,8)
@@ -24,26 +23,9 @@ class RoutedCapture:
         if self.dispatch not in ("switch","preferred","device-tail"):
             raise ValueError(f"Unknown GPU router dispatch {self.dispatch}")
         root=Path(os.environ["QG128_PORT"])
-        self.api=ConditionalBackend(Path(os.environ.get("QG128_ROUTER_GRAPH_LIBRARY",root/"build/libqg128_port_graph.so")))
-        p,i=ct.c_void_p,ct.c_int
-        entries=[
-            ("ir_activation_mlp_switch",[p,p,i,p,p,p,i,p,p,p,ct.POINTER(p)]),
-            ("ir_replay_children",[p,p]),
-        ]
-        if self.dispatch=="preferred":
-            entries.append(("ir_default_or_alternate",[p,p,i,p,p,p,i,p,p,p,i,ct.POINTER(p)]))
-        if self.dispatch=="device-tail":
-            entries.extend((("ir_device_tail",[p,p,i,p,p,p,i,p,p,p,p,p]),
-                            ("ir_device_upload",[p,ct.POINTER(p),ct.POINTER(ct.c_size_t)]),
-                            ("ir_device_append",[p,p])))
-        if port.device_depth:
-            entries.append(("ir_score_depth",[p,i,p,p,p,i,p,p,p,p]))
-        if os.environ.get("QG128_COGACT_PREFIX_EVENTS")=="timer":
-            entries.append(("ir_stamp_prefix",[p,p]))
-        for name,args in entries:
-            entry=getattr(self.api.lib,name)
-            entry.argtypes=args
-            entry.restype=i
+        library = Path(os.environ.get("QG128_ROUTER_GRAPH_LIBRARY", root/"build/libqg128_port_graph.so"))
+        self.api = PortGraphBackend(library, dispatch=self.dispatch, depth=getattr(port, "device_depth", False),
+                                    timer=os.environ.get("QG128_COGACT_PREFIX_EVENTS") == "timer")
         self.raw=stream.cuda_stream
         self.root=self.handle=self.new_graph()
         self.roots=[self.root]
@@ -89,9 +71,7 @@ class RoutedCapture:
         self.weights=torch.from_numpy(values).cuda()
 
     def new_graph(self):
-        handle=ct.c_void_p()
-        self.api("ir_new",ct.byref(handle),self.raw)
-        return handle
+        return self.api.native.create(self.raw)
 
     @contextmanager
     def override(self,bits):
@@ -111,31 +91,31 @@ class RoutedCapture:
             finally:
                 if self.parent_open:
                     self.stop_parent()
-            count=ct.c_size_t()
+            count=0
             if self.dispatch=="device-tail" and self.conditional:
                 order=[]
                 total=0
                 for children,continuation in reversed(self.device_steps):
                     row=[]
                     for graph in children:
-                        entry=ct.c_void_p()
+
                         self.api("ir_device_append",graph,continuation)
-                        self.api("ir_device_upload",graph,ct.byref(entry),ct.byref(count))
-                        total+=count.value
-                        row.append(entry.value)
+                        entry,count=self.api.native.upload(graph)
+                        total+=count
+                        row.append(entry)
                     order.append(row)
-                entry=ct.c_void_p()
-                self.api("ir_device_upload",self.root,ct.byref(entry),ct.byref(count))
-                count.value+=total
+
+                _,count=self.api.native.upload(self.root)
+                count+=total
                 self.device_order[:len(order)].copy_(torch.tensor(order[::-1],dtype=torch.int64))
             else:
                 total=0
                 for graph in self.roots:
-                    self.api("ir_instantiate",graph,ct.byref(count))
-                    total+=count.value
-                count.value=total
+                    count=self.api.native.instantiate(graph)
+                    total+=count
+                count=total
             self.forced.copy_(self.host_force)
-        self.nodes=count.value
+        self.nodes=count
         return output
 
     def start_parent(self):
@@ -222,11 +202,10 @@ class RoutedCapture:
             self.api("ir_device_tail",*args,self.device_order[slot].data_ptr(),self.device_error.data_ptr())
             self.device_steps.append((children,after))
         else:
-            children=(ct.c_void_p*4)()
             if self.dispatch=="preferred":
-                self.api("ir_default_or_alternate",*args,WIDTHS.index(default_bit),children)
+                children=self.api.native.split_preferred(*args,WIDTHS.index(default_bit))
             else:
-                self.api("ir_activation_mlp_switch",*args,children)
+                children=self.api.native.split(*args)
         output=None
         for bit,child in zip(WIDTHS,children,strict=True):
             if self.dispatch=="device-tail":

@@ -2,12 +2,13 @@
 
 from collections import Counter
 import csv
-import ctypes as ct
 import os
 import time
 
 import numpy as np
 import torch
+
+from rtx_pi05 import library as native_library
 
 from pi05_qg128_gate_band import TWO
 from pi05_uniform_w4a4_fused import full
@@ -34,9 +35,7 @@ class ActionResiduals:
         self.plan = ALL_COMPUTE
         self.needed = frozenset()
         if library is not None:
-            self.library = ct.CDLL(str(library))
-            self.library.flashrt_stack_delta.argtypes = [ct.c_void_p] * 3 + [ct.c_int, ct.c_void_p]
-            self.library.flashrt_stack_delta.restype = ct.c_int
+            self.library = native_library("residual", library)
             self.before = CudaBuffer.empty(self.elements, np.uint16, managed=False)
             self.saved = [CudaBuffer.empty(self.elements, np.uint16, managed=False) for _ in self.plan]
 
@@ -58,7 +57,8 @@ class ActionResiduals:
                                  "snapshot current π0.5 decoder input")
                 body()
                 runtime.check(self.library.flashrt_stack_delta(
-                    self.buffer.ptr, self.before.ptr, self.saved[step].ptr, self.elements, runtime.raw,
+                    self.buffer.ptr.value, self.before.ptr.value, self.saved[step].ptr.value,
+                    self.elements, runtime.raw,
                 ), "save computed π0.5 decoder residual")
             else:
                 pipe.fvk.residual_add(self.buffer.ptr.value, self.saved[source].ptr.value, self.elements,

@@ -2,7 +2,10 @@
 
 from pathlib import Path
 
-from .qmq_bindings import extension
+if __package__:
+    from .qmq_bindings import extension
+else:
+    from qmq_bindings import extension
 
 
 def library(path, family):

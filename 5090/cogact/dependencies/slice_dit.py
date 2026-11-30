@@ -3,33 +3,22 @@
 Install after checkpoint loading, quantization and physical projection merging.
 The action head uses joint QKV and keeps attention within its own CFG sample.
 """
-import ctypes as ct
 from functools import lru_cache
-import hashlib
 import inspect
 import os
 from pathlib import Path
 
 import torch
 from torch import nn
+from cogact_api import library as native_library
 
 
-ROOT=Path(__file__).resolve().parents[3]
 KINDS={torch.float32:0,torch.bfloat16:1,torch.float16:2}
-P=ct.c_void_p
-I=ct.c_int
-F=ct.c_float
 
 
 @lru_cache(maxsize=1)
 def library():
-    path=Path(os.environ.get("FLASHRT_POLICY_KERNEL_LIB",str(ROOT/"flash_rt/libflashrt_slice_policy.so")))
-    lib=ct.CDLL(str(path))
-    for fn,args in ((lib.slice_policy_norm,[P,P,P,P,I,I,I,I,I,I,F,I,P]),
-                    (lib.slice_policy_pointwise,[P,P,P,I,I,I,I,I,P]),
-                    (lib.slice_policy_attention,[P,P,I,I,I,I,I,F,P])):
-        fn.argtypes=args;fn.restype=I
-    return lib
+    return native_library(os.environ["FLASHRT_POLICY_KERNEL_LIB"], "policy")
 
 
 def _call(fn,x,*args):
@@ -91,7 +80,7 @@ def install_policy_stages(core,model):
     """Install audited model stages and return their scope and binary fingerprint."""
     if model not in ("cogact","groot","pi05"):raise ValueError(model)
     if model=="pi05":return {"model":model,"stages":[],"scope":"π0.5 uses the separate policy-specific kernel and solver path"}
-    lib=library()
+    library()
     installed=[]
     blocks=0
     for name,module in list(core.named_modules()):
@@ -118,4 +107,4 @@ def install_policy_stages(core,model):
         installed.append({"path":name,"operation":category})
     if not installed or (model=="cogact" and blocks!=12):raise ValueError(("Unexpected model-stage coverage",model,blocks,len(installed)))
     return dict(model=model,stages=installed,dit_blocks=blocks,
-                library_sha256=hashlib.sha256(Path(lib._name).read_bytes()).hexdigest())
+                library_path=str(Path(os.environ["FLASHRT_POLICY_KERNEL_LIB"]).resolve()))

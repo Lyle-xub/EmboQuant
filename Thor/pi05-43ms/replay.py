@@ -48,18 +48,10 @@ def build(native, assets):
     check_native(native)
 
 
-def run(output, assets, native, audit):
-    checkpoint = assets.path("checkpoint")
-    manifest = assets.path("request_manifest")
+def runtime_environment(assets, output):
     tokenizer = assets.path("tokenizer")
     flash = assets.path("flashrt")
     python_paths = assets.paths("python_paths")
-    if native is not None:
-        check_native(native)
-    output.mkdir(parents=True, exist_ok=False)
-    if native is None:
-        native = output / "native"
-        build(native, assets)
     search = [MODEL / "schedule", CORE, *python_paths, flash]
     env = {
         "PYTHONPATH":os.pathsep.join(map(str, search)),
@@ -72,6 +64,31 @@ def run(output, assets, native, audit):
     }
     if cuda_home := assets.path("cuda_home", required=False):
         env["CUDA_HOME"] = str(cuda_home)
+    return env
+
+
+def prepared_native(assets, output, native=None):
+    if native is None:
+        native = assets.path("native_dir", required=False)
+    if native is None:
+        native = output / "native"
+        build(native, assets)
+    else:
+        check_native(native)
+    return native
+
+
+def prepare_session(assets, work):
+    native = prepared_native(assets, work)
+    return MODEL / "schedule/policy.py", {**runtime_environment(assets, work), "QMQ_PI05_NATIVE": str(native)}
+
+
+def run(output, assets, native, audit):
+    checkpoint = assets.path("checkpoint")
+    manifest = assets.path("request_manifest")
+    output.mkdir(parents=True, exist_ok=False)
+    native = prepared_native(assets, output, native)
+    env = runtime_environment(assets, output)
     args = ["--native",native,"--output",output,"--checkpoint",checkpoint,"--requests",manifest]
     if audit:
         args.append("--audit")

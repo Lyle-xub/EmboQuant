@@ -23,7 +23,7 @@ from workspace import Assets
 
 
 @torch.inference_mode()
-def load(assets, work, observations):
+def load(assets, work, observations, checkpoint=None):
     if torch.cuda.get_device_capability() != (11, 0):
         raise RuntimeError("This GR00T route requires NVIDIA Thor SM110a")
     torch.set_num_threads(2)
@@ -32,7 +32,7 @@ def load(assets, work, observations):
     torch.backends.cudnn.allow_tf32 = False
     import flash_rt
     install_fa2(flash_rt)
-    checkpoint = assets.path("checkpoint")
+    checkpoint = assets.path("checkpoint") if checkpoint is None else Path(checkpoint)
     native = load_groot(checkpoint, assets.path("processor"), observations)
     policy = native.owner
     first = groot_observation(observations[0], policy.language_key)
@@ -77,6 +77,18 @@ def load(assets, work, observations):
     prefix.fused_tail=FusedPrefixTail(build)
     prefix.fused_tail.shapes={tuple(shape):{"selected":True} for shape in dispatch["fused_bias"]}
     return Pipeline(work,runtime,inputs,policy,aux,assets.path("router_calibration")),action
+
+
+@torch.inference_mode()
+def load_session(spec):
+    if spec["embodiment_tag"] not in (None, "libero_sim"):
+        raise ValueError("The Thor GR00T release profile supports embodiment_tag='libero_sim'")
+    assets = Assets.load(spec["assets"])
+    _, queries = load_queries(assets.path("request_manifest"), "groot")
+    pipeline, _ = load(assets, Path(spec["run"]), queries[:1], checkpoint=spec["checkpoint"])
+    pipeline(queries[0])
+    pipeline.stages.verify_scope()
+    return pipeline
 
 
 @torch.inference_mode()

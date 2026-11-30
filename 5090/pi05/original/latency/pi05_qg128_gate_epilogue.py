@@ -1,6 +1,5 @@
 """Fuse the Gate/Up GEMM writeback with the GeGLU input of Down."""
 
-import ctypes as ct
 from statistics import median
 
 import torch

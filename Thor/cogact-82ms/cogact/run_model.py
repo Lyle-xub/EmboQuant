@@ -497,7 +497,7 @@ def native_receipts(routes,banks,queries,query,out):
 
 
 @torch.inference_mode()
-def run(paths, out, build):
+def run(paths, out, build, *, on_ready=None):
     mode = CONFIG["mode"]
     if torch.cuda.get_device_capability()!=(11,0):
         raise ValueError("Requires Jetson AGX Thor")
@@ -585,6 +585,8 @@ def run(paths, out, build):
         if action.shape!=(16,7) or not np.isfinite(action).all():
             raise ValueError("Invalid CogACT action")
         return action.copy()
+    if on_ready is not None:
+        return on_ready(query, routes, queries[0])
     forced = []
     for n,bits in enumerate(WIDTHS):
         routes.forced.fill_(n)
@@ -806,8 +808,48 @@ def run(paths, out, build):
         plan.close()
 
 
+class CogACTSession:
+    def __init__(self, query, routes, sample):
+        self.query, self.routes, self.sample = query, routes, sample
+        self.prompt = sample.instruction
+
+    def set_prompt(self, prompt):
+        self.prompt = prompt
+
+    @torch.inference_mode()
+    def infer(self, observation, instruction=None, *, initial_noise=None):
+        image = observation["front"] if isinstance(observation, dict) else observation
+        pixels = np.asarray(image)
+        if pixels.ndim != 3 or pixels.dtype != np.uint8 or pixels.shape[-1] != 3:
+            raise ValueError("Expected uint8 RGB camera data for CogACT")
+        noise = (np.random.standard_normal(self.sample.noise.shape).astype(np.float32) if initial_noise is None
+                 else np.asarray(initial_noise, dtype=np.float32).reshape(self.sample.noise.shape))
+        sample = replace(self.sample, front=pixels, instruction=instruction or self.prompt, noise=noise)
+        return {"actions": self.query(sample)}
+
+    predict = infer
+
+    def close(self):
+        if self.routes.lt is not None:
+            self.routes.lt.close()
+        for plan in self.routes.skinny:
+            plan.close()
+
+
+def asset_paths(assets):
+    return {key: assets.path(key) for key in ("checkpoint", "tokenizer", "cogact_source", "openvla_source",
+                                             "request_manifest", "flashrt")}
+
+
+def load_session(spec):
+    from workspace import Assets
+
+    paths = asset_paths(Assets.load(spec["assets"]))
+    paths["checkpoint"] = Path(spec["checkpoint"])
+    return run(paths, Path(spec["run"]), Path(os.environ["QMQ_COGACT_NATIVE"]), on_ready=CogACTSession)
+
+
 if __name__=="__main__":
     from workspace import Assets
     assets=Assets.load(sys.argv[1])
-    paths={key:assets.path(key) for key in ("checkpoint","tokenizer","cogact_source","openvla_source","request_manifest","flashrt")}
-    run(paths,Path(sys.argv[2]),Path(sys.argv[3]))
+    run(asset_paths(assets), Path(sys.argv[2]), Path(sys.argv[3]))

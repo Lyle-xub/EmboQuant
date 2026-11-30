@@ -49,7 +49,7 @@ class Assets:
             env["NVCC"] = str(nvcc)
         return env
 
-    def run_python(self, script, args=(), env=None):
+    def python_command(self, script, args=(), env=None):
         launcher = self.values.get("launcher")
         python = "python3" if launcher else sys.executable
         if "python" in self.values:
@@ -71,4 +71,8 @@ class Assets:
             ]
         if lock := self.path("gpu_lock", required=False):
             command = ["bash", str(CORE / "gpu-guard.sh"), str(lock), *command]
-        subprocess.run(command, env={**os.environ, **env}, check=True)
+        return command, {**os.environ, **env}
+
+    def run_python(self, script, args=(), env=None):
+        command, environment = self.python_command(script, args, env)
+        subprocess.run(command, env=environment, check=True)

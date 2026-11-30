@@ -20,7 +20,8 @@ from cogact import (UNNORM, digest, load_policy, load_requests, measure,
                     protocol, sha, write)
 from flash_rt.core.interop_graph import StageGraph
 from flash_rt.models.cogact.pipeline import CogACTPipeline
-from flash_rt.models.cogact.slice_dit import install_policy_stages
+from cogact_base import CogACTSession
+from slice_dit import install_policy_stages
 
 
 WEST = Path(os.environ["QMQ_COGACT_WEST_ROOT"])
@@ -771,25 +772,19 @@ def verify_pair(out):
 
 
 @torch.inference_mode()
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inputs", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
-    args.out.mkdir(parents=True, exist_ok=False)
+def build_runtime(checkpoint=None, out=None):
     expected_pipeline = WEST / "runtime/FlashRT/flash_rt/models/cogact/pipeline.py"
     import inspect
     pipeline_path = Path(inspect.getfile(CogACTPipeline))
-    assert pipeline_path.resolve() == expected_pipeline.resolve() and sha(pipeline_path) == PIPELINE_SHA
-    assert sha(args.inputs) == FROZEN_INPUT_SHA
-    requests = load_requests(args.inputs)
-    write(args.out / "inputs-read.json", dict(file=str(args.inputs), sha256=sha(args.inputs),
-                                              rows=[request[0] for request in requests]))
+    if pipeline_path.resolve() != expected_pipeline.resolve():
+        raise ValueError("Expected the installed CogACT model pipeline")
+    if out is not None and sha(pipeline_path) != PIPELINE_SHA:
+        raise ValueError("The archived comparison pipeline changed")
     assert torch.cuda.get_device_name() == "NVIDIA GeForce RTX 5090"
     torch.set_num_threads(4)
     torch.manual_seed(8721)
     start = time.perf_counter()
-    core = load_policy()
+    core = load_policy() if checkpoint is None else load_policy(checkpoint)
     torch.cuda.synchronize()
     load_s = time.perf_counter() - start
     print(f"Loaded CogACT in {load_s:.1f}s", flush=True)
@@ -803,40 +798,64 @@ def main():
             from qmq_native_fragment import install
 
             install(NativePort, PortBank)
-            if int(os.environ.get("QMQ_COGACT_FP8_PACKET_CACHE_MIB", "0")) != 0:
-                from qmq_cogact_packet_cache import install as install_packet_cache
-
-                install_packet_cache(NativePort)
         native_port = NativePort()
     packed = install_a16(core, state,native_port)
-    if os.environ.get("QG128_COGACT_AUDIT_VECTOR")=="1":
+    if out is not None and os.environ.get("QG128_COGACT_AUDIT_VECTOR")=="1":
         from check_qg128_vector import verify_banks
 
         root=Path(os.environ["QG128_PORT"])
         checks=verify_banks(((name,bank) for name,(bank,_) in native_port.sites.items()),
                            root/"build/libpi05_qg128_stream.so")
-        write(args.out/"real-vector-packets.json",checks)
+        write(out/"real-vector-packets.json",checks)
         if any(row["weight_mismatches"] or row["scale_mismatches"] for row in checks):
             raise ValueError("Real QG128 vector packets differ from the archived transcode")
     stages = install_policy_stages(core, "cogact")
     torch.cuda.synchronize()
     setup_s = time.perf_counter() - start
     print(f"Installed {len(packed)} West projection banks in {setup_s:.1f}s", flush=True)
-    write(args.out / "installation.json", dict(backend="West paddedmix" if native_port is None else "West with QG128 native projection port", banks=packed,
+    if out is not None:
+        write(out / "installation.json", dict(backend="West paddedmix" if native_port is None else "West with QG128 native projection port", banks=packed,
                                                 native_port=[] if native_port is None else native_port.layers,
                                                 bank_source_sha256=sha(WEST / "cogact/banks.json"),
                                                 routing_source_sha256=sha(WEST / "cogact/frozen.json"),
                                                 old_bench_sha256=sha(WEST / "cogact/bench.py")))
-    write(args.out / "stages.json", stages)
+        write(out / "stages.json", stages)
     start = time.perf_counter()
     engine = PairedCogACTPipeline(core,state,native_port)
     torch.cuda.synchronize()
+    setup = dict(checkpoint_load_s=load_s, quantization_and_stage_setup_s=setup_s,
+                 timestep_precompute_s=time.perf_counter() - start)
+    return engine, setup, pipeline_path
+
+
+def load_session(spec):
+    arm = spec.get("arm", "D2")
+    if arm not in ("D1", "D2"):
+        raise ValueError("CogACT QMQ session requires D1 or D2")
+    checkpoint = Path(spec["checkpoint"])
+    if checkpoint.is_dir():
+        checkpoint = checkpoint / "checkpoints/CogACT-Base.pt"
+    engine, _, _ = build_runtime(checkpoint)
+    return CogACTSession(engine, lambda: ReuseController(arm == "D1", engine.depths), "front")
+
+
+@torch.inference_mode()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=False)
+    assert sha(args.inputs) == FROZEN_INPUT_SHA
+    requests = load_requests(args.inputs)
+    write(args.out / "inputs-read.json", dict(file=str(args.inputs), sha256=sha(args.inputs),
+                                              rows=[request[0] for request in requests]))
+    engine, setup, pipeline_path = build_runtime(out=args.out)
     if os.environ.get("QG128_DENOISE_FIXED_PREFIX")=="1":
         from qg128_denoise_actions import check_fixed_prefix
         check_fixed_prefix(engine,requests,Path(os.environ["QG128_PORT"]),args.out)
         return
-    setup = dict(checkpoint_load_s=load_s, quantization_and_stage_setup_s=setup_s,
-                 timestep_precompute_s=time.perf_counter() - start)
+    native_port = engine.port
     if native_port is None or not native_port.routed or not native_port.action_chain or native_port.fp8_trials!=20:
         raise ValueError("The paired run requires the tuned CogACT exact-v8 route")
     arms=("D2","D1")
@@ -857,8 +876,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if os.environ.get("QMQ_FRAGMENT_MODEL") == "cogact" and os.environ.get("QMQ_COGACT_PROMPT_TOKENS") == "1":
-        from cogact_prompt_tokens import install_prompt_tokens
-
-        install_prompt_tokens(PairedCogACTPipeline)
     main()

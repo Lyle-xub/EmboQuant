@@ -1,6 +1,5 @@
 """Prepared QG128 projections backed by verified historical SM120 Fragment images."""
 
-import ctypes as ct
 import hashlib
 import json
 import os
@@ -9,6 +8,8 @@ from pathlib import Path
 
 import torch
 from torch.nn import functional as F
+
+from fragment_api import cuda_copy, library as native_library
 
 
 class FragmentCoverageError(ValueError):
@@ -22,23 +23,7 @@ def _call(fn, *args):
 
 @lru_cache(maxsize=None)
 def _library(path):
-    lib = ct.CDLL(str(path))
-    p, i = ct.c_void_p, ct.c_int
-    lib.flashrt_fragment_pack.argtypes = [p, p, i, i, i, i, p]
-    lib.flashrt_fragment_open.argtypes = [ct.c_char_p, ct.c_char_p, ct.POINTER(i), ct.POINTER(p)]
-    lib.flashrt_fragment_launch.argtypes = [p] * 8 + [i, p]
-    for op in (lib.flashrt_fragment_pack, lib.flashrt_fragment_open, lib.flashrt_fragment_launch):
-        op.restype = i
-    return lib
-
-
-@lru_cache(maxsize=1)
-def _copy():
-    op = ct.CDLL("libcudart.so").cudaMemcpy2DAsync
-    p, z = ct.c_void_p, ct.c_size_t
-    op.argtypes = [p, z, p, z, z, z, ct.c_int, p]
-    op.restype = ct.c_int
-    return op
+    return native_library(path, "driver")
 
 
 @lru_cache(maxsize=None)
@@ -58,12 +43,8 @@ def _open(catalog, library, sha, device):
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != sha:
             raise ValueError(f"Historical Fragment CUBIN digest changed at {path}")
-    params = (ct.c_int * 20)(*image["params"])
-    handle = ct.c_void_p()
     with torch.cuda.device(device):
-        _call(_library(library).flashrt_fragment_open, os.fsencode(path), image["symbol"].encode(),
-              params, ct.byref(handle))
-    return handle.value
+        return _library(library).open(os.fspath(path), image["symbol"], image["params"])
 
 
 def _layout(tensor, order):
@@ -90,6 +71,7 @@ class FragmentProjection:
         n = words.shape[-1]
         self.k, self.n = runtime_shape or (k, n)
         self.pk, self.pn = physical_shape or (_align(k, 128), _align(n, 64))
+        self.copy_device = cuda_copy() if (self.k, self.n) != (self.pk, self.pn) else None
         self.device = words.device
         self.selected = {}
         self.opened = {}
@@ -132,7 +114,7 @@ class FragmentProjection:
             words = words.contiguous()
             packed = words.new_empty((4, self.pk // 16, self.pn))
             stream = torch.cuda.current_stream(self.device).cuda_stream
-            _call(_library(self.library).flashrt_fragment_pack, words.data_ptr(), packed.data_ptr(), n,
+            _call(_library(self.library).pack, words.data_ptr(), packed.data_ptr(), n,
                   words.shape[1], self.pn, packed.shape[1], stream)
             self.words = packed if max(widths) == 8 else packed[:max(widths) // 2].clone()
             order = torch.arange(64, device=self.device).reshape(8, 8).T.contiguous().flatten()
@@ -233,14 +215,14 @@ class FragmentProjection:
             self.prepare(rows, stream)
             a, y = self.scratch[token]
         if a is not None:
-            _call(_copy(), a.data_ptr(), 2 * self.pk, input_ptr, 2 * self.k, 2 * self.k, rows, 3, stream)
+            _call(self.copy_device, a.data_ptr(), 2 * self.pk, input_ptr, 2 * self.k, 2 * self.k, rows, stream)
             input_ptr = a.data_ptr()
-        _call(_library(self.library).flashrt_fragment_launch, self.selected[rows, bits], input_ptr,
+        _call(_library(self.library).launch, self.selected[rows, bits], input_ptr,
               self.words.data_ptr(), self.scale.data_ptr(), self.center.data_ptr(),
               None if self.bias is None else self.bias.data_ptr(), output_ptr if y is None else y.data_ptr(),
               self.locks[stream].data_ptr(), rows, stream)
         if y is not None:
-            _call(_copy(), output_ptr, 2 * self.n, y.data_ptr(), 2 * self.pn, 2 * self.n, rows, 3, stream)
+            _call(self.copy_device, output_ptr, 2 * self.n, y.data_ptr(), 2 * self.pn, 2 * self.n, rows, stream)
 
     def __call__(self, activation, bits):
         if (not activation.is_floating_point() or activation.device != self.device or activation.shape[-1] != self.k):

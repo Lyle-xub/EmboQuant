@@ -1,10 +1,11 @@
 """One QG128 bank for all widths and transient native GEMM workspaces."""
 
 from collections import defaultdict
-import ctypes as ct
 from typing import NamedTuple
 
 import torch
+
+from rtx_pi05 import library as native_library
 
 from pi05_dynamic_consumer_bank import DynamicBank, WIDTHS, stage_for
 from pi05_mobiquant_w4a4 import dense_prefix
@@ -27,9 +28,8 @@ CUTLASS, SKINNY, FP8 = 0, 1, 2
 class QG128Bank(DynamicBank):
     def __init__(self, pipe, fvk, bridge, raw_pack, events, skinny, transcode, prefetch):
         super().__init__(pipe,fvk,bridge,raw_pack,events,skinny)
-        self.native = ct.CDLL(str(transcode))
+        self.native = native_library("transcode", transcode)
         self.convert = self.native.pi05_qg128_transcode
-        self.convert.argtypes = [ct.c_void_p]*6 + [ct.c_int]*6 + [ct.c_void_p]
         self.sources = {}
         self.prefetch = prefetch
         self.main, self.worker = torch.cuda.current_stream(), torch.cuda.Stream() if prefetch else None

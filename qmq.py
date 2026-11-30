@@ -8,10 +8,12 @@ from pathlib import Path
 import subprocess
 import sys
 
+from qmq._runtime import MODELS as MODEL_REGISTRY
+
 
 ROOT = Path(__file__).resolve().parent
 PLATFORMS = ("5090", "thor")
-MODELS = ("pi05", "groot", "cogact", "cogact-libero")
+MODELS = tuple(MODEL_REGISTRY.values())
 
 
 @dataclass(frozen=True)
@@ -30,7 +32,6 @@ def catalog():
         for config, status, description, alternative in (
             ("A", "runnable", "Native model Eager", None),
             ("B", "runnable", "Native TorchInductor / CUDA Graph reference", None),
-            ("G", "runnable", "Native CUDA Graph without TorchInductor", None),
             ("D2", "paired", "QMQ-FC, full denoising", "D1-D2"),
             ("D1", "paired", "QMQ-FC, residual reuse", "D1-D2"),
             ("D1-D2", "runnable", "QMQ-FC, paired full denoising and residual reuse", None),
@@ -54,7 +55,6 @@ def catalog():
             ("A", "external", "Native model Eager"),
             ("B", "external", "Native TorchInductor / CUDA Graph reference"),
             ("C", stock, "Upstream FlashRT 16-bit reference"),
-            ("C-W8", stock, "Upstream FlashRT W8A8 reference"),
             ("D2", "runnable", "Released QMQ live routing, full denoising"),
             ("D1", "paired" if model == "pi05" else "external", "QMQ live routing with residual reuse"),
         ):
@@ -94,7 +94,7 @@ def make_command(args, entry):
     command = [sys.executable, str(ROOT / "5090/replay.py"), entry.model, "--output", str(args.output)]
     if args.assets:
         command += ["--env-file", str(args.assets)]
-    if entry.config in ("A", "B", "G"):
+    if entry.config in ("A", "B"):
         command += ["--baseline", entry.config]
     elif entry.model == "cogact-libero":
         command += ["--cogact-mode", "reference" if entry.config == "REFERENCE" else "hybrid"]
@@ -152,7 +152,7 @@ def main():
     if (not args.stage_only or entry.status == "external") and args.assets is None:
         run.error("--assets is required")
     if args.router is not None and (entry.platform != "5090" or entry.model == "cogact-libero"
-                                    or entry.config in ("A", "B", "G")):
+                                    or entry.config in ("A", "B")):
         run.error("--router applies to 5090 π0.5, GR00T, and CogACT-Base pairs")
     if args.assets is not None:
         args.assets = args.assets.expanduser().absolute()
