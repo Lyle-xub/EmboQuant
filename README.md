@@ -54,3 +54,17 @@ python3 qmq.py run thor groot D2 --output ./runs/thor-groot
 | 模式表 | Python 和命令行共用 `qmq/presets.json` |
 | 资产 JSON | `models` 保存各模型的资产路径，可选 `env` 设置运行环境 |
 | 5090 π0.5 D1 | 非冻结输入需提供 55 槽 `route` |
+
+## 延迟
+
+下图为配置整理前的历史实测，柱高表示 P50，刻线表示 P90。
+
+### RTX 5090
+
+![QMQ 在 RTX 5090 上的整查询延迟](5090/figures/latency.png)
+
+CogACT 的 Eager、D1、D2 使用 LIBERO 检查点，CUDA Graph 参考使用 Base 检查点。
+
+### Jetson AGX Thor
+
+![QMQ 在 Jetson AGX Thor 上的整查询延迟](Thor/figures/latency.png)
