@@ -31,14 +31,13 @@ while (($#)); do
 done
 [[ "$repetitions" =~ ^[0-9]+$ ]] && ((repetitions >= 3)) || { printf 'Use at least three paired repetitions.\n' >&2; exit 2; }
 fixtures=$(realpath -e -- "$fixtures")
-python3 "$here/smoke.py" --fixtures "$fixtures"
 mkdir -p -- "$(dirname -- "$out")"
 mkdir -- "$out"
 out=$(cd -- "$out" && pwd -P)
 mkdir "$out/logs" "$out/build"
 printf 'mode=%s\ninput=%s\nrepetitions=%s\n' "$mode" "$fixtures" "$repetitions" >"$out/run-plan.txt"
 if "$stage_only"; then
-    (cd "$root" && sha256sum -c "$here/dependencies.sha256") >"$out/logs/repo-dependencies.log"
+    python3 "$here/smoke.py" --fixtures "$fixtures"
     printf 'CPU-only staging complete: %s\n' "$out"
     exit 0
 fi
@@ -54,7 +53,7 @@ test -f "$QMQ_COGACT_LIBERO_BUNDLE/checkpoints/cogact-libero.pt"
 test -f "$QMQ_COGACT_LIBERO_BUNDLE/SHA256SUMS"
 py="${QMQ_COGACT_PYTHON:-$models/cogenv/bin/python}"
 test -x "$py"
-export PYTHONPATH="$here/src:$shared:$west/runtime/FlashRT:$models:$VLA_SLICEAWARE_V2_ROOT/humming-source:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages"
+export PYTHONPATH="$here/src:$shared:$west/runtime/FlashRT:$models:$VLA_SLICEAWARE_V2_ROOT/humming-source:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages${QMQ_KERNEL_ROOT:+:$QMQ_KERNEL_ROOT/bindings}"
 export CUDA_VISIBLE_DEVICES=0 CUDA_HOME="$VLA_CUDA_HOME" CXX="${QMQ_CXX:-$VLA_TOOLS_ROOT/envs/repro/bin/x86_64-conda-linux-gnu-g++}"
 export LD_LIBRARY_PATH="$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false

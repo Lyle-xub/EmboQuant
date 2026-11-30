@@ -1,5 +1,5 @@
 """Thor SigLIP 2SM epilogue with the original two rounding boundaries."""
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 
 import torch
 
@@ -14,15 +14,7 @@ VISION_OPERATIONS = {
 
 class VisualTail:
     def __init__(self, run):
-        self.library = ct.CDLL(str(run/"libvisual_tail.so"))
-        self.launch = self.library.thor_2sm_visual_tail
-        pointer = ct.c_void_p
-        integer = ct.c_int
-        self.launch.argtypes = (
-            [pointer] * 4 + [integer] * 3
-            + [ct.c_float, integer, pointer, ct.c_size_t, pointer]
-        )
-        self.launch.restype = integer
+        self.launch = pi05_native(run).thor_2sm_visual_tail
         self.qualified = set()
 
     def project(self, a, b, y, m, n, k, alpha, stream, bias, epilogue, workspace):

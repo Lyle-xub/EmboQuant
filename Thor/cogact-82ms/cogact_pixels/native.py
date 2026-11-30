@@ -1,12 +1,11 @@
 """Pillow-equivalent 256×256 RGB to independent full 224×224 CogACT camera tower inputs."""
 
-import ctypes as ct
 import math
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
 import torch
+from bindings.cogact_api import library
 
 
 def coefficients(source=256,target=224):
@@ -46,9 +45,7 @@ class Pixels:
         self.table=table
         self.device=table.device
         self.first,self.weights=(torch.from_numpy(v).to(self.device) for v in coefficients())
-        self.call=ct.CDLL(str(Path(lib).resolve(strict=True))).cogact_pixels
-        self.call.argtypes=[ct.c_void_p]*8
-        self.call.restype=ct.c_int
+        self.call = library(lib, "pixels").cogact_pixels
 
     def __call__(self,frame,verify=False):
         if isinstance(frame,Image.Image):

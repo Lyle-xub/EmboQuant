@@ -4,11 +4,10 @@ import argparse
 from collections import Counter
 import dataclasses
 import hashlib
-import inspect
 import json
 import os
 from pathlib import Path
-import textwrap
+import sys
 import time
 import types
 from unittest.mock import patch
@@ -31,20 +30,6 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
 
 
-def install_capture_rewrites(model, method, replacements):
-    """Replace audited host scalar constructions with equivalent device fills."""
-    native = inspect.unwrap(getattr(model, method).__func__)
-    source = textwrap.dedent(inspect.getsource(native))
-    for before, after in replacements.items():
-        if source.count(before) != 1:
-            raise ValueError(("Pinned OpenPI source changed", method, before))
-        source = source.replace(before, after)
-    namespace = dict(native.__globals__)
-    exec(compile(source, f"<OpenPI CUDA Graph {method}>", "exec"), namespace)
-    setattr(model, method, types.MethodType(namespace[native.__name__], model))
-    return source
-
-
 class NativeGraph:
     def __init__(self, model, out, scope):
         self.graph = None
@@ -55,15 +40,15 @@ class NativeGraph:
         self.model = model
         self.native_sample = model.sample_actions
         self.native_denoise = model.denoise_step
-        (out / "captured_sampler.py.txt").write_text(install_capture_rewrites(model, "sample_actions", {
-            "while time >= -dt / 2:": "for _ in range(num_steps):",
-            "dt = torch.tensor(dt, dtype=torch.float32, device=device)": "dt = torch.full((), dt, dtype=torch.float32, device=device)",
-            "time = torch.tensor(1.0, dtype=torch.float32, device=device)": "time = torch.ones((), dtype=torch.float32, device=device)",
-        }))
-        (out / "captured_prefix.py.txt").write_text(install_capture_rewrites(model, "embed_prefix", {
-            "torch.tensor(att_masks, dtype=torch.bool, device=pad_masks.device)":
-                "torch.zeros(len(att_masks), dtype=torch.bool, device=pad_masks.device)",
-        }))
+        from capture_stages import embed_prefix, embed_suffix, sample_actions
+
+        model.sample_actions = types.MethodType(sample_actions, model)
+        model.embed_prefix = types.MethodType(embed_prefix, model)
+        if scope == "graph":
+            if not model.pi05:
+                raise ValueError("The captured suffix mask is specific to π0.5")
+            model.embed_suffix = types.MethodType(embed_suffix, model)
+            return
         from torch._inductor import config as inductor_config
         inductor_config.triton.cudagraphs = False
         backend = torch._dynamo.lookup_backend("inductor")
@@ -108,8 +93,8 @@ class NativeGraph:
             side.synchronize()
             self.warm_compile_s = time.perf_counter() - init
             self.loop_max_abs = float((reference - warm).abs().max().item())
-            if not torch.isfinite(warm).all() or self.loop_max_abs > 0.05 or not self.compiles:
-                raise RuntimeError(f"Compiled native warmup failed: {self.loop_max_abs=}, {self.compiles=}")
+            if not torch.isfinite(warm).all() or self.loop_max_abs > 0.05 or (self.scope != "graph" and not self.compiles):
+                raise RuntimeError(f"Native CUDA Graph warmup failed: {self.loop_max_abs=}, {self.compiles=}")
             capture = time.perf_counter()
             self.graph = torch.cuda.CUDAGraph()
             with torch.cuda.graph(self.graph, stream=side):
@@ -124,7 +109,7 @@ class NativeGraph:
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("arm", choices=("A", "B"))
+    parser.add_argument("arm", choices=("A", "B", "G"))
     parser.add_argument("run", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("checkpoint", type=Path)
@@ -170,7 +155,7 @@ def main():
                                        pytorch_device="cuda:0", sample_kwargs={"num_steps": 10})
     model = policy._model
     load_s = time.perf_counter() - initial
-    graph_fn = NativeGraph(model, args.out, args.compile_scope) if args.arm == "B" else None
+    graph_fn = NativeGraph(model, args.out, "graph" if args.arm == "G" else args.compile_scope) if args.arm != "A" else None
     native = policy._sample_actions
     observed = []
     if graph_fn:
@@ -254,7 +239,8 @@ def main():
         visible_cuda_devices=os.environ.get("CUDA_VISIBLE_DEVICES"), resident_parameter_dtypes={
             str(dtype): count for dtype, count in Counter(p.dtype for p in model.parameters()).items()},
         load_seconds=load_s, input_warmup_seconds=warm_s, graph_replays=graph_count, graph_launch_apis=apis,
-        compile_scope=args.compile_scope if graph_fn else None, inductor_graphs=graph_fn.compiles if graph_fn else [],
+        compile_scope=args.compile_scope if args.arm == "B" else None,
+        inductor_graphs=graph_fn.compiles if graph_fn else [],
         graph_capture_seconds=graph_fn.capture_s if graph_fn else None,
         compile_warmup_seconds=graph_fn.warm_compile_s if graph_fn else None,
         inductor_backend_seconds=sum(item["backend_seconds"] for item in graph_fn.compiles) if graph_fn else None,
@@ -267,5 +253,13 @@ def main():
     print(args.arm, "PASS", len(rows), "P50", float(np.median([row["wall_ms"] for row in rows])), flush=True)
 
 
+def unexpected_compile(*args, **kwargs):
+    raise RuntimeError("torch.compile invoked in the CUDA Graph-only experiment")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "G":
+        with patch.object(torch, "compile", unexpected_compile):
+            main()
+    else:
+        main()

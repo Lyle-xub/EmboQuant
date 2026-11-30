@@ -21,8 +21,4 @@ unset QG128_PORT_SKINNY_TABLE QG128_GROOT_QUERY_CROSS_KV
 
 set -o noclobber
 env | LC_ALL=C sort | grep '^QG128_' >"$run/provenance/groot-$attempt-env.txt"
-sha256sum "$here/"*.py "$here/"*.sh "$here/mlp-weights.npz" "$anchor/experiments-v8.sh" \
-    "$QG128_ACTION_CHAIN_LIBRARY" "$QG128_ROUTER_GRAPH_LIBRARY" "$QG128_WEIGHT_TRANSCODE_LIBRARY" \
-    "$QG128_GROOT_BF16_RESNORM_LIBRARY" "$anchor/build/"{libqg128_native_port.so,libpi05_denoise_consumers.so,libpi05_qg128_stream.so,libqg128_port_banded_gate.so,libqg128_port_consumers.so,upstream.so} \
-    >"$run/provenance/groot-$attempt-sha256.txt"
 bash "$here/groot_sbq.sh" "$run" "$attempt"

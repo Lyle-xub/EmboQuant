@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-arm=${1:?CogACT arm (A, B, D, checkpoint)}
+arm=${1:?CogACT arm (A, B, fp32, bf16, checkpoint)}
 run=${2:?comparison run root}
 attempt=${3:?new CogACT attempt name}
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
@@ -11,7 +11,7 @@ export QMQ_COGACT_MODELS_ROOT="${QMQ_COGACT_MODELS_ROOT:-$VLA_SHARED_ROOT/models
 export CUDA_HOME="$VLA_CUDA_HOME"
 export CXX="$VLA_TOOLS_ROOT/envs/repro/bin/x86_64-conda-linux-gnu-g++"
 export LD_LIBRARY_PATH="$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}"
-export PYTHONPATH="$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages"
+export PYTHONPATH="$here/../dependencies:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages"
 export HUMMING_USE_TORCH_STABLE_API=0
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 MAX_JOBS=2 PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 NO_ALBUMENTATIONS_UPDATE=1 TOKENIZERS_PARALLELISM=false
@@ -28,7 +28,12 @@ log="$run/logs/cogact-$attempt.log"
 exec >>"$log" 2>&1
 
 python="${QMQ_COGACT_PYTHON:-$QMQ_COGACT_MODELS_ROOT/cogenv/bin/python}"
-args=("$python" -u "$here/graph_only.py" "$arm" --inputs "$run/inputs/requests.npz" \
+case "$arm" in
+    A|B|checkpoint) script="$here/cogact.py" ;;
+    fp32|bf16) script="$here/graph_only.py" ;;
+    *) printf 'Unknown CogACT baseline %s\n' "$arm" >&2; exit 2 ;;
+esac
+args=("$python" -u "$script" "$arm" --inputs "$run/inputs/requests.npz" \
       --out "$run/arms/cogact/$attempt")
 if [[ $arm == checkpoint ]]; then
     exec "${args[@]}"

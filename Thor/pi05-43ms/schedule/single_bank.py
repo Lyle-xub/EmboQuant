@@ -1,24 +1,19 @@
 """Replace selected QG128 banks with directly consumable W8 plus exact residuals."""
 from contextlib import contextmanager
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 from statistics import median
 
 import torch
 
-from dense_gemm import I, P
 from prefix_overlap import PrefixDense
 
 
 class SingleBankDense(PrefixDense):
     def __init__(self, run):
         super().__init__(run)
-        self.lib_bank = ct.CDLL(str(run/"libsingle_bank.so"))
-        self.encode = self.lib_bank.thor_primary_residual_encode
-        self.encode.argtypes = [P] * 5 + [I, I] + [P] * 5
-        self.encode.restype = I
-        self.decode = self.lib_bank.thor_primary_residual_decode
-        self.decode.argtypes = [P] * 9 + [I] * 5 + [P]
-        self.decode.restype = I
+        native = pi05_native(run)
+        self.encode = native.thor_primary_residual_encode
+        self.decode = native.thor_primary_residual_decode
         # The last prefix layer projects QKV only; it never executes an MLP.
         self.eligible=set(range(17))
         self.bank_proof = []

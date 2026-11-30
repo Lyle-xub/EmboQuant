@@ -1,7 +1,5 @@
 """Capture complete CUDA graph switches with a fixed one-to-one depth mapping."""
-import ctypes as ct
-
-from native_router import NativeRouter, P, I, WIDTHS
+from native_router import NativeRouter, WIDTHS
 
 
 STAGE_START = {"vision": 0, "prefix": 27, "action": 45}
@@ -11,10 +9,7 @@ SLOT_COUNT = 55
 class LiveRouter(NativeRouter):
     def __init__(self, run, dense, frontend, weights, calibration):
         super().__init__(run,dense,frontend,weights,calibration)
-        self.marker_library = ct.CDLL(str(run/"liblive_route.so"))
-        self.record = self.marker_library.thor_record_live_route
-        self.record.argtypes = [P,I,I,P]
-        self.record.restype = I
+        self.record = self.api.thor_record_live_route
 
     def visit(self, stage, index, pointer, count, body, stream):
         slot = STAGE_START[stage] + index
@@ -39,17 +34,16 @@ class LiveRouter(NativeRouter):
             if stream != graph.stream.cuda_stream:
                 raise ValueError("Routed segment used a different CUDA graph capture stream")
             graph.seen.append(slot)
-            self.api("ir_stop",graph.handle)
-            branches = (P*len(WIDTHS))()
-            self.api("ir_activation_mlp_switch",graph.handle,pointer,count,self.network.data_ptr(),
-                     self.scales.data_ptr(),self.bias.data_ptr(),slot,self.picked.data_ptr(),
-                     None,self.force.data_ptr()+slot*4,branches)
+            self.dense.check(self.api.ir_stop(graph.handle), "Stop QMQ graph capture")
+            branches = self.api.activation_switch(graph.handle, pointer, count, self.network.data_ptr(),
+                                                  self.scales.data_ptr(), self.bias.data_ptr(), slot,
+                                                  self.picked.data_ptr(), self.force.data_ptr() + slot*4)
             for width, branch in zip(WIDTHS,branches,strict=True):
-                self.api("ir_branch_start",stream,branch)
+                self.dense.check(self.api.ir_branch_start(stream, branch), "Start QMQ precision branch")
                 execute(width)
                 self.dense.check(self.record(self.executed.data_ptr(),slot,width,stream),
                                  "Record actual fixed-width CUDA branch")
-                self.api("ir_branch_stop",stream)
-            self.api("ir_start",graph.handle)
+                self.dense.check(self.api.ir_branch_stop(stream), "End QMQ precision branch")
+            self.dense.check(self.api.ir_start(graph.handle), "Resume QMQ graph capture")
         finally:
             self.width,self.slot = saved

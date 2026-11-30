@@ -696,7 +696,12 @@ def main():
     setup_times = {}
     native_port = None
     if os.environ.get("QG128_PORT_MODE") == "full":
-        from qg128_native_port import NativePort
+        from qg128_native_port import NativePort, PortBank
+
+        if os.environ.get("QMQ_FRAGMENT_MODEL") == "groot":
+            from qmq_native_fragment import install
+
+            install(NativePort, PortBank)
         native_port = NativePort()
     else:
         raise ValueError("D1 and D2 must both use the exact-v8 real GPU router")
@@ -860,6 +865,11 @@ def main():
         save(out / "actual_graph_dispatch.json", graphs.captures)
         save(out / "denoise-optimization.json", native_port.denoise_receipt())
         save_status(out, rows[arm], arm)
+
+    if os.environ.get("QMQ_LIVE_ROUTER") == "1":
+        import live_probe
+
+        live_probe.groot(a.attempt, session, payload)
 
 
 if __name__ == "__main__":

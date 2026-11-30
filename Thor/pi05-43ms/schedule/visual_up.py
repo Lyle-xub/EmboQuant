@@ -1,6 +1,6 @@
 """Store SigLIP FFN Up directly in Down's native E4M3 activation layout."""
 from contextlib import contextmanager
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 from unittest.mock import patch
 
 import torch
@@ -15,11 +15,7 @@ SHAPE = (512, 4304, 1152)
 class VisualCompactUp(VisualTail):
     def __init__(self, run):
         super().__init__(run)
-        self.compact_library = ct.CDLL(str(run/"libvisual_up.so"))
-        self.compact_launch = self.compact_library.thor_2sm_visual_up_fp8
-        pointer = ct.c_void_p
-        self.compact_launch.argtypes = [pointer] * 4 + [ct.c_float, pointer, ct.c_size_t, pointer]
-        self.compact_launch.restype = ct.c_int
+        self.compact_launch = pi05_native(run).thor_2sm_visual_up_fp8
         self.compact_qualified = False
         self.hidden_token = torch.empty(64, dtype=torch.uint8, device="cuda")
         self.binding = None

@@ -40,13 +40,9 @@ class AllSkinnyBank(MoBiQuantW4Bank):
         self.sites, self.fragments, self.activation_scratch, self.chosen = {}, {}, {}, {}
         self.mode = ARMS[0]
         self.dispatch = None
-        self.supports = self.lib._ZN8flash_rt12nvfp4_skinny15config_supportsEiii
-        self.supports.argtypes, self.supports.restype = [ct.c_int] * 3, ct.c_bool
-        self.chunk = self.lib._ZN8flash_rt12nvfp4_skinny14config_k_chunkEi
-        self.chunk.argtypes, self.chunk.restype = [ct.c_int], ct.c_int
-        count = self.lib._ZN8flash_rt12nvfp4_skinny12config_countEv
-        count.argtypes, count.restype = [], ct.c_int
-        self.configs = range(count())
+        self.supports = self.lib.nvfp4_config_supports
+        self.chunk = self.lib.nvfp4_config_chunk
+        self.configs = range(self.lib.nvfp4_config_count())
 
     def pack(self, weight, name, layer=None):
         key = name, layer

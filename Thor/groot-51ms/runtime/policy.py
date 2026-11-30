@@ -111,11 +111,11 @@ class Pipeline:
         result = m.live_actions.float().cpu().numpy().reshape(1,40,132)
         return groot_actions(self.policy.processor.decode_action(result,self.policy.embodiment_tag,observation["state"]))
 
-def cache_type(parent, library):
+def cache_type(parent, build):
     class CachedGR00T(runtime_type(parent)):
         def prepare_dynamic(self):
             super().prepare_dynamic()
-            self.cross_cache = CrossCache(library)
+            self.cross_cache = CrossCache(build)
 
         def prefix(self):
             self.cross_cache.reset()

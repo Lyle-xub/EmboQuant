@@ -101,6 +101,8 @@ class RoutedCapture:
             self.port.active_width=previous
 
     def capture(self,f):
+        if hasattr(self.port, "qmq_prepare_capture_stream"):
+            self.port.qmq_prepare_capture_stream(self.raw)
         self.stream.wait_stream(torch.cuda.current_stream())
         with torch.cuda.stream(self.stream),torch.cuda.use_mem_pool(self.pool):
             self.start_parent()

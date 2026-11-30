@@ -1,27 +1,16 @@
 """SM110a CUTLASS 2SM FP8 dense GEMM and QG128 progressive weights."""
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 import statistics
 
 import torch
 from planes import Planes
 
-P=ct.c_void_p
-I=ct.c_int
-
-
 class Dense2SM:
     def __init__(self,run):
-        self.lib=ct.CDLL(str(run/"libdense_2sm.so"))
-        self.mm=self.lib.thor_2sm_gemm
-        self.mm.argtypes=[P,P,P,I,I,I,ct.c_float,P,P,ct.c_size_t,I,P]
-        self.mm.restype=I
-        self.epilogue=self.lib.thor_2sm_vision_epilogue
-        self.epilogue.argtypes=[P,P,P,I,I,I,P]
-        self.epilogue.restype=I
-        self.pack_lib=ct.CDLL(str(run/"libthor_pack_e4m3.so"))
-        self.pack=self.pack_lib.thor_pack_e4m3
-        self.pack.argtypes=[P]*5+[I,I,I,P]
-        self.pack.restype=I
+        native = pi05_native(run)
+        self.mm = native.thor_2sm_gemm
+        self.epilogue = native.thor_2sm_vision_epilogue
+        self.pack = native.thor_pack_e4m3
         self.config={}
         self.specs=[]
         self.workspace=torch.empty(4*1024**2,device="cuda",dtype=torch.uint8)

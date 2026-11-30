@@ -1,10 +1,8 @@
 """Recompute two-camera GR00T input from live pixels; only fixed prompt tokens are reusable."""
-import ctypes as ct
-from pathlib import Path
-
 import numpy as np
 import torch
 
+from native_api import operators
 from native_models import groot_observation
 
 
@@ -17,8 +15,7 @@ class LivePixels:
         self.state_keys=self.processor.modality_configs[self.tag]["state"].modality_keys
         if self.processor.training or self.processor.exclude_state or len(self.keys)!=2:
             raise ValueError("Fast pixel adapter requires two deterministic inference views and live state")
-        self.lib=ct.CDLL(str(build/"libpixels.so"))
-        self.lib.r1_qwen_patches.argtypes=[ct.c_void_p]*4
+        self.patch_pixels=operators(build).r1_qwen_patches
         self.pixels=torch.empty((2,256,256,3),device="cuda",dtype=torch.uint8)
         self.out=torch.empty((512,1536),device="cuda",dtype=torch.bfloat16)
         self.lut=self.make_lut(policy)
@@ -69,8 +66,8 @@ class LivePixels:
         # Keep the official OpenCV/Albumentations uint8 image geometry.
         cropped=np.stack([self.processor.eval_image_transform(image=a[0,0])["image"] for a in images])
         self.pixels.copy_(torch.from_numpy(cropped))
-        rc=self.lib.r1_qwen_patches(self.pixels.data_ptr(),self.lut.data_ptr(),self.out.data_ptr(),
-                                    torch.cuda.current_stream().cuda_stream)
+        rc=self.patch_pixels(self.pixels.data_ptr(),self.lut.data_ptr(),self.out.data_ptr(),
+                             torch.cuda.current_stream().cuda_stream)
         if rc:
             raise RuntimeError(f"GR00T raw-pixel patch kernel returned {rc}")
         ids,grid=self.prompts[text]

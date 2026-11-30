@@ -1,0 +1,19 @@
+{
+  "model": "CogACT Base",
+  "arm": "C",
+  "status": "NOT RUN",
+  "reason": "The public FlashRT model registry has no CogACT model configuration. The comparison's CogACT FlashRT stage adapters are part of the original A16 experiment.",
+  "public_main_verified_revision": "f0653da8ed18505d2bd2177c78f9eac6cb6626ee",
+  "public_revision_tree_entries": 3399,
+  "public_revision_tree_truncated": false,
+  "public_revision_cogact_paths": 0,
+  "public_api_cogact_occurrences": 0,
+  "public_registry_result": "load_model rejects unknown config before the CUDA/frontend check",
+  "original_a16_xubo_fork_revision": "4a7b4f1eda51ccecd01e4c252ca181365fd5cad9",
+  "sources": [
+    "https://github.com/flashrt-project/FlashRT/blob/main/README.md#supported-models",
+    "https://github.com/flashrt-project/FlashRT/blob/main/docs/stable_api.md",
+    "https://github.com/flashrt-project/FlashRT/blob/f0653da8ed18505d2bd2177c78f9eac6cb6626ee/flash_rt/api.py",
+    "https://api.github.com/repos/flashrt-project/FlashRT/git/trees/f0653da8ed18505d2bd2177c78f9eac6cb6626ee?recursive=1"
+  ]
+}

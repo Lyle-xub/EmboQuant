@@ -1,32 +1,21 @@
 from pathlib import Path
 """Use the existing Thor register-fed QG128 path at native AE geometry."""
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 import json
 
 import torch
 
-from dense_gemm import P,I
 from overlap_dense import OverlappedDense
 
 
 class HybridDense(OverlappedDense):
     def __init__(self,run):
         super().__init__(run,hybrid=True)
-        self.action_layout=ct.CDLL(str(run/"libthor_skinny_a16.so"))
-        self.layout=self.action_layout.skinny_a16_pack
-        self.layout.argtypes=[P,P,I,I,P]
-        self.layout.restype=I
-        self.action_lib=ct.CDLL(str(run/"libthor_action_register.so"))
-        self.action=self.action_lib.thor_action_register
-        self.action.argtypes=[P]*7+[I]*7+[P]
-        self.action.restype=I
-        self.cast_lib=ct.CDLL(str(run/"libaction_cast.so"))
-        self.from_a8=self.cast_lib.thor_action_a8_to_bf16
-        self.from_a8.argtypes=[P,P,ct.c_float,I,P]
-        self.from_a8.restype=I
-        self.to_half=self.cast_lib.thor_action_bf16_to_half
-        self.to_half.argtypes=[P,P,I,P]
-        self.to_half.restype=I
+        native = pi05_native(run)
+        self.layout = native.skinny_a16_pack
+        self.action = native.thor_action_register
+        self.from_a8 = native.thor_action_a8_to_bf16
+        self.to_half = native.thor_action_bf16_to_half
         arc=Path(__file__).resolve().parents[1]/"config/action.json"
         selected=json.loads(arc.read_text())
         names=("qkv","o","gate_up","down")

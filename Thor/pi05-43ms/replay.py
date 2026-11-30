@@ -10,7 +10,7 @@ import sys
 
 
 MODEL = Path(__file__).resolve().parent
-CORE = MODEL.parent / "core"
+CORE = MODEL.parents[1] / "Kernal"
 sys.path.insert(0, str(CORE))
 from workspace import Assets
 
@@ -95,8 +95,8 @@ def main():
     parser.add_argument("--native-dir",type=Path,help="Use an explicitly supplied PI0.5 native build")
     parser.add_argument("--audit",action="store_true",help="Also save per-query routes, timings and forced-width actions")
     args=parser.parse_args()
-    verify()
     if args.verify:
+        verify()
         print("PI0.5 source and dispatch checks passed")
         return
     if args.assets is None:

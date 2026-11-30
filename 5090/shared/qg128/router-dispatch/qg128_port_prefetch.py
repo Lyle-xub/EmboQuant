@@ -7,7 +7,8 @@ import torch
 
 class ProjectionPrefetch:
     def __init__(self,port,plan):
-        self.port,self.plan=port,tuple(plan)
+        self.port = port
+        self.plan = tuple(item for item in plan if item[1] > 4 or not hasattr(item[0], "qmq_fragment"))
         self.main=torch.cuda.current_stream()
         if port.weight_worker is None:
             port.weight_worker=torch.cuda.Stream()

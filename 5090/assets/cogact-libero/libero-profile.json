@@ -1,0 +1,51 @@
+{
+  "model": {
+    "id": "guanweifan/CogACT-LIBERO",
+    "revision": "a7075237d6fbb8e6c26596e38b7912eaa4276cb3",
+    "variant": "libero_joint",
+    "directory": "/home/xubo/Code/dependencies/mobiquant-vla/models_native/weights/cogact-libero-guanweifan",
+    "checkpoint": "checkpoints/cogact-libero.pt",
+    "checkpoint_bytes": 30521308170,
+    "checkpoint_sha256": "e8ba4c6d08edc5284727c9650e814e7461265ebdd38fb0a62e1c789fd152c9bd",
+    "manifest_sha256": "fae86ef9145d79ef7ff50a624c9cc5d79f0e1e448029ee71d90652153e9579ba",
+    "tokenizer": "tokenizer",
+    "statistics": "dataset_statistics.json",
+    "base_vlm": "prism-dinosiglip-224px+7b",
+    "action_model": "DiT-B",
+    "action_dim": 7,
+    "future_action_window": 15,
+    "past_action_window": 0,
+    "use_ema": false
+  },
+  "runtime": {
+    "native_source_root": "/home/xubo/Code/dependencies/mobiquant-vla/models_native",
+    "cogact_source_revision": "b174a1b86deedfab4d198d935207e7bb0527994e",
+    "prismatic_source_revision": "5603207085d55148682e2a35b868ad77d7b42ece",
+    "vlm_dtype": "bfloat16",
+    "action_dtype": "float32",
+    "attention": "sdpa",
+    "cfg_scale": 1.5,
+    "ddim_steps": 10,
+    "do_sample": false
+  },
+  "libero": {
+    "default_suite": "libero_10",
+    "action_statistics_keys": {
+      "libero_spatial": "libero_spatial_no_noops",
+      "libero_object": "libero_object_no_noops",
+      "libero_goal": "libero_goal_no_noops",
+      "libero_10": "libero_10_no_noops"
+    },
+    "camera": "agentview_image",
+    "rotate_raw_agentview_180": true,
+    "predicted_actions": 16,
+    "execute_actions": 8,
+    "action_frame": "native_panda_osc_pose",
+    "gripper_scale": -2.0,
+    "gripper_bias": 1.0
+  },
+  "reference": {
+    "repo": "https://github.com/guanweifan/efficient-vla-benchmark",
+    "revision": "a6589aea838bfac543b61ef63d9516368914c045"
+  }
+}

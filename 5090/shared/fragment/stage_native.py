@@ -25,6 +25,11 @@ def prepare_native(*, campaign, model, run, source, launcher, env):
         configure_library(run, env)
     for name in ("qmq_native_fragment.py", "qmq_fragment.py"):
         shutil.copyfile(HERE / name, source / name)
+
+    if campaign == "latency":
+        return
+
+    # The historical closed-loop launcher keeps its archived overlay.
     native.write_bytes(native.read_bytes() + b"\nfrom qmq_native_fragment import install as _qmq_install\n_qmq_install(NativePort, PortBank)\n")
 
     text = graph.read_text(encoding="utf-8")

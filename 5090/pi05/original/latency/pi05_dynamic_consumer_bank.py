@@ -4,6 +4,8 @@ import ctypes as ct
 
 import torch
 
+from qmq_bindings import sm120
+
 from pi05_mobiquant_w4a4 import dense_prefix
 from pi05_uniform_w4a4_fused import ATTN_OUT, DOWN, GATE, Bank, full
 from pi05_w4a4_residual_norm import FUSED_BOTH, ResidualChain
@@ -25,12 +27,9 @@ class DynamicBank(Bank):
     def __init__(self, pipe, fvk, bridge, raw_pack, events, skinny):
         super().__init__(pipe, fvk, bridge, raw_pack, events)
         self.prefill_gemm = pipe.gemm
-        self.hold = ct.CDLL(str(skinny))
-        p, i = ct.c_void_p, ct.c_int
-        self.fp8_gemm = self.hold._ZN8flash_rt15pi05_dec_skinny4gemmEPKvS2_PfiiiibP11CUstream_st
-        self.fp8_onload = self.hold._ZN8flash_rt15pi05_dec_skinny13gemm_bf16_actEPK13__nv_bfloat16PKfPKvPfiiiibP11CUstream_st
-        self.fp8_gemm.argtypes = [p]*3 + [i]*4 + [ct.c_bool, p]
-        self.fp8_onload.argtypes = [p]*4 + [i]*4 + [ct.c_bool, p]
+        self.hold = sm120(fp8=skinny)
+        self.fp8_gemm = self.hold.fp8_skinny_gemm
+        self.fp8_onload = self.hold.fp8_skinny_gemm_bf16
         self.a8 = torch.empty((10,4096), device="cuda", dtype=torch.uint8)
         self.prefill8 = torch.empty(640*32768, device="cuda", dtype=torch.uint8)
         self.a_scale = torch.zeros(1, device="cuda", dtype=torch.float32)

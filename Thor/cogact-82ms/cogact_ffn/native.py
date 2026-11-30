@@ -1,22 +1,12 @@
 """Selected-depth, single-stream QG128 to E4M3 projection on Thor SM110a."""
 
-import ctypes as ct
 from dataclasses import dataclass
 import math
 from statistics import median
 
 import torch
 
-
-P = ct.c_void_p
-I = ct.c_int
-
-
-def _load(path, name, args):
-    fn = getattr(ct.CDLL(str(path)), name)
-    fn.argtypes = args
-    fn.restype = I
-    return fn
+from bindings.cogact_api import library as native_library
 
 
 def _call(fn, *args):
@@ -44,11 +34,12 @@ class NativeE4M3:
     """Prepare all banks before replay. The caller serializes access to one engine."""
 
     def __init__(self, pack_library, quant_library, gemm_library, max_rows=512, device="cuda"):
-        self._gain = _load(pack_library, "live_qg128_gains", [P]*4 + [I, P])
-        self._encode = _load(pack_library, "live_qg128_encode", [P]*10 + [I, P])
-        self._quant = _load(quant_library, "thor_cog_fp8_quant", [P]*4 + [I, I, ct.c_float, I, P])
+        pack = native_library(pack_library, "qg128")
+        self._gain = pack.live_qg128_gains
+        self._encode = pack.live_qg128_encode
+        self._quant = native_library(quant_library, "activation").thor_cog_fp8_quant
         self.vector_shapes = set()
-        self._gemm = _load(gemm_library, "cogact_qkvo_gemm", [P]*3 + [I]*3 + [P, P, ct.c_size_t, P])
+        self._gemm = native_library(gemm_library, "qkvo").cogact_qkvo_gemm
         self.gemm_by_shape = {}
         self.device = torch.empty(0, device=device).device
         self.max_rows = max_rows
@@ -63,7 +54,7 @@ class NativeE4M3:
         self.started = False
 
     def set_activation_shapes(self, library, shapes):
-        self._vector_quant = _load(library,"thor_cog_fp8_quant",[P]*4+[I,I,ct.c_float,I,P])
+        self._vector_quant = native_library(library, "activation").thor_cog_fp8_quant
         self.vector_shapes = {tuple(shape) for shape in shapes}
 
     @torch.inference_mode()

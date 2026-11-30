@@ -1,6 +1,7 @@
 #define FLASHRT_SKINNY_LANE_ONLY
 #include "skinny_slice_a16_sm120.cu"
 #include <type_traits>
+#include "action_io.cuh"
 
 namespace action_register {
 using flash_rt::skinny_a16::Lane;
@@ -31,9 +32,9 @@ __device__ __forceinline__ bf geglu(float g,float u) {
     return __float2bfloat16_rn((a/(1.f+expf(-1.5957691216057308f*a*(1.f+.044715f*a*a))))*b);
 }
 
-template<int D,int W,int Tiles,bool Fuse,bool Early>
+template<int D,int W,int Tiles,bool Fuse,bool Early,bool InputFp8,bool OutputFp16>
 __global__ void thor_action_register_gemm(const bf* x,const uint2* packed,const bf* scales,const bf* centers,
-                                          bf* y,float* scratch,int* blocks,int n,int k) {
+                                          void* y,float* scratch,int* blocks,int n,int k,float scale_a) {
     constexpr int BN=W*Tiles*8;
     const int lane=threadIdx.x%32,warp=threadIdx.x/32;
     const int row=lane/4,q=lane%4;
@@ -81,14 +82,20 @@ __global__ void thor_action_register_gemm(const bf* x,const uint2* packed,const 
     const int chunk=(last-first)*128;
     const int pitch=chunk+8;
     extern __shared__ __align__(16) bf buffered[];
-    for (int i=threadIdx.x;i<16*(chunk/8);i+=W*32) {
-        const int r=i/(chunk/8),d=8*(i%(chunk/8));
-        const bool live=r<M;
-        const bf* source=live?x+r*k+first*128+d:x;
-        cp_async_16(buffered+r*pitch+d,source,live);
+    if constexpr (InputFp8) {
+        action_io::stage_e4m3(x, buffered, k, first, chunk, pitch, scale_a, W*32, M);
+    } else {
+        for (int i=threadIdx.x;i<16*(chunk/8);i+=W*32) {
+            const int r=i/(chunk/8),d=8*(i%(chunk/8));
+            const bool live=r<M;
+            const bf* source=live?x+r*k+first*128+d:x;
+            cp_async_16(buffered+r*pitch+d,source,live);
+        }
+        asm volatile("cp.async.commit_group;\ncp.async.wait_group 0;" ::);
     }
-    asm volatile("cp.async.commit_group;\ncp.async.wait_group 0;" ::);
     __syncthreads();
+#else
+    static_assert(!InputFp8, "E4M3 input requires shared activation staging");
 #endif
     auto consume=[&](auto index,int group) {
         constexpr int slot=decltype(index)::value;
@@ -142,9 +149,11 @@ __global__ void thor_action_register_gemm(const bf* x,const uint2* packed,const 
             if (parts!=1) {
                 *reinterpret_cast<float2*>(scratch+size_t(split)*M*n+pos)=make_float2(lo,hi);
             } else if constexpr (Fuse) {
-                y[pos/2]=geglu(lo,hi);
+                static_cast<bf*>(y)[pos/2]=geglu(lo,hi);
+            } else if constexpr (OutputFp16) {
+                action_io::store_fp16(y,pos,lo,hi);
             } else {
-                *reinterpret_cast<__nv_bfloat162*>(y+pos)=__floats2bfloat162_rn(lo,hi);
+                static_cast<__nv_bfloat162*>(y)[pos/2]=__floats2bfloat162_rn(lo,hi);
             }
         }
     }
@@ -164,17 +173,22 @@ __global__ void thor_action_register_gemm(const bf* x,const uint2* packed,const 
                 a.y+=__ldcg(p+1);
                 if (j+1<parts) { b.x+=__ldcg(p+M*n); b.y+=__ldcg(p+M*n+1); }
             }
-            if constexpr (Fuse) y[pos/2]=geglu(a.x+b.x,a.y+b.y);
-            else *reinterpret_cast<__nv_bfloat162*>(y+pos)=__floats2bfloat162_rn(a.x+b.x,a.y+b.y);
+            if constexpr (Fuse) {
+                static_cast<bf*>(y)[pos/2]=geglu(a.x+b.x,a.y+b.y);
+            } else if constexpr (OutputFp16) {
+                action_io::store_fp16(y,pos,a.x+b.x,a.y+b.y);
+            } else {
+                static_cast<__nv_bfloat162*>(y)[pos/2]=__floats2bfloat162_rn(a.x+b.x,a.y+b.y);
+            }
         }
         __syncthreads();
         if (threadIdx.x==0) atomicExch(blocks+blockIdx.x,0);
     }
 }
 
-template<int D,int W,int Tiles,bool Fuse>
-int launch(const bf* x,const uint2* packed,const bf* s,const bf* z,bf* y,float* temp,int* counters,
-           int n,int k,int split,bool early,cudaStream_t stream) {
+template<int D,int W,int Tiles,bool Fuse,bool InputFp8,bool OutputFp16>
+int launch(const bf* x,const uint2* packed,const bf* s,const bf* z,void* y,float* temp,int* counters,
+           int n,int k,int split,bool early,float scale_a,cudaStream_t stream) {
     constexpr int BN=8*W*Tiles;
     if (n%BN) return cudaErrorInvalidValue;
     const dim3 grid(n/BN,split);
@@ -189,15 +203,18 @@ int launch(const bf* x,const uint2* packed,const bf* s,const bf* z,bf* y,float* 
         rc=cudaDeviceGetAttribute(&max_shared,cudaDevAttrMaxSharedMemoryPerBlockOptin,device);
         if (rc!=cudaSuccess) return rc;
         max_shared-=256;
-        rc=cudaFuncSetAttribute(thor_action_register_gemm<D,W,Tiles,Fuse,false>,cudaFuncAttributeMaxDynamicSharedMemorySize,max_shared);
+        rc=cudaFuncSetAttribute(thor_action_register_gemm<D,W,Tiles,Fuse,false,InputFp8,OutputFp16>,
+                                cudaFuncAttributeMaxDynamicSharedMemorySize,max_shared);
         if (rc!=cudaSuccess) return rc;
-        rc=cudaFuncSetAttribute(thor_action_register_gemm<D,W,Tiles,Fuse,true>,cudaFuncAttributeMaxDynamicSharedMemorySize,max_shared);
+        rc=cudaFuncSetAttribute(thor_action_register_gemm<D,W,Tiles,Fuse,true,InputFp8,OutputFp16>,
+                                cudaFuncAttributeMaxDynamicSharedMemorySize,max_shared);
         if (rc!=cudaSuccess) return rc;
     }
     if (shared>max_shared) return cudaErrorInvalidValue;
 #endif
     if (!early) {
-        thor_action_register_gemm<D,W,Tiles,Fuse,false><<<grid,W*32,shared,stream>>>(x,packed,s,z,y,temp,counters,n,k);
+        thor_action_register_gemm<D,W,Tiles,Fuse,false,InputFp8,OutputFp16>
+            <<<grid,W*32,shared,stream>>>(x,packed,s,z,y,temp,counters,n,k,scale_a);
         return cudaPeekAtLastError();
     }
     cudaLaunchAttribute attr{};
@@ -210,13 +227,14 @@ int launch(const bf* x,const uint2* packed,const bf* s,const bf* z,bf* y,float* 
     config.stream=stream;
     config.attrs=&attr;
     config.numAttrs=1;
-    return cudaLaunchKernelEx(&config,thor_action_register_gemm<D,W,Tiles,Fuse,true>,x,packed,s,z,y,temp,counters,n,k);
+    return cudaLaunchKernelEx(&config,thor_action_register_gemm<D,W,Tiles,Fuse,true,InputFp8,OutputFp16>,
+                              x,packed,s,z,y,temp,counters,n,k,scale_a);
 }
 
-template<int D,bool Fuse>
-int variant(const bf* x,const uint2* p,const bf* s,const bf* z,bf* y,float* tmp,int* ctr,
-            int n,int k,int shape,int split,bool early,cudaStream_t stream) {
-    #define RUN(W,T) return launch<D,W,T,Fuse>(x,p,s,z,y,tmp,ctr,n,k,split,early,stream)
+template<int D,bool Fuse,bool InputFp8,bool OutputFp16>
+int variant(const bf* x,const uint2* p,const bf* s,const bf* z,void* y,float* tmp,int* ctr,
+            int n,int k,int shape,int split,bool early,float scale_a,cudaStream_t stream) {
+    #define RUN(W,T) return launch<D,W,T,Fuse,InputFp8,OutputFp16>(x,p,s,z,y,tmp,ctr,n,k,split,early,scale_a,stream)
     switch (shape) {
         case 0: RUN(2,1);
         case 1: RUN(4,1);
@@ -240,13 +258,14 @@ extern "C" int thor_action_interleave(const uint2* x,uint2* y,int n,int k,cudaSt
     return cudaPeekAtLastError();
 }
 
+#ifndef QMQ_ACTION_FP16_OUTPUT
 extern "C" int thor_action_register(const __nv_bfloat16* x,const uint2* p,const __nv_bfloat16* s,
                                      const __nv_bfloat16* z,__nv_bfloat16* y,float* tmp,int* counters,
                                      int n,int k,int bits,int shape,int split,int fuse,int early,cudaStream_t stream) {
     using namespace action_register;
     if (!x || !p || !s || !z || !y || n<=0 || k<=0 || k%128 || split<1 || split>k/128
         || (split>1 && (!tmp || !counters))) return cudaErrorInvalidValue;
-    #define RUN(D,F) return variant<D,F>(x,p,s,z,y,tmp,counters,n,k,shape,split,early,stream)
+    #define RUN(D,F) return variant<D,F,false,false>(x,p,s,z,y,tmp,counters,n,k,shape,split,early,1.f,stream)
     #define WIDTH(D) if (fuse) {RUN(D,true);} else {RUN(D,false);}
     switch (bits) {
         case 2: WIDTH(1);
@@ -258,3 +277,24 @@ extern "C" int thor_action_register(const __nv_bfloat16* x,const uint2* p,const 
     #undef WIDTH
     #undef RUN
 }
+#else
+extern "C" int thor_action_register_fused(const void* x,const uint2* p,const __nv_bfloat16* s,
+    const __nv_bfloat16* z,void* y,float* tmp,int* counters,int n,int k,int bits,int shape,int split,
+    int input_fp8,float scale_a,cudaStream_t stream) {
+    using namespace action_register;
+    if (!x || !p || !s || !z || !y || n<=0 || k<=0 || k%128 || split<1 || split>k/128
+        || (split>1 && (!tmp || !counters))) return cudaErrorInvalidValue;
+    const auto* input = static_cast<const bf*>(x);
+    #define RUN(D,F) return variant<D,false,F,true>(input,p,s,z,y,tmp,counters,n,k,shape,split,false,scale_a,stream)
+    #define WIDTH(D) if (input_fp8) { RUN(D,true); } else { RUN(D,false); }
+    switch (bits) {
+        case 2: WIDTH(1);
+        case 4: WIDTH(2);
+        case 6: WIDTH(3);
+        case 8: WIDTH(4);
+        default: return cudaErrorInvalidValue;
+    }
+    #undef WIDTH
+    #undef RUN
+}
+#endif

@@ -18,4 +18,3 @@ common=("${compiler[@]}" -O3 -std=c++17 -arch=sm_120a --shared -cudart shared -X
 "$nvcc" "${common[@]}" "$reference/router.cu" -o "$output/librouter.so"
 "$nvcc" "${common[@]}" -rdc=true -I"$reference" "$dispatch/qg128_port_graph.cu" \
     -o "$output/libqg128_port_graph_tail.so"
-sha256sum "$output/"*.so > "$output/sha256.txt"

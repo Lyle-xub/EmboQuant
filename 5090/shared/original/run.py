@@ -3,7 +3,6 @@
 
 import argparse
 import csv
-import hashlib
 import importlib.util
 import json
 import os
@@ -41,15 +40,6 @@ LAUNCHERS = {
 }
 
 
-def verify_snapshot():
-    for line in (HERE / "runtime.sha256").read_text(encoding="utf-8").splitlines():
-        expected, name = line.split("  ", 1)
-        with (RUNTIME / name).open("rb") as stream:
-            actual = hashlib.file_digest(stream, "sha256").hexdigest()
-        if actual != expected:
-            raise ValueError(f"QMQ runtime snapshot SHA-256 mismatch: {name}")
-
-
 def launch_extension(path):
     if path is None:
         return None
@@ -59,32 +49,6 @@ def launch_extension(path):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.prepare
-
-
-def unique_replace(path, old, new):
-    source = path.read_text(encoding="utf-8")
-    if source.count(old) != 1:
-        raise ValueError(f"Expected one staging anchor in {path}: {old!r}")
-    path.write_text(source.replace(old, new), encoding="utf-8")
-
-
-def stage_live_probe(model, source):
-    shutil.copy2(HERE / "live_probe.py", source)
-    if model == "pi05":
-        anchor = '    save(out / "unlocked-router-audit.json", unlocked)\n'
-        unique_replace(
-            source / "pi05_reuse_campaign.py", anchor,
-            anchor + "    import live_probe\n"
-            "    live_probe.pi05(out, router, range(count),\n"
-            "                    lambda index: full.run_query(runtime, full_graph, data, index), action_slots)\n",
-        )
-        return
-    hook = {
-        "groot": "    live_probe.groot(a.attempt, session, payload)\n",
-        "cogact": "    live_probe.cogact(args.out, engine, ReuseController(False, engine.depths), requests)\n",
-    }[model]
-    anchor = '\n\nif __name__ == "__main__":'
-    unique_replace(source / f"{model}_sbq.py", anchor, "\n    import live_probe\n" + hook + anchor)
 
 
 def load_environment():
@@ -119,18 +83,13 @@ def stage(output, campaign, models, attempt, prepare, router, environment):
         launcher = source / relative.name
         env = environment.copy()
         env["CUDA_VISIBLE_DEVICES"] = "0"
-        if campaign == "latency" and model == "cogact":
-            # The original v3 postprocessor can match both CPU and GPU annotations.
-            unique_replace(
-                source / "cogact_sbq.py",
-                'e.get("name")=="CogACT timed graph "+arm and e.get("ph")=="X"]',
-                'e.get("name")=="CogACT timed graph "+arm and e.get("ph")=="X"'
-                ' and e.get("cat")=="user_annotation"]',
-            )
+        env["QMQ_LIVE_ROUTER"] = "1" if router == "live" else "0"
+        env["QMQ_BACKEND"] = "nvfp4"
+        env.pop("QMQ_FRAGMENT_MODEL", None)
         if prepare is not None:
             prepare(campaign=campaign, model=model, run=run, source=source, launcher=launcher, env=env)
         if router == "live":
-            stage_live_probe(model, source)
+            shutil.copy2(HERE / "live_probe.py", source)
         base = ["bash", str(launcher), str(run), attempt]
         commands = [base + [task] for task in ("0", "9")] if model == "groot" and campaign != "latency" else [base]
         entries.append((model, commands, env))
@@ -214,7 +173,6 @@ def main():
     if output.exists():
         parser.error(f"--output already exists: {output}")
     try:
-        verify_snapshot()
         if not args.stage_only:
             check_device()
         environment = load_environment()

@@ -2,7 +2,6 @@
 
 import argparse
 from collections import Counter
-import ctypes
 import json
 import os
 from pathlib import Path
@@ -14,14 +13,14 @@ import torch
 import triton
 import triton.language as tl
 
+from qmq_bindings import sm120
+
 import pi05_full_w4a4 as full
 from pi05_full_w4a4 import frozen_request, qualify, run_query, sbq
 
 
 ARMS = ("cutlass", "skinny")
 TARGETS = {"decoder_attn_o_w": (6, 2048, 8), "decoder_ffn_down_w": (5, 4096, 4)}
-PACK_SYMBOL = "_ZN8flash_rt12nvfp4_skinny11pack_weightEPKhS2_PhS3_iiP11CUstream_st"
-GEMM_SYMBOL = "_ZN8flash_rt12nvfp4_skinny4gemmEPKvS2_S2_S2_PfiiiibP11CUstream_st"
 
 
 @triton.jit
@@ -53,14 +52,9 @@ def linear_scales(src, dst, rows, k):
 class SkinnyBank(full.NVFP4):
     def __init__(self, pipe, fvk):
         super().__init__(pipe, fvk)
-        p, i = ctypes.c_void_p, ctypes.c_int
-        # Use the extension already loaded by the CUTLASS arm. The skinny C++
-        # entry points are exported independently of the optional Python API.
-        self.lib = ctypes.CDLL(fvk.__file__)
-        self.pack_layout = getattr(self.lib, PACK_SYMBOL)
-        self.pack_layout.argtypes = [p, p, p, p, i, i, p]
-        self.matmul = getattr(self.lib, GEMM_SYMBOL)
-        self.matmul.argtypes = [p, p, p, p, p, i, i, i, i, ctypes.c_bool, p]
+        self.lib = sm120(nvfp4=fvk.__file__)
+        self.pack_layout = self.lib.nvfp4_skinny_pack
+        self.matmul = self.lib.nvfp4_skinny_gemm
         self.enabled = False
         self.special = {}
 

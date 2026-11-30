@@ -20,7 +20,7 @@ mkdir -p "$runtime" "$root/provenance/cogact" "$root/logs" "$root/arms/cogact"
 [[ -e "$runtime/build" ]] || ln -s "$anchor/build" "$runtime/build"
 [[ -e "$runtime/source" ]] || ln -s "$here" "$runtime/source"
 
-export PYTHONPATH="$west/runtime/FlashRT:$QMQ_COGACT_MODELS_ROOT:$VLA_ARCHIVE_ROOT/vla_native_kernels_20261126/mobi:$VLA_SLICEAWARE_V2_ROOT/humming-source:$sim/vendor:$sim/LIBERO:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages"
+export PYTHONPATH="$west/runtime/FlashRT:$QMQ_COGACT_MODELS_ROOT:$VLA_ARCHIVE_ROOT/vla_native_kernels_20261126/mobi:$VLA_SLICEAWARE_V2_ROOT/humming-source:$sim/vendor:$sim/LIBERO:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages${QMQ_KERNEL_ROOT:+:$QMQ_KERNEL_ROOT/bindings}"
 export CUDA_HOME="$VLA_CUDA_HOME" CXX="$VLA_TOOLS_ROOT/envs/repro/bin/x86_64-conda-linux-gnu-g++"
 export LD_LIBRARY_PATH="$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}"
 export VLA_PREVIOUS="$VLA_SHARED_ROOT" HUMMING_USE_TORCH_STABLE_API=0 HUMMING_CACHE_DIR="$root/cache/cogact/humming"

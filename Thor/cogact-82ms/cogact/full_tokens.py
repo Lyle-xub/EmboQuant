@@ -1,26 +1,17 @@
 """Fused Llama QKV/RoPE, unpadded causal attention and merged SwiGLU at 287 rows."""
-import ctypes as ct
 from statistics import median
 
 import torch
 from torch.nn import functional as F
-
-
-def load(path,name,args):
-    f=getattr(ct.CDLL(str(path)),name)
-    f.argtypes=args
-    f.restype=ct.c_int
-    return f
+from bindings.cogact_api import library
 
 
 def install(core,build):
     from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
 
-    p,i=ct.c_void_p,ct.c_int
-    rope=load(build/"slices.so","cogact_rope",[p,p,p,p,i,i,i,p])
-    inplace=load(build/"slices.so","cogact_rope_in_place",[p,p,p,i,i,i,p])
-    mathlib=build/"libcogact_opt.so"
-    swiglu=load(mathlib,"thor_cog_swiglu_bf16",[p,p,i,i,p])
+    slices = library(build/"slices.so", "slices")
+    rope, inplace = slices.cogact_rope, slices.cogact_rope_in_place
+    swiglu = library(build/"libcogact_opt.so", "swiglu").thor_cog_swiglu_bf16
     layers=core.vlm.llm_backbone.llm.model.layers
     t,h,d=287,32,128
     positions=torch.arange(t,device="cuda")[None]

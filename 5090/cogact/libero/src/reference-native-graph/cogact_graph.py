@@ -86,10 +86,10 @@ def all_camera_prefill(core):
 
 
 @contextmanager
-def freeze_solver_constants(core):
+def freeze_solver_constants(core, num_steps=10):
     from action_model import gaussian_diffusion, models, respace
 
-    sampler = core.action_model.create_ddim(ddim_step=10)
+    sampler = core.action_model.create_ddim(ddim_step=num_steps)
     assert core.action_model.ddim_diffusion is sampler
     table = torch.tensor(sampler.timestep_map, dtype=torch.long, device="cuda")
     coefficients = {}
@@ -134,7 +134,7 @@ def freeze_solver_constants(core):
         stack.enter_context(patch.object(respace._WrappedModel,"__call__",wrapped))
         stack.enter_context(patch.object(sampler,"ddim_sample_loop_progressive",MethodType(loop,sampler)))
         stack.enter_context(patch.object(models.TimestepEmbedder,"timestep_embedding",staticmethod(time_embedding)))
-        yield
+        yield sampler, table, coefficients, frequencies
 
 
 def decode(core, action):

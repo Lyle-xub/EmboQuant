@@ -1,5 +1,5 @@
 """Exact pixel normalization lookup and content-keyed prompt cache."""
-import ctypes as ct
+from bindings.cogact_api import library
 import hashlib
 
 import numpy as np
@@ -31,9 +31,7 @@ class Front:
         self.prompt=None
         self.ids=None
         self.pipe=pipe
-        self.call=ct.CDLL(str(lib)).cogact_rgb
-        self.call.argtypes=[ct.c_void_p]*4+[ct.c_int,ct.c_void_p]
-        self.call.restype=ct.c_int
+        self.call = library(lib, "slices").cogact_rgb
 
     def __call__(self,image,instruction):
         if instruction!=self.prompt:

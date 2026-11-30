@@ -1,16 +1,12 @@
 """Insert CUDA conditionals at the original Thor SigLIP, prefix and denoise loops."""
-import ast
 from collections import Counter
-import ctypes as ct
-import inspect
+from functools import partial
 from unittest.mock import patch
 
 import torch
 
-from router_helpers import ConditionalBackend
+from bindings.qmq_bindings import pi05 as pi05_native
 
-P=ct.c_void_p
-I=ct.c_int
 WIDTHS=(2,4,6,8)
 STAGE=slice(27,45)
 NAME_GROUPS={
@@ -21,40 +17,12 @@ NAME_GROUPS={
 
 
 def route_wrap(fn, stage, visit):
-    """Keep every upstream operation and replace only the host loop's body boundary."""
-    tree=ast.parse(inspect.getsource(fn))
-    compiled=tree.body[0]
+    from routed_stages import STAGES
 
-    def install(nodes, variable, slot, n):
-        target=[node for node in nodes if isinstance(node,ast.For) and
-                isinstance(node.target,ast.Name) and node.target.id==variable]
-        if len(target)!=1:
-            raise ValueError(f"Changed FlashRT {stage} iteration boundary")
-        loop=target[0]
-        closure=ast.parse("def run_selected():\n    pass").body[0]
-        closure.body=loop.body
-        replace=ast.parse(f"_dispatch({stage!r},{slot},x,{n},run_selected,stream)").body[0]
-        loop.body=[closure,replace]
-        return loop
-    if stage=="vision":
-        install(compiled.body,"l","l","S*D")
-    elif stage=="prefix":
-        install(compiled.body,"l","l","Se*D")
-    else:
-        steps=[x for x in compiled.body if isinstance(x,ast.For) and isinstance(x.target,ast.Name) and x.target.id=="s"]
-        if len(steps)!=1:
-            raise ValueError("Changed FlashRT denoise loop")
-        layers=[x for x in steps[0].body if isinstance(x,ast.For) and isinstance(x.target,ast.Name) and x.target.id=="l"]
-        if len(layers)!=1:
-            raise ValueError("Changed FlashRT action layer loop")
-        loop=layers[0]
-        closure=ast.parse("def run_selected():\n    pass").body[0]
-        closure.body=[loop]
-        here=steps[0].body.index(loop)
-        steps[0].body[here:here+1]=[closure,ast.parse("_dispatch('action',s,x,S*D,run_selected,stream)").body[0]]
-    env=dict(fn.__globals__,_dispatch=visit)
-    exec(compile(ast.fix_missing_locations(tree),inspect.getsourcefile(fn),"exec"),env)
-    return env[fn.__name__]
+    implementation = STAGES[stage]
+    if fn.__name__ != implementation.__name__:
+        raise ValueError(f"Unexpected stage function {fn.__name__!r} for {stage}")
+    return partial(implementation, dispatch=visit)
 
 
 class OpaqueAddress:
@@ -81,11 +49,7 @@ class NativeRouter:
         self.executed=torch.zeros_like(self.picked)
         self.force=torch.full_like(self.picked,-1)
         self.network,self.scales,self.bias=[torch.as_tensor(x,device="cuda",dtype=torch.float32) for x in scales]
-        self.api=ConditionalBackend(run/"librouter_fp16.so")
-        self.api.lib.ir_activation_mlp_switch.argtypes=[P,P,I,P,P,P,I,P,P,P,ct.POINTER(P)]
-        self.api.lib.ir_activation_mlp_switch.restype=I
-        self.api.lib.ir_delete.argtypes=[P]
-        self.api.lib.ir_delete.restype=I
+        self.api = pi05_native(run)
         self.enc_scale=frontend._enc_calib_scales.detach().cpu().tolist()
         self.ae_scale=frontend._ae_calib_scales.detach().cpu().view(10,18,4).tolist()
         self.vision_seen=(0,)
@@ -160,30 +124,32 @@ class NativeRouter:
 
         class Graph:
             def __init__(self):
-                self.handle=P()
-                self.nodes=ct.c_size_t()
+                self.handle = None
+                self.nodes = 0
                 self.seen=[]
                 self.replays=0
             def capture_begin(self):
                 if owner.active is not None:
                     raise ValueError("Unfinished routed capture")
                 self.stream=torch.cuda.current_stream()
-                owner.api("ir_new",ct.byref(self.handle),self.stream.cuda_stream)
-                owner.api("ir_start",self.handle)
+                self.handle = owner.api.create_graph(self.stream.cuda_stream)
+                owner.dense.check(owner.api.ir_start(self.handle), "Start QMQ graph capture")
                 owner.active=self
             def capture_end(self):
-                owner.api("ir_stop",self.handle)
-                owner.api("ir_instantiate",self.handle,ct.byref(self.nodes))
+                owner.dense.check(owner.api.ir_stop(self.handle), "End QMQ graph capture")
+                self.nodes = owner.api.instantiate_graph(self.handle)
                 owner.active=None
                 owner.graphs.append(self)
             def replay(self):
                 current=torch.cuda.current_stream()
                 self.stream.wait_stream(current)
-                owner.api("ir_replay",self.handle)
+                owner.dense.check(owner.api.ir_replay(self.handle), "Replay QMQ graph")
                 current.wait_stream(self.stream)
                 self.replays+=1
             def close(self):
-                owner.api("ir_delete",self.handle)
+                if self.handle is not None:
+                    owner.dense.check(owner.api.ir_delete(self.handle), "Close QMQ graph")
+                    self.handle = None
 
         f._siglip_graph=f._siglip_u8_graph=f._enc_ae_graph=None
         replacements={name:route_wrap(getattr(native,name),stage,self.visit) for name,stage in
@@ -193,5 +159,5 @@ class NativeRouter:
             f._capture_siglip_graph()
             f._capture_enc_ae_graph()
         expected=[list(range(27)),list(range(27)),list(range(27,55))]
-        if [g.seen for g in self.graphs]!=expected or not all(g.nodes.value for g in self.graphs):
+        if [g.seen for g in self.graphs]!=expected or not all(g.nodes for g in self.graphs):
             raise ValueError("Graph coverage did not contain all 55 original slots")

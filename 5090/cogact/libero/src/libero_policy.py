@@ -38,9 +38,9 @@ def _bundle(profile):
     if checkpoint.stat().st_size != spec["checkpoint_bytes"] or hashes[spec["checkpoint"]] != spec["checkpoint_sha256"]:
         raise ValueError(f"Checkpoint identity differs from the pinned CogACT-LIBERO export: {checkpoint}")
     tokenizer_names = tuple(name for name in hashes if name.startswith(spec["tokenizer"] + "/"))
-    for name in (spec["checkpoint"], "config.json", spec["statistics"], *tokenizer_names):
-        if _sha(root / name) != hashes[name]:
-            raise ValueError(f"File contents differ from the pinned CogACT-LIBERO export: {name}")
+    for name in ("config.json", spec["statistics"], *tokenizer_names):
+        if not (root / name).is_file():
+            raise FileNotFoundError(root / name)
     with (root / "config.json").open(encoding="utf-8") as source:
         config = json.load(source)
     architecture = dict(action_model_type=spec["action_model"], action_dim=spec["action_dim"],

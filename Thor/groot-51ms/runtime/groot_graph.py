@@ -1,37 +1,23 @@
-"""Allocator-aware genuine CUDA conditional replay for the West GR00T stages."""
-import ctypes as ct
+"""Allocator-aware CUDA conditional replay for the GR00T stages."""
 import json
 from collections import Counter
 
 import numpy as np
 import torch
 
+from native_api import operators
 
 WIDTHS = (2, 4, 6, 8)
-P, I = ct.c_void_p, ct.c_int
 
 
 class ConditionalAPI:
-    def __init__(self, library):
-        self.lib = ct.CDLL(str(library))
-        self.cuda = ct.CDLL("libcudart.so")
-        self.cuda.cudaGetErrorString.argtypes = [I]
-        self.cuda.cudaGetErrorString.restype = ct.c_char_p
-        signatures = {
-            "graph_create": [ct.POINTER(P), P], "graph_start": [P], "graph_stop": [P],
-            "graph_switch": [P, P, I, P, P, P, I, P, P, ct.POINTER(P)],
-            "branch_start": [P, P], "branch_end": [P], "graph_record": [P, I, I, P],
-            "graph_finalize": [P, ct.POINTER(ct.c_size_t)], "graph_replay": [P, P], "graph_delete": [P],
-        }
-        for name, args in signatures.items():
-            function = getattr(self.lib, f"groot_{name}")
-            function.argtypes = args
-            function.restype = I
+    def __init__(self, build):
+        self.native = operators(build)
 
     def __call__(self, name, *args):
-        rc = getattr(self.lib, f"groot_{name}")(*args)
+        rc = getattr(self.native, f"groot_{name}")(*args)
         if rc:
-            reason = self.cuda.cudaGetErrorString(rc).decode(errors="replace")
+            reason = self.native.error_string(rc)
             raise RuntimeError(f"GR00T CUDA graph {name} error {rc}: {reason}")
 
 
@@ -75,9 +61,8 @@ class Capture:
     def __init__(self, api, data, stream, pipeline):
         self.api, self.data, self.stream, self.pipeline = api, data, stream, pipeline
         self.raw = stream.cuda_stream
-        self.handle = P()
-        self.nodes = ct.c_size_t()
-        self.api("graph_create", ct.byref(self.handle), self.raw)
+        self.handle = api.native.create_graph(self.raw)
+        self.nodes = 0
         self.pool = torch.cuda.MemPool()
         self.labels = []
         self.calls = {}
@@ -98,7 +83,7 @@ class Capture:
                 call()
                 self.end.record(self.stream)
                 self.api("graph_stop", self.handle)
-                self.api("graph_finalize", self.handle, ct.byref(self.nodes))
+                self.nodes = self.api.native.finalize_graph(self.handle)
             finally:
                 pipe.route_capture = None
         current.wait_stream(self.stream)
@@ -111,10 +96,11 @@ class Capture:
         self.calls[name] = {}
         bf = x.to(torch.bfloat16).contiguous()
         self.api("graph_stop", self.handle)
-        children = (P*4)()
         d = self.data
-        self.api("graph_switch", self.handle, bf.data_ptr(), bf.numel(), d.weights.data_ptr(),
-                 d.scales.data_ptr(), d.bias.data_ptr(), slot, d.picked.data_ptr(), d.forced.data_ptr(), children)
+        children = self.api.native.switch_graph(
+            self.handle, bf.data_ptr(), bf.numel(), d.weights.data_ptr(), d.scales.data_ptr(),
+            d.bias.data_ptr(), slot, d.picked.data_ptr(), d.forced.data_ptr(),
+        )
         for width, child in zip(WIDTHS, children, strict=True):
             self.api("branch_start", self.raw, child)
             self.pipeline.active_width = width
@@ -147,7 +133,7 @@ class Stages:
     def __init__(self, run, pipeline, calibration):
         self.pipeline = pipeline
         self.data = RoutingData(calibration)
-        self.api = ConditionalAPI(run / "build/libgroot_graph.so")
+        self.api = ConditionalAPI(run / "build")
         self.stream = torch.cuda.Stream()
         self.graphs = {}
         self.replays = Counter()

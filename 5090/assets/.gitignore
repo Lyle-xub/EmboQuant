@@ -1,0 +1,3 @@
+# Frozen dependencies for the released replay, including the measured binaries.
+!*/
+!*.so

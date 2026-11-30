@@ -38,7 +38,7 @@ export QG128_GROOT_BF16_RESNORM_LIBRARY="$anchor/build/libqg128_bf16_resnorm_fpf
 unset QG128_PORT_SKINNY_TABLE QG128_GROOT_QUERY_CROSS_KV
 
 mobi=${VLA_GROOT_MOBIQUANT_SOURCE:-"${VLA_ARCHIVE_ROOT:?set VLA_ARCHIVE_ROOT or VLA_GROOT_MOBIQUANT_SOURCE}/vla_native_kernels_20261126/mobi"}
-export PYTHONPATH="$west/runtime/FlashRT:$models:$models/Isaac-GR00T:$mobi:$VLA_SHARED_ROOT/shared:$VLA_SLICEAWARE_V2_ROOT/humming-source:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages:$sim/LIBERO:$sim/vendor"
+export PYTHONPATH="$west/runtime/FlashRT:$models:$models/Isaac-GR00T:$mobi:$VLA_SHARED_ROOT/shared:$VLA_SLICEAWARE_V2_ROOT/humming-source:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages:$sim/LIBERO:$sim/vendor${QMQ_KERNEL_ROOT:+:$QMQ_KERNEL_ROOT/bindings}"
 export LIBERO_CONFIG_PATH="$sim/config" VLA_GROOT_SIM_SITE="$VLA_SHARED_ROOT/routing_lab/env/lib/python3.11/site-packages"
 export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
 export VLA_PREVIOUS="$VLA_SHARED_ROOT"

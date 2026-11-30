@@ -1,22 +1,15 @@
 from pathlib import Path
 """Optional same-route-depth FP4 execution from one resident D weight bank."""
 from contextlib import contextmanager
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 from statistics import median
 from unittest.mock import patch
 
 import torch
 
-from dense_gemm import I, P
-
-
 class NVFP4Pack:
     def __init__(self, run, *, palette=False):
-        name = "libprefix_qg128_nvfp4_palette.so" if palette else "libprefix_qg128_nvfp4.so"
-        self.lib = ct.CDLL(str(run/ name))
-        self.pack = self.lib.thor_qg128_to_nvfp4
-        self.pack.argtypes = [P] * 6 + [I] * 5 + [P]
-        self.pack.restype = I
+        self.pack = pi05_native(run, palette=palette).thor_qg128_to_nvfp4
         self.palette = palette
 
     def __call__(self, weight, bits, packed, sfb, stream, start=0, rows=None):

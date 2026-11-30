@@ -1,16 +1,12 @@
 """Use lane-local exact residuals in the existing single-primary prefix bank."""
 
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 
 
 def install_fast_bank(dense, run):
-    lib = ct.CDLL(str(run/"libbank_fast.so"))
-    repack = lib.thor_bank_repack_corrections
-    repack.argtypes = [ct.c_void_p, ct.c_void_p, ct.c_int, ct.c_void_p]
-    repack.restype = ct.c_int
-    fast_decode = lib.thor_bank_fast_decode
-    fast_decode.argtypes = [ct.c_void_p] * 9 + [ct.c_int] * 5 + [ct.c_void_p]
-    fast_decode.restype = ct.c_int
+    native = pi05_native(run)
+    repack = native.thor_bank_repack_corrections
+    fast_decode = native.thor_bank_fast_decode
     legacy_encode = dense.encode
     dense.bank_fast_layout = "QG128 eight-weight lane fragments, unchanged residual allocation"
 

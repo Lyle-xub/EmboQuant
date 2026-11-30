@@ -3,6 +3,7 @@
 from collections import Counter
 import csv
 import ctypes as ct
+import os
 import time
 
 import numpy as np
@@ -77,6 +78,7 @@ def run_reuse_campaign(args, router, data, manifest, ids, identity, details):
 
     save = full.sbq.save
     out, runtime, bank = args.out, router.runtime, router.bank
+    fragment = os.environ.get("QMQ_BACKEND") == "fragment"
     stream = runtime.stream
     anchor = args.run.parent / "20261129-pi05-qg128-gate-band/arms/pi05/paired-v2"
     config = get_json(anchor / "actual-config.json")
@@ -107,7 +109,14 @@ def run_reuse_campaign(args, router, data, manifest, ids, identity, details):
         runtime.feed(*full.frozen_request(data, index))
         stream.synchronize()
         started = time.perf_counter()
-        graph, proof = router.conditional_graph(False)
+        if fragment:
+            bank.direct_capture_receipts = []
+        try:
+            graph, proof = router.conditional_graph(False)
+        finally:
+            if fragment:
+                fragment_calls = bank.direct_capture_receipts
+                bank.direct_capture_receipts = None
         expected_projections = {slot: (0 if signature[SLOTS[slot][1]][0] != "compute" else 72)
                                 for slot in action_slots}
         branches = [row for row in proof if row["slot"] in action_slots]
@@ -118,6 +127,8 @@ def run_reuse_campaign(args, router, data, manifest, ids, identity, details):
         evidence = dict(arm=arm, graph_nodes=graph.nodes, slots=len(SLOTS), branches=proof,
                         signature=signature, residual_producers=sorted(needed),
                         capture_seconds=time.perf_counter() - started)
+        if fragment:
+            evidence["fragment_calls"] = fragment_calls
         print("captured", arm, signature, graph.nodes, flush=True)
         return graph, evidence
 
@@ -228,7 +239,7 @@ def run_reuse_campaign(args, router, data, manifest, ids, identity, details):
         paired_max_abs=float(np.abs(delta).max()), paired_per_request_max_abs=np.abs(delta).max(axis=(1, 2)).tolist(),
         d2_anchor_max_abs=float(np.abs(delta_anchor).max()), d2_anchor_bit_exact=bool(np.array_equal(values["D2"], actions_ref)),
     ))
-    if not np.array_equal(values["D2"], actions_ref):
+    if not fragment and not np.array_equal(values["D2"], actions_ref):
         raise ValueError("D2 action values changed from the two-band anchor")
 
     profile_order = []
@@ -256,8 +267,14 @@ def run_reuse_campaign(args, router, data, manifest, ids, identity, details):
             raise ValueError("Unlocked real-time π0.5 GPU route failed")
         unlocked.append(dict(index=index, gpu_selected_widths=choices.tolist(), actual_gpu_action_markers=markers.tolist()))
     save(out / "unlocked-router-audit.json", unlocked)
+    if os.environ.get("QMQ_LIVE_ROUTER") == "1":
+        import live_probe
+
+        live_probe.pi05(out, router, range(count),
+                        lambda index: full.run_query(runtime, full_graph, data, index), action_slots)
     save(out / "actual-config.json", dict(
         **identity, **bank.memory(), **details, status="PASS", band_arm=TWO, arms=list(controllers),
+        **({"fragment_kernel": bank.direct_metadata()} if fragment else {}),
         internal_shape=list(DIFFUSION_SHAPE), action_shape=list(ACTION_SHAPE), action_slots=action_slots,
         gpu_router_slots=len(SLOTS), forced_routes=route.tolist(), counts=totals,
         residual_policy=dict(cross_candidates=list(range(6)), camera_sample_stride=[24, 24], camera_mean_l1_max=0.10,

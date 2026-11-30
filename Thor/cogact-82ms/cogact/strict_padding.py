@@ -1,6 +1,6 @@
 """Single canonical QG128 source extended for the actual RTX NF4/FP8 consumers."""
 from dataclasses import dataclass
-import ctypes as ct
+from bindings.cogact_api import library as native_library
 
 import torch
 from torch.nn import functional as F
@@ -8,10 +8,7 @@ from torch.nn import functional as F
 
 class TailKernel:
     def __init__(self,library):
-        p,i=ct.c_void_p,ct.c_int
-        self.clear=ct.CDLL(str(library)).qg128_zero_extension
-        self.clear.argtypes=[p,p,p,i,i,i,i,i,p]
-        self.clear.restype=i
+        self.clear = native_library(library, "padding").qg128_zero_extension
 
 
 @dataclass

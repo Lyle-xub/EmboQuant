@@ -1,25 +1,25 @@
 """Graph-safe high-width E4M3 producers, verified against the archived RTX and prior Thor paths."""
 
-import ctypes as ct
 import hashlib
 from pathlib import Path
 from statistics import median
 
 import torch
 
-from cogact_ffn.native import _load,_call,I,P
+from bindings.cogact_api import library
+from cogact_ffn.native import _call
 
 
 class FP8Fusion:
     def __init__(self, build, engine, layers, stock_library, source):
         build=Path(build).resolve()
         self.engine=engine
-        self._norm=_load(build/"norm.so","strict_e4m3_norm",[P]*6+[ct.c_float,P])
-        self._gate=_load(build/"gate.so","strict_e4m3_gate",[P]*7)
-        self._rtxnorm=_load(build/"norm-oracle.so","rtx_norm_reference",[P,P,P,I,P])
-        self._rtxnorm.restype=None
-        self._rtxgate=_load(build/"gate.so","qg128_port_produce",[P]*5+[I]*5+[P])
-        self._swiglu=_load(stock_library,"thor_cog_swiglu_bf16",[P,P,I,I,P])
+        gate = library(build/"gate.so", "gate")
+        self._norm = library(build/"norm.so", "norm").strict_e4m3_norm
+        self._gate = gate.strict_e4m3_gate
+        self._rtxnorm = library(build/"norm-oracle.so", "norm_oracle").rtx_norm_reference
+        self._rtxgate = gate.qg128_port_produce
+        self._swiglu = library(stock_library, "swiglu").thor_cog_swiglu_bf16
         self.names={id(getattr(layer,key)):f"{i}.{key}" for i,layer in enumerate(layers)
                     for key in ("input_layernorm","post_attention_layernorm")}
         if len(self.names)!=64:
@@ -28,7 +28,7 @@ class FP8Fusion:
         self.compact=torch.empty(287*11008,dtype=torch.bfloat16,device=dev)
         self.partial=torch.empty(287,dtype=torch.float32,device=dev)
         self.lut=torch.empty(65536,dtype=torch.bfloat16,device=dev)
-        init=_load(build/"gate.so","strict_e4m3_lut",[P,P])
+        init = gate.strict_e4m3_lut
         _call(init,self.lut.data_ptr(),torch.cuda.current_stream(dev).cuda_stream)
         self.proofs={}
         self.timing={}

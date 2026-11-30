@@ -1,10 +1,9 @@
 """Check gains, active bytes, true zero extension and hardware output on real matrices."""
 from copy import copy
-import ctypes as ct
 from dataclasses import replace
-from pathlib import Path
 
 import torch
+from bindings.cogact_api import library
 from cogact_ffn.operands import expand
 
 
@@ -49,9 +48,7 @@ def qualify(bank):
         if low:
             # Use the original 5090 transcode, then mask logical tails
             # independently of the GPU adapter under test.
-            from cogact_ffn.native import _load,P,I
-            lib=Path(bank.route.strict_oracle)
-            oracle=_load(lib,"pi05_qg128_transcode",[P]*6+[I]*6+[P])
+            oracle = library(bank.route.strict_oracle, "rtx_low").pi05_qg128_transcode
             data=torch.empty_like(plan.payload)
             sfb=torch.empty_like(plan.sfb)
             rc=oracle(*(v.data_ptr() for v in original),gain.data_ptr(),data.data_ptr(),sfb.data_ptr(),

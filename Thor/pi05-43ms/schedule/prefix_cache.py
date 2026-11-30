@@ -1,17 +1,15 @@
 """Selected persistent prefix operand cache."""
 from contextlib import contextmanager
-import ctypes as ct
 import torch
+
+from bindings.qmq_bindings import pi05 as pi05_native
 
 
 class PrefixPayloads:
     def __init__(self,router,native):
         self.dense=router.dense
-        lib=ct.CDLL(str(native/"prefix-cache.so"))
-        p=ct.c_void_p
-        self.miss,self.join=lib.pi_prefix_miss,lib.pi_prefix_join
-        self.miss.argtypes=[p,p,ct.c_int]+[ct.POINTER(p)]*3
-        self.join.argtypes=[p]*4
+        api = pi05_native(native)
+        self.miss, self.join = api.prefix_miss, api.pi_prefix_join
         self.buffers={}
         self.tags=torch.full((18,),-1,dtype=torch.int32,device="cuda")
         self.state=None
@@ -32,9 +30,7 @@ class PrefixPayloads:
         if self.state is not None: raise ValueError("Concurrent use of a prefix operand cache")
         native=[]
         if bits!=8:
-            parent,join,child=(ct.c_void_p() for _ in range(3))
-            self.dense.check(self.miss(stream,self.tags[weights[0].layer].data_ptr(),bits,ct.byref(parent),
-                                       ct.byref(join),ct.byref(child)),"cache miss branch")
+            parent, join, child = self.miss(stream, self.tags[weights[0].layer].data_ptr(), bits)
         for w in weights:
             w8,other=self.buffers[id(w)]
             if bits!=8:

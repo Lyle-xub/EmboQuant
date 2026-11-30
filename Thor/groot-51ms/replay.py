@@ -10,7 +10,7 @@ import sys
 
 
 MODEL = Path(__file__).resolve().parent
-CORE = MODEL.parent / "core"
+CORE = MODEL.parents[1] / "Kernal"
 sys.path.insert(0, str(CORE))
 from workspace import Assets
 
@@ -25,6 +25,12 @@ def verify_source():
     for name in ("pack_nk_window", "dense_2sm", "single_bank", "bank_fast", "qg128_action_chain"):
         if not (CORE / "kernels" / f"{name}.cu").is_file():
             raise FileNotFoundError(CORE / "kernels" / f"{name}.cu")
+    for path in (MODEL / "runtime").glob("*.py"):
+        compile(path.read_bytes(), str(path), "exec")
+    for name in ("groot.cpp", "python_call.hpp", "qmq_bindings.py"):
+        path = CORE / "bindings" / name
+        if not path.is_file():
+            raise FileNotFoundError(path)
 
 
 def main():

@@ -11,6 +11,8 @@ import json
 import torch
 from torch import nn
 
+from qmq_bindings import sm120
+
 
 P,I,F,B=ct.c_void_p,ct.c_int,ct.c_float,ct.c_bool
 
@@ -49,27 +51,23 @@ class NativePort:
         root=Path(os.environ["QG128_PORT"])
         self.fvk=flash_rt_kernels
         self.run=self.fvk.GemmRunner()
-        upstream=ct.CDLL(str(root/"build/upstream.so"))
-        decoder=ct.CDLL(str(root/"build/libpi05_denoise_consumers.so"))
+        consumers = sm120(nvfp4=root / "build/upstream.so",
+                          fp8=root / "build/libpi05_denoise_consumers.so", prefill=True)
         transcode=ct.CDLL(str(root/"build/libpi05_qg128_stream.so"))
         self.convert=symbol(transcode,"pi05_qg128_transcode",[P]*6+[I]*6+[P])
         self.convert_band=symbol(transcode,"pi05_qg128_gate_band_transcode",[P]*5+[I]*5+[P])
-        self.nvfp4=symbol(upstream,"_ZN8flash_rt4gemm33nvfp4_gemm_bias_res_bf16out_sm120EPKvS2_S2_S2_S2_S2_PviiiPKffiP11CUstream_st",
-                          [P]*7+[I]*3+[P,F,I,P])
-        self.a4=symbol(upstream,"_ZN8flash_rt13nvfp4_prefill5quantEPK13__nv_bfloat16iPhS4_PKfiiP11CUstream_st",
-                       [P,I,P,P,P,I,I,P])
-        self.skinny4=symbol(upstream,"_ZN8flash_rt12nvfp4_skinny13gemm_bf16_actEPK13__nv_bfloat16PKfPKvS7_PfiiiibP11CUstream_st",
-                           [P]*5+[I]*4+[B,P])
-        self.skinny4_packed=symbol(upstream,"_ZN8flash_rt12nvfp4_skinny4gemmEPKvS2_S2_S2_PfiiiibP11CUstream_st",
-                                  [P]*5+[I]*4+[B,P])
-        self.skinny8=symbol(decoder,"_ZN8flash_rt15pi05_dec_skinny4gemmEPKvS2_PfiiiibP11CUstream_st",
-                           [P]*3+[I]*4+[B,P])
-        self.cfg={}
-        for fmt,lib,space in ((4,upstream,"12nvfp4_skinny"),(8,decoder,"15pi05_dec_skinny")):
-            supports=symbol(lib,f"_ZN8flash_rt{space}15config_supportsEiii",[I]*3,B)
-            chunk=symbol(lib,f"_ZN8flash_rt{space}14config_k_chunkEi",[I])
-            count=symbol(lib,f"_ZN8flash_rt{space}12config_countEv",[])()
-            self.cfg[fmt]=(supports,[(i,chunk(i)) for i in range(count)])
+        self.nvfp4 = consumers.nvfp4_gemm
+        self.a4 = consumers.nvfp4_quantize
+        self.skinny4 = consumers.nvfp4_skinny_gemm_bf16
+        self.skinny4_packed = consumers.nvfp4_skinny_gemm
+        self.skinny8 = consumers.fp8_skinny_gemm
+        self.cfg = {}
+        formats = (
+            (4, consumers.nvfp4_config_supports, consumers.nvfp4_config_chunk, consumers.nvfp4_config_count),
+            (8, consumers.fp8_config_supports, consumers.fp8_config_chunk, consumers.fp8_config_count),
+        )
+        for width, supports, chunk, count in formats:
+            self.cfg[width] = (supports, [(i, chunk(i)) for i in range(count())])
         glue=ct.CDLL(str(root/"build/libqg128_native_port.so"))
         self.reduce=symbol(glue,"qg128_native_reduce",[P]*5+[I]*3+[P])
         self.finish=symbol(glue,"qg128_native_finish",[P]*3+[I]*3+[P])

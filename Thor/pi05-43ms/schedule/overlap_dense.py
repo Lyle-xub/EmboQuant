@@ -1,13 +1,13 @@
 from pathlib import Path
 """Double-buffer the routed QG128 operands without adding resident weight copies."""
 from contextlib import contextmanager
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 import json
 from collections import Counter
 
 import torch
 
-from dense_gemm import Dense2SM, P, I
+from dense_gemm import Dense2SM
 from native_router import NativeRouter
 
 
@@ -19,16 +19,13 @@ class OverlappedDense(Dense2SM):
         self.ready=[torch.cuda.Event() for _ in range(2)]
         self.free=[torch.cuda.Event() for _ in range(2)]
         self.frame=None
-        self.tiledlib=ct.CDLL(str(run/"libthor_gate_pack_tiled.so"))
-        self.tiled=self.tiledlib.thor_gate_pack_tiled
-        self.tiled.argtypes=[P]*5+[I,I,I,I,P]
-        self.tiled.restype=I
-        rules=Path(__file__).resolve().parents[1]/"config/pack.json"
-        self.tiled_candidates={}
+        self.tiled = pi05_native(run).thor_gate_pack_tiled
+        rules = Path(__file__).resolve().parents[1] / "config/pack.json"
+        self.tiled_candidates = {}
         for choice in json.loads(rules.read_text()):
-            if choice["op"]=="pack" and choice["chosen"] is not None:
-                kind,k,n,bits=choice["geometry"]
-                self.tiled_candidates[k,n,bits]=choice["chosen"]
+            if choice["op"] == "pack" and choice["chosen"] is not None:
+                _, k, n, bits = choice["geometry"]
+                self.tiled_candidates[k, n, bits] = choice["chosen"]
         self.qualified_tiles={}
         self.tiling_check=[]
 

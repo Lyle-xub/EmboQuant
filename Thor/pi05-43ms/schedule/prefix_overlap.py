@@ -1,13 +1,12 @@
 """Operate on one retiled Gate/Up and Down bank with a per-layer scratch schedule."""
 from contextlib import contextmanager
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 import json
 from statistics import median
 
 import torch
 
 from action_packed import HybridDense
-from dense_gemm import P,I
 
 
 def reshape_fixed_geometry(dense,shapes,prior):
@@ -23,16 +22,9 @@ class PrefixDense(HybridDense):
     def __init__(self,run):
         super().__init__(run)
         self.bands,self.early=4,True
-        self.nk_lib=ct.CDLL(str(run/"libpack_nk_window.so"))
-        self.nk=self.nk_lib.thor_qg128_nk_window
-        self.nk.argtypes=[P]*5+[I]*7+[P]
-        self.nk.restype=I
-        self.window_lib=None
-        if self.bands>1:
-            self.window_lib=ct.CDLL(str(run/"libgemm_window.so"))
-            self.window=self.window_lib.thor_2sm_window
-            self.window.argtypes=[P]*3+[I]*4+[ct.c_float,P,P,ct.c_size_t,I,P]
-            self.window.restype=I
+        native = pi05_native(run)
+        self.nk = native.thor_qg128_nk_window
+        self.window = native.thor_2sm_window
         self.kind_cfg={}
         self.prefix_proof=[]
         self.projection_proof=[]

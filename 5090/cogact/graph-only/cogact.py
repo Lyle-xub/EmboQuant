@@ -3,19 +3,18 @@
 import argparse
 from contextlib import ExitStack, contextmanager
 import hashlib
-import inspect
 import json
 import os
 from pathlib import Path
 import sys
-from textwrap import dedent
 import time
-from types import MethodType
 from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
 import torch
+
+from cogact_base import load_checkpoint, native_predict
 
 
 HERE = Path(__file__).resolve().parent
@@ -89,38 +88,13 @@ def checkpoint_identity():
 
 
 def load_policy():
-    sys.path.insert(0, str(MODELS))
-    from factory_cogact import load
-
-    # Reuse the existing checkpoint loader and stop before its historical
-    # query fixtures are read. The checkpoint and source model remain pinned.
-    source = dedent(inspect.getsource(load))
-    source, marker, _ = source.partition('    sample = BASE / "CogACT/scripts/aml/test_image.png"')
-    if not marker:
-        raise RuntimeError("Unexpected CogACT loader source")
-    namespace = dict(load.__globals__)
-    exec(compile(source + "    return model\n", inspect.getsourcefile(load), "exec"), namespace)
-    core = namespace["load"]()
+    core = load_checkpoint(MODELS, CHECKPOINT)
     model_checkpoint = next(parameter for parameter in core.action_model.net.parameters())
     assert model_checkpoint.dtype == torch.float32
     core.action_model.create_ddim(ddim_step=STEPS)
     assert core.action_model.ddim_diffusion.num_timesteps == STEPS
     assert (core.future_action_window_size + 1, core.action_model.in_channels) == (16, 7)
     return core
-
-
-def native_predict(core):
-    original = inspect.unwrap(core.predict_action.__func__)
-    source = dedent(inspect.getsource(original)).replace("@torch.inference_mode()\n", "", 1)
-    signature = "    **kwargs: str\n"
-    draw = "torch.randn(B, self.future_action_window_size+1, self.action_model.in_channels, device=cognition_features.device).to(model_dtype)"
-    if source.count(signature) != 1 or source.count(draw) != 1:
-        raise RuntimeError("Unexpected CogACT predict_action noise source")
-    source = source.replace(signature, "    *, initial_noise,\n" + signature)
-    source = source.replace(draw, "initial_noise.to(device=cognition_features.device, dtype=model_dtype)")
-    namespace = dict(original.__globals__)
-    exec(compile(source, inspect.getsourcefile(original), "exec"), namespace)
-    return MethodType(namespace["predict_action"], core)
 
 
 def protocol(core):

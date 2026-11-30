@@ -2,7 +2,7 @@
 set -euo pipefail
 pkg=$(cd "$(dirname "$0")" && pwd -P)
 src="$pkg/kernels"
-core=$(cd "$pkg/../core/kernels" && pwd -P)
+core=$(cd "$pkg/../../Kernal/kernels" && pwd -P)
 native=$(realpath "${1:?fresh native output directory}")
 flash=$(realpath "${2:?FlashRT source directory}")
 cutlass=$(realpath "${3:?CUTLASS headers directory}")
@@ -28,6 +28,6 @@ done
 "$nvcc" "${flags[@]}" --ftz=true --prec-div=false "$src/gate_pack_tiled.cu" -o "$native/libthor_gate_pack_tiled.so"
 "$nvcc" "${flags[@]}" "${a16[@]}" "$src/skinny_slice_a16_sm120.cu" -o "$native/libthor_skinny_a16.so"
 "$nvcc" "${flags[@]}" "${a16[@]}" -DTHOR_ACTION_GROUPED=1 -DTHOR_ACTION_SHARED_A=1 "$src/action_register_sm110.cu" -o "$native/libthor_action_register.so"
-python3 "$pkg/tools/action_prepare.py" "$src/action_register_sm110.cu" "$native/action_register_io.generated.cu"
-"$nvcc" "${flags[@]}" "${a16[@]}" -DTHOR_ACTION_GROUPED=1 -DTHOR_ACTION_SHARED_A=1 "$native/action_register_io.generated.cu" -o "$native/libaction_io.so"
+"$nvcc" "${flags[@]}" "${a16[@]}" -DTHOR_ACTION_GROUPED=1 -DTHOR_ACTION_SHARED_A=1 -DQMQ_ACTION_FP16_OUTPUT=1 \
+    "$src/action_register_sm110.cu" -o "$native/libaction_io.so"
 "$nvcc" "${flags[@]}" "$src/prefix_cache.cu" -o "$native/prefix-cache.so"

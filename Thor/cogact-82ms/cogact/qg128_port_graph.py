@@ -1,6 +1,5 @@
 """Allocator-aware child graphs for the MoBiQuant activation router."""
 
-import ctypes as ct
 from pathlib import Path
 import os
 from contextlib import contextmanager,nullcontext
@@ -9,7 +8,7 @@ import numpy as np
 import torch
 
 from router_weights import load_router_weights
-from router_helpers import ConditionalBackend
+from bindings.qmq_bindings import router as router_native
 
 
 WIDTHS=(2,4,6,8)
@@ -23,26 +22,7 @@ class RoutedCapture:
         self.dispatch=os.environ.get("QG128_ROUTER_DISPATCH","switch")
         if self.dispatch not in ("switch","preferred","device-tail"):
             raise ValueError(f"Unknown GPU router dispatch {self.dispatch}")
-        self.api=ConditionalBackend(Path(os.environ["QG128_ROUTER_GRAPH_LIBRARY"]))
-        p,i=ct.c_void_p,ct.c_int
-        entries=[
-            ("ir_activation_mlp_switch",[p,p,i,p,p,p,i,p,p,p,ct.POINTER(p)]),
-            ("ir_replay_children",[p,p]),
-        ]
-        if self.dispatch=="preferred":
-            entries.append(("ir_default_or_alternate",[p,p,i,p,p,p,i,p,p,p,i,ct.POINTER(p)]))
-        if self.dispatch=="device-tail":
-            entries.extend((("ir_device_tail",[p,p,i,p,p,p,i,p,p,p,p,p]),
-                            ("ir_device_upload",[p,ct.POINTER(p),ct.POINTER(ct.c_size_t)]),
-                            ("ir_device_append",[p,p])))
-        if port.device_depth:
-            entries.append(("ir_score_depth",[p,i,p,p,p,i,p,p,p,p]))
-        if os.environ.get("QG128_COGACT_PREFIX_EVENTS")=="timer":
-            entries.append(("ir_stamp_prefix",[p,p]))
-        for name,args in entries:
-            entry=getattr(self.api.lib,name)
-            entry.argtypes=args
-            entry.restype=i
+        self.api = router_native(Path(os.environ["QG128_ROUTER_GRAPH_LIBRARY"]))
         self.raw=stream.cuda_stream
         self.root=self.handle=self.new_graph()
         self.roots=[self.root]
@@ -87,9 +67,12 @@ class RoutedCapture:
         self.weights=torch.from_numpy(values).cuda()
 
     def new_graph(self):
-        handle=ct.c_void_p()
-        self.api("ir_new",ct.byref(handle),self.raw)
-        return handle
+        return self.api.create(self.raw)
+
+    def call(self, operation, *args):
+        code = operation(*args)
+        if code:
+            raise RuntimeError(f"{operation.__name__}: CUDA error {code}: {self.api.cuda_error(code)}")
 
     @contextmanager
     def override(self,bits):
@@ -109,35 +92,28 @@ class RoutedCapture:
             finally:
                 if self.parent_open:
                     self.stop_parent()
-            count=ct.c_size_t()
-            if self.dispatch=="device-tail" and self.conditional:
-                order=[]
-                total=0
-                for children,continuation in reversed(self.device_steps):
-                    row=[]
+            if self.dispatch == "device-tail" and self.conditional:
+                order = []
+                total = 0
+                for children, continuation in reversed(self.device_steps):
+                    row = []
                     for graph in children:
-                        entry=ct.c_void_p()
-                        self.api("ir_device_append",graph,continuation)
-                        self.api("ir_device_upload",graph,ct.byref(entry),ct.byref(count))
-                        total+=count.value
-                        row.append(entry.value)
+                        self.call(self.api.ir_device_append, graph, continuation)
+                        entry, nodes = self.api.upload(graph)
+                        total += nodes
+                        row.append(entry)
                     order.append(row)
-                entry=ct.c_void_p()
-                self.api("ir_device_upload",self.root,ct.byref(entry),ct.byref(count))
-                count.value+=total
-                self.device_order[:len(order)].copy_(torch.tensor(order[::-1],dtype=torch.int64))
+                _, nodes = self.api.upload(self.root)
+                total += nodes
+                self.device_order[:len(order)].copy_(torch.tensor(order[::-1], dtype=torch.int64))
             else:
-                total=0
-                for graph in self.roots:
-                    self.api("ir_instantiate",graph,ct.byref(count))
-                    total+=count.value
-                count.value=total
+                total = sum(self.api.instantiate(graph) for graph in self.roots)
             self.forced.copy_(self.host_force)
-        self.nodes=count.value
+        self.nodes = total
         return output
 
     def start_parent(self):
-        self.api("ir_start",self.handle)
+        self.call(self.api.ir_start, self.handle)
         self.parent_open=True
         if self.weight_plan is not None:
             prefetch=self.parent_prefetch[len(self.labels)]
@@ -149,7 +125,7 @@ class RoutedCapture:
         if self.parent_context is not None:
             self.parent_context.__exit__(None,None,None)
             self.parent_context=None
-        self.api("ir_stop",self.handle)
+        self.call(self.api.ir_stop, self.handle)
         self.parent_open=False
 
     def slot(self,name,default_bit):
@@ -167,7 +143,7 @@ class RoutedCapture:
             raise ValueError("Device-depth capture needs a single prefix stream")
         slot=self.slot(name,default_bit)
         x=x.to(torch.bfloat16).contiguous()
-        self.api("ir_score_depth",x.data_ptr(),x.numel(),self.weights.data_ptr(),self.scale.data_ptr(),
+        self.call(self.api.ir_score_depth, x.data_ptr(),x.numel(),self.weights.data_ptr(),self.scale.data_ptr(),
                  self.bias.data_ptr(),slot,self.desired.data_ptr(),self.features.data_ptr() if self.audit else None,
                  self.forced.data_ptr()+4*slot,self.raw)
         self.depth_counts[slot]=0
@@ -200,11 +176,11 @@ class RoutedCapture:
             self.start_parent()
         if not self.conditional:
             self.stop_parent()
-            self.api("ir_start",self.handle)
+            self.call(self.api.ir_start, self.handle)
             prefetch=self.branch_prefetch[slot][default_bit]
             with (prefetch.active() if prefetch else nullcontext()):
                 output=func()
-            self.api("ir_stop",self.handle)
+            self.call(self.api.ir_stop, self.handle)
             self.start_parent()
             return output
         x=x.to(torch.bfloat16).contiguous()
@@ -215,20 +191,19 @@ class RoutedCapture:
         if self.dispatch=="device-tail":
             children=[self.new_graph() for _ in WIDTHS]
             after=self.new_graph()
-            self.api("ir_device_tail",*args,self.device_order[slot].data_ptr(),self.device_error.data_ptr())
+            self.call(self.api.ir_device_tail, *args,self.device_order[slot].data_ptr(),self.device_error.data_ptr())
             self.device_steps.append((children,after))
         else:
-            children=(ct.c_void_p*4)()
-            if self.dispatch=="preferred":
-                self.api("ir_default_or_alternate",*args,WIDTHS.index(default_bit),children)
+            if self.dispatch == "preferred":
+                children = self.api.split_preferred(*args, WIDTHS.index(default_bit))
             else:
-                self.api("ir_activation_mlp_switch",*args,children)
+                children = self.api.split(*args)
         output=None
         for bit,child in zip(WIDTHS,children,strict=True):
             if self.dispatch=="device-tail":
-                self.api("ir_start",child)
+                self.call(self.api.ir_start, child)
             else:
-                self.api("ir_branch_start",self.raw,child)
+                self.call(self.api.ir_branch_start, self.raw,child)
             prefetch=self.branch_prefetch[slot][bit] if self.weight_plan is not None else None
             try:
                 with self.override(None if bit==default_bit else bit),(prefetch.active() if prefetch else nullcontext()):
@@ -237,12 +212,12 @@ class RoutedCapture:
                     output=allocate(candidate)
                 copy_tensors(output,candidate)
                 if self.audit:
-                    self.api("ir_record",self.executed.data_ptr(),slot,bit,self.raw)
+                    self.call(self.api.ir_record, self.executed.data_ptr(),slot,bit,self.raw)
             finally:
                 if self.dispatch=="device-tail":
-                    self.api("ir_stop",child)
+                    self.call(self.api.ir_stop, child)
                 else:
-                    self.api("ir_branch_stop",self.raw)
+                    self.call(self.api.ir_branch_stop, self.raw)
             self.branches.append(dict(slot=name,bits=bit,table=(bit==default_bit)))
         if self.dispatch=="device-tail":
             self.handle=after
@@ -255,10 +230,10 @@ class RoutedCapture:
             self.depth_receipts.fill_(-1)
         outer=torch.cuda.current_stream().cuda_stream
         for graph in self.roots:
-            self.api("ir_replay_children",graph,outer)
+            self.call(self.api.ir_replay_children, graph,outer)
 
     def stamp_prefix(self,clock,index):
-        self.api("ir_stamp_prefix",clock[index].data_ptr(),self.raw)
+        self.call(self.api.ir_stamp_prefix, clock[index].data_ptr(),self.raw)
 
     def check_replays(self):
         if self.dispatch=="device-tail":

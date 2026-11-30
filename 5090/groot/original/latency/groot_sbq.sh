@@ -17,7 +17,7 @@ out="$run/arms/groot/$attempt"
 mkdir -p "$run/arms/groot" "$run/arms/groot/cache/"{torch,triton,humming}
 mkdir "$out"
 mobi=${VLA_GROOT_MOBIQUANT_SOURCE:-"${VLA_ARCHIVE_ROOT:?set VLA_ARCHIVE_ROOT or VLA_GROOT_MOBIQUANT_SOURCE}/vla_native_kernels_20261126/mobi"}
-export PYTHONPATH="$west/runtime/FlashRT:$models:$mobi:$VLA_SHARED_ROOT/shared:$VLA_SLICEAWARE_V2_ROOT/humming-source:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages"
+export PYTHONPATH="$west/runtime/FlashRT:$models:$mobi:$VLA_SHARED_ROOT/shared:$VLA_SLICEAWARE_V2_ROOT/humming-source:$VLA_SHARED_ROOT/humming_lab/env/lib/python3.11/site-packages${QMQ_KERNEL_ROOT:+:$QMQ_KERNEL_ROOT/bindings}"
 export VLA_PREVIOUS="$VLA_SHARED_ROOT"
 export CUDA_HOME=${VLA_CUDA_HOME:-"${CUDA_HOME:?set VLA_CUDA_HOME or CUDA_HOME}"}
 default_cxx=c++

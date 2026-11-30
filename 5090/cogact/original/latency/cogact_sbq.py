@@ -578,7 +578,8 @@ def profile_pair(engine,requests,arms,out,receipts):
         data=json.load(stream)
     events=data["traceEvents"]
     for arm in arms:
-        marker,=[e for e in events if e.get("name")=="CogACT timed graph "+arm and e.get("ph")=="X"]
+        marker, = [e for e in events if e.get("name") == "CogACT timed graph " + arm
+                   and e.get("ph") == "X" and e.get("cat") == "user_annotation"]
         begin,end=marker["ts"],marker["ts"]+marker["dur"]
         arm_events=[e for e in events if e.get("ph")=="M" or begin<=e.get("ts",0)<=end]
         launches=[e["name"] for e in arm_events if "cudagraphlaunch" in e.get("name","").casefold()]
@@ -796,7 +797,16 @@ def main():
     state = SimpleNamespace(current=-1)
     native_port = None
     if os.environ.get("QG128_PORT_MODE") in ("native","full"):
-        from qg128_native_port import NativePort
+        from qg128_native_port import NativePort, PortBank
+
+        if os.environ.get("QMQ_FRAGMENT_MODEL") == "cogact":
+            from qmq_native_fragment import install
+
+            install(NativePort, PortBank)
+            if int(os.environ.get("QMQ_COGACT_FP8_PACKET_CACHE_MIB", "0")) != 0:
+                from qmq_cogact_packet_cache import install as install_packet_cache
+
+                install_packet_cache(NativePort)
         native_port = NativePort()
     packed = install_a16(core, state,native_port)
     if os.environ.get("QG128_COGACT_AUDIT_VECTOR")=="1":
@@ -840,6 +850,15 @@ def main():
     write(args.out / "status.json", dict(status="PASS", arms=arms,
                                          graph_executor="cudaGraphLaunch via ir_replay_children"))
 
+    if os.environ.get("QMQ_LIVE_ROUTER") == "1":
+        import live_probe
+
+        live_probe.cogact(args.out, engine, ReuseController(False, engine.depths), requests)
+
 
 if __name__ == "__main__":
+    if os.environ.get("QMQ_FRAGMENT_MODEL") == "cogact" and os.environ.get("QMQ_COGACT_PROMPT_TOKENS") == "1":
+        from cogact_prompt_tokens import install_prompt_tokens
+
+        install_prompt_tokens(PairedCogACTPipeline)
     main()

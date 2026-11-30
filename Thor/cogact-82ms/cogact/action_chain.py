@@ -1,5 +1,5 @@
 """Four precision branches of the released CogACT action residual/normalization schedule."""
-import ctypes as ct
+from bindings.cogact_api import library
 from types import SimpleNamespace
 
 import torch
@@ -59,10 +59,7 @@ def cogact_action_chain(engine,port,attention,pointwise):
 
 
 def install(pipeline,build):
-    p,i=ct.c_void_p,ct.c_int
-    fn=ct.CDLL(str(build/"action-chain.so")).qg128_cogact_resnorm
-    fn.argtypes=[p]*6+[i]*8+[ct.c_float,p]
-    fn.restype=i
+    fn = library(build/"action-chain.so", "action").qg128_cogact_resnorm
     port=SimpleNamespace(cogact_resnorm=fn,action_chain_checks={})
     cogact_action_chain(pipeline,port,short_attention,pointwise)
     return port.action_chain_checks

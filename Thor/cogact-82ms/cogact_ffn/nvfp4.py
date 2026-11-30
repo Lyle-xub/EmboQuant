@@ -1,18 +1,18 @@
 """Thor FlashRT NVFP4 projection fed by a live-width QG128 weight conversion."""
 
 from dataclasses import dataclass
-import ctypes as ct
 import importlib
 from pathlib import Path
 from statistics import median
 import sys
 
 import torch
+from bindings.cogact_api import library as native_library
 
 try:
-    from .native import I, P, _call, _load
+    from .native import _call
 except ImportError:  # Standalone qualification script.
-    from native import I, P, _call, _load
+    from native import _call
 
 
 def flashrt_fp4(package):
@@ -47,7 +47,7 @@ class FP4Bank:
 
 class NativeNVFP4:
     def __init__(self, pack_library, package, max_rows=512, device="cuda"):
-        self.pack = _load(pack_library, "live_nvfp4_pack", [P]*9 + [I, I, P])
+        self.pack = native_library(pack_library, "nvfp4").live_nvfp4_pack
         self.fp4 = flashrt_fp4(package)
         self.device = torch.empty(0,device=device).device
         self.max_rows = max_rows
@@ -60,12 +60,11 @@ class NativeNVFP4:
         self.tile_workspace = self.activation[:0]
 
     def set_tiles(self, library, choices):
-        self.tile_gemm = _load(library,"live_fp4_gemm_variant",[P]*5+[I]*4+[P,ct.c_size_t,P,P])
-        size = _load(library,"live_fp4_workspace",[I]*4)
-        size.restype = ct.c_size_t
+        native = native_library(library, "fp4_tiles")
+        self.tile_gemm = native.live_fp4_gemm_variant
         for m,n,k,tile in choices:
             self.tiles[m,n,k] = tile
-            self.tile_workspace = self._grow(self.tile_workspace,max(16,size(m,n,k,tile)))
+            self.tile_workspace = self._grow(self.tile_workspace,max(16,native.live_fp4_workspace(m,n,k,tile)))
 
     def _grow(self, t, size, *, zero=False):
         if t.numel() >= size:
@@ -73,7 +72,7 @@ class NativeNVFP4:
         return (torch.zeros if zero else torch.empty)(size,dtype=t.dtype,device=self.device)
 
     def enable_padding(self, library):
-        self.pack_padded = _load(library,"live_nvfp4_padded",[P]*9 + [I]*4 + [P])
+        self.pack_padded = native_library(library, "nvfp4_padded").live_nvfp4_padded
 
     def prepare_padded(self, words, scale, center, logical_k, cache=True):
         if (words.shape[1],logical_k) not in ((4304,1152),(1152,4304)) or words.shape[2]*16!=logical_k:

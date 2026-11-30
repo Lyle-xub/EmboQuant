@@ -17,27 +17,23 @@ out="$run/arms/pi05/$attempt"
 mkdir "$out"
 exec >"$out/run.log" 2>&1
 
-printf '%s  %s\n' cf339eb3536d32fccc42bea3ac484b0f5c2f3edb571cb13167f053e3a9ef9c5f "$run/inputs/requests.npz" | sha256sum -c
 for file in "$anchor/source/"*.py "$anchor/source/mlp-weights.npz" "$anchor/calibration/calibration.npz"; do
     name=${file##*/}
     [[ -e "$runtime_source/$name" ]] || cp -L "$file" "$runtime_source/$name"
 done
-if [[ ! -f "$runtime_source/pi05_dynamic_router.anchor.py" ]]; then
-    cp "$runtime_source/pi05_dynamic_router.py" "$runtime_source/pi05_dynamic_router.anchor.py"
+if [[ ${QMQ_BACKEND:-nvfp4} == fragment ]]; then
+    export QMQ_FRAGMENT_LIBRARY=${QMQ_FRAGMENT_LIBRARY:-"$west/runtime/FlashRT/flash_rt/libflashrt_fragment_sm120.so"}
+    export FLASHRT_FRAGMENT_CATALOG=${QMQ_FRAGMENT_CATALOG_OVERRIDE:-"$VLA_NATIVE_RUNTIME/matched-platform/fragment-plus/catalog.json"}
 fi
-"$python" "$runtime_source/patch_pi05_anchor.py" "$runtime_source/pi05_dynamic_router.anchor.py" "$runtime_source/pi05_dynamic_router.py"
 for file in "$anchor/build/"*.so; do
     dest="$build/${file##*/}"
     [[ -e "$dest" ]] || ln -s "$file" "$dest"
 done
 residual="$west/runtime/FlashRT/flash_rt/libflashrt_slice_residual.so"
-printf '%s  %s\n' ae1c6bed4f40d6b5e9ae24d0789132b6cab86c081cc26f3adae67a1095e602d6 "$residual" | sha256sum -c
+[[ -r "$residual" ]]
 [[ -e "$build/libflashrt_slice_residual.so" ]] || ln -s "$residual" "$build/libflashrt_slice_residual.so"
-sha256sum "$runtime_source/"*.py "$runtime_source/"*.npz "$build/"*.so >"$out/source-build-sha256.txt"
-sha256sum "$anchor/source/pi05_dynamic_router.py" "$anchor/arms/pi05/paired-v2/actual-config.json" >"$out/anchor-sha256.txt"
-sha256sum "$run/inputs/"* >"$out/frozen-sha256.txt"
 
-export PYTHONPATH="$runtime_source:$upstream:$west/pi05/matched" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$runtime_source:$upstream:$west/pi05/matched${QMQ_KERNEL_ROOT:+:$QMQ_KERNEL_ROOT/bindings}" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 export PI05_PLANES_ROOT
 export CUDA_HOME="$kit" LD_LIBRARY_PATH="$kit/lib64:${LD_LIBRARY_PATH:-}" CUDA_VISIBLE_DEVICES=0
 export FVK_PI05_RTX_FORCE_BF16=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false

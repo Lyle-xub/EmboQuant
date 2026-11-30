@@ -1,32 +1,20 @@
 from contextlib import contextmanager
-import ctypes as ct
-import json,os,sys
-from pathlib import Path
 from unittest.mock import patch
 import torch
 
 class StageEvents:
     def __init__(self):
-        self.lib=ct.CDLL("libcudart.so")
         self.ev={}
         self.count={}
-        self.anchor=self.event()
+        self.anchor=torch.cuda.Event(enable_timing=True)
         for phase in ("vision","prefix","action"):
-            self.ev[phase]=self.event(),self.event()
-    def event(self):
-        ev=ct.c_void_p()
-        self.check(self.lib.cudaEventCreateWithFlags(ct.byref(ev),0))
-        return ev
-    @staticmethod
-    def check(code):
-        if code: raise ValueError(f"CUDA timing call returned {code}")
+            self.ev[phase] = tuple(torch.cuda.Event(enable_timing=True, external=True) for _ in range(2))
+
     def mark(self,phase,point,s):
-        target=ct.c_void_p(s)
-        capturing=ct.c_int()
-        self.check(self.lib.cudaStreamIsCapturing(target,ct.byref(capturing)))
-        if capturing.value!=1:
+        current = torch.cuda.current_stream()
+        if s != current.cuda_stream or not torch.cuda.is_current_stream_capturing():
             return False
-        self.check(self.lib.cudaEventRecordWithFlags(self.ev[phase][point],target,1))
+        self.ev[phase][point].record(current)
         self.count[phase,point]=self.count.get((phase,point),0)+1
         return True
     def forward(self,phase,fn):
@@ -68,19 +56,15 @@ class StageEvents:
         with patch.object(frontend,"_patch_embed_ops",before),patch.object(frontend,"_postln_project_ops",after),instrument:
             yield
     def start(self):
-        self.check(self.lib.cudaEventRecord(self.anchor,ct.c_void_p()))
-        self.check(self.lib.cudaEventSynchronize(self.anchor))
-    def elapsed(self,first,last):
-        value=ct.c_float()
-        self.check(self.lib.cudaEventElapsedTime(ct.byref(value),first,last))
-        return float(value.value)
+        self.anchor.record(torch.cuda.default_stream())
+        self.anchor.synchronize()
     def values(self):
         val={}
         for phase,(s,e) in self.ev.items():
-            assert self.elapsed(self.anchor,s)>=0,"old event"
-            val[phase+"_ms"]=self.elapsed(s,e)
+            assert self.anchor.elapsed_time(s)>=0,"old event"
+            val[phase+"_ms"]=s.elapsed_time(e)
             assert val[phase+"_ms"]>0
-        val["vision_to_prefix_ms"]=self.elapsed(self.ev["vision"][1],self.ev["prefix"][0])
-        val["prefix_to_action_ms"]=self.elapsed(self.ev["prefix"][1],self.ev["action"][0])
+        val["vision_to_prefix_ms"]=self.ev["vision"][1].elapsed_time(self.ev["prefix"][0])
+        val["prefix_to_action_ms"]=self.ev["prefix"][1].elapsed_time(self.ev["action"][0])
         return val
 

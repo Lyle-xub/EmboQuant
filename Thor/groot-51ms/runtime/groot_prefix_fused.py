@@ -1,10 +1,10 @@
-import ctypes as ct
-from groot_prefix_fp8 import I,P,bind,check
+from groot_prefix_fp8 import check
+from native_api import operators
+
 
 class FusedPrefixTail:
     def __init__(self, root):
-        self.native = bind(root / "libgroot_prefix_epilogue.so", "groot_prefix_fused_epilogue",
-                           [P]*4 + [I]*3 + [P,I,P,ct.c_size_t,P])
+        self.native = operators(root).groot_prefix_fused_epilogue
         self.probing = False
         self.shapes = {}
 

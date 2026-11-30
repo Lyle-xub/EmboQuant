@@ -1,14 +1,13 @@
 """Opt-in GR00T VLM E4M3 Tensor Cores with one W8 primary and exact depth recovery."""
 
 from collections import Counter
-import ctypes as ct
 from dataclasses import dataclass
 import re
 
 import torch
 
+from native_api import operators
 
-P, I = ct.c_void_p, ct.c_int
 WIDTHS = (2, 4, 6, 8)
 VISUAL_SLOT = re.compile(r"\.visual\.blocks\.(\d+)\.")
 LANGUAGE_SLOT = re.compile(r"\.language_model\.layers\.(\d+)\.")
@@ -62,13 +61,6 @@ class PrefixWeight:
         return self
 
 
-def bind(library, symbol, args):
-    launch = getattr(ct.CDLL(str(library)), symbol)
-    launch.argtypes = args
-    launch.restype = I
-    return launch
-
-
 def check(status, op):
     if status:
         raise RuntimeError(f"{op} returned {status:#x}")
@@ -83,19 +75,16 @@ class PrefixFP8:
         self.coarse_w2_slots = set(map(int, coarse_w2_slots))
         if self.coarse_w2_slots and (not primary or not self.coarse_w2_slots <= set(range(40))):
             raise ValueError("An optional W2 digit sidecar requires the primary representation and a ViT/LLM slot")
-        pi = build
-        self.nk = bind(pi / "libpack_nk_window.so", "thor_qg128_nk_window", [P] * 5 + [I] * 7 + [P])
-        self.mm = bind(pi / "libdense_2sm.so", "thor_2sm_gemm",
-                       [P] * 3 + [I] * 3 + [ct.c_float, P, P, ct.c_size_t, I, P])
+        native = operators(build)
+        self.nk = native.thor_qg128_nk_window
+        self.mm = native.thor_2sm_gemm
         self.encode = self.repack = self.decode = None
         if primary:
-            self.encode = bind(pi / "libsingle_bank.so", "thor_primary_residual_encode",
-                               [P] * 5 + [I, I] + [P] * 5)
-            self.repack = bind(pi / "libbank_fast.so", "thor_bank_repack_corrections", [P, P, I, P])
-            self.decode = bind(pi / "libbank_fast.so", "thor_bank_fast_decode", [P] * 9 + [I] * 5 + [P])
-        quant = build / "libgroot_prefix_quant.so"
-        self.quantize = bind(quant, "groot_prefix_quantize", [P, P, I] + [P] * 5)
-        self.reuse_a8 = bind(quant, "groot_prefix_reuse_a8", [P] * 4)
+            self.encode = native.thor_primary_residual_encode
+            self.repack = native.thor_bank_repack_corrections
+            self.decode = native.thor_bank_fast_decode
+        self.quantize = native.groot_prefix_quantize
+        self.reuse_a8 = native.groot_prefix_reuse_a8
         self.weights = []
         self.proof = []
         self.record = Counter()

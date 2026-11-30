@@ -136,3 +136,7 @@ extern "C" int groot_graph_delete(GraphState* state) {
   delete state;
   return status;
 }
+
+extern "C" const char* groot_cuda_error(int status) {
+  return cudaGetErrorString(static_cast<cudaError_t>(status));
+}

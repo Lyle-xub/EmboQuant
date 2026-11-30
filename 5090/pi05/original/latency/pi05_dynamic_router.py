@@ -194,7 +194,8 @@ class Router:
                     raise ValueError((stage,layer,bits,record))
                 if bank.partial is not None or bank.residual_norm.pending is not None:
                     raise ValueError("Conditional branch left an unconsumed projection")
-                receipts.append(dict(slot=slot,bits=bits,projections=expected,operand="NVFP4" if bits<=4 else "FP8"))
+                low_operand = "historical Fragment BF16" if os.environ.get("QMQ_BACKEND") == "fragment" else "NVFP4"
+                receipts.append(dict(slot=slot, bits=bits, projections=expected, operand=low_operand if bits <= 4 else "FP8"))
             if len(set(next_act)) != 1:
                 raise ValueError("Precision routes have different output buffer layouts")
             graph.start()
@@ -243,6 +244,9 @@ def run_set(args):
         use_shared_planes = os.environ.get("PI05_QG128_STREAM", "0") == "1"
         tile_ffn = os.environ.get("PI05_QG128_TILE_FFN", "0") == "1"
         gate_band = os.environ.get("PI05_QG128_GATE_BAND", "0") == "1"
+        fragment = os.environ.get("QMQ_BACKEND") == "fragment"
+        if fragment and not (use_shared_planes and gate_band and not tile_ffn):
+            raise ValueError("The π0.5 Fragment path requires the shared two-band weight schedule")
         gate_epilogue = gate_band or os.environ.get("PI05_QG128_GATE_EPILOGUE", "0") == "1"
         prefix_opt = gate_epilogue or os.environ.get("PI05_QG128_PREFIX_OPT", "0") == "1"
         encoder_hook = None
@@ -255,7 +259,10 @@ def run_set(args):
             elif prefix_opt:
                 from pi05_qg128_prefix_opt import PrefixBank as QG128Bank, rewrite_encoder
                 if gate_band:
-                    from pi05_qg128_gate_band import BandBank as QG128Bank
+                    if fragment:
+                        from pi05_qmq_fragment import QMQFragmentBank as QG128Bank
+                    else:
+                        from pi05_qg128_gate_band import BandBank as QG128Bank
                     extra_bank_args["band_lib"] = builds/"libpi05_qg128_gate_band.so"
                 elif gate_epilogue:
                     from pi05_qg128_gate_epilogue import EpilogueBank as QG128Bank
@@ -280,6 +287,9 @@ def run_set(args):
         bank.prepare_native(bank.shapes_for([r for r in physical if r[0].startswith("decoder_")]),stream.cuda_stream)
         bank.prepare_alternates(stream.cuda_stream)
         bank.chosen={(r["rows"],r["n"],r["padded_k"]):r["selected"] for r in tuning if r["rows"]==10}
+        if fragment:
+            bank.direct_a16_scope = os.environ.get("QMQ_PI05_FRAGMENT_MODE", "joined")
+            bank.style_fragment = True
         styles=full.prepare_styles(model,bank)
         if styles != get_json(previous/"graph-proof.json")["style"]:
             # JSON represents the projection receipts as arrays.
@@ -297,6 +307,10 @@ def run_set(args):
         scales=source/"20261128-pi05-w4a4-chain/arms/pi05/paired-v1/calibration-scales.json"
         scale_rows=get_json(scales)["scale_by_site"]
         bank.chain.scales=torch.tensor([scale_rows[name] for name in SCALES],device="cuda",dtype=torch.float32)
+        if fragment:
+            bank.install_direct_consumers()
+            if pai_receipt := bank.verify_pai():
+                save(args.out/"pai-consumer-check.json", pai_receipt)
         router=Router(runtime,builds/"librouter.so")
         allocated_after_load=torch.cuda.memory_allocated()
         for key in STAGES:

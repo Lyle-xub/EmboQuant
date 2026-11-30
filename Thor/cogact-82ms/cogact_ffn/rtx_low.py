@@ -1,13 +1,13 @@
 """W2/W4 RTX operand rules on Thor, with the scalar gain applied before BF16 output and bias."""
 
-import ctypes as ct
 from copy import copy
 from dataclasses import replace
 from pathlib import Path
 
 import torch
+from bindings.cogact_api import library
 
-from .native import _call,_load,I,P
+from .native import _call
 from .nvfp4 import NativeNVFP4
 
 
@@ -15,10 +15,11 @@ class NativeRtxLow(NativeNVFP4):
     def __init__(self, native_pack, package, build, max_rows=512):
         super().__init__(native_pack,package,max_rows=max_rows)
         build = Path(build)
-        self._rtx_peak = _load(build/"liblow.so","live_rtx_gains",[P]*4+[I,P])
-        self._rtx_pack = _load(build/"liblow.so","live_rtx_low",[P]*11+[I,I,P])
-        self._rtx_activation = _load(build/"liblow.so","live_rtx_activation",[P,I,P,P,P,I,P])
-        self._rtx_multiply = _load(build/"libbias.so","live_rtx_bias_gemm",[P]*6+[I]*3+[P,P,ct.c_size_t,P])
+        low = library(build/"liblow.so", "rtx_low")
+        self._rtx_peak = low.live_rtx_gains
+        self._rtx_pack = low.live_rtx_low
+        self._rtx_activation = low.live_rtx_activation
+        self._rtx_multiply = library(build/"libbias.so", "rtx_bias").live_rtx_bias_gemm
         self.unit = torch.ones(1,dtype=torch.float32,device=self.device)
         self.alpha = torch.empty_like(self.unit)
         self.workspace = torch.empty(4*1024**2,device=self.device,dtype=torch.uint8)

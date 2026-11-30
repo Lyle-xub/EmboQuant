@@ -9,7 +9,7 @@ import torch
 class CogACTPipeline:
     """Run the frozen DiT-B with refreshed camera, instruction and action noise.
 
-    A cache entry owns one allocator-aware FlashRT executable for the complete
+    A cache entry owns one allocator-aware CUDA Graph executable for the complete
     on-device action query. The route and prompt shape are part of its key.
     Recreate after changing weights, modules, bit plans or scheduler settings.
     """

@@ -5,7 +5,7 @@ cutlass=$(realpath "${2:?CUTLASS checkout}")
 nvcc=${3:-${NVCC:-nvcc}}
 model=$(cd "$(dirname "$0")" && pwd -P)
 src="$model/kernels"
-core="$model/../core/kernels"
+core="$model/../../Kernal/kernels"
 build="$work/build"
 mkdir "$build"
 test -f "$cutlass/include/cutlass/cutlass.h"

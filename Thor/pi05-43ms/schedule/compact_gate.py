@@ -1,22 +1,17 @@
 """Pair each prefix Gate/Up row once at load and store only Down's packed A8 input."""
 from contextlib import contextmanager
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 from unittest.mock import patch
 
 import torch
 
-from dense_gemm import I, P
 import native_router
 
 
 class CompactKernel:
     def __init__(self, run, dense):
         self.store = "scalar"
-        library = "libcompact_gate_scalar.so"
-        self.library = ct.CDLL(str(run/ library))
-        self.launch = self.library.thor_2sm_compact_gate
-        self.launch.argtypes = [P] * 5 + [I] * 4 + [ct.c_float, P, ct.c_size_t, P]
-        self.launch.restype = I
+        self.launch = pi05_native(run).thor_2sm_compact_gate
         self.dense = dense
         self.dummy = torch.empty(64, dtype=torch.uint8, device="cuda")
 

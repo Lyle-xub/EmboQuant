@@ -1,5 +1,4 @@
 """Selected GR00T N1.7 full-query graph and mixed native/direct action dispatch."""
-import ctypes as ct
 import gc
 import json
 from pathlib import Path
@@ -15,6 +14,7 @@ from groot_fused_io import ProjectionIO
 from groot_prefix_fp8 import PrefixFP8
 from groot_prefix_fused import FusedPrefixTail
 from groot_prefix_tails import BackboneTails
+from native_api import operators
 from native_inputs import load_queries
 from native_models import groot_observation, load_groot
 from pixels import LivePixels
@@ -52,14 +52,12 @@ def load(assets, work, observations):
     factory = prefix.make_factory(make_factory(inventory), on_weight=record)
     action_factory = MixedFactory(factory, inventory)
     plan = json.loads(assets.path("depth_plan").read_text())
-    runtime = cache_type(session_class(), build / "libcross_cache.so")(checkpoint, aux, plan, action_factory)
+    runtime = cache_type(session_class(), build)(checkpoint, aux, plan, action_factory)
     runtime.prepare_dynamic()
     if len(inventory)!=523 or runtime.denoise_width!=[8,4,4,8]:
         raise ValueError("Unexpected GR00T checkpoint bank count or action plan")
-    projector = ProjectionIO(build / "libgroot_fused_io.so", runtime)
-    donor = ct.CDLL(str(build / "libqg128_action_chain.so")).qg128_groot_epilogue
-    donor.argtypes = [ct.c_void_p]*3+[ct.c_int,ct.c_int,ct.c_bool,ct.c_void_p]
-    donor.restype = ct.c_int
+    projector = ProjectionIO(build, runtime)
+    donor = operators(build).qg128_groot_epilogue
     fallback = projector.egress
     def egress(x,bias,y,residual,rows,cols,tail,stream):
         if bias and tail==0:

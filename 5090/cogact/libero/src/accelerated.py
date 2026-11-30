@@ -15,7 +15,7 @@ from PIL import Image
 import torch
 
 
-def _archived_graph_helpers(native_source_root):
+def _archived_graph_helpers():
     root = Path(__file__).with_name("reference-native-graph")
     prior = str(root.resolve(strict=True))
     sys.path.insert(0, prior)
@@ -27,19 +27,7 @@ def _archived_graph_helpers(native_source_root):
     for mod in (cogact_graph, native_graph):
         if Path(mod.__file__).resolve().parent != root.resolve():
             raise ValueError(f"Expected the archived native CUDA Graph helper {mod.__name__}")
-    source = dedent(inspect.getsource(cogact_graph.freeze_solver_constants))
-    edits = {
-        "def freeze_solver_constants(core):": "def freeze_solver_constants(core, num_steps):",
-        "create_ddim(ddim_step=10)": "create_ddim(ddim_step=num_steps)",
-        "        yield\n": "        yield (sampler, table, coefficients, frequencies)\n",
-    }
-    for original, replacement in edits.items():
-        if source.count(original) != 1:
-            raise ValueError("The archived CogACT DDIM Graph helper changed")
-        source = source.replace(original, replacement)
-    environment = dict(cogact_graph.__dict__)
-    exec(compile(source, cogact_graph.__file__, "exec"), environment)
-    return native_graph, environment["freeze_solver_constants"]
+    return native_graph, cogact_graph.freeze_solver_constants
 
 
 def _native_entry_points(model):
@@ -97,7 +85,7 @@ class AcceleratedCogACTLiberoPolicy:
         self.action_model = original_action if action_dtype == "float32" else deepcopy(original_action).to(dtype=self.model_dtype)
         self.net = self.action_model.net
         self.prefill_context = prefill_context
-        self.native_graph, self.freeze_solver = _archived_graph_helpers(self.runtime["native_source_root"])
+        self.native_graph, self.freeze_solver = _archived_graph_helpers()
         self.prepare_prompt, self.prepare_image, self.fixed_eager = _native_entry_points(self.model)
         self.captures = {}
         self.prompts = {}

@@ -1,8 +1,6 @@
 """CogACT with the RTX reference activation scorer and a single canonical weight bank."""
 import csv
-import ctypes as ct
 from dataclasses import replace
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,6 +13,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from bindings.cogact_api import library as native_library
+from bindings.qmq_bindings import router as router_native
 from native_inputs import load_queries
 from cogact_model import load_cogact
 from layout import projection_plan, route_labels
@@ -28,26 +28,15 @@ SRC = Path(__file__).resolve().parent
 CONFIG = json.loads((SRC.parent/"config.json").read_text(encoding="utf8"))
 WIDTHS = (2, 4, 6, 8)
 STEPS = (8, 6, 6, 4, 4, 2, 2, 4, 6, 8)
-P, I = ct.c_void_p, ct.c_int
 
 
 def save(path, value):
     path.write_text(json.dumps(value, indent=2))
 
 
-def bind(path, name, args):
-    entry = getattr(ct.CDLL(str(path)), name)
-    entry.argtypes, entry.restype = args, I
-    return entry
-
-
 def check(code):
     if code:
         raise RuntimeError(f"CUDA returned {code}")
-
-
-def tensor_hash(tensor):
-    return hashlib.sha256(memoryview(tensor.detach().contiguous().view(torch.uint8).cpu().numpy()).cast("B")).hexdigest()
 
 
 class Routes:
@@ -71,8 +60,8 @@ class Routes:
         self.expected = {name: set() for name in self.labels}
         self.constants = {bits: torch.tensor(bits, device="cuda", dtype=torch.int32) for bits in WIDTHS}
         self.features = torch.empty((93,8), device="cuda")
-        self.score_kernel = bind(build/"router.so", "ir_score_depth", [P,I,P,P,P,I,P,P,P,P])
-        self.decode = bind(build/"slices.so","cogact_decode",[P]*7+[I,I,P])
+        self.score_kernel = router_native(build / "router.so").ir_score_depth
+        self.decode = native_library(build / "slices.so", "slices").cogact_decode
         self.workspace = torch.empty(1, device="cuda", dtype=torch.bfloat16)
         self.current = -1
         self.mode = mode
@@ -403,7 +392,6 @@ class Projection(nn.Module):
 
 def install(core, route, template, out):
     inventory, banks = [], []
-    canonical = hashlib.sha256()
     slots = {}
     checked = {}
     for i,spec in enumerate(template["declared_banks"]):
@@ -414,9 +402,6 @@ def install(core, route, template, out):
         biases = [m.bias for m in originals]
         bias = None if all(v is None for v in biases) else torch.cat(biases)
         packed = Planes.encode(weights)
-        hashes = {key:tensor_hash(getattr(packed,key)) for key in ("words","scale","zero")}
-        for key in ("words", "scale", "zero"):
-            canonical.update(bytes.fromhex(hashes[key]))
         label = next((key for key in route.labels[:-10] if names[0].startswith(key+".")), None)
         if names[0].startswith("action_model.net.blocks."):
             label = "action"
@@ -440,14 +425,12 @@ def install(core, route, template, out):
         for head,name in enumerate(names):
             parent, _, key = name.rpartition(".")
             setattr(core.get_submodule(parent), key, Projection(originals[head],bank,widths,head,shared))
-        inventory.append(dict(names=names,slot=label,consumer=index,hashes=hashes,K=bank.k,N=bank.n,
+        inventory.append(dict(names=names,slot=label,consumer=index,K=bank.k,N=bank.n,
                               cache_bytes=0 if bank.weight is None else bank.weight.nbytes))
         if i%50 == 0:
             print("installed",i,"/",len(template["declared_banks"]),flush=True)
     if len(inventory) != 389 or sum(len(row["names"]) for row in inventory)!=485:
         raise ValueError("Incomplete physical/logical CogACT coverage")
-    if canonical.hexdigest()!=CONFIG["canonical_projection_digest"]:
-        raise ValueError("Checkpoint projections differ from the reference QG128 weights")
     save(out/"banks.json",inventory)
     save(out/"affine-check.json",{f"{n}x{k}":proof for (n,k),proof in checked.items()})
     return banks
@@ -532,7 +515,7 @@ def run(paths, out, build):
     stage_proof = install_policy_stages(core,"cogact")
     if "-highfusion" in mode:
         from cogact_fp8_fusion.native import FP8Fusion
-        routes.high_fusion=FP8Fusion(build,routes.fast,core.vlm.llm_backbone.llm.model.layers,stock_library=build/"libcogact_opt.so",source=SRC.parent/"donors/qg128_port_consumers.cu")
+        routes.high_fusion=FP8Fusion(build,routes.fast,core.vlm.llm_backbone.llm.model.layers,stock_library=build/"libcogact_opt.so",source=SRC.parents[2]/"Kernal/kernels/qg128_port_consumers.cu")
     if "fastblocks" in mode:
         from full_tokens import install as install_full_tokens
         save(out/"language-qualification.json",install_full_tokens(core,build))

@@ -1,17 +1,13 @@
 """Opt-in cut of action activation conversion nodes from the native graph."""
 
-import ctypes as ct
+from bindings.qmq_bindings import pi05 as pi05_native
 
 
 ACTION_IO_MODES = ("output", "input-output")
 
 
 def bind_action_io(run):
-    library = ct.CDLL(str(run/"libaction_io.so"))
-    launch = library.thor_action_register_fused
-    launch.argtypes = [ct.c_void_p] * 7 + [ct.c_int] * 6 + [ct.c_float, ct.c_void_p]
-    launch.restype = ct.c_int
-    return launch
+    return pi05_native(run).thor_action_register_fused
 
 
 def install_action_io(dense, run, mode):

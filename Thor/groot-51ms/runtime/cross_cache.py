@@ -1,22 +1,15 @@
 """Guard GR00T fixed-context cross K/V by the actual previous width."""
-import ctypes as ct
-
 import torch
+
+from native_api import operators
 
 
 class CrossCache:
-    def __init__(self,library):
-        self.library = ct.CDLL(str(library))
-        p, i = ct.c_void_p, ct.c_int
-        self.clean = self.library.thor_cross_cache_reset
-        self.clean.argtypes = [p,p]
-        self.clean.restype = i
-        self.split = self.library.thor_cross_cache_split
-        self.split.argtypes = [p,p,i,i,ct.POINTER(p),ct.POINTER(p),ct.POINTER(p)]
-        self.split.restype = i
-        self.resume = self.library.thor_cross_cache_resume
-        self.resume.argtypes = [p,p,p,p]
-        self.resume.restype = i
+    def __init__(self,build):
+        native = operators(build)
+        self.clean = native.thor_cross_cache_reset
+        self.split = native.split_cross_cache
+        self.resume = native.thor_cross_cache_resume
         self.state = torch.empty(9, device="cuda", dtype=torch.int32)
         self.reset()
 
@@ -31,9 +24,7 @@ class CrossCache:
 
     def conditional(self,width,step,produce):
         stream = torch.cuda.current_stream().cuda_stream
-        parent,join,child = (ct.c_void_p() for _ in range(3))
-        self.check(self.split(stream,self.state.data_ptr(),width,step,ct.byref(parent),
-                              ct.byref(join),ct.byref(child)),"capture")
+        parent,join,child = self.split(stream,self.state.data_ptr(),width,step)
         produce()
         self.check(self.resume(stream,parent,join,child),"continuation")
 

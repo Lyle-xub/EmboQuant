@@ -43,7 +43,7 @@ if [[ ! -f "$build/libpi05_graph_cleanup.so" ]]; then
 fi
 sha256sum "$runtime_source/"*.py "$runtime_source/"*.cu "$build/"*.so "$sim/config/config.yaml" >"$out/source-build-sha256.txt"
 
-export PYTHONPATH="$runtime_source:$upstream:$west/pi05/matched:$sim/LIBERO${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$runtime_source:$upstream:$west/pi05/matched:$sim/LIBERO${PYTHONPATH:+:$PYTHONPATH}${QMQ_KERNEL_ROOT:+:$QMQ_KERNEL_ROOT/bindings}"
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 LIBERO_CONFIG_PATH="$sim/config"
 export MUJOCO_GL="${MUJOCO_GL:-egl}" PYOPENGL_PLATFORM="${PYOPENGL_PLATFORM:-egl}"
 export PI05_PLANES_ROOT
