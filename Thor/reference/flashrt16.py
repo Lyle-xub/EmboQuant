@@ -314,6 +314,8 @@ class GrootSession:
 
         if not isinstance(observation, Mapping) or any(key not in observation for key in ("video", "state", "language")):
             raise ValueError("GR00T predict expects a raw observation with video, state and language fields")
+        if self.hardware == "thor" and self._processor is None:
+            self._processor = _thor_processor(self.frontend)
         if self.aux is None or self.hardware == "rtx_sm120":
             if self._native is None:
                 self._native = _load_native(self.checkpoint, self.embodiment, self.hardware)
@@ -324,8 +326,6 @@ class GrootSession:
                 gc.collect()
                 torch.cuda.empty_cache()
         else:
-            if self._processor is None:
-                self._processor = _thor_processor(self.frontend)
             prompt = observation["language"][self._processor.language_key][0][0]
             if prompt != self.prompt:
                 raise ValueError("Open a fresh FlashRT GR00T C session for a different prompt")
