@@ -12,6 +12,7 @@ import sys
 MODEL = Path(__file__).resolve().parent
 CORE = MODEL.parents[1] / "Kernal"
 sys.path.insert(0, str(CORE))
+from thor_residual import prepare_residual_library
 from workspace import Assets
 
 
@@ -59,13 +60,14 @@ def runtime_environment(assets, work):
     }
 
 
-def prepare_session(assets, work):
+def prepare_session(assets, work, arm="D2"):
     native = assets.path("native_dir", required=False)
     if native is None:
         build(assets, work)
     else:
         (work / "build").symlink_to(native, target_is_directory=True)
-    return MODEL / "runtime/serve.py", runtime_environment(assets, work)
+    env = {**runtime_environment(assets, work), **prepare_residual_library(assets, work, arm)}
+    return MODEL / "runtime/serve.py", env
 
 
 def main():
@@ -82,6 +84,8 @@ def main():
     ap.add_argument("--assets", type=Path, help="external assets JSON; relative paths resolve from that file")
     ap.add_argument("--work-dir", type=Path, help="new directory for compiled libraries and the replay receipt")
     ap.add_argument("--query-index", type=int, default=0)
+    ap.add_argument("--benchmark", action="store_true", help="Time the complete frozen request set")
+    ap.add_argument("--arm", choices=("D1", "D2"), default="D2")
     ap.add_argument("--verify-only", action="store_true", help="validate repository sources and dispatch configuration")
     ap.add_argument("--build-only", action="store_true")
     args = ap.parse_args()
@@ -92,14 +96,15 @@ def main():
     if args.assets is None or args.work_dir is None:
         ap.error("--assets and --work-dir are required to build or replay")
     config = args.assets.resolve(strict=True)
-    assets = Assets.load(config)
+    assets = Assets.load(config, model="groot_n17")
     work = args.work_dir.resolve()
     work.mkdir(parents=True, exist_ok=False)
     if args.build_only:
         build(assets, work)
         return
-    script, env = prepare_session(assets, work)
-    assets.run_python(script, (config, work, args.query_index), env)
+    script, env = prepare_session(assets, work, args.arm)
+    selection = "benchmark" if args.benchmark else args.query_index
+    assets.run_python(script, (config, work, selection, args.arm), env)
 
 
 if __name__ == "__main__":

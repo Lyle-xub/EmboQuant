@@ -10,6 +10,7 @@ class LiveRouter(NativeRouter):
     def __init__(self, run, dense, frontend, weights, calibration):
         super().__init__(run,dense,frontend,weights,calibration)
         self.record = self.api.thor_record_live_route
+        self.residual = None
 
     def visit(self, stage, index, pointer, count, body, stream):
         slot = STAGE_START[stage] + index
@@ -40,7 +41,12 @@ class LiveRouter(NativeRouter):
                                                   self.picked.data_ptr(), self.force.data_ptr() + slot*4)
             for width, branch in zip(WIDTHS,branches,strict=True):
                 self.dense.check(self.api.ir_branch_start(stream, branch), "Start QMQ precision branch")
-                execute(width)
+                if stage == "action" and self.residual is not None:
+                    if count != self.residual.elements:
+                        raise ValueError("Unexpected PI0.5 action residual size")
+                    self.residual.capture(stream, index, width, pointer, lambda: execute(width))
+                else:
+                    execute(width)
                 self.dense.check(self.record(self.executed.data_ptr(),slot,width,stream),
                                  "Record actual fixed-width CUDA branch")
                 self.dense.check(self.api.ir_branch_stop(stream), "End QMQ precision branch")

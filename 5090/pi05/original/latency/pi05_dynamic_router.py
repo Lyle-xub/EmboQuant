@@ -499,26 +499,93 @@ def initialize_process():
 
 
 class Pi05Session:
-    def __init__(self, router, data):
+    def __init__(self, router, data, run, arm):
         from pi05_qg128_gate_band import TWO
         from pi05_reuse_campaign import ActionResiduals
+        from sbq_reuse import ResidualSchedule
 
         self.router = router
         self.runtime = router.runtime
         self.prompt = str(data["instruction"][0])
         self.rng = np.random.default_rng()
+        self.arm = arm
         self.router.bank.band_arm = TWO
-        self.router.action_residuals = ActionResiduals(self.runtime)
-        self.runtime.feed(*full.frozen_request(data, 0))
-        self.runtime.stream.synchronize()
-        self.graph, _ = self.router.conditional_graph(audit=True)
+        if arm == "D1":
+            self.fixture = data
+            anchor = run.parent / "20261129-pi05-qg128-gate-band/arms/pi05/paired-v2/actual-config.json"
+            self.routes = np.asarray(get_json(anchor)["forced_routes"], dtype=np.int32)
+            if self.routes.shape != (len(data["instruction"]), len(SLOTS)) or not np.isin(self.routes, WIDTHS).all():
+                raise ValueError("Invalid archived π0.5 route plan")
+            self.action_slots = [i for i, (stage, _) in enumerate(SLOTS) if stage == "action"]
+            self.schedule = ResidualSchedule((), range(6), (24, 24))
+            self.graphs = {}
+            self.previous = None
+            self.index = 0
+            self.router.forced = torch.empty(len(SLOTS), dtype=torch.int32, device="cuda")
+            self.router.action_residuals = ActionResiduals(self.runtime, run / "build/pi05/libflashrt_slice_residual.so")
+        else:
+            self.router.action_residuals = ActionResiduals(self.runtime)
+            self.runtime.feed(*full.frozen_request(data, 0))
+            self.runtime.stream.synchronize()
+            self.graph, _ = self.router.conditional_graph(audit=True)
 
     def set_prompt(self, instruction):
         if instruction != self.prompt:
             raise ValueError("The released RTX π0.5 policy uses its calibrated instruction")
 
+    def _locked_route(self, front, wrist, noise, state, route):
+        if route is None and state is not None:
+            for i, archived in enumerate(self.fixture["state"]):
+                if (np.array_equal(state, archived.astype(np.float32))
+                        and np.array_equal(front, self.fixture["front224"][i])
+                        and np.array_equal(wrist, self.fixture["wrist224"][i])
+                        and np.array_equal(noise, self.fixture["noise_pi05"][i])):
+                    return self.routes[i]
+        if route is None:
+            raise ValueError("π0.5 D1 requires its exact frozen request or an explicit 55-slot route of widths 2, 4, 6 or 8")
+        route = np.asarray(route)
+        if route.shape != (len(SLOTS),) or route.dtype.kind not in "iu" or not np.isin(route, WIDTHS).all():
+            raise ValueError("π0.5 D1 route must contain 55 integer widths from 2, 4, 6, 8")
+        return route.astype(np.int32)
+
+    def _reuse(self, front, wrist, noise, state, sequence, frame, route):
+        from pi05_reuse_campaign import marker
+
+        if frame is not None and (not isinstance(frame, (int, np.integer)) or frame < 0):
+            raise ValueError("π0.5 frame must be a nonnegative integer")
+        state = None if state is None else np.asarray(state, dtype=np.float32)
+        if state is not None and (state.shape != (8,) or not np.isfinite(state).all()):
+            raise ValueError("π0.5 expects a finite eight-component state for D1 reuse")
+        route = self._locked_route(front, wrist, noise, state, route)
+        self.schedule.widths = tuple(int(route[i]) for i in self.action_slots)
+        contiguous = (self.previous is not None and sequence is not None and state is not None and frame is not None
+                      and sequence == self.previous[0] and frame == self.previous[1] + 1)
+        meta = {"sequence": 0, "frame": 0 if frame is None else int(frame), "sequence_start": not contiguous}
+        signature, events, _, needed, pending = self.schedule.begin(
+            True, 0, self.index, meta, (front, wrist), () if state is None else state,
+        )
+        key = signature, frozenset(needed)
+        self.runtime.feed(front, wrist, np.ascontiguousarray(noise))
+        if key not in self.graphs:
+            residuals = self.router.action_residuals
+            residuals.plan, residuals.needed = key
+            self.runtime.stream.synchronize()
+            self.graphs[key], _ = self.router.conditional_graph(audit=True)
+        self.router.forced.copy_(torch.from_numpy(route // 2 - 1))
+        self.graphs[key].replay(self.runtime.raw)
+        actions = self.runtime.read()
+        expected = [marker(event["route"], event["bits"]) for event in events]
+        if (not np.array_equal(self.router.desired.cpu().numpy(), route)
+                or not np.array_equal(self.router.executed.cpu().numpy()[self.action_slots], expected)
+                or actions.shape != (10, 7) or not np.isfinite(actions).all()):
+            raise RuntimeError("π0.5 D1 physical route or output differs from its requested schedule")
+        self.schedule.commit(pending)
+        self.previous = (sequence, int(frame)) if state is not None and frame is not None else None
+        self.index += 1
+        return actions
+
     @torch.inference_mode()
-    def infer(self, observation, instruction=None, *, state=None, initial_noise=None, sequence=None, frame=None):
+    def infer(self, observation, instruction=None, *, state=None, initial_noise=None, sequence=None, frame=None, route=None):
         prompt = instruction if instruction is not None else observation.get("instruction", observation.get("prompt"))
         if prompt is not None:
             self.set_prompt(prompt)
@@ -537,10 +604,20 @@ class Pi05Session:
             if noise.shape != (10, 32) or not np.isfinite(noise).all():
                 raise ValueError("π0.5 expects finite initial noise with shape (10, 32)")
         with torch.cuda.stream(self.runtime.stream):
-            self.router.forced.fill_(-1)
-            self.runtime.feed(front, wrist, np.ascontiguousarray(noise))
-            self.graph.replay(self.runtime.raw)
-            actions = self.runtime.read()
+            if self.arm == "D1":
+                try:
+                    actions = self._reuse(front, wrist, noise, observation.get("state", state), sequence, frame, route)
+                except Exception:
+                    self.schedule.reset()
+                    self.previous = None
+                    raise
+            else:
+                if route is not None:
+                    raise ValueError("π0.5 D2 SDK takes its live route; route= is for D1")
+                self.router.forced.fill_(-1)
+                self.runtime.feed(front, wrist, np.ascontiguousarray(noise))
+                self.graph.replay(self.runtime.raw)
+                actions = self.runtime.read()
         if actions.shape != (10, 7) or not np.isfinite(actions).all():
             raise RuntimeError("π0.5 did not return a finite (10, 7) action chunk")
         return {"actions": actions}
@@ -548,8 +625,9 @@ class Pi05Session:
 
 @torch.inference_mode()
 def load_session(spec):
-    if spec.get("arm", "D2") != "D2" or spec.get("num_views", 2) != 2:
-        raise ValueError("The RTX π0.5 SDK supports two-camera QMQ D2")
+    arm = spec.get("arm", "D2")
+    if arm not in ("D1", "D2") or spec.get("num_views", 2) != 2:
+        raise ValueError("The RTX π0.5 SDK supports two-camera QMQ D1 and D2")
     model_root = Path(os.environ["QMQ_PI05_MODEL_ROOT"]).resolve(strict=True)
     weights = (model_root / "downloads/pi05").resolve(strict=True)
     checkpoint = Path(spec["checkpoint"]).resolve(strict=True)
@@ -559,7 +637,7 @@ def load_session(spec):
     out = Path(spec["work_dir"]) / "pi05-prepare"
     out.mkdir()
     args = SimpleNamespace(run=Path(spec["run"]), out=out, model_root=model_root)
-    return run_set(args, on_release=Pi05Session)
+    return run_set(args, on_release=lambda router, data: Pi05Session(router, data, args.run, arm))
 
 
 @torch.inference_mode()

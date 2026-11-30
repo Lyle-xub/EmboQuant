@@ -12,6 +12,7 @@ import sys
 MODEL = Path(__file__).resolve().parent
 CORE = MODEL.parents[1] / "Kernal"
 sys.path.insert(0, str(CORE))
+from thor_residual import prepare_residual_library
 from workspace import Assets
 
 SPEC = json.loads((MODEL / "manifest.json").read_bytes())
@@ -78,18 +79,20 @@ def prepared_native(assets, output, native=None):
     return native
 
 
-def prepare_session(assets, work):
+def prepare_session(assets, work, arm="D2"):
     native = prepared_native(assets, work)
-    return MODEL / "schedule/policy.py", {**runtime_environment(assets, work), "QMQ_PI05_NATIVE": str(native)}
+    env = {**runtime_environment(assets, work), **prepare_residual_library(assets, work, arm),
+           "QMQ_PI05_NATIVE": str(native)}
+    return MODEL / "schedule/policy.py", env
 
 
-def run(output, assets, native, audit):
+def run(output, assets, native, audit, arm="D2"):
     checkpoint = assets.path("checkpoint")
     manifest = assets.path("request_manifest")
     output.mkdir(parents=True, exist_ok=False)
     native = prepared_native(assets, output, native)
-    env = runtime_environment(assets, output)
-    args = ["--native",native,"--output",output,"--checkpoint",checkpoint,"--requests",manifest]
+    env = {**runtime_environment(assets, output), **prepare_residual_library(assets, output, arm)}
+    args = ["--native",native,"--output",output,"--checkpoint",checkpoint,"--requests",manifest,"--arm",arm]
     if audit:
         args.append("--audit")
     assets.run_python(MODEL / "schedule/policy.py", args, env)
@@ -111,6 +114,7 @@ def main():
     parser.add_argument("--assets",type=Path,help="External asset-path configuration")
     parser.add_argument("--native-dir",type=Path,help="Use an explicitly supplied PI0.5 native build")
     parser.add_argument("--audit",action="store_true",help="Also save per-query routes, timings and forced-width actions")
+    parser.add_argument("--arm", choices=("D1", "D2"), default="D2")
     args=parser.parse_args()
     if args.verify:
         verify()
@@ -120,12 +124,12 @@ def main():
         parser.error("--assets is required for --build and --run")
     if args.build and (args.native_dir or args.audit):
         parser.error("--native-dir and --audit apply to --run")
-    assets=Assets.load(args.assets)
+    assets=Assets.load(args.assets, model="pi05")
     if args.build:
         build(args.build.expanduser().resolve(),assets)
     else:
         native=args.native_dir.expanduser().resolve(strict=True) if args.native_dir else None
-        run(args.run.expanduser().resolve(),assets,native,args.audit)
+        run(args.run.expanduser().resolve(),assets,native,args.audit,args.arm)
 
 
 if __name__=="__main__":

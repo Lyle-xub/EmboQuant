@@ -12,6 +12,7 @@ PACKAGE=Path(__file__).resolve().parent
 CORE=PACKAGE.parents[1]/"Kernal"
 sys.path.insert(0,str(CORE))
 sys.path.insert(0,str(PACKAGE/"cogact"))
+from thor_residual import prepare_residual_library
 from workspace import Assets
 from layout import projection_plan, route_labels
 
@@ -69,9 +70,11 @@ def runtime_environment(assets, build):
             "QG128_ROUTER_GRAPH_LIBRARY": str(build / "router.so")}
 
 
-def prepare_session(assets, work):
+def prepare_session(assets, work, arm="D2"):
     native = prepared_native(assets, work)
-    return PACKAGE / "cogact/run_model.py", {**runtime_environment(assets, native), "QMQ_COGACT_NATIVE": str(native)}
+    env = {**runtime_environment(assets, native), "QMQ_COGACT_NATIVE": str(native),
+           **prepare_residual_library(assets, work, arm, source=PACKAGE / "cogact/residual.cu")}
+    return PACKAGE / "cogact/run_model.py", env
 
 
 def main():
@@ -82,13 +85,14 @@ def main():
     actions.add_argument("--run",metavar="NEW_RUN",type=Path,help="Build and replay three complete CPU-to-CPU passes over the supplied observations")
     parser.add_argument("--assets",type=Path,help="JSON file containing the external asset locations")
     parser.add_argument("--built",type=Path,help="Use a matching native directory previously made by --build")
+    parser.add_argument("--arm", choices=("D1", "D2"), default="D2")
     args=parser.parse_args()
     if args.verify:
         verify()
         print("Verified CogACT static layout: 389 physical banks, 485 logical projections and 93 live route slots")
         return
     if args.assets is None:parser.error("--assets is required to build or run")
-    assets=Assets.load(args.assets)
+    assets=Assets.load(args.assets, model="cogact")
     if args.build:
         if args.built:parser.error("--built applies only to --run")
         build_native(assets,args.build.expanduser().resolve());return
@@ -96,7 +100,9 @@ def main():
         assets.path(key)
     run=args.run.expanduser().resolve();run.mkdir(parents=True,exist_ok=False)
     build = prepared_native(assets, run, args.built.expanduser().resolve(strict=True) if args.built else None)
-    assets.run_python(PACKAGE / "cogact/run_model.py", (assets.file, run, build), runtime_environment(assets, build))
+    env = {**runtime_environment(assets, build),
+           **prepare_residual_library(assets, run, args.arm, source=PACKAGE / "cogact/residual.cu")}
+    assets.run_python(PACKAGE / "cogact/run_model.py", (assets.file, run, build, args.arm), env)
     result=json.loads((run/"strict-precision.json").read_bytes())
     if result["wrong_tier_receipts"] or result["total_unforced_slots"]!=93*result["timed_queries"]:
         raise ValueError("Strict native receipts failed")

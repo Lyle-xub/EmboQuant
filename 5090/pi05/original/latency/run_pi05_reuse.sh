@@ -2,7 +2,6 @@
 set -euo pipefail
 run=$(cd -- "${1:?comparison run root}" && pwd -P)
 attempt=${2:?new π0.5 attempt name}
-if [[ -n ${QMQ_ENV_FILE:-} ]]; then source "$QMQ_ENV_FILE"; fi
 runtime=${QMQ_RUNTIME_ROOT:-${run%/*}}
 anchor="$runtime/20261129-pi05-qg128-gate-band"
 runtime_source=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
@@ -16,6 +15,14 @@ mkdir -p "$build" "$run/arms/pi05"
 out="$run/arms/pi05/$attempt"
 mkdir "$out"
 if [[ -z ${QMQ_SESSION_SPEC:-} ]]; then exec >"$out/run.log" 2>&1; fi
+if [[ -n ${QMQ_PI05_RELEASE_CHECKPOINT:-} ]]; then
+    checkpoint=$(realpath -e -- "$QMQ_PI05_RELEASE_CHECKPOINT")
+    weights=$(realpath -e -- "$west/downloads/pi05")
+    if [[ $checkpoint != "$weights" && $checkpoint != "$weights/model.safetensors" ]]; then
+        printf 'The QMQ π0.5 runtime uses the matching checkpoint at %s\n' "$weights" >&2
+        exit 2
+    fi
+fi
 
 for file in "$anchor/source/"*.py "$anchor/source/mlp-weights.npz" "$anchor/calibration/calibration.npz"; do
     name=${file##*/}

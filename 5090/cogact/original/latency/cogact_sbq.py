@@ -858,18 +858,22 @@ def main():
     native_port = engine.port
     if native_port is None or not native_port.routed or not native_port.action_chain or native_port.fp8_trials!=20:
         raise ValueError("The paired run requires the tuned CogACT exact-v8 route")
-    arms=("D2","D1")
+    only_arm = os.environ.get("QMQ_ONLY_ARM")
+    if only_arm not in (None, "D1", "D2"):
+        raise ValueError("QMQ_ONLY_ARM must be D1 or D2")
+    arms = (only_arm,) if only_arm else ("D2", "D1")
     setup["shared_fp8_algorithm_cache"]=True
     receipts={}
     for arm in arms:
         receipts[arm]=run_arm(engine,requests,arm,args.out,setup,pipeline_path)
         print(f"{arm} timed and audited",flush=True)
     profile_pair(engine,requests,arms,args.out,receipts)
-    verify_pair(args.out)
+    if len(arms) == 2:
+        verify_pair(args.out)
     write(args.out / "status.json", dict(status="PASS", arms=arms,
                                          graph_executor="cudaGraphLaunch via ir_replay_children"))
 
-    if os.environ.get("QMQ_LIVE_ROUTER") == "1":
+    if "D2" in arms and os.environ.get("QMQ_LIVE_ROUTER") == "1":
         import live_probe
 
         live_probe.cogact(args.out, engine, ReuseController(False, engine.depths), requests)

@@ -497,7 +497,7 @@ def native_receipts(routes,banks,queries,query,out):
 
 
 @torch.inference_mode()
-def run(paths, out, build, *, on_ready=None):
+def run(paths, out, build, *, on_ready=None, arm="D2"):
     mode = CONFIG["mode"]
     if torch.cuda.get_device_capability()!=(11,0):
         raise ValueError("Requires Jetson AGX Thor")
@@ -510,6 +510,11 @@ def run(paths, out, build, *, on_ready=None):
     core=load_cogact(*(Path(paths[k]) for k in ("checkpoint","tokenizer","cogact_source","openvla_source")))
     template=projection_plan(CONFIG)
     routes=Routes(out,mode,build,Path(paths["flashrt"]))
+    if arm == "D1":
+        from residual import Residuals
+        from thor_residual import RESIDUAL_ENV
+
+        routes.residual = Residuals(Path(os.environ[RESIDUAL_ENV]))
     banks = install(core,routes,template,out)
     save(out/"strict-padding-qualification.json",{str(k):v for k,v in routes.strict_qualification.items()})
     stage_proof = install_policy_stages(core,"cogact")
@@ -591,8 +596,14 @@ def run(paths, out, build, *, on_ready=None):
     for n,bits in enumerate(WIDTHS):
         routes.forced.fill_(n)
         forced.append(query(queries[0]))
-        if routes.audit()!=[bits]*93 or (conditional and graph.executed[:93].cpu().tolist()!=[bits]*93):
-            raise ValueError("Four-width diagnostic failed")
+        selected = routes.audit()
+        executed = graph.executed[:93].cpu().tolist() if conditional else selected
+        if selected != [bits]*93 or executed != [bits]*93:
+            differences = [(slot, choose, ran) for slot, choose, ran in zip(routes.labels, selected, executed, strict=True)
+                           if choose != bits or ran != bits]
+            raise ValueError(f"Forced W{bits} CogACT width diagnostic failed: {differences}")
+        if routes.residual is not None and any(routes.residual.kinds.cpu().tolist()):
+            raise ValueError("Forced CogACT width probe reused a residual")
     np.save(out/"forced-actions.npy",forced)
     routes.forced.fill_(-1)
     for q in queries:
@@ -665,8 +676,10 @@ def run(paths, out, build, *, on_ready=None):
             proof.append(current)
             previous=current
         save(out/"residual-byte-provenance.json",dict(status="FAIL" if failures else "PASS",failures=failures,
-            storage="historical graph-pool diagnostic" if routes.residual.legacy else "eager persistent contiguous slab",
+            storage="eager persistent contiguous slab",
             published_and_consumed_in_actual_timed_graph=True,sha_readback="separate same-graph live replay",rows=proof))
+        if failures:
+            raise ValueError(f"CogACT residual byte provenance failed: {failures}")
         if failures:
             raise ValueError(f"Residual-byte source check rejected {len(failures)} event(s)")
     if routes.action_group is not None:
@@ -800,6 +813,8 @@ def run(paths, out, build, *, on_ready=None):
                               language_and_conditioning_ms=events[1].elapsed_time(events[2]),
                               denoise_ms=events[2].elapsed_time(end_event)))
     save(out/"diagnostic-stages.json",per_stage)
+    if routes.residual is not None:
+        report.update(arm=arm, residual_hits=sum(kind != 0 for row in reuse_receipts for kind in row["kind"]))
     save(out/"status.json",report)
     print(json.dumps(report),flush=True)
     if routes.lt is not None:
@@ -824,7 +839,8 @@ class CogACTSession:
             raise ValueError("Expected uint8 RGB camera data for CogACT")
         noise = (np.random.standard_normal(self.sample.noise.shape).astype(np.float32) if initial_noise is None
                  else np.asarray(initial_noise, dtype=np.float32).reshape(self.sample.noise.shape))
-        sample = replace(self.sample, front=pixels, instruction=instruction or self.prompt, noise=noise)
+        sample = replace(self.sample, front=pixels, instruction=instruction or self.prompt,
+                         noise=noise, sequence_start=True)
         return {"actions": self.query(sample)}
 
     predict = infer
@@ -846,10 +862,11 @@ def load_session(spec):
 
     paths = asset_paths(Assets.load(spec["assets"]))
     paths["checkpoint"] = Path(spec["checkpoint"])
-    return run(paths, Path(spec["run"]), Path(os.environ["QMQ_COGACT_NATIVE"]), on_ready=CogACTSession)
+    return run(paths, Path(spec["run"]), Path(os.environ["QMQ_COGACT_NATIVE"]),
+               on_ready=CogACTSession, arm=spec.get("arm", "D2"))
 
 
 if __name__=="__main__":
     from workspace import Assets
     assets=Assets.load(sys.argv[1])
-    run(asset_paths(assets), Path(sys.argv[2]), Path(sys.argv[3]))
+    run(asset_paths(assets), Path(sys.argv[2]), Path(sys.argv[3]), arm=sys.argv[4] if len(sys.argv) > 4 else "D2")

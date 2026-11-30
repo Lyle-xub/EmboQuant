@@ -16,12 +16,6 @@ else:
 BUNDLE = Path(__file__).resolve().parents[1]
 ASSETS = BUNDLE / "assets"
 ASSET_PATHS = {
-    "5090/cogact-libero/src/libero-profile.json": "cogact-libero/libero-profile.json",
-    "5090/cogact-libero/src/mlp-weights.npz": "cogact-libero/mlp-weights.npz",
-    "5090/cogact-libero/src/router-calibration-exact-v8.json": "cogact-libero/router-calibration-exact-v8.json",
-    "5090/cogact-libero/src/west-banks.json": "cogact-libero/west-banks.json",
-    "5090/evidence/cogact-libero/inputs/frozen-sequences.json": "cogact-libero/fixtures/frozen-sequences.json",
-    "5090/evidence/cogact-libero/inputs/frozen-sequences.npz": "cogact-libero/fixtures/frozen-sequences.npz",
     "5090/fragment/pi05-image-route.json": "fragment/pi05-image-route.json",
 }
 
@@ -49,7 +43,7 @@ def restore(output, assets_from=None):
         for relative, local in ASSET_PATHS.items():
             copy_file(assets / local, tree / relative)
         for relative, local in SOURCE_PATHS.items():
-            if relative.startswith(("5090/original/", "5090/fragment/", "5090/cogact-libero/")):
+            if relative.startswith(("5090/original/", "5090/fragment/")):
                 copy_file(BUNDLE / local, tree / relative)
         tree.rename(output)
     return output

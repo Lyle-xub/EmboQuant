@@ -5,10 +5,8 @@ run=${1:?new run directory}
 arm=${3:-A}
 case "$arm" in A|B) ;; *) printf 'Unknown native arm %s\n' "$arm" >&2; exit 2 ;; esac
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-if [[ -n ${QMQ_ENV_FILE:-} ]]; then source "$QMQ_ENV_FILE"; fi
 inputs=${2:-${QMQ_PI05_GRAPH_INPUTS:-${QMQ_RUNTIME_ROOT:+$QMQ_RUNTIME_ROOT/20261129-libero-three-model-reuse-v1/inputs}}}
 inputs=$(cd -- "${inputs:?provide the frozen input directory as the second argument}" && pwd -P)
-checkpoint=${QMQ_PI05_CHECKPOINT:?set QMQ_PI05_CHECKPOINT to the verified OpenPI checkpoint directory}
 norm=${QMQ_PI05_NORM_DIR:?set QMQ_PI05_NORM_DIR to the OpenPI normalization directory}
 python=${QMQ_PI05_GRAPH_PYTHON:-${QMQ_PI05_PYTHON:-python3}}
 baseline="$here/pi05_native.py"
@@ -39,7 +37,14 @@ if [[ -n ${QMQ_GPU_LOCK_SECONDARY:-} && $QMQ_GPU_LOCK_SECONDARY != "$gpu_lock" ]
 fi
 out="$run/arms/pi05/$arm"
 mkdir -p -- "$out"
+if [[ -n ${QMQ_SESSION_SPEC:-} ]]; then
+    args=("$python" -B "${QMQ_SESSION_WORKER:?}" "$QMQ_SESSION_SPEC" "$baseline")
+else
+    checkpoint=${QMQ_PI05_CHECKPOINT:?set QMQ_PI05_CHECKPOINT to the verified OpenPI checkpoint directory}
+    args=("$python" -u "$baseline" "$arm" "$run" "$out" "$checkpoint" "$norm")
+    exec >"$out/run.log" 2>&1
+fi
 exec "${locks[@]}" bash -ec '
     if nvidia-smi --query-compute-apps=pid --format=csv,noheader | grep -q "[0-9]"; then exit 75; fi
     exec "$@"
-' bash "$python" -u "$baseline" "$arm" "$run" "$out" "$checkpoint" "$norm" >"$out/run.log" 2>&1
+' bash "${args[@]}"

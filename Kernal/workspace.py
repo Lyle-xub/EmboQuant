@@ -1,4 +1,4 @@
-"""Resolve external assets and run a model from a fresh Thor workspace."""
+"""Resolve external JSON assets and launch model environments."""
 
 import json
 import os
@@ -13,17 +13,45 @@ CORE = Path(__file__).resolve().parent
 class Assets:
     """Resolve paths relative to an external JSON file, independently of cwd."""
 
-    def __init__(self, file, values):
+    def __init__(self, file, values, *, model=None, inherited_env=None):
         self.file = file
         self.values = values
+        self.model = model
+        self.inherited_env = inherited_env or {}
 
     @classmethod
-    def load(cls, file):
+    def load(cls, file, model=None):
         file = Path(file).expanduser().resolve(strict=True)
         data = json.loads(file.read_bytes())
         if not isinstance(data, dict):
             raise ValueError("The assets file must contain a JSON object")
-        return cls(file, data)
+        model = model or os.environ.get("QMQ_ASSET_MODEL")
+        if "models" not in data:
+            return cls(file, data, model=model)
+        if not isinstance(data["models"], dict) or not isinstance(selected := data["models"].get(model), dict):
+            raise ValueError(f"The JSON asset profile needs a models.{model} object")
+        return cls(file, selected, model=model, inherited_env=cls._environment(data))
+
+    @staticmethod
+    def _environment(values):
+        env = values.get("env", {})
+        if not isinstance(env, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in env.items()):
+            raise ValueError("Asset profile 'env' must be an object of string values")
+        return env
+
+    def environment(self):
+        env = {**self.inherited_env, **self._environment(self.values)}
+        if self.model:
+            env["QMQ_ASSET_MODEL"] = self.model
+        return env
+
+    def section(self, name):
+        values = self.values.get(name)
+        if not isinstance(values, dict):
+            raise ValueError(f"The asset profile needs an object named '{name}'")
+        defaults = {key: self.values[key] for key in ("checkpoint", "python", "launcher", "gpu_lock",
+                     "request_manifest", "python_paths") if key in self.values}
+        return type(self)(self.file, {**defaults, **values}, model=self.model, inherited_env=self.environment())
 
     def _resolve(self, value):
         if not isinstance(value, str) or not value.strip():
@@ -44,7 +72,7 @@ class Assets:
         return [self._resolve(value) for value in values]
 
     def build_env(self):
-        env = os.environ.copy()
+        env = {**os.environ, **self.environment()}
         if nvcc := self.path("nvcc", required=False):
             env["NVCC"] = str(nvcc)
         return env
@@ -58,10 +86,10 @@ class Assets:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError("'python' must be an executable path")
             python = Path(os.path.abspath(self.file.parent / Path(value).expanduser()))
-            if not (python.is_file() or python.is_symlink()):
+            if launcher is None and not (python.is_file() or python.is_symlink()):
                 raise FileNotFoundError(python)
         command = [str(python), "-B", "-u", str(script), *map(str, args)]
-        env = {str(key): str(value) for key, value in (env or {}).items()}
+        env = {**self.environment(), **{str(key): str(value) for key, value in (env or {}).items()}}
         if launcher is not None:
             if not isinstance(launcher, list) or not launcher or not all(isinstance(a, str) for a in launcher):
                 raise ValueError("'launcher' must contain an executable path and optional arguments")

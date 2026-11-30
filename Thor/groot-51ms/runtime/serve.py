@@ -1,8 +1,11 @@
 """Selected GR00T N1.7 full-query graph and mixed native/direct action dispatch."""
 import gc
+import csv
 import json
+import os
 from pathlib import Path
 import sys
+import time
 
 import numpy as np
 import torch
@@ -23,7 +26,7 @@ from workspace import Assets
 
 
 @torch.inference_mode()
-def load(assets, work, observations, checkpoint=None):
+def load(assets, work, observations, checkpoint=None, arm="D2"):
     if torch.cuda.get_device_capability() != (11, 0):
         raise RuntimeError("This GR00T route requires NVIDIA Thor SM110a")
     torch.set_num_threads(2)
@@ -56,6 +59,17 @@ def load(assets, work, observations, checkpoint=None):
     runtime.prepare_dynamic()
     if len(inventory)!=523 or runtime.denoise_width!=[8,4,4,8]:
         raise ValueError("Unexpected GR00T checkpoint bank count or action plan")
+    if arm == "D1":
+        from thor_residual import FP16Residual, QueryGate, RESIDUAL_ENV
+
+        dynamic = sorted(name for name, widths in plan.items() if len(widths) > 1)
+        signatures = tuple(tuple(plan[name][step] for name in dynamic) for step in range(4))
+        if not dynamic or runtime.dit.dtype != torch.float16 or not runtime.dit.is_contiguous():
+            raise ValueError("Unsupported GR00T residual layout or conditioning plan")
+        runtime.residual = FP16Residual(
+            Path(os.environ[RESIDUAL_ENV]), steps=4, cross_steps=2, elements=runtime.dit.numel(),
+            gate=QueryGate(("wrist", "front"), (18, 24)), signatures=signatures,
+        )
     projector = ProjectionIO(build, runtime)
     donor = operators(build).qg128_groot_epilogue
     fallback = projector.egress
@@ -85,22 +99,24 @@ def load_session(spec):
         raise ValueError("The Thor GR00T release profile supports embodiment_tag='libero_sim'")
     assets = Assets.load(spec["assets"])
     _, queries = load_queries(assets.path("request_manifest"), "groot")
-    pipeline, _ = load(assets, Path(spec["run"]), queries[:1], checkpoint=spec["checkpoint"])
+    pipeline, _ = load(assets, Path(spec["run"]), queries[:1], checkpoint=spec["checkpoint"],
+                       arm=spec.get("arm", "D2"))
     pipeline(queries[0])
     pipeline.stages.verify_scope()
     return pipeline
 
 
 @torch.inference_mode()
-def replay(assets,work,index):
+def replay(assets,work,index,arm="D2"):
     _,queries=load_queries(assets.path("request_manifest"),"groot")
     if not 0<=index<len(queries): raise ValueError("Query index out of range")
     q=queries[index]
-    pipeline,action=load(assets,work,[q])
+    pipeline,action=load(assets,work,[q],arm=arm)
     try:
         pipeline(q)
         pipeline.stages.verify_scope()
         forced={}
+        pipeline.reuse_enabled = False
         for width in (2,4,6,8):
             pipeline.stages.data.force(width)
             value=np.asarray(pipeline(q))
@@ -108,8 +124,11 @@ def replay(assets,work,index):
             if (actual["picked"]!=[width]*48 or actual["executed"]!=[width]*48 or
                     value.shape!=(16,7) or not np.isfinite(value).all()):
                 raise ValueError(f"Invalid W{width} graph execution")
+            if pipeline.runtime.residual is not None and any(pipeline.runtime.residual.receipt(actual["picked"])["kinds"]):
+                raise ValueError("Forced GR00T width probe reused a residual")
             forced[width]=len(actual["executed"])
         pipeline.stages.data.force()
+        pipeline.reuse_enabled = True
         result=np.asarray(pipeline(q))
         actual=pipeline.stages.data.audit()
         if len(actual["executed"])!=48 or result.shape!=(16,7) or not np.isfinite(result).all():
@@ -119,6 +138,8 @@ def replay(assets,work,index):
                      live_selected_widths=actual["picked"],live_executed_widths=actual["executed"],
                      forced_projection_groups=forced,dit_steps=4,
                      installed_w8_logical_projections=len(action.operands),cross_kv_hits=kv["hits"])
+        if pipeline.runtime.residual is not None:
+            summary.update(arm=arm,residual=pipeline.runtime.residual.receipt(actual["picked"]))
         torch.cuda.synchronize()
         (work/"receipt.json").write_text(json.dumps(summary,indent=2)+"\n")
         print(json.dumps(summary,ensure_ascii=False),flush=True)
@@ -126,5 +147,60 @@ def replay(assets,work,index):
         pipeline.stages.close()
 
 
+@torch.inference_mode()
+def benchmark(assets, work, arm):
+    manifest, queries = load_queries(assets.path("request_manifest"), "groot")
+    pipeline, _ = load(assets, work, queries, arm=arm)
+    residual = pipeline.runtime.residual
+    actions, samples = [], []
+    residual_hits = 0
+    try:
+        pipeline.stages.data.force()
+        for _ in range(3):
+            for q in queries:
+                pipeline(q)
+        pipeline.stages.verify_scope()
+        with (work / "routes.jsonl").open("x", encoding="utf-8") as routes:
+            for rep in range(manifest["repetitions"]):
+                for index, q in enumerate(queries):
+                    torch.cuda.synchronize()
+                    begin = time.perf_counter_ns()
+                    value = np.asarray(pipeline(q)).copy()
+                    torch.cuda.synchronize()
+                    elapsed = (time.perf_counter_ns() - begin) / 1e6
+                    actual = pipeline.stages.data.audit()
+                    if value.shape != (16, 7) or not np.isfinite(value).all():
+                        raise ValueError(f"Invalid GR00T action for {q.id}")
+                    row = dict(rep=rep, index=index, query=q.id, seed=q.seed, wall_ms=elapsed)
+                    detail = {**row, **actual}
+                    if residual is not None:
+                        detail["residual"] = residual.receipt(actual["picked"])
+                        residual_hits += sum(kind != 0 for kind in detail["residual"]["kinds"])
+                    routes.write(json.dumps(detail) + "\n")
+                    actions.append(value)
+                    samples.append(row)
+        np.save(work / "actions.npy", np.stack(actions), allow_pickle=False)
+        with (work / "samples.csv").open("x", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=samples[0])
+            writer.writeheader()
+            writer.writerows(samples)
+        latency = [row["wall_ms"] for row in samples]
+        status = dict(status="PASS", arm=arm, samples=len(samples), router_slots=48, denoise_steps=4,
+                      gpu=torch.cuda.get_device_name(), cuda=torch.version.cuda,
+                      latency_ms={f"p{p}": float(np.percentile(latency, p)) for p in (10, 50, 90)})
+        if residual is not None:
+            status["residual_hits"] = residual_hits
+        (work / "status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(status), flush=True)
+    finally:
+        pipeline.close()
+
+
 if __name__=="__main__":
-    replay(Assets.load(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3]))
+    assets = Assets.load(sys.argv[1])
+    work = Path(sys.argv[2])
+    arm = sys.argv[4] if len(sys.argv) > 4 else "D2"
+    if sys.argv[3] == "benchmark":
+        benchmark(assets, work, arm)
+    else:
+        replay(assets, work, int(sys.argv[3]), arm)

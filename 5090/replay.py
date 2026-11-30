@@ -8,25 +8,20 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from Kernal.workspace import Assets
+from qmq._presets import MODEL_IDS
 from shared.restore_layout import restore
 from shared import baseline
+from shared.original.run import model_environment
 
 
 def command(args, bundle, output):
     tree = bundle / "5090"
-    if args.model == "cogact-libero":
-        result = [
-            "bash", str(tree / "cogact-libero/run.sh"), args.cogact_mode, str(output),
-            "--repetitions", str(args.repetitions),
-        ]
-    else:
-        result = [
-            sys.executable, "-B", str(tree / "original/run.py"),
-            "--model", args.model, "--router", args.router,
-            "--output", str(output),
-        ]
-        if args.backend == "fragment":
-            result += ["--extension", str(tree / "fragment/stage.py")]
+    result = [sys.executable, "-B", str(tree / "original/run.py"), "--model", args.model,
+              "--arm", args.arm, "--output", str(output)]
+    if args.backend == "fragment":
+        result += ["--extension", str(tree / "fragment/stage.py")]
     if args.stage_only:
         result.append("--stage-only")
     return result
@@ -34,34 +29,20 @@ def command(args, bundle, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=("pi05", "groot", "cogact", "cogact-libero"))
+    parser.add_argument("model", choices=MODEL_IDS)
     parser.add_argument("--output", type=Path, required=True,
                         help="New result directory")
-    parser.add_argument("--env-file", type=Path, help="Shell configuration for external model assets")
+    parser.add_argument("--assets", type=Path, help="JSON profile for external model assets")
     parser.add_argument("--baseline", choices=("A", "B"),
                         help="Native eager (A) or torch.compile + CUDA Graph (B)")
     parser.add_argument("--backend", choices=("nvfp4", "fragment"),
                         help="π0.5, GR00T and CogACT backend (default: nvfp4)")
-    parser.add_argument("--router", choices=("archived", "live"),
-                        help="π0.5, GR00T and CogACT router mode (default: archived)")
-    parser.add_argument("--cogact-mode", choices=("hybrid", "reference"),
-                        help="CogACT-LIBERO mode (default: hybrid)")
-    parser.add_argument("--repetitions", type=int, help="CogACT-LIBERO paired repeats (default: 5)")
+    parser.add_argument("--arm", choices=("D1", "D2"), default="D2", help="Time one QMQ arm")
     parser.add_argument("--stage-only", action="store_true", help="Validate and stage without GPU execution")
     args = parser.parse_args()
-    if args.baseline and (args.model == "cogact-libero" or args.backend or args.router):
-        parser.error("--baseline applies only to pi05, groot and CogACT Base without a QMQ backend or router")
-    if args.model == "cogact-libero":
-        if args.backend is not None or args.router is not None:
-            parser.error("--backend and --router are for pi05, groot and cogact")
-        if args.repetitions is not None and args.repetitions < 3:
-            parser.error("--repetitions must be at least 3")
-    elif args.cogact_mode is not None or args.repetitions is not None:
-        parser.error("--cogact-mode and --repetitions are for cogact-libero")
+    if args.baseline and args.backend:
+        parser.error("--backend is for D1 and D2")
     args.backend = args.backend or "nvfp4"
-    args.router = args.router or "archived"
-    args.cogact_mode = args.cogact_mode or "hybrid"
-    args.repetitions = args.repetitions or 5
     output = args.output.expanduser().absolute()
     if output.exists() or output.is_symlink():
         parser.error(f"--output already exists: {output}")
@@ -73,9 +54,12 @@ def main():
 
     try:
         env = os.environ.copy()
+        if args.assets:
+            assets = Assets.load(args.assets, model=MODEL_IDS[args.model])
+            if args.baseline and "native_reference" in assets.values:
+                assets = assets.section("native_reference")
+            env.update(model_environment(assets, args.baseline or args.arm))
         env["PYTHONDONTWRITEBYTECODE"] = "1"
-        if args.env_file:
-            env["QMQ_ENV_FILE"] = str(args.env_file.expanduser().resolve(strict=True))
         output.mkdir(parents=True, exist_ok=False)
         if args.baseline:
             return baseline.run(args.model, args.baseline, output, env, args.stage_only)

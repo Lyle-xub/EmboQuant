@@ -92,7 +92,7 @@ def cpu_route(router):
 
 
 @torch.inference_mode()
-def prepare_model(native, checkpoint, queries, *, timing=True):
+def prepare_model(native, checkpoint, queries, *, timing=True, arm="D2"):
     import flash_rt
     from flash_rt.frontends.torch.pi05_thor import Pi05TorchFrontendThor
 
@@ -133,6 +133,11 @@ def prepare_model(native, checkpoint, queries, *, timing=True):
     net=load_router_weights()
     mlp=np.concatenate([np.asarray(net[k],dtype=np.float32).ravel() for k in ("w1","b1","w2")])
     router=LiveRouter(native,dense,frontend,loader.projections,(mlp,cal["scales"],cal["bias"]))
+    if arm == "D1":
+        from thor_residual import FP16Residual, QueryGate, RESIDUAL_ENV
+
+        router.residual = FP16Residual(Path(os.environ[RESIDUAL_ENV]), steps=10, cross_steps=6,
+                                       elements=10 * 1024, gate=QueryGate(("front224", "wrist224"), (24, 24)))
     dense.compact_sidecar()
     gc.collect()
     torch.cuda.empty_cache()
@@ -181,6 +186,8 @@ class Pi05Session:
     @torch.inference_mode()
     def infer(self, observation, *, initial_noise=None):
         self.router.force.fill_(-1)
+        if self.router.residual is not None:
+            self.router.residual.begin()
         return infer_with_noise(self.model, observation, initial_noise)
 
     predict = infer
@@ -195,7 +202,8 @@ def load_session(spec):
 
     assets = Assets.load(spec["assets"])
     _, queries = load_queries(assets.path("request_manifest"), "pi05")
-    model, router, _, _ = prepare_model(Path(os.environ["QMQ_PI05_NATIVE"]), Path(spec["checkpoint"]), queries, timing=False)
+    model, router, _, _ = prepare_model(Path(os.environ["QMQ_PI05_NATIVE"]), Path(spec["checkpoint"]),
+                                        queries, timing=False, arm=spec.get("arm", "D2"))
     first = queries[0]
     session = Pi05Session(model, router, first.instruction)
     session.infer(dict(image=first.front224, wrist_image=first.wrist224, state=first.state), initial_noise=first.noise)
@@ -203,9 +211,10 @@ def load_session(spec):
 
 
 @torch.inference_mode()
-def run(native, out, checkpoint, request_manifest, audit=False):
+def run(native, out, checkpoint, request_manifest, audit=False, arm="D2"):
     manifest, queries = load_queries(request_manifest, "pi05")
-    model, router, clock, prefix = prepare_model(native, checkpoint, queries)
+    model, router, clock, prefix = prepare_model(native, checkpoint, queries, arm=arm)
+    residual = router.residual
 
     def replay(index,force=None,timed=False):
         router.force.fill_(-1 if force is None else force//2-1)
@@ -215,6 +224,8 @@ def run(native, out, checkpoint, request_manifest, audit=False):
         if timed:
             clock.start()
         begin=time.perf_counter_ns()
+        if residual is not None:
+            residual.begin(queries[index], enabled=force is None)
         action=invoke_with_noise(model,queries[index]).copy()
         torch.cuda.synchronize()
         elapsed=(time.perf_counter_ns()-begin)/1e6
@@ -223,6 +234,8 @@ def run(native, out, checkpoint, request_manifest, audit=False):
         picked,_=cpu_route(router)
         if force is not None and picked!=[force]*SLOT_COUNT:
             raise ValueError("Forced probe failed the native execution markers")
+        if force is not None and residual is not None and any(residual.receipt(picked)["kinds"]):
+            raise ValueError("Forced PI0.5 width probe reused a residual")
         return action,picked,elapsed,clock.values() if timed else {}
 
     try:
@@ -232,13 +245,16 @@ def run(native, out, checkpoint, request_manifest, audit=False):
         gc.collect()
         torch.cuda.empty_cache()
         actions,choices,rows=[],[],[]
+        reuse=[]
         for rep in range(manifest["repetitions"]):
             for i,q in enumerate(queries):
                 a,picks,ms,stages=replay(i,timed=True)
                 actions.append(a); choices.append(picks)
                 rows.append(dict(rep=rep,index=i,query=q.id,wall_ms=ms,**stages))
+                if residual is not None:
+                    reuse.append(dict(rep=rep,index=i,query=q.id,**residual.receipt(picks)))
         np.save(out/"actions.npy",np.stack(actions),allow_pickle=False)
-        if audit:
+        if audit or residual is not None:
             np.save(out/"forced-actions.npy",np.stack(forced),allow_pickle=False)
             (out/"routes.json").write_text(json.dumps(choices)+"\n")
             with (out/"samples.csv").open("w",newline="") as file:
@@ -248,6 +264,9 @@ def run(native, out, checkpoint, request_manifest, audit=False):
                     nvfp4_selected_branches=len(prefix.eligible),
                     latency_ms={f"p{v}":float(np.percentile([r["wall_ms"] for r in rows],v)) for v in (10,50,90,95)},
                     stages_p50_ms={key:float(np.median([r[key] for r in rows])) for key in ("vision_ms","prefix_ms","action_ms")})
+        if residual is not None:
+            (out/"residual-receipts.json").write_text(json.dumps(reuse, indent=2)+"\n")
+            status.update(arm=arm, residual_hits=sum(kind != 0 for row in reuse for kind in row["kinds"]))
         (out/"status.json").write_text(json.dumps(status,indent=2)+"\n")
         print(json.dumps(status),flush=True)
     finally:
@@ -261,5 +280,6 @@ if __name__=="__main__":
     ap.add_argument("--checkpoint",type=Path,required=True)
     ap.add_argument("--requests",type=Path,required=True)
     ap.add_argument("--audit",action="store_true")
+    ap.add_argument("--arm", choices=("D1", "D2"), default="D2")
     a=ap.parse_args()
-    run(a.native,a.output,a.checkpoint,a.requests,a.audit)
+    run(a.native,a.output,a.checkpoint,a.requests,a.audit,a.arm)

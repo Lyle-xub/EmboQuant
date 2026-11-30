@@ -522,7 +522,7 @@ class Controller:
         contiguous = bool(ctrl and ctrl[0][:3] == key[:3]
                           and ctrl[0][3] + 1 == key[3] and ctrl[0][4] + 1 == key[4])
         observed = None
-        if self.enabled:
+        if self.enabled and observation is not None and robot_state is not None:
             obs = [
                 observation["video"][name][0, 0, ::18, ::24].astype(np.float32).reshape(-1)
                 for name in ("wrist_image", "image")
@@ -531,7 +531,7 @@ class Controller:
         distance = (
             [float(np.abs(a - b).mean() if j == 0 else np.abs(a - b).max())
              for j, (a, b) in enumerate(zip(observed, ctrl[1], strict=True))]
-            if self.enabled and contiguous else None
+            if contiguous and observed is not None and ctrl[1] is not None else None
         )
         chunk_ok = bool(distance and distance[0] <= .10 and distance[1] <= .35)
         outgoing = {}
@@ -581,12 +581,13 @@ class Controller:
 
 
 def paired_measure(session, payload, outputs, capture_count):
+    arms = tuple(outputs)
     rows = {arm: [] for arm in outputs}
     actions = {arm: {} for arm in outputs}
     for audit in (False, True):
         session.graphs.use_audit = audit
         for rep in range(3):
-            order = ("D2", "D1") if rep % 2 == 0 else ("D1", "D2")
+            order = arms if rep % 2 == 0 else arms[::-1]
             for sequence_start in (0, 4):
                 for arm in order:
                     session.enabled = arm == "D1"
@@ -746,7 +747,7 @@ def prepare_runtime(checkpoint, aux, *, audit_output=None):
 
 
 class GrootSession:
-    """Run the released, complete QMQ denoising path for one fixed prompt."""
+    """Run a released GR00T arm for one fixed prompt and camera geometry."""
 
     REQUIRED_AUX = (
         "input_ids", "llm_input_embeds", "pixel_features", "grid_thw",
@@ -760,8 +761,10 @@ class GrootSession:
             raise ValueError(f"RTX GR00T supports the qualified libero_sim embodiment, got {tag!r}")
         if spec.get("num_views", 2) != 2:
             raise ValueError("RTX GR00T requires the qualified two-camera geometry")
-        if spec.get("arm", "D2") != "D2":
-            raise ValueError("GR00T SDK takes normalized model inputs and requires the full D2 denoising arm")
+        arm = spec.get("arm", "D2")
+        if arm not in ("D1", "D2"):
+            raise ValueError("GR00T QMQ requires D1 or D2")
+        self.enabled = arm == "D1"
         self.checkpoint = Path(spec["checkpoint"]).resolve(strict=True)
         if not self.checkpoint.is_dir():
             raise ValueError("GR00T checkpoint must be a local model directory")
@@ -771,6 +774,8 @@ class GrootSession:
         router = spec.get("router", "archived")
         if router not in ("archived", "live"):
             raise ValueError(f"Unknown GR00T router mode {router!r}")
+        if self.enabled and router == "live":
+            raise ValueError("GR00T D1 reuse requires the verified exact-v8 locked width plan")
         self.live = router == "live"
         self.calibration = {}
         if self.live:
@@ -787,6 +792,7 @@ class GrootSession:
         self.controller = None
         self.prompt = None
         self.queries = 0
+        self.previous = None
 
     @torch.inference_mode()
     def set_prompt(self, prompt=None, *, aux=None):
@@ -810,7 +816,7 @@ class GrootSession:
             return
         packets["metadata"] = {"instruction": prompt}
         runtime, _, _, _, _ = prepare_runtime(self.checkpoint, packets)
-        self.controller = Controller(None, runtime, packets, enabled=False)
+        self.controller = Controller(None, runtime, packets, enabled=self.enabled)
         self.controller.graphs.calibration_by_slot.update(self.calibration)
         self.controller.graphs.live = self.live
         self.prompt = prompt
@@ -827,7 +833,7 @@ class GrootSession:
             raise ValueError("GR00T query instruction differs from the captured prompt")
 
     @torch.inference_mode()
-    def infer(self, state, *, aux, initial_noise=None):
+    def infer(self, state, *, aux, initial_noise=None, sequence=None, frame=None, observation=None, robot_state=None):
         normalized = torch.as_tensor(state)
         if tuple(normalized.shape) != (1, 1, 132):
             raise ValueError("GR00T expects one normalized state tensor of shape [1, 1, 132]")
@@ -847,8 +853,37 @@ class GrootSession:
         runtime.raw_pixel.copy_(pixels)
         runtime.state.copy_(normalized.reshape_as(runtime.state))
         runtime.raw_noise.copy_(noise.bfloat16().reshape_as(runtime.raw_noise))
-        meta = {"sequence": "SDK", "instruction": self.prompt, "query": self.queries, "frame": self.queries}
-        self.controller.solve(meta, 0)
+        if self.enabled:
+            if (observation is None) != (robot_state is None):
+                raise ValueError("Supply both raw camera observation and robot_state for GR00T cross-query reuse")
+            if observation is not None:
+                cameras = {name: np.asarray(observation["video"][name]) for name in ("image", "wrist_image")}
+                if any(image.ndim != 5 or image.shape[:2] != (1, 1) or image.shape[-1] != 3
+                       or image.dtype != np.uint8 or not image.size for image in cameras.values()):
+                    raise ValueError("GR00T D1 needs two raw [1,1,H,W,3] RGB uint8 views for the cross-query gate")
+                observation = {"video": cameras}
+                robot_state = np.asarray(robot_state, dtype=np.float32)
+                if robot_state.shape != (8,) or not np.isfinite(robot_state).all():
+                    raise ValueError("GR00T D1 cross-query gate expects eight finite raw state values")
+            if frame is not None and (not isinstance(frame, (int, np.integer)) or frame < 0):
+                raise ValueError("GR00T frame must be a nonnegative integer")
+            previous = self.previous
+            contiguous = (previous is not None and sequence is not None and frame is not None and observation is not None
+                          and sequence == previous[0] and frame == previous[1] + 1)
+            query = previous[2] + 1 if contiguous else 0
+            if not contiguous:
+                self.controller.clear()
+            meta = {"sequence": sequence, "instruction": self.prompt, "query": query, "frame": frame}
+            try:
+                self.controller.solve(meta, 0, observation, robot_state)
+            except Exception:
+                self.controller.clear()
+                self.previous = None
+                raise
+            self.previous = (sequence, int(frame), query) if frame is not None and observation is not None else None
+        else:
+            meta = {"sequence": "SDK", "instruction": self.prompt, "query": self.queries, "frame": self.queries}
+            self.controller.solve(meta, 0)
         self.queries += 1
         return runtime.live_actions.reshape(1, 40, 132).float().cpu()
 
@@ -890,12 +925,16 @@ def main():
     }
     installation["qg128_native_port"] = native_port.layers
     installation["qg128_native_gate_pairs"] = len(runtime.port_pairs) // 2
-    outputs = {arm: a.attempt / arm for arm in ("D2", "D1")}
+    only_arm = os.environ.get("QMQ_ONLY_ARM")
+    if only_arm not in (None, "D1", "D2"):
+        raise ValueError("QMQ_ONLY_ARM must be D1 or D2")
+    arms = (only_arm,) if only_arm else ("D2", "D1")
+    outputs = {arm: a.attempt / arm for arm in arms}
     for out in outputs.values():
         out.mkdir()
         save(out / "installation.json", installation)
 
-    session = Controller(policy, runtime, aux, enabled=False)
+    session = Controller(policy, runtime, aux, enabled=(only_arm == "D1"))
     begin = time.perf_counter()
     io = []
     for item in payload:
@@ -909,44 +948,47 @@ def main():
     camera_delta = float(np.abs(original - changed).mean())
     if camera_delta <= float(np.abs(original - repeated).mean()):
         raise ValueError("New pixels did not enter the captured West backbone")
-    print("Exact-v8 D2 captured and frozen inputs verified", flush=True)
-
-    from qg128_port_calibration import calibration
+    print(f"Exact-v8 {arms[0]} captured and frozen inputs verified", flush=True)
 
     graphs = session.graphs
-    graphs.use_audit = True
-    try:
-        proof = calibration("groot", a.run, payload, lambda: (
-            list(graphs.graphs.values()), graphs.route_proofs
-        ), lambda item: session.query(item, -3))
-        for labels, cuts in zip(proof["graph_labels"], proof["cuts"], strict=True):
-            graphs.calibration_by_slot.update(zip(labels, cuts, strict=True))
-        save(a.attempt / "router-calibration.json", proof)
-    finally:
-        graphs.use_audit = False
+    if "D2" in outputs:
+        from qg128_port_calibration import calibration
 
-    session.enabled = True
-    for item in payload:
-        session.query(item, -1)
+        graphs.use_audit = True
+        try:
+            proof = calibration("groot", a.run, payload, lambda: (
+                list(graphs.graphs.values()), graphs.route_proofs
+            ), lambda item: session.query(item, -3))
+            for labels, cuts in zip(proof["graph_labels"], proof["cuts"], strict=True):
+                graphs.calibration_by_slot.update(zip(labels, cuts, strict=True))
+            save(a.attempt / "router-calibration.json", proof)
+        finally:
+            graphs.use_audit = False
+
+    if "D1" in outputs:
+        session.enabled = True
+        for item in payload:
+            session.query(item, -1)
     compile_capture_and_warmup = time.perf_counter() - begin
     capture_count = len(graphs.graphs)
-    print(f"Paired warmup complete with {capture_count} CUDA Graphs", flush=True)
+    print(f"Warmup complete with {capture_count} CUDA Graphs", flush=True)
     rows, actions = paired_measure(session, payload, outputs, capture_count)
-    action_errors = []
-    for key, value in actions["D1"].items():
-        diff = np.abs(value - actions["D2"][key])
-        action_errors.append(dict(sample=key, mae=float(diff.mean()), rmse=float(np.sqrt(np.mean(diff ** 2))),
-                                  max_abs=float(diff.max())))
-    save(a.attempt / "paired-actions.json", dict(reference="D2", samples=action_errors,
-         mean_mae=float(np.mean([row["mae"] for row in action_errors])),
-         max_abs=float(max(row["max_abs"] for row in action_errors))))
+    if len(actions) == 2:
+        action_errors = []
+        for key, value in actions["D1"].items():
+            diff = np.abs(value - actions["D2"][key])
+            action_errors.append(dict(sample=key, mae=float(diff.mean()), rmse=float(np.sqrt(np.mean(diff ** 2))),
+                                      max_abs=float(diff.max())))
+        save(a.attempt / "paired-actions.json", dict(reference="D2", samples=action_errors,
+             mean_mae=float(np.mean([row["mae"] for row in action_errors])),
+             max_abs=float(max(row["max_abs"] for row in action_errors))))
 
     for arm, out in outputs.items():
         session.enabled = arm == "D1"
         hits = verify_routes(rows[arm], arm)
-        cross_index = next(row["index"] for row in rows["D1"] if any(
+        cross_index = next((row["index"] for row in rows.get("D1", []) if any(
             event["route"] == "chunk" for event in row["events"]
-        ))
+        )), 1)
         cross_trace = trace_query(out / "graph-trace.json.gz", session, payload, cross_index)
         start_trace = trace_query(out / "graph-trace-sequence-start.json.gz", session, payload, 0)
         if capture_count != len(graphs.graphs):
@@ -996,7 +1038,7 @@ def main():
         save(out / "denoise-optimization.json", native_port.denoise_receipt())
         save_status(out, rows[arm], arm)
 
-    if os.environ.get("QMQ_LIVE_ROUTER") == "1":
+    if "D2" in outputs and os.environ.get("QMQ_LIVE_ROUTER") == "1":
         import live_probe
 
         live_probe.groot(a.attempt, session, payload)

@@ -37,17 +37,18 @@ def launch_extension(path):
 
 def load_environment(additions=None, *, runtime=RUNTIME):
     env = {**os.environ, **(additions or {})}
-    if settings := env.get("QMQ_ENV_FILE"):
-        settings = str(Path(settings).resolve(strict=True))
-        result = subprocess.check_output(
-            ["bash", "-c", 'set -a; source "$1" >&2 && env -0', "qmq-env", settings],
-            env=env,
-        )
-        env = dict(os.fsdecode(item).split("=", 1) for item in result.split(b"\0") if item)
-        env["QMQ_ENV_FILE"] = settings
-    env.update(additions or {})
     env["QMQ_RUNTIME_ROOT"] = str(runtime)
     env.setdefault("QMQ_ASSET_ROOT", str(runtime.parents[2]))
+    return env
+
+
+def model_environment(assets, arm, checkpoint=None):
+    env = assets.environment()
+    checkpoint = checkpoint or assets.path("checkpoint", required=False)
+    if checkpoint is not None:
+        fields = {"pi05": "QMQ_PI05_CHECKPOINT" if arm in ("A", "B") else "QMQ_PI05_RELEASE_CHECKPOINT",
+                  "groot_n17": "VLA_GROOT_CHECKPOINT", "cogact": "QMQ_COGACT_CHECKPOINT"}
+        env[fields[assets.model]] = str(checkpoint)
     return env
 
 
@@ -91,36 +92,24 @@ def check_device():
         raise ValueError(f"Expected GPU index 0 to be {GPU} (SM 12.0), found {physical}")
 
 
-def latency_summary(run, models, attempt, router):
+def latency_summary(run, models, attempt, selected):
     rows = []
     for model in models:
         model_root = run / "arms" / model / attempt
-        for arm in ("D1", "D2"):
-            samples_file = (model_root if model == "pi05" else model_root / arm) / "samples.json"
-            data = json.loads(samples_file.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                data = data["samples"]
-            if model == "pi05":
-                data = [row for row in data if row["arm"] == arm]
-            if len(data) != 24:
-                raise ValueError(f"Expected 24 measured samples for {model}/{arm}, got {len(data)}")
-            samples = [row["wall_ms"] if "wall_ms" in row else row["ms"] for row in data]
-            rows.append({
-                "model": model, "arm": arm, "samples": len(samples),
-                "p50_ms": statistics.median(samples), "router": "archived locked dispatch",
-                "raw": samples_file.relative_to(run).as_posix(),
-            })
-        if router == "live":
-            samples_file = model_root / "live-router-samples.json"
-            data = json.loads(samples_file.read_text(encoding="utf-8"))
-            if len(data) != 24:
-                raise ValueError(f"Expected 24 live router measurements for {model}")
-            rows.append({
-                "model": model, "arm": "D2", "samples": len(data),
-                "p50_ms": statistics.median(row["wall_ms"] for row in data),
-                "router": "unforced live CUDA dispatch with device markers",
-                "raw": samples_file.relative_to(run).as_posix(),
-            })
+        samples_file = (model_root if model == "pi05" else model_root / selected) / "samples.json"
+        data = json.loads(samples_file.read_bytes())
+        if isinstance(data, dict):
+            data = data["samples"]
+        if model == "pi05":
+            data = [row for row in data if row["arm"] == selected]
+        if len(data) != 24:
+            raise ValueError(f"Expected 24 measured samples for {model}/{selected}, got {len(data)}")
+        samples = [row["wall_ms"] if "wall_ms" in row else row["ms"] for row in data]
+        rows.append({
+            "model": model, "arm": selected, "samples": len(samples),
+            "p50_ms": statistics.median(samples), "router": "archived locked dispatch",
+            "raw": samples_file.relative_to(run).as_posix(),
+        })
     (run / "latency-summary.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
     with (run / "latency-summary.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
@@ -133,8 +122,7 @@ def main():
     parser.add_argument("--model", choices=(*LAUNCHERS, "all"), default="all")
     parser.add_argument("--output", type=Path, required=True, help="New directory, created by the launcher")
     parser.add_argument("--attempt", default="qmq", help="Basename for model evidence inside the new directory")
-    parser.add_argument("--router", choices=("archived", "live"), default="archived",
-                        help="Also time unforced physical CUDA route selection in the frozen-query D2 arm")
+    parser.add_argument("--arm", choices=("D1", "D2"), default="D2", help="Time one QMQ arm")
     parser.add_argument("--extension", type=Path, help="Optional Python staging hook for a different backend")
     parser.add_argument("--stage-only", action="store_true", help="Prepare sources and record commands without CUDA")
     args = parser.parse_args()
@@ -149,15 +137,16 @@ def main():
             check_device()
         environment = load_environment()
         environment["QMQ_STAGE_ONLY"] = "1" if args.stage_only else "0"
+        environment["QMQ_ONLY_ARM"] = args.arm
         prepare = launch_extension(args.extension)
-        run, entries = stage(output, models, args.attempt, prepare, args.router, environment)
+        run, entries = stage(output, models, args.attempt, prepare, "archived", environment)
         plan = {
             "name": "QMQ",
             "device": GPU,
             "fixture": RELEASE,
             "backend": "MoBiQuant NVFP4/FP8 with archived A16 boundaries" if prepare is None else args.extension.name,
-            "router": args.router,
-            "router_note": "Experimental reference GPU router. Replace before deployment.",
+            "arm": args.arm,
+            "router": "archived locked dispatch",
             "models": {model: command for model, command, _ in entries},
         }
         (output / "run-plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
@@ -167,7 +156,7 @@ def main():
         for model, command, env in entries:
             print(f"Running {model}", flush=True)
             subprocess.run(command, cwd=run, env=env, check=True)
-        latency_summary(run, models, args.attempt, args.router)
+        latency_summary(run, models, args.attempt, args.arm)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"QMQ: {error}", file=sys.stderr)
         return 1

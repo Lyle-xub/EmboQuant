@@ -30,6 +30,7 @@ def runtime_type(base):
         active_width = None
         route_capture = None
         palette = None
+        residual = None
 
         def bits(self, name):
             return self.active_width if self.active_width is not None else super().bits(name)
@@ -57,10 +58,12 @@ def runtime_type(base):
             capture = self.route_capture
             if name == "dit_forward":
                 def full_dit():
-                    # Recompute cross K/V from the selected route on every step.
-                    # No residual or attention cache is shared between steps.
                     self.cross()
-                    super(RoutedGR00T,self).run_op(name)
+                    compute = lambda: super(RoutedGR00T,self).run_op(name)
+                    if capture is None or self.residual is None:
+                        return compute()
+                    return self.residual.capture(torch.cuda.current_stream().cuda_stream, self.step,
+                                                 self.active_width, self.dit.data_ptr(), compute)
                 if capture is None:
                     return full_dit()
                 return capture.split(f"denoise.{self.step}", self.dit, full_dit)
@@ -85,6 +88,7 @@ class Pipeline:
     def __init__(self, run, runtime, inputs, policy, aux, calibration):
         self.runtime, self.inputs, self.policy, self.aux = runtime, inputs, policy, aux
         self.stages = QueryStages(run,runtime,calibration)
+        self.reuse_enabled = True
 
     def action(self):
         m = self.runtime
@@ -99,16 +103,23 @@ class Pipeline:
 
     def __call__(self, q):
         observation = groot_observation(q, self.policy.language_key)
-        return self.predict(observation, initial_noise=q.noise)
+        return self._predict(observation, q.noise, q)
 
     @torch.inference_mode()
     def predict(self, observation, *, initial_noise=None):
+        return self._predict(observation, initial_noise, None)
+
+    @torch.inference_mode()
+    def _predict(self, observation, initial_noise, query):
         data = self.inputs(self.policy, observation)
-        result = self.infer(data["state"], aux=data, initial_noise=initial_noise)
+        result = self._infer(data["state"], data, initial_noise, query)
         return groot_actions(self.policy.processor.decode_action(result, self.policy.embodiment_tag, observation["state"]))
 
     @torch.inference_mode()
     def infer(self, state, *, aux, initial_noise=None):
+        return self._infer(state, aux, initial_noise, None)
+
+    def _infer(self, state, aux, initial_noise, query):
         m = self.runtime
         grid = aux.get("image_grid_thw", aux.get("grid_thw"))
         for actual, expected in ((aux["input_ids"], self.aux["input_ids"]), (grid, self.aux["grid_thw"])):
@@ -119,6 +130,8 @@ class Pipeline:
         noise = (torch.randn_like(m.raw_noise) if initial_noise is None
                  else torch.as_tensor(initial_noise, device=m.raw_noise.device).reshape_as(m.raw_noise))
         m.raw_noise.copy_(noise)
+        if m.residual is not None:
+            m.residual.begin(query, enabled=self.reuse_enabled)
         self.stages.call("query",self.whole)
         return m.live_actions.float().cpu().numpy().reshape(1,40,132)
 

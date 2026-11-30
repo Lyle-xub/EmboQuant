@@ -22,7 +22,9 @@ HERE = Path(__file__).resolve().parent
 NATIVE = Path(os.environ.get("QMQ_COGACT_NATIVE_GRAPH_ROOT", os.environ.get("VLA_NATIVE_RUNTIME", str(HERE))))
 MODELS = Path(os.environ["QMQ_COGACT_MODELS_ROOT"])
 REVISION = "6550bf0992f162fc5d74f14ffee30771a9433363"
-CHECKPOINT = MODELS / "weights/cogact/checkpoints/CogACT-Base.pt"
+CHECKPOINT = Path(os.environ.get("QMQ_COGACT_CHECKPOINT", MODELS / "weights/cogact/checkpoints/CogACT-Base.pt"))
+if CHECKPOINT.is_dir():
+    CHECKPOINT /= "checkpoints/CogACT-Base.pt"
 STEPS = 10
 CFG = 1.5
 UNNORM = "fractal20220817_data"

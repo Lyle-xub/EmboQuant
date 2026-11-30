@@ -10,9 +10,8 @@ case "$arm" in
     *) printf 'Expected A (native Eager) or B (native Inductor + CUDA Graph)\n' >&2; exit 2 ;;
 esac
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
-if [[ -n ${QMQ_ENV_FILE:-} ]]; then source "$QMQ_ENV_FILE"; fi
 shared=${VLA_SHARED_ROOT:?set VLA_SHARED_ROOT}
-if [[ -f "$shared/humming_lab/activate.sh" ]]; then source "$shared/humming_lab/activate.sh"; fi
+if [[ -f "$shared/humming_lab/activate.sh" ]]; then source "$shared/humming_lab/activate.sh" >&2; fi
 models=${VLA_GROOT_MODEL_ROOT:-"$shared/models_native"}
 python=${VLA_GROOT_PYTHON:-"$models/grenv/bin/python"}
 export VLA_GROOT_MODEL_ROOT="$models"
@@ -32,29 +31,32 @@ export TORCH_EXTENSIONS_DIR="$run/arms/groot/cache/torch"
 export TORCHINDUCTOR_CACHE_DIR="$run/arms/groot/cache/inductor"
 export TRITON_CACHE_DIR="$run/arms/groot/cache/triton"
 export HUMMING_CACHE_DIR="$run/arms/groot/cache/humming"
-exec >"$out/run.log" 2>&1
-
+if [[ -n ${QMQ_SESSION_SPEC:-} ]]; then
+    cmd=("$python" -B "${QMQ_SESSION_WORKER:?}" "$QMQ_SESSION_SPEC" "$here/groot_native.py")
+else
+    exec >"$out/run.log" 2>&1
+    export VLA_GROOT_CHECKPOINT=${VLA_GROOT_CHECKPOINT:-"$run/checkpoints/groot-libero_10"}
+    test -r "$VLA_GROOT_CHECKPOINT/manifest.json"
+    cmd=("$python" -u "$here/groot_native.py" "$run" "$arm" "$out" "$@")
+fi
 begin=$(date --iso-8601=seconds)
-printf 'checking frozen input and pinned checkpoint at %s\n' "$begin"
-export VLA_GROOT_CHECKPOINT=${VLA_GROOT_CHECKPOINT:-"$run/checkpoints/groot-libero_10"}
-test -r "$VLA_GROOT_CHECKPOINT/manifest.json"
+printf 'checking frozen input and pinned checkpoint at %s\n' "$begin" >&2
 test -r "$run/inputs/requests.npz"
-printf 'waiting for GPU locks at %s\n' "$(date --iso-8601=seconds)"
-cmd=("$here/groot_native.py" "$run" "$arm" "$out")
+printf 'waiting for GPU locks at %s\n' "$(date --iso-8601=seconds)" >&2
 set +e
 flock "$VLA_SHARED_ROOT/gpu-bench.lock" flock "$VLA_NATIVE_RUNTIME/gpu.lock" \
     bash -c '
         if nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits | grep -q "[0-9]"; then
-            nvidia-smi
+            nvidia-smi >&2
             printf "An unrelated CUDA compute process is active.\n" >&2
             exit 75
         fi
-        printf "started with both GPU locks at %s\n" "$(date --iso-8601=seconds)"
-        nvidia-smi --query-gpu=name,driver_version,clocks.current.sm,temperature.gpu --format=csv
+        printf "started with both GPU locks at %s\n" "$(date --iso-8601=seconds)" >&2
+        nvidia-smi --query-gpu=name,driver_version,clocks.current.sm,temperature.gpu --format=csv >&2
         exec "$@"
-    ' bash "$python" -u "${cmd[@]}" "$@"
+    ' bash "${cmd[@]}"
 result=$?
 set -e
 printf '%s\n' "$result" >"$out/exit-code"
-printf 'finished with status %s at %s\n' "$result" "$(date --iso-8601=seconds)"
+printf 'finished with status %s at %s\n' "$result" "$(date --iso-8601=seconds)" >&2
 exit "$result"

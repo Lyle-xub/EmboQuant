@@ -320,6 +320,63 @@ def native_runner(arm, policy, payload, fullgraph):
     return lambda i: graph.query(payload[i][1], payload[i][2]), evidence, graph
 
 
+class NativeSession:
+    def __init__(self, policy, arm):
+        self.policy = policy
+        self.prompt = None
+        if arm == "A":
+            injector = ExplicitNoise()
+            self.query = lambda observation, noise: injector.query(policy, observation, noise)
+        else:
+            self.compiled = prepare_compile(policy, fullgraph=True)
+            graph = NativeGraph(policy, torch.empty((), dtype=NATIVE_DTYPE))
+            self.query = graph.query
+
+    def set_prompt(self, prompt):
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("Supply a GR00T task instruction")
+        self.prompt = prompt
+
+    @torch.inference_mode()
+    def infer(self, observation, *, initial_noise=None):
+        if not isinstance(observation, dict) or not {"video", "state"} <= observation.keys():
+            raise ValueError("Native GR00T expects raw video and state dictionaries")
+        if "language" not in observation:
+            if self.prompt is None:
+                raise ValueError("Supply the GR00T language observation or set a prompt")
+            observation = {**observation, "language": {self.policy.language_key: [[self.prompt]]}}
+        if initial_noise is None:
+            noise = torch.randn(INTERNAL, dtype=NATIVE_DTYPE)
+        else:
+            noise = torch.as_tensor(initial_noise)
+            if tuple(noise.shape) == INTERNAL[1:]:
+                noise = noise.unsqueeze(0)
+            if tuple(noise.shape) != INTERNAL or not torch.isfinite(noise).all():
+                raise ValueError(f"GR00T expects finite initial noise of shape {INTERNAL}")
+            noise = noise.to(dtype=NATIVE_DTYPE)
+        return self.query(observation, noise)
+
+
+@torch.inference_mode()
+def load_session(spec):
+    arm = spec["arm"]
+    embodiment = spec.get("embodiment_tag") or "libero_sim"
+    if arm not in ("A", "B") or embodiment != "libero_sim" or spec.get("num_views", 2) != 2:
+        raise ValueError("Native GR00T requires A or B, libero_sim and two cameras")
+    checkpoint = Path(spec["checkpoint"]).resolve(strict=True)
+    receipt = json.loads((checkpoint / "manifest.json").read_text())
+    if receipt["subfolder"] != "libero_10" or receipt["revision"] != "2ea293aa20ba7cf5bbf3ba17a5fbcb1a01cbfe21":
+        raise ValueError("Expected the qualified GR00T LIBERO-10 checkpoint")
+    if torch.cuda.get_device_name() != "NVIDIA GeForce RTX 5090":
+        raise RuntimeError("This experiment requires a physical RTX 5090")
+    torch.set_num_threads(4)
+    if NATIVE_GRAPH:
+        sys.path.append(NATIVE_GRAPH)
+    policy, _ = load_policy(checkpoint)
+    policy.model.action_head.num_inference_timesteps = 4
+    return NativeSession(policy, arm)
+
+
 def measure(out, payload, call, *, reps, start_sequence=None, positions=None):
     rows, action_values = [], {}
     for rep in range(reps):

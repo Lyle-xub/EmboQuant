@@ -99,16 +99,7 @@ class NativeGraph:
         return self.static_action
 
 
-@torch.inference_mode()
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("arm", choices=("A", "B"))
-    parser.add_argument("run", type=Path)
-    parser.add_argument("out", type=Path)
-    parser.add_argument("checkpoint", type=Path)
-    parser.add_argument("norm_dir", type=Path)
-    parser.add_argument("--compile-scope", choices=("denoise", "projections"), default="denoise")
-    args = parser.parse_args()
+def load_policy(checkpoint, norm_dir):
     from openpi.training import config
     from openpi.shared import normalize
     from openpi.models_pytorch.pi0_pytorch import PI0Pytorch
@@ -116,19 +107,11 @@ def main():
 
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
-    args.out.mkdir(parents=True, exist_ok=True)
     if torch.cuda.device_count() != 1 or torch.cuda.get_device_name() != "NVIDIA GeForce RTX 5090":
         raise RuntimeError("Expected a single RTX 5090")
-    fixture = args.run / "inputs/requests.npz"
-    manifest = json.loads(fixture.with_name("manifest.json").read_text())
-    fixture_sha = file_sha(fixture)
-    if fixture_sha != manifest["archive_sha256"]:
-        raise ValueError("Frozen input archive SHA-256 differs")
-    with np.load(fixture, allow_pickle=False) as loaded:
-        requests = dict(loaded)
-    receipt = json.loads((args.checkpoint / "checkpoint-verification.json").read_text())
-    checkpoint_sha = file_sha(args.checkpoint / "model.safetensors")
-    norm_sha = file_sha(args.norm_dir / "norm_stats.json")
+    receipt = json.loads((checkpoint / "checkpoint-verification.json").read_text())
+    checkpoint_sha = file_sha(checkpoint / "model.safetensors")
+    norm_sha = file_sha(norm_dir / "norm_stats.json")
     if (receipt["status"], receipt["sha256"], receipt["normalization_sha256"]) != ("PASS", checkpoint_sha, norm_sha):
         raise ValueError("OpenPI checkpoint or normalization differs from verification")
     initial = time.perf_counter()
@@ -144,10 +127,84 @@ def main():
         model.paligemma_with_expert.gemma_expert.lm_head = None
 
     with patch.object(PI0Pytorch, "__init__", initialize_without_unused_head):
-        policy = create_trained_policy(spec, args.checkpoint, norm_stats=normalize.load(args.norm_dir),
+        policy = create_trained_policy(spec, checkpoint, norm_stats=normalize.load(norm_dir),
                                        pytorch_device="cuda:0", sample_kwargs={"num_steps": 10})
+    return policy, receipt, checkpoint_sha, norm_sha, time.perf_counter() - initial
+
+
+class NativeSession:
+    def __init__(self, policy, arm, work):
+        self.policy = policy
+        self.prompt = None
+        self.rng = np.random.default_rng()
+        if arm == "B":
+            policy._sample_actions = NativeGraph(policy._model, work, "denoise")
+
+    def set_prompt(self, prompt):
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("Supply a π0.5 task instruction")
+        self.prompt = prompt
+
+    @torch.inference_mode()
+    def infer(self, observation, instruction=None, *, state=None, initial_noise=None):
+        front = observation.get("image", observation.get("observation/image"))
+        wrist = observation.get("wrist_image", observation.get("observation/wrist_image"))
+        state = observation.get("state", observation.get("observation/state")) if state is None else state
+        prompt = instruction if instruction is not None else observation.get("instruction", observation.get("prompt", self.prompt))
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("Supply a π0.5 task instruction")
+        front, wrist = (np.asarray(image) for image in (front, wrist))
+        if any(image.shape != (224, 224, 3) or image.dtype != np.uint8 for image in (front, wrist)):
+            raise ValueError("π0.5 expects two 224×224 RGB uint8 images")
+        state = np.asarray(state, dtype=np.float32)
+        if state.shape != (8,) or not np.isfinite(state).all():
+            raise ValueError("Supply the finite eight-component raw LIBERO state")
+        noise = (self.rng.standard_normal((10, 32), dtype=np.float32) if initial_noise is None
+                 else np.asarray(initial_noise, dtype=np.float32))
+        if noise.shape == (1, 10, 32):
+            noise = noise[0]
+        if noise.shape != (10, 32) or not np.isfinite(noise).all():
+            raise ValueError("π0.5 expects finite initial noise with shape (10, 32)")
+        request = {"observation/image": front, "observation/wrist_image": wrist,
+                   "observation/state": state, "prompt": prompt}
+        actions = self.policy.infer(request, noise=noise)["actions"]
+        if actions.shape != (10, 7) or not np.isfinite(actions).all():
+            raise RuntimeError("Invalid π0.5 action chunk")
+        return {"actions": actions}
+
+
+@torch.inference_mode()
+def load_session(spec):
+    arm = spec["arm"]
+    if arm not in ("A", "B") or spec.get("num_views", 2) != 2:
+        raise ValueError("The native RTX π0.5 session requires A or B and two cameras")
+    checkpoint = Path(spec["checkpoint"])
+    if checkpoint.is_file() and checkpoint.name == "model.safetensors":
+        checkpoint = checkpoint.parent
+    policy, _, _, _, _ = load_policy(checkpoint, Path(os.environ["QMQ_PI05_NORM_DIR"]))
+    return NativeSession(policy, arm, Path(spec["work_dir"]))
+
+
+@torch.inference_mode()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("arm", choices=("A", "B"))
+    parser.add_argument("run", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("norm_dir", type=Path)
+    parser.add_argument("--compile-scope", choices=("denoise", "projections"), default="denoise")
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    fixture = args.run / "inputs/requests.npz"
+    manifest = json.loads(fixture.with_name("manifest.json").read_text())
+    fixture_sha = file_sha(fixture)
+    if fixture_sha != manifest["archive_sha256"]:
+        raise ValueError("Frozen input archive SHA-256 differs")
+    with np.load(fixture, allow_pickle=False) as loaded:
+        requests = dict(loaded)
+    policy, receipt, checkpoint_sha, norm_sha, load_s = load_policy(args.checkpoint, args.norm_dir)
     model = policy._model
-    load_s = time.perf_counter() - initial
     graph_fn = NativeGraph(model, args.out, args.compile_scope) if args.arm == "B" else None
     native = policy._sample_actions
     observed = []

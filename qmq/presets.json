@@ -1,0 +1,25 @@
+{
+  "references": {
+    "A": {"backend": "native"},
+    "B": {"backend": "native-graph"},
+    "C": {"backend": "flashrt-fp16", "models": ["pi05", "groot_n17"]}
+  },
+  "hardware": {
+    "rtx_sm120": {
+      "default": "D2-FC",
+      "modes": {
+        "D1-FC": {"arm": "D1", "backend": "fragment"},
+        "D2-FC": {"arm": "D2", "backend": "fragment"},
+        "D1-NV": {"arm": "D1", "backend": "nvfp4"},
+        "D2-NV": {"arm": "D2", "backend": "nvfp4"}
+      }
+    },
+    "thor": {
+      "default": "D2",
+      "modes": {
+        "D1": {"backend": "release"},
+        "D2": {"backend": "release"}
+      }
+    }
+  }
+}

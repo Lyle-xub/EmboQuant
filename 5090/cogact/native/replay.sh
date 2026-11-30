@@ -5,7 +5,6 @@ arm=${1:?CogACT baseline A or B}
 run=${2:?comparison run root}
 attempt=${3:?new CogACT attempt name}
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
-if [[ -n "${QMQ_ENV_FILE:-}" ]]; then source "$QMQ_ENV_FILE" >&2; fi
 source "${QMQ_HUMMING_ACTIVATE:-${VLA_SHARED_ROOT:?set VLA_SHARED_ROOT}/humming_lab/activate.sh}" >&2
 export QMQ_COGACT_MODELS_ROOT="${QMQ_COGACT_MODELS_ROOT:-$VLA_SHARED_ROOT/models_native}"
 export CUDA_HOME="$VLA_CUDA_HOME"

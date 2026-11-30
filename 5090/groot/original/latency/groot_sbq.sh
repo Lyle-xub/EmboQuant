@@ -4,7 +4,6 @@ set -euo pipefail
 run=$(cd -- "${1:?new isolated SBQ run root}" && pwd -P)
 attempt=${2:?new attempt basename}
 here=$(cd -- "$(dirname -- "$0")" && pwd -P)
-if [[ -n ${QMQ_ENV_FILE:-} ]]; then source "$QMQ_ENV_FILE"; fi
 shared=${VLA_SHARED_ROOT:?set VLA_SHARED_ROOT}
 if [[ -f "$shared/humming_lab/activate.sh" ]]; then source "$shared/humming_lab/activate.sh"; fi
 models=${VLA_GROOT_MODEL_ROOT:-"$shared/models_native"}

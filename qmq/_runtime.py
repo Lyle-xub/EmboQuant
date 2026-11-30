@@ -10,14 +10,15 @@ import sys
 from tempfile import mkdtemp
 from threading import Lock
 
+from Kernal.workspace import Assets
+
+from ._presets import HARDWARE, MODELS, VIEWS, resolve
 from ._wire import pack, unpack
 
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKER = Path(__file__).with_name("_worker.py")
-MODELS = {"pi05": "pi05", "groot_n17": "groot", "cogact": "cogact", "cogact_libero": "cogact-libero"}
-HARDWARE = {"rtx_sm120": "5090", "thor": "Thor"}
-VIEWS = {"pi05": 2, "groot_n17": 2, "cogact": 1, "cogact_libero": 1}
+THOR_RUNNERS = {"groot": "groot-51ms", "pi05": "pi05-43ms", "cogact": "cogact-82ms"}
 
 
 class Model:
@@ -88,56 +89,74 @@ class Model:
         self.close()
 
 
-def _assets_path(assets, platform, model):
+def assets_path(assets, platform):
     configured = assets or os.environ.get("QMQ_ASSETS")
     if configured:
-        return Path(configured).expanduser().resolve(strict=True)
-    suffix = "sh" if platform == "5090" else "json"
+        path = Path(configured).expanduser().resolve(strict=True)
+        if path.suffix.lower() != ".json":
+            raise ValueError("QMQ assets must be a JSON file")
+        return path
     config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
-    default = config / "qmq" / platform.lower() / f"{model}.{suffix}"
+    default = config / "qmq" / f"{platform}.json"
     if not default.is_file():
         raise FileNotFoundError(f"Set QMQ_ASSETS or pass assets= to load_model. Default asset profile: {default}")
     return default.resolve()
 
 
-def _rtx(work, assets, model, backend):
-    restore = importlib.import_module("5090.shared.restore_layout").restore
+def _rtx(work, assets, model, preset, checkpoint):
+    if preset.arm in ("A", "B") and "native_reference" in assets.values:
+        assets = assets.section("native_reference")
     driver = importlib.import_module("5090.shared.original.run")
-    bundle = restore(work / "runtime")
-    settings = {"QMQ_ENV_FILE": str(assets), "QMQ_KERNEL_ROOT": str(bundle / "Kernal"),
+    settings = {**driver.model_environment(assets, preset.arm, checkpoint),
                 "QMQ_STAGE_ONLY": "0", "QMQ_SESSION_WORKER": str(WORKER),
                 "QMQ_SESSION_SPEC": str(work / "session.json")}
+    if preset.arm in ("A", "B"):
+        baseline = importlib.import_module("5090.shared.baseline")
+        return baseline.prepare_session(model, preset.arm, work, {**os.environ, **settings})
+    restore = importlib.import_module("5090.shared.restore_layout").restore
+    bundle = restore(work / "runtime")
+    settings["QMQ_KERNEL_ROOT"] = str(bundle / "Kernal")
+    settings["QMQ_ONLY_ARM"] = preset.arm
     environment = driver.load_environment(settings, runtime=bundle / "5090/original/runtime")
-    if model == "cogact-libero":
-        return ["bash", str(bundle / "5090/cogact-libero/run.sh"), "hybrid", str(work / "policy")], environment, work / "policy"
-    fragment = bundle / "5090/fragment/stage.py" if backend == "fragment" else None
+    fragment = bundle / "5090/fragment/stage.py" if preset.backend == "fragment" else None
     prepare = driver.launch_extension(fragment)
-    run, entries = driver.stage(work / "staged", [model], "session", prepare, "live", environment,
+    routing = "live" if preset.arm == "D2" else "archived"
+    run, entries = driver.stage(work / "staged", [model], "session", prepare, routing, environment,
                                 runtime=bundle / "5090/original/runtime", helper=bundle / "5090/original")
     _, command, env = entries[0]
     return command, env, run
 
 
-def _thor(work, assets_path, model):
-    models = {"groot": "groot-51ms", "pi05": "pi05-43ms", "cogact": "cogact-82ms"}
-    if model not in models:
-        raise ValueError(f"{model} is an RTX-only QMQ configuration")
-    runner = importlib.import_module(f"Thor.{models[model]}.replay")
-    assets = runner.Assets.load(assets_path)
+def _thor(work, assets, model, preset):
+    runner = importlib.import_module(f"Thor.{THOR_RUNNERS[model]}.replay")
     runtime = work / "policy"
     runtime.mkdir()
-    loader, env = runner.prepare_session(assets, runtime)
+    loader, env = runner.prepare_session(assets, runtime, arm=preset.arm)
     command, env = assets.python_command(WORKER, (work / "session.json", loader), env)
     return command, env, runtime
 
 
-def load_model(checkpoint, *, framework="torch", config, hardware, num_views=None, embodiment_tag=None,
-               assets=None, backend=None, work_dir=None):
-    """Load the QMQ D2 policy. Supply a platform asset profile through assets or QMQ_ASSETS."""
+def _reference(work, assets, config, hardware, preset):
+    if preset.arm == "C":
+        profile = assets.section("flashrt_reference")
+        from Thor.reference.flashrt16 import prepare_session
+
+        loader, env = prepare_session(profile, config, hardware)
+    else:
+        profile = assets.section("native_reference")
+        from Thor.reference.replay import prepare_session
+
+        loader, env = prepare_session(profile, config, preset.arm)
+    command, env = profile.python_command(WORKER, (work / "session.json", loader), env)
+    return command, env, work
+
+
+def load_model(checkpoint=None, *, config, hardware, mode=None, framework="torch", num_views=None,
+               embodiment_tag=None, assets=None, work_dir=None):
+    """Load one comparison mode using the platform's JSON assets."""
     if framework != "torch":
         raise ValueError("QMQ supports framework='torch'")
-    if config not in MODELS or hardware not in HARDWARE:
-        raise ValueError(f"Unknown QMQ model or hardware: {config!r}, {hardware!r}")
+    preset = resolve(config, hardware, mode)
     if num_views is None:
         num_views = VIEWS[config]
     if num_views != VIEWS[config]:
@@ -145,19 +164,27 @@ def load_model(checkpoint, *, framework="torch", config, hardware, num_views=Non
     if embodiment_tag is not None and config != "groot_n17":
         raise ValueError("embodiment_tag applies to GR00T N1.7")
     platform, model = HARDWARE[hardware], MODELS[config]
-    choices = ("fragment", "nvfp4") if platform == "5090" and model != "cogact-libero" else ("native",)
-    backend = backend or choices[0]
-    if backend not in choices:
-        raise ValueError(f"Expected backend in {choices} for {config} on {hardware}")
-    checkpoint = Path(checkpoint).expanduser().resolve(strict=True)
-    profile = _assets_path(assets, platform, model)
-    parent = Path(work_dir or os.environ.get("QMQ_WORK_DIR") or profile.parent).expanduser().resolve()
+    profile = assets_path(assets, platform)
+    selected = Assets.load(profile, model=config)
+    reference = ("flashrt_reference" if preset.arm == "C" else
+                 "native_reference" if preset.arm in ("A", "B") and platform == "thor" else None)
+    if checkpoint is not None:
+        checkpoint = Path(checkpoint).expanduser().resolve(strict=True)
+    else:
+        section = reference or ("native_reference" if preset.arm in ("A", "B") else None)
+        source = selected.section(section) if section in selected.values else selected
+        checkpoint = source.path("checkpoint", required=False) or selected.path("checkpoint")
+    parent = Path(work_dir or os.environ.get("QMQ_WORK_DIR") or profile.parent / "sessions").expanduser().resolve()
     parent.mkdir(parents=True, exist_ok=True)
     work = Path(mkdtemp(prefix="qmq-session-", dir=parent))
-    command, environment, run = (_rtx(work, profile, model, backend) if platform == "5090"
-                                 else _thor(work, profile, model))
+    if reference:
+        command, environment, run = _reference(work, selected, config, hardware, preset)
+    elif platform == "5090":
+        command, environment, run = _rtx(work, selected, model, preset, checkpoint)
+    else:
+        command, environment, run = _thor(work, selected, model, preset)
     spec = dict(checkpoint=str(checkpoint), assets=str(profile), work_dir=str(work), run=str(run),
-                config=config, hardware=hardware, backend=backend, num_views=num_views,
-                embodiment_tag=embodiment_tag, arm="D2")
+                config=config, hardware=hardware, backend=preset.backend, num_views=num_views,
+                embodiment_tag=embodiment_tag, arm=preset.arm, mode=preset.name)
     (work / "session.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
     return Model(command, environment, work)
