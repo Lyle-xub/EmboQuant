@@ -63,7 +63,7 @@ python3 qmq.py run thor groot D2 --output ./runs/thor-groot
 
 ![QMQ 在 RTX 5090 上的整查询延迟](5090/figures/latency.png)
 
-CogACT 的 Eager、D1、D2 使用 LIBERO 检查点，CUDA Graph 参考使用 Base 检查点。
+CogACT 的 Eager、D1、D2 使用 LIBERO ，CUDA Graph 参考使用 Base 。
 
 ### Jetson AGX Thor
 
