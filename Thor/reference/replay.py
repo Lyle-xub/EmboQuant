@@ -116,7 +116,7 @@ def width_run(profile, model, attempt):
     runner = campaign / ("source/pi05_run.sh" if model == "pi05" else f"{model}/run_{model}_v4.sh")
     if not runner.is_file():
         raise FileNotFoundError(f"Missing {model} v4 runner in {campaign}")
-    args = [campaign, f"{model}:D2-W2", "--matrix", matrix, "--suffix", f"-{attempt}"]
+    args = [campaign, f"{model}:D2-W2", "--matrix", matrix, f"--suffix=-{attempt}"]
     return script, args, campaign / model / f"D2-W2-{attempt}"
 
 
