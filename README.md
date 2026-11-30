@@ -1,6 +1,25 @@
 # QMQ
 
-QMQ 是面向 VLA 模型的混合精度推理库，支持 RTX 5090 和 Jetson AGX Thor。
+QMQ 是面向 VLA 模型的混合精度推理内核。其优化包括激活驱动的内核选派（kernel selection）、基于 CUDA Graph 的调度优化，以及面向投影与后处理的算子融合（kernel fusion）。
+
+## 5090 · Thor
+
+### 核心优化
+
+| 优化 | 简述 |
+| --- | --- |
+| 内核选派 | 支持 W2／W4／W6／W8 四档精度，并根据张量形状选择适用的内核。 |
+| 调度优化 | 通过双槽、双流转码、FP8 预取和 CUDA Graph 重叠数据准备与计算。D1 复用残差，D2 完整计算。 |
+| 算子融合 | 融合 Gate／Up、SwiGLU、偏置、残差和归一化，减少内核启动与中间结果读写。 |
+
+### 两种实现
+
+RTX 5090 上的两种实现分别记为 **QMQ-NV** 和 **QMQ-FC**。
+
+| 缩写 | 实现 | 核心计算路径 |
+| --- | --- | --- |
+| QMQ-NV | NVFP4 | 将 MoBiQuant QG128 位面映射至 NVFP4、FP8 和 A16 内核。 |
+| QMQ-FC | Fragment CUBIN | W2／W4 使用 SM120 Fragment CUBIN，采用 BF16 数据接口和 FP32 累加。W6／W8 使用 FP8。 |
 
 ## 运行
 
