@@ -1,0 +1,1 @@
+Adapted from vllm-project/humming (Apache-2.0, see LICENSE) for EmboQuant 4x2-bit progressive weight planes on NVIDIA SM110a.

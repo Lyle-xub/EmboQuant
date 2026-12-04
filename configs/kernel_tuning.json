@@ -1,0 +1,1697 @@
+{
+  "format": 1,
+  "arch": "sm_110a",
+  "shapes": {
+    "10x1024x2048": [
+      {
+        "engine": "quad_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      }
+    ],
+    "10x2048x1024": [
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      }
+    ],
+    "10x8192x1024": [
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      }
+    ],
+    "512x1152x1152": [
+      {
+        "engine": "register_stream_e0m3_packed_sums",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_early",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_prime_direct",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_early",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_early_deep",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_panel",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_overlap",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_batch",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_lookahead",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_panel_lookahead",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_kstream",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_stream_direct",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_batch",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_stream_direct",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_full_k",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_full_k",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      }
+    ],
+    "512x16384x2048": [
+      {
+        "engine": "persistent_flip_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_streaming",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_panel",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_lookahead",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_paired208",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_panel_k128",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_split_decode",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_pair",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_multicast",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      }
+    ],
+    "40x1536x1536": [
+      {
+        "engine": "quad_transposed_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      }
+    ],
+    "40x6144x1536": [
+      {
+        "engine": "quad_transposed_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      }
+    ],
+    "149x12288x2048": [
+      {
+        "engine": "persistent_register_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_prefetch",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_depth",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_tma_epilogue",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_lookahead",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_prefetch",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_tail32",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_rotated",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_stream_k_149",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_panel",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_async",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_async",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_streaming",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_cached_x",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_split_decode",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_multicast",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      }
+    ],
+    "512x6144x2048": [
+      {
+        "engine": "persistent_flip_cached_sfa",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_streaming",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_lookahead",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_paired208",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_panel_k128",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_split_decode",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_multicast",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_pair",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_panel",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      }
+    ],
+    "16x2304x768": [
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      }
+    ],
+    "32x2304x768": [
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      }
+    ],
+    "32x3072x768": [
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      }
+    ],
+    "256x1152x1152": [
+      {
+        "engine": "register_stream_e0m3_packed_sums",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_early",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_startup",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_overlap",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_lookahead",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_panel_lookahead",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_early",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_prime_direct",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_kstream",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_early_deep",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_batch",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_panel",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_batch",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_split",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_stream_direct",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream_direct",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_full_k",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_full_k",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      }
+    ],
+    "287x4096x4096": [
+      {
+        "engine": "persistent_flip_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_streaming",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_stream_k",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_tail32",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_stream_k_compact",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_tail32",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_panel",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_lookahead",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_tma_epilogue",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_stream_k",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_panel",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_lookahead",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_split_decode",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_async",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_async",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_pair",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_multicast",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_prefetch",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_prefetch",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_rotated",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_e0m3_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      }
+    ],
+    "287x22016x4096": [
+      {
+        "engine": "persistent_flip_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_tma_epilogue",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_streaming",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_tail32",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_tail32",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_lookahead",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_panel",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_panel",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_lookahead",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_tma",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_async",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_async",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_pair",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate_tc",
+        "cta_group": 2
+      },
+      {
+        "engine": "accurate",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_stream",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_multicast",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_nvfp4",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_i8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "mxf8",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_nvfp4_single",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_split_decode",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_prefetch",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_prefetch",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_rotated",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_flip_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "humming",
+        "cta_group": 1
+      }
+    ]
+  },
+  "library_sha256": "a94b3cda6c7beb6093ef5e748051213eedd22e404254d61e6935420f2db6a92e"
+}

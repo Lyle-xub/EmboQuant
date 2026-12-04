@@ -1,0 +1,41 @@
+{
+  "extends": "pi05_thor.json",
+  "name": "pi05_thor_E",
+  "vlm_depth_reuse": {
+    "vlm_anchor_min_bits": 6,
+    "protect_reuse_anchors": false,
+    "slot_min_bits": {
+      "paligemma_with_expert.paligemma.model.multi_modal_projector.linear.weight": 8,
+      "paligemma_with_expert.paligemma.model.vision_tower.vision_model.encoder.layers.13.self_attn.*.weight": 6,
+      "paligemma_with_expert.paligemma.model.vision_tower.vision_model.encoder.layers.17.self_attn.*.weight": 6,
+      "paligemma_with_expert.paligemma.model.vision_tower.vision_model.encoder.layers.21.self_attn.*.weight": 6
+    },
+    "towers": {
+      "siglip": {
+        "layers": 27,
+        "projection_prefix": "paligemma_with_expert.paligemma.model.vision_tower.vision_model.encoder.layers",
+        "critical_layers": [0, 26],
+        "candidate_layers": [14, 15, 16, 18, 19, 20, 22, 23, 24],
+        "eligible_layers": [16, 19, 20, 22, 23],
+        "max_reuse": 5,
+        "mode": "block",
+        "max_bi": 0.05,
+        "tau_cos": 0.1,
+        "max_anchor_gap": 3
+      },
+      "paligemma": {
+        "layers": 18,
+        "projection_prefix": "paligemma_with_expert.paligemma.model.language_model.layers",
+        "critical_layers": [0, 16, 17],
+        "kv_only_layers": [17],
+        "candidate_layers": [7, 8, 10, 11, 13, 14],
+        "eligible_layers": [14],
+        "max_reuse": 1,
+        "mode": "ffn",
+        "max_bi": 0.05,
+        "tau_cos": 0.1,
+        "max_anchor_gap": 3
+      }
+    }
+  }
+}

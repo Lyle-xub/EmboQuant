@@ -1,0 +1,34 @@
+{
+  "extends": "base_thor.json",
+  "model": "cogact",
+  "name": "cogact_thor",
+  "kernel_tuning": "shape_kernels_thor.json",
+  "router": {
+    "score_normalization": "family_quantiles",
+    "quantiles": [0.40, 0.68, 0.88],
+    "slot_min_bits": {"*": 4}
+  },
+  "reuse": {
+    "denoising_sublayer_reuse": {
+      "default_anchor_steps_10": [0, 3, 7]
+    }
+  },
+  "tuning": {
+    "vector_fp4_producer": true,
+    "interleave_gate_up": true,
+    "persistent_row_producer": true,
+    "reuse_producer_scratch": true,
+    "gpu_image_preprocessing": true,
+    "dual_stream_vision_dino_siglip": true,
+    "batch_time_embeddings": true,
+    "activation_l2_prefix": "model.llm_backbone.llm.model.layers.",
+    "fused_updates": true,
+    "direct_attention_inputs": true,
+    "fmha_backend": "fa4",
+    "action_a8_roles": [
+      "model.action_model.net.blocks.*.attn.qkv.weight",
+      "model.action_model.net.blocks.*.mlp.*.weight"
+    ],
+    "action_l2_bytes": 25165824
+  }
+}

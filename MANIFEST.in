@@ -1,0 +1,12 @@
+include CMakeLists.txt emboquant.py
+graft cmake
+graft configs
+graft csrc
+graft figures
+graft include
+graft scripts
+graft tests
+graft third_party
+global-exclude *.pyc *.o *.so .DS_Store
+prune build
+prune runs

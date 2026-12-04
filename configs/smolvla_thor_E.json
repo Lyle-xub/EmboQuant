@@ -1,0 +1,39 @@
+{
+  "extends": "smolvla_thor.json",
+  "name": "smolvla_thor_E",
+  "tuning": {
+    "final_prefix_kv_only": true
+  },
+  "vlm_depth_reuse": {
+    "vlm_anchor_min_bits": 6,
+    "protect_reuse_anchors": false,
+    "towers": {
+      "siglip": {
+        "layers": 12,
+        "projection_prefix": "model.vlm_with_expert.vlm.model.vision_model.encoder.layers",
+        "critical_layers": [0, 11],
+        "candidate_layers": [5, 6, 8, 9, 10],
+        "eligible_layers": [8],
+        "max_reuse": 1,
+        "mode": "block",
+        "max_bi": 0.10,
+        "tau_cos": 0.10,
+        "max_anchor_gap": 3,
+        "max_cache_bytes": 6291456
+      },
+      "smollm2": {
+        "layers": 16,
+        "projection_prefix": "model.vlm_with_expert.vlm.model.text_model.layers",
+        "critical_layers": [0, 15],
+        "kv_only_layers": [15],
+        "candidate_layers": [8, 9, 11, 12, 13],
+        "eligible_layers": [12],
+        "max_reuse": 1,
+        "mode": "ffn",
+        "max_bi": 0.10,
+        "tau_cos": 0.10,
+        "max_anchor_gap": 3
+      }
+    }
+  }
+}

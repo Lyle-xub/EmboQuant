@@ -1,0 +1,60 @@
+{
+  "extends": "groot_thor.json",
+  "name": "groot_thor_E",
+  "router": {
+    "family_quantile_overrides": {
+      "backbone.model.model.visual.blocks.*.mlp.linear_fc2.weight": [0.62, 0.75, 0.90]
+    }
+  },
+  "vlm_depth_reuse": {
+    "vlm_anchor_min_bits": 6,
+    "protect_reuse_anchors": false,
+    "slot_min_bits": {
+      "backbone.model.model.visual.deepstack_merger_list.*.weight": 8,
+      "backbone.model.model.visual.merger.*.weight": 8,
+      "backbone.model.model.visual.blocks.0.attn.qkv.weight": 6,
+      "backbone.model.model.visual.blocks.0.attn.proj.weight": 6,
+      "backbone.model.model.visual.blocks.23.attn.qkv.weight": 6,
+      "backbone.model.model.visual.blocks.23.attn.proj.weight": 6,
+      "backbone.model.model.language_model.layers.0.self_attn.q_proj.weight": 6,
+      "backbone.model.model.language_model.layers.0.self_attn.o_proj.weight": 6,
+      "backbone.model.model.language_model.layers.15.self_attn.q_proj.weight": 6,
+      "backbone.model.model.language_model.layers.15.self_attn.o_proj.weight": 6
+    },
+    "towers": {
+      "vision": {
+        "layers": 24,
+        "projection_prefix": "backbone.model.model.visual.blocks",
+        "critical_layers": [],
+        "candidate_layers": [8, 10, 14, 16, 18, 19, 20, 22],
+        "eligible_layers": [16],
+        "max_reuse": 1,
+        "mode": "block",
+        "max_bi": 0.2,
+        "tau_cos": 0.1,
+        "max_anchor_gap": 3
+      },
+      "language": {
+        "layers": 16,
+        "projection_prefix": "backbone.model.model.language_model.layers",
+        "critical_layers": [],
+        "candidate_layers": [8, 9, 11, 13],
+        "eligible_layers": [9],
+        "max_reuse": 1,
+        "mode": "ffn",
+        "max_bi": 0.2,
+        "tau_cos": 0.1,
+        "max_anchor_gap": 3
+      },
+      "vlsa": {
+        "layers": 4,
+        "projection_prefix": "action_head.vl_self_attention.transformer_blocks",
+        "critical_layers": [],
+        "candidate_layers": [2],
+        "eligible_layers": [],
+        "max_reuse": 0,
+        "mode": "ffn"
+      }
+    }
+  }
+}

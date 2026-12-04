@@ -1,0 +1,65 @@
+{
+  "name": "base_thor",
+  "hardware": {
+    "arch": "sm_110a",
+    "num_sms": 20,
+    "l2_cache_bytes": 33554432
+  },
+  "slice": {
+    "group_size": 128,
+    "num_planes": 4,
+    "bits_per_plane": 2,
+    "supported_bits": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "strict_single_bank": true,
+    "allow_derived_weight_cache": false,
+    "streaming_load_chunk_rows": 512
+  },
+  "router": {
+    "type": "rms_crest",
+    "quantiles": [
+      0.3,
+      0.6,
+      0.85
+    ],
+    "anchor_step_min_bits": 4
+  },
+  "reuse": {
+    "multimodal_prefix_reuse": true,
+    "cross_frame_prefix_gate": false,
+    "denoising_sublayer_reuse": {
+      "enabled_in_d1": true,
+      "enabled_in_d2": false,
+      "preserve_live_adaln_gates": true,
+      "default_anchor_steps_10": [
+        0,
+        4,
+        7
+      ],
+      "default_anchor_steps_4": [
+        0,
+        2
+      ]
+    },
+    "action_boundary_reuse": {
+      "enabled_in_closed_loop": true,
+      "angle_threshold_deg": 2.0,
+      "min_executed_steps": 2
+    }
+  },
+  "runtime": {
+    "use_flat_cuda_graph": true,
+    "use_l2_persistence": true,
+    "max_static_arena_mib": 64
+  },
+  "vram_ceilings_bytes": {
+    "pi05": 7969923072,
+    "groot": 6684631040,
+    "cogact": 16105299968,
+    "smolvla": 1510957056
+  }
+}

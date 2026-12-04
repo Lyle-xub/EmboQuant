@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emboquant"
+version = "0.1.0"
+description = "Progressive weight slicing and fused VLA inference for NVIDIA Jetson AGX Thor"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "third_party/**/LICENSE*", "third_party/**/LICENCE*", "third_party/**/NOTICE*"]
+requires-python = ">=3.10"
+dependencies = ["numpy", "cloudpickle"]
+
+[project.optional-dependencies]
+build = ["cmake>=3.20", "ninja", "pybind11"]
+torch = ["torch", "safetensors", "pillow", "sentencepiece", "transformers", "nvidia-ml-py"]
+
+[project.scripts]
+emboquant = "emboquant.cli:main"
+
+[tool.setuptools]
+packages = ["emboquant", "emboquant.models", "emboquant._configs", "emboquant._vendor_fa4"]
+package-dir = {"emboquant._configs" = "configs", "emboquant._vendor_fa4" = "third_party/flashrt/attention"}
+
+[tool.setuptools.package-data]
+"emboquant._configs" = ["*.json"]
+"emboquant._vendor_fa4" = ["flash_attn_4_src/**/*"]

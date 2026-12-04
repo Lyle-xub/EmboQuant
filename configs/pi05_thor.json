@@ -1,0 +1,37 @@
+{
+  "extends": "base_thor.json",
+  "model": "pi05",
+  "name": "pi05_thor",
+  "kernel_tuning": "shape_kernels_thor.json",
+  "router": {
+    "score_normalization": "family_quantiles",
+    "quantiles": [0.62, 0.85, 0.94],
+    "family_quantile_overrides": {
+      "paligemma_with_expert.paligemma.model.language_model.layers.*.mlp.gate_proj.weight": [0.85, 0.93, 0.98],
+      "paligemma_with_expert.paligemma.model.language_model.layers.*.mlp.gate_proj.weight/down": [0.85, 0.93, 0.98]
+    }
+  },
+  "reuse": {
+    "denoising_sublayer_reuse": {
+      "default_anchor_steps_10": [0, 7]
+    }
+  },
+  "tuning": {
+    "vector_fp4_producer": true,
+    "interleave_gate_up": true,
+    "persistent_row_producer": true,
+    "d2_anchor_floor": false,
+    "reuse_producer_scratch": true,
+    "final_prefix_kv_only": true,
+    "gpu_image_preprocessing": true,
+    "static_attention": true,
+    "expert_attention_backend": "sdpa_flash",
+    "attention_prompt_tokens": 14,
+    "batch_time_modulations": true,
+    "prefix_l2_bytes": 0,
+    "static_coefficients": true,
+    "fmha_backend": "sdpa_flash",
+    "action_a8_roles": ["paligemma_with_expert.gemma_expert.model.layers.*.mlp.gate_proj.weight"],
+    "action_l2_bytes": 25165824
+  }
+}

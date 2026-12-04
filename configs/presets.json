@@ -1,0 +1,24 @@
+{
+  "models": {
+    "pi05": {"adapter": "pi05", "views": 2},
+    "groot_n17": {"adapter": "groot", "views": 2, "aliases": ["groot"]},
+    "cogact": {"adapter": "cogact", "views": 1},
+    "smolvla": {"adapter": "smolvla", "views": 2, "aliases": ["smovla"]}
+  },
+  "hardware": {
+    "thor": {
+      "default": "D2",
+      "modes": {
+        "A": {"backend": "native"},
+        "B": {"backend": "native"},
+        "C": {"backend": "flashrt", "models": ["pi05", "groot_n17"]},
+        "D2": {"backend": "emboquant", "adapter_mode": "D2"},
+        "D1": {"backend": "emboquant", "adapter_mode": "D1"},
+        "D1-CL": {"backend": "emboquant", "adapter_mode": "D1-CL"},
+        "E-D2": {"backend": "emboquant", "adapter_mode": "D2", "depth_reuse": true},
+        "E-D1": {"backend": "emboquant", "adapter_mode": "D1", "depth_reuse": true},
+        "E-D1-CL": {"backend": "emboquant", "adapter_mode": "D1-CL", "depth_reuse": true}
+      }
+    }
+  }
+}
