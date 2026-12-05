@@ -89,7 +89,7 @@ def test_pybind_shares_kernel_abi():
     suffix = sysconfig.get_config_var("EXT_SUFFIX") or ".so"
     path = Path(__file__).resolve().parents[1] / "build" / f"_emboquant_thor{suffix}"
     if not path.is_file():
-        pytest.skip(f"pybind extension not built for {suffix}")
+        pytest.skip(f"optional pybind extension not built for {suffix}; inference uses the C ABI")
     spec = importlib.util.spec_from_file_location("_emboquant_thor", path)
     ext = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ext)
@@ -107,6 +107,12 @@ def test_pybind_shares_kernel_abi():
     torch.testing.assert_close(gemm_into(plan), expected, rtol=0, atol=0)
     with pytest.raises(ValueError):
         ext.gemm(b"", current)
+
+
+def test_ctypes_runtime_abi_is_independent_of_pybind_suffix():
+    from emboquant._ops import ABI_VERSION, lib
+
+    assert lib().ms_abi_version() == ABI_VERSION == 6
 
 
 @pytest.mark.parametrize(

@@ -350,7 +350,7 @@ def load_reference_policy(preset, profile, checkpoint, embodiment, work_dir):
 
 
 def benchmark_reference(preset, profile, manifest, *, checkpoint=None, tokenizer=None, processor=None,
-                        model_config=None):
+                        model_config=None, actions_path=None):
     """Benchmark a reference against the same ordered LIBERO query fixture."""
     from .measurement import distribution
     from .models.libero_io import load_libero_queries, load_reference, paired_accuracy
@@ -373,7 +373,11 @@ def benchmark_reference(preset, profile, manifest, *, checkpoint=None, tokenizer
             actions.append(result.actions)
             samples.append(dict(query=record.id, repetition=record.repetition, sequence=record.sequence,
                                 frame=record.frame, latency_ms=result.elapsed_ms))
+    paired = np.stack(actions)
+    if actions_path is not None:
+        actions_path.parent.mkdir(parents=True, exist_ok=True)
+        np.save(actions_path, paired, allow_pickle=False)
     summary = dict(queries=len(samples), wall_ms=distribution([row["latency_ms"] for row in samples]),
                    action_shape=list(actions[0].shape),
-                   accuracy=paired_accuracy(np.stack(actions), native) if native is not None else None)
+                   accuracy=paired_accuracy(paired, native) if native is not None else None)
     return summary, samples

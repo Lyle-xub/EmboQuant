@@ -11,7 +11,7 @@ _EXPORTS = {
                    "load_fused_weights", "load_weight", "pack_weight", "pack_weights"),
     "config": ("ComputeConfig", "SliceLayerConfig", "ThorTuningConfig"),
     "router": ("PrecisionRouter", "RMSCrestRouter", "FixedBitRouter", "ScheduleRouter",
-               "CallableRouter", "register_router", "get_router", "build_router"),
+               "CallableRouter", "QueryRouter", "RouterContext", "register_router", "get_router", "build_router"),
     "reuse": ("ActionBoundaryReuse", "AlternatingDenoisingReuse", "HierarchicalReuseController",
               "MultimodalPrefixReuse", "VLMDepthReuse"),
     "graph_runtime": ("FusedResidualSliceRuntime", "FlatGraphRunner", "GraphStage", "StaticWorkspaceArena"),

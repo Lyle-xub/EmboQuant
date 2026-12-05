@@ -1,0 +1,33 @@
+{
+  "request_manifest": "/path/to/libero/inputs/manifest.json",
+  "gpu_lock": "/path/to/runtime/locks/gpu.lock",
+  "models": {
+    "pi05": {
+      "python": "/path/to/pi05/env/bin/python",
+      "checkpoint": "/path/to/checkpoints/pi05_libero_pytorch",
+      "tokenizer": "/path/to/pi05/paligemma_tokenizer.model"
+    },
+    "groot_n17": {
+      "python": "/path/to/groot/env/bin/python",
+      "checkpoint": "/path/to/checkpoints/groot-libero_10",
+      "processor": "/path/to/groot/qwen",
+      "python_paths": ["/path/to/Isaac-GR00T"]
+    },
+    "cogact": {
+      "python": "/path/to/cogact/env/bin/python",
+      "checkpoint": "/path/to/checkpoints/cogact-base",
+      "tokenizer": "/path/to/cogact/tokenizer"
+    },
+    "smolvla": {
+      "python": "/path/to/smolvla/env/bin/python",
+      "checkpoint": "/path/to/checkpoints/smolvla",
+      "tokenizer": "/path/to/checkpoints/smolvlm",
+      "processor": "/path/to/checkpoints/smolvlm",
+      "env": {
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TRITON_PTXAS_BLACKWELL_PATH": "/usr/local/cuda/bin/ptxas"
+      }
+    }
+  }
+}

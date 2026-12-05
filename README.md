@@ -16,10 +16,14 @@
 ```bash
 python3 emboquant.py build
 python3 emboquant.py list --routers
-python3 emboquant.py run thor groot E-D1 --checkpoint /path/to/groot --requests /path/to/manifest.json --output runs/groot-e-d1
+python3 emboquant.py run thor groot E-D1
+python3 emboquant.py run thor smolvla         # 默认 D2
+python3 emboquant.py run thor smolvla A       # 原生 LeRobot
 ```
 
-构建产物为 `build/libemboquant_thor.so` 和 `build/_emboquant_thor*.so`。`run` 和 `bench` 接受 `--checkpoint`、`--requests`、`--tokenizer` 和 `--processor`。`--requests` 指向 LIBERO benchmark 的输入 manifest。`run` 将 `summary.json`、`samples.json` 和 `status.json` 写入指定目录。可用 `run --config` 覆盖模型配置，或用 `bench --arm E` 启用 VLM 深度复用。
+将 [Thor 资产模板](configs/thor.assets.example.json) 复制到 `~/.config/emboquant/thor.json`，填入四个模型已有的 checkpoint、输入 manifest、解释器和同一把 GPU 锁。使用容器时，在对应模型条目添加 `"launcher": ["/path/to/runtime/bin/ngc", "pi05"]`（按模型替换名称）。宿主机命令会选择配置的模型环境，不必传路径参数或复制权重。也可用 `--assets`、`--checkpoint`、`--requests`、`--tokenizer` 和 `--processor` 临时覆盖。
+
+推理使用 `build/libemboquant_thor.so` 的 C ABI v6，不依赖与当前 Python 次版本匹配的 pybind 扩展。`run` 写入 `summary.json`、`samples.json`、`status.json`，成功运行还会保存按样本顺序排列的 `actions.npy`，可用于配对精度评估。可用 `--config` 覆盖模型配置，或用 `bench --arm E` 启用 VLM 深度复用。
 
 运行 A、B 或 C 时，在可访问本仓库、参考实现和 checkpoint 的模型环境中执行。
 
@@ -57,37 +61,32 @@ with emboquant.load_model("/path/to/groot", config="groot_n17", hardware="thor",
 
 ## 自定义与替换 Router
 
-`router=` 和 `model.set_router()` 接受已注册的名称、配置字典、`PrecisionRouter` 实例或 Python callable。固定和按步路由更新 GPU 缓冲区后继续重放已有 CUDA Graph。需要读取实时激活的 callable 使用 eager 执行。
+`router=` 和 `model.set_router()` 接受已注册的名称、配置字典、`PrecisionRouter` 实例或 Python callable。固定、按步和 query 级路由共用已有 CUDA Graph，切换时不重新捕获。
 
 ```python
 import emboquant
 
-@emboquant.register_router("anchor_floor")
-class AnchorFloor(emboquant.PrecisionRouter):
-    requires_activation = False
+def action_boundary(ctx: emboquant.RouterContext):
+    return {"step_bits": {0: "-w6"}} if ctx.prev_action is None else 0
 
-    def select_bits(self, slot, x=None, *, step=None, anchor=False):
-        return 6 if anchor else 4
+router = emboquant.QueryRouter(on_action=action_boundary)
 
+def activation_router(slot, x, *, out):
+    out.copy_((x[0, :32].abs().mean() > 0.8).to(out.dtype) * -4)
 
-def activation_router(slot, x=None, *, step=None, anchor=False):
-    return 8 if anchor or (x is not None and x.float().square().mean().item() > 1) else 4
-
-
-with emboquant.load_model("/path/to/groot", config="groot", mode="D1", router="anchor_floor") as model:
-    model.set_router(emboquant.FixedBitRouter("w4"))
-    model.set_router(activation_router)
+with emboquant.load_model(config="groot", mode="D1", router=router) as model:
+    model.set_router_context({"task_phase": "grasp"})
+    # 此处调用 model.infer(...)，也可用 aux={"router_context": {...}}。
+    model.set_router(emboquant.CallableRouter(activation_router, graph_capturable=True))
 ```
 
-也可以在 `model_config` 的 JSON 中设置 `router`。例如，使用固定 W4，并在动作锚点提高到 W6。
+`QueryRouter(fn)` 在 prefix 之前调用函数或小型 `nn.Module`。`on_action` 在 prefix 执行或命中缓存后、去噪重放前调用。上下文包含 state、上次执行动作和 action chunk、最近 8 次动作及 slot 元数据。额外上下文按 session、`aux`、`QueryRecord.source` 的顺序覆盖。闭环直接复用动作时只记录动作历史，不运行路由回调。
 
-```json
-{
-  "router": {"type": "fixed", "bits": 4, "anchor_bits": 6}
-}
-```
+`2/4/6/8` 为精确位宽，负数为校准 `rms_crest` 的下限，`0` 交回分数路由。`base_policy` 可覆盖默认校准策略。支持 CUDA 整数标量、逐 slot/entry 张量和 `slot_bits`、`family_bits`、`step_bits` 等映射。逐 slot 值应用到普通与锚点两套槽位。部分映射从基础路由开始，除非指定 `incremental=True`。`use_stream=True` 以 CUDA event 同步独立 stream，无需等待 CPU。
 
-`rms_crest` 支持调整 `quantiles`、`crest_weight`、`score_normalization`、`family_quantile_overrides`、`anchor_step_min_bits` 和按槽位规则。`schedule` 支持 `slot_bits` 和 `step_bits`。CLI 可传 `--router w4`、`--router fixed:6` 或 `--router 模块名:类名`。
+层内路由用 `requires_activation=True` 和 `graph_capturable=True`，通过 `select_bits_tensor(slot, x, out=..., step=..., anchor=...)` 写入或返回设备整数。回调只执行可捕获的固定形状运算，不使用 `.item()` 或 `.cpu()`。`activation_space="rotated"`（默认）观察实际量化输入，`"raw"` 观察旋转前的归一化或门控激活。默认执行精度下限（`enforce_min_bits=True`）。普通 `CallableRouter(fn)` 保留 eager 行为及无下限的默认值。切换层内可捕获策略时重新捕获，`model.route_summary()` 可查看 `graph_replayed` 和 `capture_count`。
+
+CLI 支持 `--router w4`、`--router 模块名:类名` 或 `--router '{"type":"模块名:类名", ...}'`。模型配置文件也可使用同样的 `"router"` 对象。模块限定的工厂在模型解释器中加载。完整示例与基准见 [bench_custom_routers.py](scripts/bench_custom_routers.py)，例如 `scripts/run_thor.sh pi05 scripts/bench_custom_routers.py pi05 --eager </dev/null`。
 
 ## Jetson AGX Thor 延迟与加速比
 

@@ -13,7 +13,7 @@ import traceback
 
 
 _METHODS = frozenset({
-    "set_prompt", "infer", "predict", "run_query", "set_router",
+    "set_prompt", "infer", "predict", "run_query", "set_router", "set_router_context",
     "reset_episode", "route_summary", "audit_slice_banks", "set_unnorm_key",
     "collect_route_histogram", "verify_minimum_route_bits",
 })
@@ -87,9 +87,16 @@ def _pack_router(router):
     if router is None:
         return router
     if isinstance(router, (str, Path, Mapping)):
+        kind = router.get("type") if isinstance(router, Mapping) else router
+        module, separator, attr = kind.partition(":") if isinstance(kind, str) else ("", "", "")
+        if separator and attr and module.lower() not in ("fixed", "schedule", "__main__"):
+            # Only the worker needs the dependencies of an importable factory.
+            return dict(router) if isinstance(router, Mapping) else router
         from .router import build_router
 
-        if isinstance(router, Path) or isinstance(router, str) and (
+        if module == "__main__" and separator:
+            router = build_router(router)
+        elif isinstance(router, Path) or isinstance(router, str) and (
             router.startswith("schedule:") or router.endswith(".json")
         ) or isinstance(router, Mapping) and "schedule" in router:
             return build_router(router)
@@ -203,6 +210,9 @@ class WorkerSession:
     def set_router(self, router):
         return self._call("set_router", _pack_router(router))
 
+    def set_router_context(self, context):
+        return self._call("set_router_context", context)
+
     def set_unnorm_key(self, key):
         return self._call("set_unnorm_key", key)
 
@@ -211,6 +221,14 @@ class WorkerSession:
 
     def route_summary(self):
         return self._call("route_summary")
+
+    @property
+    def last_graph_replayed(self):
+        return self.route_summary()["graph_replayed"]
+
+    @property
+    def capture_count(self):
+        return self.route_summary()["capture_count"]
 
     def collect_route_histogram(self):
         return self._call("collect_route_histogram")

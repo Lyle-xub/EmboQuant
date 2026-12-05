@@ -168,7 +168,10 @@ def _adapter_config(preset, profile, checkpoint, model_config, embodiment, *, to
                     calibration=None):
     config = load_model_config(preset.model_config, preset.model)
     if model_config is not None:
+        default_router = config.get("router")
         config = _merge(config, load_model_config(model_config, preset.model))
+        if default_router is not None:
+            config["_router_calibration_base"] = default_router
     options = _model_options(config, preset)
     checkpoint = _resolve_checkpoint(checkpoint, options, profile)
     paths = _model_files(preset, profile, options, checkpoint, tokenizer, processor)
@@ -394,17 +397,23 @@ class InProcessSession:
             wrist224=wrist224,
             state=raw_state,
             noise=_noise(initial_noise, model, self._rng),
-            source={},
+            source=({"router_context": observation["router_context"]} if "router_context" in observation else {}),
             normalized_state=normalized,
             prepared=prepared,
             decode_actions=decode,
         )
 
-    def _run_query(self, query):
+    def _run_query(self, query, *, aux=None):
         policy = self._policy()
         if self._preset.backend == "emboquant":
+            context = None
+            for value in ((self._aux or {}).get("router_context"), (aux or {}).get("router_context")):
+                if value is not None:
+                    if not isinstance(value, Mapping):
+                        raise TypeError("router_context must be a mapping")
+                    context = {**(context or {}), **value}
             self._ensure_ready(query)
-            return policy.run_query(query, self._preset.adapter_mode)
+            return policy.run_query(query, self._preset.adapter_mode, router_context=context)
         return policy.run_query(query)
 
     def run_query(self, query):
@@ -414,7 +423,7 @@ class InProcessSession:
     def infer(self, observation_or_state, instruction=None, *, aux=None, state=None, initial_noise=None):
         self._policy()
         query = self._query(observation_or_state, instruction, aux, state, initial_noise)
-        actions = self._run_query(query).actions
+        actions = self._run_query(query, aux=aux).actions
         self._frame += 1
         return actions
 
@@ -434,6 +443,12 @@ class InProcessSession:
         if self._calibrated:
             policy.set_router(router)
         self._router = router
+
+    def set_router_context(self, context):
+        """Set persistent metadata for custom routers, or clear it with None."""
+        if self._preset.backend != "emboquant":
+            raise ValueError("router context applies to EmboQuant modes")
+        self._policy().set_router_context(context)
 
     def set_unnorm_key(self, key):
         """Select CogACT action normalization for subsequent queries."""
@@ -470,7 +485,16 @@ class InProcessSession:
         counts = self.collect_route_histogram()
         total = sum(counts.values())
         mean = sum(int(key[1:]) * value for key, value in counts.items()) / total if total else 0.0
-        return {**counts, "histogram": counts, "mean_effective_bits": mean}
+        return {**counts, "histogram": counts, "mean_effective_bits": mean,
+                "graph_replayed": self.last_graph_replayed, "capture_count": self.capture_count}
+
+    @property
+    def last_graph_replayed(self):
+        return getattr(self._policy(), "last_graph_replayed", False)
+
+    @property
+    def capture_count(self):
+        return getattr(self._policy(), "capture_count", 0)
 
     def reset_episode(self):
         policy = self._policy()
@@ -519,8 +543,14 @@ def _matching_environment(profile, preset):
     if not any(key in profile.values for key in ("launcher", "python")):
         return True
     python = profile.path("python", required=False)
-    if python is not None and python == Path(sys.executable):
-        return True
+    if python is not None:
+        executable = Path(sys.executable).absolute()
+        # A venv's executable often symlinks to system Python. Compare the
+        # bin directories as well, so sharing that binary is not a match.
+        return python == executable or (
+            python.parent.resolve() == executable.parent.resolve()
+            and python.is_file() and executable.is_file() and python.samefile(executable)
+        )
     if importlib.util.find_spec("torch") is None:
         return False
     import torch

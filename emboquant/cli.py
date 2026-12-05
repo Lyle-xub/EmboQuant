@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -69,6 +70,8 @@ def _launch_run(profile, preset, output, router, config, manifest, paths):
             if not result.is_file():
                 raise RuntimeError(f"Model environment exited with status {code} before writing {name}")
             write_json(output / name, json.loads(result.read_text()))
+        if code == 0:
+            shutil.copyfile(staged / "actions.npy", output / "actions.npy")
         return code
 
 
@@ -88,6 +91,7 @@ def _run(platform, model, mode, *, checkpoint=None, tokenizer=None, processor=No
     status_file = output / "status.json"
     summary_file = output / "summary.json"
     samples_file = output / "samples.json"
+    actions_file = output / "actions.npy"
     try:
         explicit_assets = assets is not None or bool(os.environ.get("EMBOQUANT_ASSETS", "").strip())
         file = resolve_assets_path(assets, platform, required=False)
@@ -116,10 +120,15 @@ def _run(platform, model, mode, *, checkpoint=None, tokenizer=None, processor=No
             ):
                 raise ValueError("Set script or session_loader in the reference configuration")
             summary, samples = {"queries": 0}, []
+        elif preset.model == "smolvla" and preset.backend != "emboquant" and not _matching_environment(selected, preset):
+            code = _launch_run(selected, preset, output, router, config, manifest, paths)
+            print(f"{preset.config}/{preset.name} {'PASS' if not code else 'ERROR'}  {output}")
+            return code
         elif preset.backend != "emboquant":
             from .references import benchmark_reference
 
-            summary, samples = benchmark_reference(preset, profile, manifest, model_config=config, **paths)
+            summary, samples = benchmark_reference(preset, profile, manifest, model_config=config,
+                                                   actions_path=actions_file, **paths)
         else:
             if not _matching_environment(profile, preset):
                 code = _launch_run(profile, preset, output, router, config, manifest, paths)
@@ -129,7 +138,7 @@ def _run(platform, model, mode, *, checkpoint=None, tokenizer=None, processor=No
 
             scratch = Path(os.environ["TMPDIR"]) if os.environ.get("EMBOQUANT_IN_PROCESS") and os.environ.get("TMPDIR") else None
             summary, samples = measure(preset, profile, manifest, router=_router_spec(router),
-                                       model_config=config, work_dir=scratch, **paths)
+                                       model_config=config, work_dir=scratch, actions_path=actions_file, **paths)
         status = "STAGED" if stage_only else "PASS"
         write_json(summary_file, {**metadata, **summary})
         write_json(samples_file, samples)
@@ -201,7 +210,7 @@ def main(argv=None):
     run = commands.add_parser("run", help="benchmark a model in one execution mode")
     run.add_argument("platform", choices=HARDWARE)
     run.add_argument("model")
-    run.add_argument("mode")
+    run.add_argument("mode", nargs="?", default=None)
     run.add_argument("--output")
     _add_model_inputs(run)
     run.add_argument("--router")

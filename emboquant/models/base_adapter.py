@@ -1,11 +1,13 @@
 """Model-independent streaming, calibration, graph replay and query-boundary logic."""
 
-from collections import Counter
+from collections import Counter, deque
 from collections.abc import Mapping
+from dataclasses import replace
 from functools import partial
 from fnmatch import fnmatchcase
 from pathlib import Path
 import time
+from types import MappingProxyType
 
 import numpy as np
 import torch
@@ -16,9 +18,8 @@ from ..config import ComputeConfig, ENGINE_IDS, ThorTuningConfig
 from ..model_config import load_model_config
 from ..reuse import AlternatingDenoisingReuse, HierarchicalReuseController, VLMDepthReuse
 from ..graph_runtime import FlatGraphRunner, GraphStage, StaticWorkspaceArena, run_with_activation_window
-from ..producer import produce_into
 from ..residual_slice import FusedGateUpSliceLinear, ResidualSliceLinear
-from ..router import RMSCrestRouter, build_router, split_slot
+from ..router import RMSCrestRouter, RouterContext, build_router, split_slot
 from ..tuner import KernelChoice, ShapeKernelTuner
 from .libero_io import QueryResult
 from .weights import AdapterWeights
@@ -26,6 +27,13 @@ from .weights import AdapterWeights
 
 ROOT = Path(__file__).resolve().parents[2]
 _ENGINE_NAMES = {code: name for name, code in ENGINE_IDS.items()}
+
+
+def _configured_router(spec):
+    if isinstance(spec, Mapping):
+        spec = {key: value for key, value in spec.items()
+                if key not in ("mode", "calibration_queries", "fused_into_producer")}
+    return build_router(spec)
 
 
 class EmboQuantModelAdapter(nn.Module):
@@ -87,8 +95,15 @@ class EmboQuantModelAdapter(nn.Module):
         self._dispatch = None
         self._last_slots = ()
         self._last_chunk = None
+        self._action_history = deque(maxlen=8)
+        self._router_sequence = None
+        self._router_context = {}
+        self._last_capture_query = None
+        self._captured_graph_signature = None
+        self.last_graph_replayed = False
+        self.capture_count = 0
         self._recording = None
-        self._capturing = False
+        self._capture_in_progress = False
         self._events = tuple(torch.cuda.Event(enable_timing=True) for _ in range(3))
         self.register_buffer("_warm_thresholds", torch.zeros(3, device=self.device))
         self.register_buffer("_warm_force", torch.full((1,), 8, device=self.device, dtype=torch.int32))
@@ -147,7 +162,7 @@ class EmboQuantModelAdapter(nn.Module):
                 self._recording.append(self.router.route_index(key, anchor))
         options["model_fp4"] = self.tuning.get("vector_fp4_producer", False)
         options["persistent_rows"] = self.tuning.get("persistent_row_producer", False)
-        if self.tuning.get("skip_forced_route_scores", False) and self._scores is None:
+        if self.tuning.get("skip_forced_route_scores", False) and self._scores is None and not self._graph_live:
             options["score_forced_routes"] = False
         if self.tuning.get("reuse_producer_scratch"):
             side = getattr(self, "vision_stream", None)
@@ -165,8 +180,20 @@ class EmboQuantModelAdapter(nn.Module):
         self._scores[key] = torch.stack((rms, crest))
 
     @property
-    def _live_routing(self):
-        return self.router is not None and self.router.policy.requires_activation and not self._capturing
+    def _graph_live(self):
+        return (self.router is not None and self.router.policy.requires_activation
+                and self.router.policy.graph_capturable)
+
+    @property
+    def _eager_live(self):
+        return (self.router is not None and self.router.policy.requires_activation
+                and not self.router.policy.graph_capturable)
+
+    @staticmethod
+    def _graph_signature(policy):
+        if policy.requires_activation and policy.graph_capturable:
+            return ("graph_live", id(policy), policy.activation_space, policy.enforce_min_bits)
+        return ("device",)
 
     def use_unary_epilogue(self, scope: str) -> bool:
         cfg = self.tuning.get("unary_gemm_epilogue", False)
@@ -205,9 +232,12 @@ class EmboQuantModelAdapter(nn.Module):
         else:
             key, options = self._options(name, anchor)
         options.update(producer_options)
-        live = self._live_routing
-        if live and mode != "identity" and shared_route is None:
-            options["value_out"] = True
+        live = shared_route is None and (self._graph_live or self._eager_live and not self._capture_in_progress)
+        if live:
+            if mode != "identity" or (layer.hadamard_block and self.router.policy.activation_space == "rotated"):
+                options["value_out"] = True
+            if self._graph_live:
+                options["score_forced_routes"] = True
         rows = x.size(0)
         out_features = (output_rows[1] - output_rows[0]) if output_rows is not None else layer.out_features
         args = {}
@@ -257,18 +287,15 @@ class EmboQuantModelAdapter(nn.Module):
                 self._record_gemm(name, plan.gemm)
         prefix = self.tuning.get("activation_l2_prefix")
         if live:
-            linear = plan.gate_up if gated else plan
-            produce_into(linear.producer)
-            if shared_route is None:
-                self.router.select_live(key, linear.producer, anchor=anchor)
-            if not gated:
-                res = linear.run_gemm()
-                return (res, linear.gemm.route) if return_route else res
-            linear.run_gemm()
-            plan.produce_activation()
-            self.router.select_live(down_key, plan.activation, anchor=anchor)
-            res = plan.down.run_gemm()
-            return (res, plan.down.gemm.route) if return_route else res
+            select = self.router.select_live_graph if self._graph_live else self.router.select_live
+            if gated:
+                # The down plan runs after produce_activation(), including
+                # when the gate/up epilogue owns that producer.
+                gate = replace(plan.gate_up, before_gemm=partial(select, key, plan.gate_up.producer, anchor=anchor))
+                down = replace(plan.down, before_gemm=partial(select, down_key, plan.activation, anchor=anchor))
+                plan = replace(plan, gate_up=gate, down=down)
+            else:
+                plan = replace(plan, before_gemm=partial(select, key, plan.producer, anchor=anchor))
         if prefix and name.startswith(prefix) and self._recording is not None:
             result = run_with_activation_window(plan)
         else:
@@ -280,7 +307,8 @@ class EmboQuantModelAdapter(nn.Module):
             else:
                 self._score(key, plan.producer)
         if return_route:
-            route_tensor = plan.gate_up.gemm.route if gated else plan.gemm.route
+            final = plan.down if gated and live else plan.gate_up if gated else plan
+            route_tensor = final.gemm.route
             return result, route_tensor
         return result
 
@@ -347,23 +375,19 @@ class EmboQuantModelAdapter(nn.Module):
             finally:
                 self._scores = None
 
-        spec = self.config.get("router")
-        if isinstance(spec, Mapping):
-            spec = dict(spec)
-            for key in ("mode", "calibration_queries", "fused_into_producer"):
-                spec.pop(key, None)
-        policy = build_router(spec)
+        policy = _configured_router(self.config.get("router"))
         self._default_router = policy
-        calibration_policy = (
-            policy if isinstance(policy, RMSCrestRouter) and not policy.requires_activation else RMSCrestRouter()
-        )
+        base_spec = getattr(policy, "base_policy", None)
+        calibration_policy = build_router(base_spec) if base_spec is not None else policy
+        if not isinstance(calibration_policy, RMSCrestRouter) or calibration_policy.requires_activation:
+            calibration_policy = _configured_router(self.config.get("_router_calibration_base"))
         # Bootstrap from a W8 pass, then observe the same eight queries once
         # with live routing. Later layers see progressively quantized upstream
         # activations during deployment. Neither pass reads native actions.
         def calibrate_router():
             return RMSCrestRouter.calibrate(
                 scores(), device=self.device, precomputed_scores=True, separate_anchors=True,
-                policy=calibration_policy, family_floor=self._router_family_floor,
+                policy=calibration_policy, family_floor=self._router_family_floor, model=self.model_name,
             )
 
         self.router = calibrate_router()
@@ -380,11 +404,19 @@ class EmboQuantModelAdapter(nn.Module):
                 raise
             self._apply_depth_floors()
         if policy is not calibration_policy:
-            self.router.activate(policy, family_floor=self._router_family_floor)
-        for attr in ("route_bits", "forced_bits", "thresholds", "crest_weight"):
-            self.register_buffer("_router_" + attr, getattr(self.router, attr), persistent=False)
+            self.router.activate(policy, family_floor=self._router_family_floor, model=self.model_name,
+                                 calibrated_base=calibration_policy)
+        self._calibrated_router = calibration_policy
+        self._publish_router_buffers()
         self._seal_inventory()
         return self.router
+
+    def _publish_router_buffers(self):
+        for name, value in self.router._buffers():
+            attr = "_router_" + name
+            if self._buffers.get(attr) is not value:
+                self.register_buffer(attr, value, persistent=False)
+                self._buffer_inventory[attr] = (value.untyped_storage().data_ptr(), tuple(value.shape), value.dtype)
 
     def _apply_depth_floors(self):
         floors = {}
@@ -401,22 +433,37 @@ class EmboQuantModelAdapter(nn.Module):
 
     @torch.inference_mode()
     def set_router(self, router=None):
-        """Replace the routing policy without changing captured device addresses."""
+        """Replace the policy. Only changing an in-graph activation router recaptures."""
         if self.router is None:
             raise RuntimeError("calibrate the adapter before replacing its router")
         policy = self._default_router if router is None else build_router(router)
-        self.router.activate(policy, family_floor=self._router_family_floor)
-        self.reset_sequence()
+        recapture = self.graphs and self._graph_signature(policy) != self._captured_graph_signature
+        # Keep the old policy's module storage alive until its graphs are retired.
+        old_policy = self.router.policy
+        self.router.activate(policy, family_floor=self._router_family_floor, model=self.model_name,
+                             calibrated_base=self._calibrated_router)
+        self._publish_router_buffers()
+        if recapture:
+            query = self._last_capture_query
+            self.release_graphs()
+            del old_policy
+            self.capture(query)
+        else:
+            self.reset_sequence()
 
     @torch.inference_mode()
     def capture(self, query):
         if self.router is None or self.graphs:
             raise RuntimeError("capture requires a calibrated, uncaptured adapter")
-        self._capturing = True
+        self._capture_in_progress = True
         try:
-            return self._capture(query)
+            graphs = self._capture(query)
+            self._last_capture_query = query
+            self._captured_graph_signature = self._graph_signature(self.router.policy)
+            self.capture_count += 1
+            return graphs
         finally:
-            self._capturing = False
+            self._capture_in_progress = False
 
     def _capture(self, query):
         self.stage_inputs(query)
@@ -424,11 +471,15 @@ class EmboQuantModelAdapter(nn.Module):
         for stage in ("prefix", "D2", "D1"):
             self._hot_candidates = {}
             try:
+                if self._graph_live:
+                    self.router.reset_forced_bits_to_base()
                 if stage == "prefix":
                     self._prefix()
                 else:
                     output = self._action(stage)
-                    if stage == "D2":
+                    if stage == "D2" and (not hasattr(self, "_action_output") or
+                                           self._action_output.shape != output.shape or
+                                           self._action_output.dtype != output.dtype):
                         self.register_buffer("_action_output", torch.empty_like(output), persistent=False)
                     del output
                 hot[stage] = max(self._hot_candidates.values(), key=lambda t: t.nbytes)
@@ -480,6 +531,7 @@ class EmboQuantModelAdapter(nn.Module):
             self.graphs.clear()
         self.graph_dispatch.clear()
         self._graph_slots.clear()
+        self._captured_graph_signature = None
         self.reset_sequence()
 
     @torch.inference_mode()
@@ -496,8 +548,8 @@ class EmboQuantModelAdapter(nn.Module):
         if self.router.depth_floor_checks and self._last_slots:
             executed = set(self._last_slots)
             for name, floor in self.router.depth_floor_checks.items():
-                slot = self.router.slots[name]
-                if slot in executed and route_bits[slot] < floor:
+                if any(i in executed and route_bits[i] < floor for i in
+                       (self.router.route_index(name), self.router.route_index(name, anchor=True))):
                     raise RuntimeError(f"VLM precision floor W{floor} violated by {name}")
         values = route_bits[list(self._last_slots)].astype(int)
         counts = {f"W{b}": int((values == b).sum()) for b in (2, 4, 6, 8)}
@@ -507,14 +559,43 @@ class EmboQuantModelAdapter(nn.Module):
 
     def reset_sequence(self):
         self.reuse.start_sequence(object())
+        self._router_sequence = None
+        self._action_history.clear()
         self._last_chunk = None
         self._last_slots = ()
+        self.last_graph_replayed = False
+        if self.router is not None and self.router.reset_hook is not None:
+            self.router.reset_hook()
+
+    def set_router_context(self, context):
+        """Set persistent external context. Pass None to clear it."""
+        if context is not None and not isinstance(context, Mapping):
+            raise TypeError("router_context must be a mapping")
+        self._router_context = dict(context or {})
+
+    def _record_executed(self, chunk):
+        saved = chunk.copy()
+        saved.setflags(write=False)
+        self._last_chunk = saved
+        self._action_history.append(saved[0])
+
+    def _boundary_context(self, query, mode, router_context):
+        extra = self._router_context.copy()
+        for context in (router_context, (query.source or {}).get("router_context")):
+            if context is not None:
+                if not isinstance(context, Mapping):
+                    raise TypeError("router_context must be a mapping")
+                extra.update(context)
+        history = tuple(self._action_history)
+        return dict(mode=mode, model=self.model_name, query=query, state=query.state, slots=self.router,
+                    prev_action=history[-1] if history else None, prev_chunk=self._last_chunk,
+                    action_history=history, extra=MappingProxyType(extra))
 
     def postprocess(self, cpu_numpy, query):
         return cpu_numpy
 
     @torch.inference_mode()
-    def run_query(self, query, mode="D2"):
+    def run_query(self, query, mode="D2", *, router_context=None):
         if mode not in ("D1", "D2", "D1-CL") or not self.graphs:
             raise ValueError("run_query requires captured graphs and a supported mode")
         start = time.perf_counter_ns()
@@ -522,9 +603,15 @@ class EmboQuantModelAdapter(nn.Module):
         decode = getattr(query, "decode_actions", True)
         closed = mode == "D1-CL" and decode
         sequence = (query.repetition, query.sequence)
-        if stage == "D2" or query.sequence_start:
+        if query.sequence_start or sequence != self._router_sequence:
             self.reset_sequence()
+            self._router_sequence = sequence
+        elif stage == "D2":
+            # D2 still recomputes the entire prefix and clears reuse state.
+            # Router action history belongs to the episode, not to the cache.
+            self.reuse.start_sequence(object())
         self._last_slots = ()
+        self.last_graph_replayed = False
         self.reuse.start_sequence(sequence)
         boundary = self.reuse.action
         repeat = boundary.reused_action() if closed else None
@@ -534,30 +621,47 @@ class EmboQuantModelAdapter(nn.Module):
             boundary.record(repeat, repeated=True)
             plan = self._last_chunk.copy()
             plan[0] = repeat
+            self._record_executed(plan)
             return QueryResult(plan, (time.perf_counter_ns()-start)/1e6, 0., 0., True, repeat)
         stage_start = time.perf_counter_ns()
         self.stage_inputs(query)
         stage_ms = (time.perf_counter_ns() - stage_start) / 1e6
         e0, e1, e2 = self._events
-        live = self._live_routing
+        eager = self._eager_live
+        graph_live = self._graph_live
+        prefix_hook, action_hook = self.router.prefix_hook, self.router.action_hook
+        if prefix_hook is not None or action_hook is not None:
+            context = self._boundary_context(query, mode, router_context)
         slots = []
+        prefix_reused = True
 
         def prefix():
-            if live:
+            nonlocal prefix_reused
+            prefix_reused = False
+            if eager:
                 self._prefix()
             else:
                 self.graphs["prefix"].replay()
                 slots.extend(self._graph_slots["prefix"])
 
-        self._recording = slots if live else None
+        self._recording = slots if eager else None
         try:
             e0.record()
+            if graph_live:
+                self.router.reset_forced_bits_to_base()
+            if prefix_hook is not None:
+                self.router.run_boundary(prefix_hook, RouterContext(
+                    stage="prefix", prefix_reused=False, **context))
             self.reuse.begin_query(sequence, query.id, query.instruction, prefix)
             e1.record()
-            if live:
+            if action_hook is not None:
+                self.router.run_boundary(action_hook, RouterContext(
+                    stage="action", prefix_reused=prefix_reused, **context))
+            if eager:
                 output = self._action(stage)
             else:
                 self.graphs[stage].replay()
+                self.last_graph_replayed = True
                 slots.extend(self._graph_slots[stage])
                 output = self._action_output
             e2.record()
@@ -572,7 +676,8 @@ class EmboQuantModelAdapter(nn.Module):
             raise ValueError(f"invalid action chunk {acts.shape}")
         if closed:
             boundary.record(acts[0])
-            self._last_chunk = acts.copy()
+        if decode:
+            self._record_executed(acts)
         elapsed = (time.perf_counter_ns()-start) / 1e6
         self._last_slots = tuple(slots)
         return QueryResult(acts, elapsed, e0.elapsed_time(e1), e1.elapsed_time(e2), False, acts[0], stage_ms, post_ms)

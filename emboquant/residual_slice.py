@@ -88,10 +88,13 @@ class LinearPlan:
     gemm: object
     producer: Producer | None
     output: object
+    before_gemm: object = None
 
     def run(self):
         if self.producer is not None:
             produce_into(self.producer)
+        if self.before_gemm is not None:
+            self.before_gemm()
         return self.run_gemm()
 
     def run_gemm(self):
