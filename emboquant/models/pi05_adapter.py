@@ -8,7 +8,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from emboquant.attention import prepare_attention, resize_normalize_into, rope_kv_into
+from emboquant.attention import (
+    prepare_attention, prepare_expert_attention, resize_normalize_into, rope_kv_into, supports_expert_attention,
+)
 from emboquant.graph_runtime import graph_l2_window, run_plane0_projection
 
 from .base_adapter import EmboQuantModelAdapter
@@ -48,9 +50,9 @@ class Pi05Adapter(EmboQuantModelAdapter):
         self.static_attention = tuning.get("static_attention", False)
         self.expert_attention_backend = tuning.get("expert_attention_backend", "fa4")
         if self.expert_attention_backend != "fa4" and (
-            self.expert_attention_backend != "sdpa_flash" or not self.static_attention
+            self.expert_attention_backend not in ("sdpa_flash", "split_kv_thor") or not self.static_attention
         ):
-            raise ValueError("π0.5 expert attention accepts fa4 or sdpa_flash with static_attention enabled")
+            raise ValueError("π0.5 sdpa_flash and split_kv_thor require static_attention")
         self.final_prefix_kv_only = tuning.get("final_prefix_kv_only", False)
         self.batch_modulations = tuning.get("batch_time_modulations", False)
         self.action_l2_bytes = tuning.get("action_l2_bytes", 0)
@@ -113,8 +115,20 @@ class Pi05Adapter(EmboQuantModelAdapter):
                 self.register_buffer(name + "_q", q)
                 self.register_buffer(name + "_out", out)
                 backend = self.expert_attention_backend if name == "expert" else "fa4"
-                plans = [prepare_attention(q, self.keys[i, None, :end], self.values[i, None, :end],
-                                           backend=backend, out=out) for i in range(18)]
+                if backend == "split_kv_thor" and not supports_expert_attention(end):
+                    backend = "sdpa_flash"
+                if backend == "split_kv_thor":
+                    # The serial graph reuses one split workspace across expert layers.
+                    first = prepare_expert_attention(q, self.keys[0, None, :end], self.values[0, None, :end], out=out)
+                    self.register_buffer("expert_partial", first.partial, persistent=False)
+                    self.register_buffer("expert_lse", first.lse, persistent=False)
+                    plans = [first, *(prepare_expert_attention(
+                        q, self.keys[i, None, :end], self.values[i, None, :end],
+                        out=out, workspace=(first.partial, first.lse),
+                    ) for i in range(1, 18))]
+                else:
+                    plans = [prepare_attention(q, self.keys[i, None, :end], self.values[i, None, :end],
+                                               backend=backend, out=out) for i in range(18)]
                 setattr(self, name + "_plans", plans)
         else:
             for name in ("keys", "values"):

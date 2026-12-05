@@ -92,3 +92,46 @@ def test_gated_projection_matches_strided_fallback_on_graph_replay(mode, m, k):
         for lhs, rhs in ((fast.fp4, fallback.fp4), (fast.sfa, fallback.sfa),
                          (fast.fp4_group_sums, fallback.fp4_group_sums), (fast_plan.out, fallback_plan.out)):
             torch.testing.assert_close(lhs, rhs, atol=0, rtol=0)
+
+
+@pytest.mark.parametrize("m,k,mode,layout,hb", [
+    (41, 6144, "identity", "row", 0),
+    (149, 2048, "rmsnorm", "row", 16),
+    (512, 1152, "layernorm", "siglip", 0),
+    (512, 4304, "gelu_tanh", "row", 16),
+])
+def test_aligned_octet_producer_matches_quad_fallback(m, k, mode, layout, hb, record_property):
+    torch.manual_seed(1387)
+    device = "cuda"
+    x = torch.randn(m, k, device=device, dtype=torch.bfloat16)
+    padded = torch.empty((m, k + 4), dtype=x.dtype, device=device)[:, :k]
+    forced = torch.zeros((), dtype=torch.int32, device=device)
+    options = dict(mode=mode, fp8=False, fp4_sums=True, fp4_sums_layout=layout,
+                   persistent_rows=True, value_out=True, forced_bits=forced, hadamard_block=hb)
+    if mode in ("rmsnorm", "layernorm"):
+        options["weight"] = torch.randn(k, dtype=x.dtype, device=device)
+
+    fast = prepare_producer(x, **options)
+    fallback = prepare_producer(padded, **options)
+    assert fast.persistent_rows and fallback.persistent_rows
+    padded.copy_(x)
+    produce_into(fast)
+    produce_into(fallback)
+    graph = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph):
+        produce_into(fast)
+        produce_into(fallback)
+    for bits in (2, 4, 6, 8, 0):
+        x.normal_()
+        padded.copy_(x)
+        forced.fill_(bits)
+        graph.replay()
+        ref = unpack_activation(fallback)
+        result = unpack_activation(fast)
+        delta = result - ref
+        relative = (delta.norm() / ref.norm()).item()
+        assert relative < .003
+        assert torch.count_nonzero(result[:, k:]) == 0
+        record_property(f"W{bits}_rel_L2", relative)
+        record_property(f"W{bits}_max_abs", delta.abs().max().item())
+        torch.testing.assert_close(fast.route, fallback.route, rtol=0, atol=0)

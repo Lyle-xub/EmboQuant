@@ -25,7 +25,7 @@ class Access(C.Structure):
 
 
 @contextmanager
-def guarded_prefix(planes, count):
+def guarded_prefix(planes, count, *, explicit_no_access=False):
     driver = C.CDLL("libcuda.so.1")
     address = C.c_uint64
     size = C.c_size_t
@@ -72,6 +72,16 @@ def guarded_prefix(planes, count):
         cleanup.callback(call, "cuMemUnmap", va, mapped)
         access = Access(location, 3)  # CU_MEM_ACCESS_FLAGS_PROT_READWRITE
         call("cuMemSetAccess", va, mapped, C.byref(access), 1)
+        if explicit_no_access and inactive:
+            denied_addr = va.value + mapped
+            denied_size = rounded(inactive)
+            denied = address()
+            call("cuMemCreate", C.byref(denied), denied_size, C.byref(prop), 0)
+            cleanup.callback(call, "cuMemRelease", denied)
+            call("cuMemMap", denied_addr, denied_size, 0, denied, 0)
+            cleanup.callback(call, "cuMemUnmap", denied_addr, denied_size)
+            forbidden = Access(location, 0)  # CU_MEM_ACCESS_FLAGS_PROT_NONE
+            call("cuMemSetAccess", denied_addr, denied_size, C.byref(forbidden), 1)
         # Right-align so even a one-byte over-read faults at the guard page.
         start = va.value + mapped - active
         stream = torch.cuda.current_stream()

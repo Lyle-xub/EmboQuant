@@ -729,7 +729,7 @@ enum ModelRowFlags {
     kSkipForcedScore = 2,
 };
 
-template<int Threads, int Iterations, bool Fp4, int Rows = 1, int Mode = -1>
+template<int Threads, int Iterations, bool Fp4, int Rows = 1, int Mode = -1, int Width = 4>
 static int launch_model_rows(const MsProducer& a, int flags, cudaStream_t stream) {
     const int row_limit = Fp4 || (a.m == 50 && a.fp8_layout == 4) ? 60 :
                           a.fp8_layout == 5 && (a.m == 177 || a.m == 2048) ? 40 : 20;
@@ -738,11 +738,11 @@ static int launch_model_rows(const MsProducer& a, int flags, cudaStream_t stream
     const dim3 block(Threads, Rows);
     const bool packed = flags & kPackedFp4Sums;
     if (!a.hadamard_block)
-        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, 0><<<blocks, block, 0, stream>>>(a, packed);
+        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, 0, Width><<<blocks, block, 0, stream>>>(a, packed);
     else if (a.hadamard_block == 16)
-        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, 16><<<blocks, block, 0, stream>>>(a, packed);
+        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, 16, Width><<<blocks, block, 0, stream>>>(a, packed);
     else
-        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, -1><<<blocks, block, 0, stream>>>(a, packed);
+        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, -1, Width><<<blocks, block, 0, stream>>>(a, packed);
     return cudaGetLastError();
 }
 
@@ -813,6 +813,23 @@ static int dispatch_model_rows(const MsProducer& a, int flags, cudaStream_t s) {
         if (a.m == 34 && a.k == 3072 && !a.mode)
             return launch_model_rows<256, 3, false, 2, 0>(a, flags, s);
     } else {
+        using emboquant::aligned;
+        const bool wide_load = a.k % 8 == 0 && a.x_stride % 8 == 0 && a.aux_stride % 8 == 0 &&
+            aligned(a.x, 16) && aligned(a.aux, 16) && aligned(a.weight, 16) && aligned(a.bias, 16) &&
+            aligned(a.shift, 16) && aligned(a.mod_scale, 16) && aligned(a.gate, 16) &&
+            aligned(a.value_out, 16) && aligned(a.gate_out, 16) && aligned(a.fp4, 4);
+        if (wide_load && a.m >= 64 && a.m != 2048) {
+            if (a.k == 1024) return launch_model_rows<128, 1, true, 2, -1, 8>(a, flags, s);
+            if (a.k == 1152 && a.mode == 2) return launch_model_rows<160, 1, true, 2, 2, 8>(a, flags, s);
+            if (a.k == 1152) return launch_model_rows<160, 1, true, 2, -1, 8>(a, flags, s);
+            if (a.k == 2048 && a.mode == 1) return launch_model_rows<128, 2, true, 2, 1, 8>(a, flags, s);
+            if (a.k == 2048) return launch_model_rows<128, 2, true, 2, -1, 8>(a, flags, s);
+            if (a.k == 4096 && a.mode == 1) return launch_model_rows<256, 2, true, 2, 1, 8>(a, flags, s);
+            if (a.k == 4096) return launch_model_rows<256, 2, true, 1, -1, 8>(a, flags, s);
+            if (a.k == 4304) return launch_model_rows<288, 2, true, 1, -1, 8>(a, flags, s);
+        }
+        if (wide_load && a.k == 6144 && (a.m == 41 || a.m == 149))
+            return launch_model_rows<256, 3, true, 1, -1, 8>(a, flags, s);
         if (a.m == 2048) {
             if (a.k == 768 && a.mode == 2) return launch_model_rows<192, 1, true, 4, 2>(a, flags, s);
             if (a.k == 768 && !a.mode) return launch_model_rows<192, 1, true, 4, 0>(a, flags, s);

@@ -24,6 +24,10 @@ from emboquant.tuner import KernelChoice
         ("quad", 1, 32, 2304, 768),
         ("quad_transposed", 1, 40, 144, 1431),
         ("quad_transposed", 1, 40, 1552, 1536),
+        ("quad_transposed", 1, 10, 128, 1021),
+        ("quad_transposed", 1, 10, 64, 2045),
+        ("quad_transposed", 1, 10, 64, 4093),
+        ("quad_transposed", 1, 41, 64, 6141),
         ("accurate", 1, 40, 217, 515),
         ("accurate", 1, 149, 512, 2048),
         ("accurate", 2, 287, 389, 1152),
@@ -81,7 +85,8 @@ def test_graph_precision_and_memory_guard(engine, group, m, n, k):
         assert ((plan.out.float() - target).norm() / target.norm()).item() < tolerance
         if count < 4:
             output = plan.out.clone()
-            with guarded_prefix(bank.planes, count) as address:
+            explicit_guard = engine == "quad_transposed" and m in (10, 41)
+            with guarded_prefix(bank.planes, count, explicit_no_access=explicit_guard) as address:
                 plan._args.planes = address
                 graph = torch.cuda.CUDAGraph()
                 with torch.cuda.graph(graph):

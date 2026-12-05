@@ -29,7 +29,7 @@
     "final_prefix_kv_only": true,
     "gpu_image_preprocessing": true,
     "static_attention": true,
-    "expert_attention_backend": "sdpa_flash",
+    "expert_attention_backend": "split_kv_thor",
     "attention_prompt_tokens": 14,
     "batch_time_modulations": true,
     "prefix_l2_bytes": 0,

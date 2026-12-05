@@ -1,3 +1,4 @@
+import gc
 import importlib.util
 import sysconfig
 from pathlib import Path
@@ -53,10 +54,14 @@ def test_progressive_engines(engine, group, m):
     graph = torch.cuda.CUDAGraph()
     with torch.cuda.graph(graph):
         gemm_into(plan)
+    # Earlier CUDA graph tests can leave unreachable pools pending Python GC.
+    # Retire them before taking the exact no-allocation replay baseline.
+    gc.collect()
+    torch.cuda.synchronize()
     for count in (1, 2, 3, 4, 1):
         p.route.fill_(2 * count)
-        current = torch.cuda.memory_allocated()
         torch.cuda.reset_peak_memory_stats()
+        current = torch.cuda.memory_allocated()
         graph.replay()
         torch.cuda.synchronize()
         assert torch.cuda.max_memory_allocated() == current

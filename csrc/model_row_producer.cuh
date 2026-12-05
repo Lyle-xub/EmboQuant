@@ -1,7 +1,9 @@
-// Included in precision_router.cu. The caller guarantees aligned BF16 quads.
-struct LaneQuad {
-    float v[4];
+// Included in precision_router.cu. The caller guarantees aligned BF16 vectors.
+template<int Width>
+struct LaneValues {
+    float v[Width];
 };
+using LaneQuad = LaneValues<4>;
 
 __device__ __forceinline__ LaneQuad read_quad(const void *src, size_t index) {
     const uint2 raw = reinterpret_cast<const uint2*>(static_cast<const bf16*>(src) + index)[0];
@@ -10,18 +12,50 @@ __device__ __forceinline__ LaneQuad read_quad(const void *src, size_t index) {
     return {{lo.x, lo.y, hi.x, hi.y}};
 }
 
-template<int Mode>
-__device__ __forceinline__ LaneQuad transform_quad(const MsProducer& a, LaneQuad x, int row, int col,
-                                                    float mean, float inverse_std) {
+template<int Width>
+__device__ __forceinline__ LaneValues<Width> read_lane(const void *src, size_t index) {
+    if constexpr (Width == 4) {
+        return read_quad(src, index);
+    } else {
+        static_assert(Width == 8);
+        const uint4 raw = *reinterpret_cast<const uint4*>(static_cast<const bf16*>(src) + index);
+        LaneValues<Width> values;
+        #pragma unroll
+        for (int j = 0; j < Width / 2; ++j) {
+            const auto v = __bfloat1622float2(reinterpret_cast<const __nv_bfloat162*>(&raw)[j]);
+            values.v[2 * j] = v.x;
+            values.v[2 * j + 1] = v.y;
+        }
+        return values;
+    }
+}
+
+template<int Width>
+__device__ __forceinline__ void store_lane(void *dst, size_t index, const LaneValues<Width>& v) {
+    unsigned words[Width / 2];
+    #pragma unroll
+    for (int j = 0; j < Width / 2; ++j) {
+        const auto pair = __floats2bfloat162_rn(v.v[2 * j], v.v[2 * j + 1]);
+        words[j] = reinterpret_cast<const unsigned&>(pair);
+    }
+    if constexpr (Width == 4)
+        static_cast<uint2*>(dst)[index] = make_uint2(words[0], words[1]);
+    else
+        static_cast<uint4*>(dst)[index] = make_uint4(words[0], words[1], words[2], words[3]);
+}
+
+template<int Mode, int Width>
+__device__ __forceinline__ LaneValues<Width> transform_lane(const MsProducer& a, LaneValues<Width> x,
+                                                            int row, int col, float mean, float inverse_std) {
     const int mode = Mode < 0 ? a.mode : Mode;
     if (mode >= 1 && mode <= 3) {
         const size_t mod = size_t(a.mod_rows == 1 ? 0 : row) * a.k + col;
-        const LaneQuad gamma = a.weight ? read_quad(a.weight, col) : LaneQuad{{1, 1, 1, 1}};
-        const LaneQuad beta = a.bias ? read_quad(a.bias, col) : LaneQuad{};
-        const LaneQuad scale = mode == 3 ? read_quad(a.mod_scale, mod) : LaneQuad{};
-        const LaneQuad shift = mode == 3 ? read_quad(a.shift, mod) : LaneQuad{};
+        const auto gamma = a.weight ? read_lane<Width>(a.weight, col) : LaneValues<Width>{};
+        const auto beta = a.bias ? read_lane<Width>(a.bias, col) : LaneValues<Width>{};
+        const auto scale = mode == 3 ? read_lane<Width>(a.mod_scale, mod) : LaneValues<Width>{};
+        const auto shift = mode == 3 ? read_lane<Width>(a.shift, mod) : LaneValues<Width>{};
         #pragma unroll
-        for (int j = 0; j < 4; ++j) {
+        for (int j = 0; j < Width; ++j) {
             float y = (x.v[j] - mean) * inverse_std;
             if (a.weight) y *= gamma.v[j];
             if (a.bias) y += beta.v[j];
@@ -30,11 +64,11 @@ __device__ __forceinline__ LaneQuad transform_quad(const MsProducer& a, LaneQuad
     } else if (mode) {
         const bool interleaved = mode == 10 || mode == 11;
         const bool gated = mode == 4 || mode == 5 || mode == 7 || interleaved;
-        const LaneQuad up = interleaved
-                                ? read_quad(a.x, size_t(row) * a.x_stride + col + (col & ~63) + 64)
-                                : (gated ? read_quad(a.aux, size_t(row) * a.aux_stride + col) : LaneQuad{});
+        const auto up = interleaved
+                        ? read_lane<Width>(a.x, size_t(row) * a.x_stride + col + (col & ~63) + 64)
+                        : (gated ? read_lane<Width>(a.aux, size_t(row) * a.aux_stride + col) : LaneValues<Width>{});
         #pragma unroll
-        for (int j = 0; j < 4; ++j) {
+        for (int j = 0; j < Width; ++j) {
             const float v = x.v[j];
             if (mode == 5 || mode == 10) x.v[j] = gated_value<true>(v, up.v[j]);
             else if (mode == 7 || mode == 8 || mode == 11) x.v[j] = gated_value<false>(v, gated ? up.v[j] : 1.f);
@@ -103,6 +137,32 @@ __device__ __forceinline__ void store_fp4_quad(const MsProducer& a, int row, int
     }
 }
 
+// Two lanes share a scale byte and sixteen lanes share a QG128 sum.
+__device__ __forceinline__ void store_fp4_oct(const MsProducer& a, int row, int col, int kpad,
+                                             const LaneValues<8>& x, bool packed_sums, unsigned mask) {
+    float maximum = 0.f;
+    #pragma unroll
+    for (int j = 0; j < 8; ++j) maximum = fmaxf(maximum, fabsf(x.v[j]));
+    maximum = fmaxf(maximum, __shfl_xor_sync(mask, maximum, 1));
+    const __nv_fp8_e4m3 sf(maximum ? fmaxf(maximum / 6.f, 0x1p-9f) : 0.f);
+    const float scale = float(sf);
+    const float inverse = maximum ? 1.f / scale : 0.f;
+    unsigned word = 0;
+    #pragma unroll
+    for (int j = 0; j < 4; ++j)
+        word |= emboquant::fp4_pair(x.v[2*j] * inverse, x.v[2*j+1] * inverse) << (j * 8);
+    static_cast<uint32_t*>(a.fp4)[size_t(row) * (kpad / 8) + col / 8] = word;
+    if (!(threadIdx.x & 1))
+        static_cast<uint8_t*>(a.sfa)[emboquant::sfa_offset(row, col / 16, kpad)] = sf.__x;
+    float sum = (flash_rt::fp4::twice_sum4(word) + flash_rt::fp4::twice_sum4(word >> 16)) * (.5f * scale);
+    #pragma unroll
+    for (int d = 8; d; d >>= 1) sum += __shfl_down_sync(mask, sum, d, 16);
+    if (!(threadIdx.x & 15)) {
+        if (packed_sums) store_fp4_sum<true>(a.fp4_group_sums, row, col / 128, 16, sum);
+        else store_fp4_sum<false>(a.fp4_group_sums, row, col / 128, kpad / 128, sum);
+    }
+}
+
 // The first warp publishes its CTA summary. The acq_rel arrival chain lets
 // the last warp safely read all earlier summaries and reset for graph replay.
 __device__ __forceinline__ void publish_model_row_route(const MsProducer& a, float squares, float peak) {
@@ -163,7 +223,7 @@ __global__ void model_quad_row_producer(MsProducer a, bool score_forced_routes) 
     #pragma unroll
     for (int i = 0; i < Iterations; ++i) {
         const int col = 4 * (tid + i * Threads);
-        LaneQuad v = col < K ? transform_quad<Mode>(a, values[i], row, col, 0.f, inverse_std) : LaneQuad{};
+        LaneQuad v = col < K ? transform_lane<Mode>(a, values[i], row, col, 0.f, inverse_std) : LaneQuad{};
         if constexpr (HB != 0) {
             if (col < Kpad)
                 apply_quad_static<HB>(v.v, lane, a.hadamard_block);
@@ -206,16 +266,16 @@ __global__ void model_quad_row_producer(MsProducer a, bool score_forced_routes) 
     #pragma unroll
     for (int i = 0; i < Iterations; ++i) {
         const int word = tid + i * Threads;
-        store_mma_word<4, M == 50>(a, row, word, Kpad, values[i].v, inverse);
+        store_mma_word<4, true>(a, row, word, Kpad, values[i].v, inverse);
         if (row < (-M & 15))
             static_cast<uint32_t*>(a.fp8)[emboquant::fp8_fragment_word(M + row, 4 * word, Kpad)] = 0;
     }
 }
 
-template<int Threads, int Iterations, bool Fp4, int RowGroups = 1, int Mode = -1, int HB = 0>
+template<int Threads, int Iterations, bool Fp4, int RowGroups = 1, int Mode = -1, int HB = 0, int Width = 4>
 __global__ void model_row_producer(MsProducer a, bool packed_sums) {
     constexpr int cta_threads = Threads * RowGroups;
-    static_assert(cta_threads <= 1024);
+    static_assert(cta_threads <= 1024 && (Width == 4 || Fp4));
     __shared__ float mean_leaders[cta_threads / 32], variance_leaders[cta_threads / 32], peak_leaders[cta_threads / 32];
     const int warp_offset = threadIdx.y * (Threads / 32);
     __shared__ float2 summary_leaders[cta_threads / 32];
@@ -226,15 +286,19 @@ __global__ void model_row_producer(MsProducer a, bool packed_sums) {
     for (int first = blockIdx.x; first < a.m; first += RowGroups * gridDim.x) {
         const int r = first + threadIdx.y * gridDim.x;
         const bool active = RowGroups == 1 || r < a.m;
-        LaneQuad values[Iterations];
+        LaneValues<Width> values[Iterations];
         float sum = 0.f;
         #pragma unroll
         for (int i = 0; i < Iterations; ++i) {
-            const int col = 4 * (tid + i * Threads);
+            const int col = Width * (tid + i * Threads);
             const size_t x_col = (mode == 10 || mode == 11) ? size_t(col + (col & ~63)) : size_t(col);
-            const LaneQuad v = active && col < a.k ? read_quad(a.x, size_t(r) * a.x_stride + x_col) : LaneQuad{};
+            const auto v = active && col < a.k ? read_lane<Width>(a.x, size_t(r) * a.x_stride + x_col) : LaneValues<Width>{};
             values[i] = v;
-            if (norm && mode != 1) sum += (v.v[0] + v.v[1]) + (v.v[2] + v.v[3]);
+            if (norm && mode != 1) {
+                #pragma unroll
+                for (int j = 0; j < Width; j += 4)
+                    sum += (v.v[j] + v.v[j+1]) + (v.v[j+2] + v.v[j+3]);
+            }
         }
         float mean = 0.f, inverse_std = 1.f;
         if (norm) {
@@ -242,9 +306,9 @@ __global__ void model_row_producer(MsProducer a, bool packed_sums) {
             float variance = 0.f;
             #pragma unroll
             for (int i = 0; i < Iterations; ++i)
-                if (4 * (tid + i * Threads) < a.k) {
+                if (Width * (tid + i * Threads) < a.k) {
                     #pragma unroll
-                    for (int j = 0; j < 4; ++j) {
+                    for (int j = 0; j < Width; ++j) {
                         const float delta = values[i].v[j] - mean;
                         variance = fmaf(delta, delta, variance);
                     }
@@ -254,31 +318,33 @@ __global__ void model_row_producer(MsProducer a, bool packed_sums) {
         float row_peak = 0.f;
         #pragma unroll
         for (int i = 0; i < Iterations; ++i) {
-            const int col = 4 * (tid + i * Threads);
-            LaneQuad v{};
+            const int col = Width * (tid + i * Threads);
+            LaneValues<Width> v{};
             if (active && col < a.k)
-                v = transform_quad<Mode>(a, values[i], r, col, mean, inverse_std);
+                v = transform_lane<Mode>(a, values[i], r, col, mean, inverse_std);
             if constexpr (HB != 0) {
-                if (active && col < kpad)
-                    apply_quad_static<HB>(v.v, tid & 31, a.hadamard_block);
+                if constexpr (Width == 4) {
+                    if (active && col < kpad)
+                        apply_quad_static<HB>(v.v, tid & 31, a.hadamard_block);
+                } else {
+                    const unsigned valid = __ballot_sync(0xffffffffu, active && col < kpad);
+                    if (active && col < kpad)
+                        apply_oct_static<HB>(v.v, tid & 31, a.hadamard_block, valid);
+                }
             }
             values[i] = v;
             if (active && col < a.k) {
                 #pragma unroll
-                for (int j = 0; j < 4; ++j) {
+                for (int j = 0; j < Width; ++j) {
                     squares = fmaf(v.v[j], v.v[j], squares);
                     row_peak = fmaxf(row_peak, fabsf(v.v[j]));
                 }
-                const size_t word = (size_t(r) * a.k + col) / 4;
-                if (a.value_out) {
-                    const __nv_bfloat162 lo = __floats2bfloat162_rn(v.v[0], v.v[1]);
-                    const __nv_bfloat162 hi = __floats2bfloat162_rn(v.v[2], v.v[3]);
-                    static_cast<uint2*>(a.value_out)[word] =
-                        make_uint2(reinterpret_cast<const unsigned&>(lo), reinterpret_cast<const unsigned&>(hi));
-                }
+                const size_t word = (size_t(r) * a.k + col) / Width;
+                if (a.value_out) store_lane(a.value_out, word, v);
                 if (a.gate_out) {
-                    const size_t mod = (size_t(a.mod_rows == 1 ? 0 : r) * a.k + col) / 4;
-                    static_cast<uint2*>(a.gate_out)[word] = static_cast<const uint2*>(a.gate)[mod];
+                    const size_t mod = (size_t(a.mod_rows == 1 ? 0 : r) * a.k + col) / Width;
+                    using Packed = std::conditional_t<Width == 4, uint2, uint4>;
+                    static_cast<Packed*>(a.gate_out)[word] = static_cast<const Packed*>(a.gate)[mod];
                 }
             }
         }
@@ -296,8 +362,14 @@ __global__ void model_row_producer(MsProducer a, bool packed_sums) {
         #pragma unroll
         for (int i = 0; i < Iterations; ++i) {
             const int word = tid + i * Threads;
-            if (active && 4 * word < kpad) {
-                if constexpr (Fp4) store_fp4_quad(a, r, 4 * word, kpad, values[i], packed_sums);
+            const int col = Width * word;
+            if constexpr (Width == 8) {
+                const unsigned valid = __ballot_sync(0xffffffffu, active && col < kpad);
+                if (active && col < kpad)
+                    store_fp4_oct(a, r, col, kpad, values[i], packed_sums, valid);
+            } else if (active && col < kpad) {
+                if constexpr (Fp4) store_fp4_quad(a, r, col, kpad, values[i], packed_sums);
+                else if (a.fp8_layout == 4) store_mma_word<4, true>(a, r, word, kpad, values[i].v, inverse);
                 else store_mma_word(a, r, word, kpad, values[i].v, inverse);
             }
         }

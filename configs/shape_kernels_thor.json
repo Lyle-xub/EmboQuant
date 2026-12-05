@@ -88,11 +88,11 @@
     ],
     "10x1024x1024": [
       {
-        "engine": "quad_transposed_prefetch",
+        "engine": "quad_transposed",
         "cta_group": 1
       },
       {
-        "engine": "quad_transposed",
+        "engine": "quad_transposed_prefetch",
         "cta_group": 1
       },
       {
@@ -110,15 +110,15 @@
     ],
     "10x1024x2048": [
       {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
         "engine": "quad_transposed_wide",
         "cta_group": 1
       },
       {
         "engine": "quad_transposed_prefetch",
-        "cta_group": 1
-      },
-      {
-        "engine": "quad_transposed",
         "cta_group": 1
       },
       {
@@ -136,6 +136,10 @@
     ],
     "10x1024x4096": [
       {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
         "engine": "quad_transposed_wide",
         "cta_group": 1
       },
@@ -149,10 +153,6 @@
       },
       {
         "engine": "quad_transposed_prefetch",
-        "cta_group": 1
-      },
-      {
-        "engine": "quad_transposed",
         "cta_group": 1
       },
       {
@@ -188,6 +188,10 @@
     ],
     "10x3072x1024": [
       {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
         "engine": "quad_transposed_prefetch",
         "cta_group": 1
       },
@@ -197,10 +201,6 @@
       },
       {
         "engine": "register_stream_e0m3",
-        "cta_group": 1
-      },
-      {
-        "engine": "quad_transposed",
         "cta_group": 1
       },
       {
@@ -218,11 +218,11 @@
         "cta_group": 1
       },
       {
-        "engine": "quad_transposed_wide",
+        "engine": "quad_transposed",
         "cta_group": 1
       },
       {
-        "engine": "quad_transposed",
+        "engine": "quad_transposed_wide",
         "cta_group": 1
       },
       {
@@ -2016,16 +2016,16 @@
     ],
     "512x1152x4304": [
       {
+        "engine": "persistent_down_aligned",
+        "cta_group": 2
+      },
+      {
         "engine": "register_stream_e0m3",
         "cta_group": 1
       },
       {
         "engine": "register_stream_e0m3_lifted",
         "cta_group": 1
-      },
-      {
-        "engine": "persistent_down_aligned",
-        "cta_group": 2
       },
       {
         "engine": "register_stream_e0m3",
@@ -3039,5 +3039,5 @@
     "287x22016x4096": "persistent_gate_up_e0m3",
     "526x32768x2048": "persistent_gate_up_e0m3"
   },
-  "library_sha256": "7a7f728876b259011acfaeabb1a407b6b923c2e75555b682b504df9a4354cc80"
+  "library_sha256": "6a056849b95f6f5bb9b2ce64b6eda88910509c927f70ed8a5b3a382bae1d8f79"
 }

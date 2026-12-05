@@ -14,10 +14,11 @@ import torch.nn.functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from ._buffers import buffer
-from ._ops import check, ptr, stream
+from ._ops import check, lib, ptr, stream
 from ._runtime import AttentionArgs, require, runtime
 
 _ROOT = Path(__file__).resolve().parents[1]
+_EXPERT_MAX_KEYS = 600
 
 
 @lru_cache(maxsize=1)
@@ -186,6 +187,72 @@ def prepare_attention(q, k, v, *, causal=False, backend="auto", out=None, arena=
         plan = AttentionPlan(q, k, v, out, causal, "fmha", lse, workspace, args)
         plan.run()
     return plan
+
+
+@lru_cache(maxsize=1)
+def _expert_attention():
+    call = getattr(lib(), "ms_pi05_expert_attention", None)
+    if call is None:
+        raise RuntimeError("rebuild the Thor library to enable split_kv_thor attention")
+    call.argtypes = [C.c_void_p] * 7 + [C.c_int] * 3 + [C.c_void_p]
+    call.restype = C.c_int
+    return call
+
+
+def supports_expert_attention(key_rows):
+    """The specialized path is optional in ABI 6 and bounded in KV length."""
+    return 1 <= key_rows <= _EXPERT_MAX_KEYS and hasattr(lib(), "ms_pi05_expert_attention")
+
+
+@dataclass(frozen=True)
+class ExpertAttentionPlan:
+    q: torch.Tensor
+    k: torch.Tensor
+    v: torch.Tensor
+    out: torch.Tensor
+    partial: torch.Tensor
+    lse: torch.Tensor
+    key_bias: torch.Tensor | None
+    causal: bool
+
+    def run(self):
+        with torch.cuda.device(self.q.device):
+            check(_expert_attention()(
+                *(ptr(t) for t in (self.q, self.k, self.v, self.key_bias, self.partial, self.lse, self.out)),
+                self.k.shape[1], self.q.stride(1), int(self.causal), stream(self.q.device),
+            ))
+        return self.out
+
+
+def prepare_expert_attention(q, k, v, *, causal=False, key_bias=None, out=None, workspace=None):
+    """Fixed 8:1 D=256 attention, with optional additive key bias and lower-right causality."""
+    if not q.is_cuda or q.ndim != 4 or k.ndim != 4 or not 1 <= k.shape[1] <= _EXPERT_MAX_KEYS or (
+        causal and k.shape[1] < q.shape[1]
+    ):
+        raise ValueError("π0.5 expert attention expects CUDA queries and 1–600 keys")
+    q_shape = (1, 10, 8, 256)
+    kv_shape = (1, k.shape[1], 1, 256)
+    device, dtype = q.device, torch.bfloat16
+    _require_heads(q, q_shape, dtype, device)
+    if q.stride(1) % 8 or q.data_ptr() % 16:
+        raise ValueError("π0.5 expert attention needs 16-byte aligned query rows")
+    require(k, kv_shape, dtype, device, "expert keys")
+    require(v, kv_shape, dtype, device, "expert values")
+    if key_bias is not None:
+        require(key_bias, (k.shape[1],), dtype, device, "expert key bias")
+    if out is None:
+        out = torch.empty(q_shape, device=device, dtype=dtype)
+    require(out, q_shape, dtype, device, "expert output")
+    if out.untyped_storage().data_ptr() in {t.untyped_storage().data_ptr() for t in (q, k, v)}:
+        raise ValueError("expert attention output must not alias Q/K/V")
+    pshape, lshape = (10, 80, 256), (80, 10)
+    if workspace is None:
+        workspace = (torch.empty(pshape, device=device, dtype=torch.float16),
+                     torch.empty(lshape, device=device, dtype=torch.float32))
+    partial, lse = workspace
+    require(partial, pshape, torch.float16, device, "expert split output")
+    require(lse, lshape, torch.float32, device, "expert split LSE")
+    return ExpertAttentionPlan(q, k, v, out, partial, lse, key_bias, causal)
 
 
 def rope_kv_into(q, k, v, cos, sin, q_out, k_cache, v_cache, *, offset=0, interleaved=False):

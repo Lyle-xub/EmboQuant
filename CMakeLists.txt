@@ -8,7 +8,7 @@ add_library(emboquant_thor SHARED
     csrc/slice_gemm_register_nvfp4.cu csrc/slice_gemm_persistent_register.cu csrc/slice_gemm_persistent_flip.cu
     csrc/slice_gemm_persistent.cu csrc/slice_gemm_accurate.cu csrc/slice_gemm_mxf8.cu csrc/slice_gemm_quad.cu
     csrc/slice_gemm_humming.cu csrc/slice_gemm_humming_umma.cu csrc/attention_bridge.cu csrc/hierarchical_reuse.cu
-    csrc/smolvla_fusions.cu
+    csrc/smolvla_fusions.cu csrc/pi05_expert_attention.cu
     third_party/flashrt/attention/emboquant_fmha.cu third_party/flashrt/vision/resize_norm.cu)
 target_include_directories(emboquant_thor PRIVATE include third_party/humming/include
     third_party/flashrt/cutlass/include third_party/flashrt/attention third_party/flashrt/attention/cutlass_example)
@@ -23,7 +23,7 @@ set_source_files_properties(csrc/slice_gemm_down_stream_k.cu csrc/slice_gemm_reg
     csrc/slice_pack_transform.cu csrc/slice_gemm_umma.cu csrc/slice_gemm_skinny.cu
     csrc/slice_gemm_tma.cu csrc/slice_gemm_persistent.cu csrc/slice_gemm_accurate.cu
     csrc/slice_gemm_mxf8.cu csrc/slice_gemm_humming.cu csrc/slice_gemm_humming_umma.cu
-    csrc/hierarchical_reuse.cu csrc/smolvla_fusions.cu third_party/flashrt/attention/emboquant_fmha.cu
+    csrc/hierarchical_reuse.cu csrc/smolvla_fusions.cu csrc/pi05_expert_attention.cu third_party/flashrt/attention/emboquant_fmha.cu
     third_party/flashrt/vision/resize_norm.cu
     PROPERTIES COMPILE_OPTIONS "-Xptxas=-v")
 if(UNIX)
