@@ -131,15 +131,14 @@ class CogACTAdapter(EmboQuantModelAdapter):
         key = self.model_config.get("unnorm_key")
         if key is None:
             keys = self.dataset_statistics.keys()
-            key = next((name for name in ("fractal20220817_data", "libero_object_no_noops")
+            key = next((name for name in ("libero_10_no_noops", "libero_object_no_noops", "fractal20220817_data")
                         if name in keys), None)
             if key is None and len(keys) == 1:
                 key = next(iter(keys))
         self.set_unnorm_key(key)
-        if any(name.startswith("libero_") for name in self.dataset_statistics):
-            # Causal attention keeps padding after the cognition token invisible
-            # to valid tokens, so one capture can serve every LIBERO instruction.
-            self.text_capacity = 64
+        configured_capacity = self.config.get("tuning", {}).get("text_capacity")
+        if configured_capacity is not None:
+            self.text_capacity = int(configured_capacity)
 
         def reserve(name, shape, dtype=torch.bfloat16):
             self.register_buffer(name, torch.empty(shape, dtype=dtype, device=self.device))
@@ -225,7 +224,14 @@ class CogACTAdapter(EmboQuantModelAdapter):
         return self.text_capacity
 
     def query_layout(self, query):
-        return max(self.text_capacity, len(self._prompt_tokens(query.instruction)))
+        needed = len(self._prompt_tokens(query.instruction))
+        if needed <= self.text_capacity:
+            return self.text_capacity
+        # Once a LIBERO prompt exceeds the tuned 31-token layout, step to 64
+        # so causal padding avoids recapturing for subsequent tasks.
+        if any(name.startswith("libero_") for name in self.dataset_statistics):
+            return max(64, needed)
+        return needed
 
     @torch.inference_mode()
     def reserve_query_layout(self, capacity):

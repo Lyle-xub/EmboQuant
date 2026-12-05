@@ -15,7 +15,7 @@
     },
     "cogact": {
       "python": "/path/to/cogact/env/bin/python",
-      "checkpoint": "/path/to/checkpoints/cogact-base",
+      "checkpoint": "/path/to/checkpoints/cogact-libero",
       "tokenizer": "/path/to/cogact/tokenizer"
     },
     "smolvla": {

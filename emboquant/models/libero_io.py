@@ -15,7 +15,7 @@ NOISE_SHAPES = {"pi05": (10, 32), "groot": (40, 132), "cogact": (16, 7), "smolvl
 ACTION_SHA256 = {
     "pi05": "97dee290b03bbb621edf83e2b5a71c8a2e7e883100f26c62a630a3d795d21434",
     "groot": "b0f330d0dfd943b867dd4e0a7e989361d44daa3f41384ea96555c78c4bb8badb",
-    "cogact": "5cba1c78138aa40c98dd227481a6baa884721d8cbe0d881569ca97fd0818e720",
+    "cogact": "03f36ec74d51efb5a80720cba591d254d4dbabd7cec37087a2d2e2332972d6c2",
 }
 
 

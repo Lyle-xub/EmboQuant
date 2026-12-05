@@ -18,7 +18,7 @@ class _Source:
     def __init__(self, path):
         self.files, self.shapes, self.state = {}, {}, {}
         directory = path / "checkpoints"
-        archives = [directory / name for name in ("CogACT-Base.pt", "cogact-libero.pt")]
+        archives = [directory / name for name in ("cogact-libero.pt", "CogACT-Base.pt")]
         archive = next((candidate for candidate in archives if candidate.is_file()), None)
         if archive is None:
             candidates = [candidate for candidate in directory.glob("*.pt") if candidate.is_file()]

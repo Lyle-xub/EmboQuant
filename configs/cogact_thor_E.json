@@ -44,7 +44,8 @@
         "mode": "ffn",
         "max_bi": 0.05,
         "tau_cos": 0.1,
-        "max_anchor_gap": 3
+        "max_anchor_gap": 3,
+        "max_cache_bytes": 6291456
       }
     }
   }

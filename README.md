@@ -2,7 +2,7 @@
 
 ![EmboQuant Architecture](figures/architecture.jpg)
 
-Jetson AGX Thor 上的 VLA 模型量化推理工具，支持 π0.5、GR00T N1.7、CogACT-Base 和 SmolVLA。
+Jetson AGX Thor 上的 VLA 模型量化推理工具，支持 π0.5、GR00T N1.7、CogACT-LIBERO 和 SmolVLA。
 
 ## 1. 环境准备
 
@@ -49,7 +49,7 @@ python3 emboquant.py run thor smolvla A       # 跑原生模型做对比
 | --- | --- | --- |
 | `pi05` | π0.5 | `(10, 7)` |
 | `groot_n17` 或 `groot` | GR00T N1.7 | `(16, 7)` |
-| `cogact` | CogACT-Base | `(16, 7)` |
+| `cogact` | CogACT-LIBERO | `(16, 7)` |
 | `smolvla` 或 `smovla` | SmolVLA | `(50, 7)` |
 
 ### 运行模式（`mode`）
@@ -140,11 +140,11 @@ with emboquant.load_model(config="groot", mode="D1", router=router) as model:
 | GR00T N1.7 | D2 | 41.83 | 42.38 | 0.994998 | 5.072 | 3.34× | 2.69× |
 | GR00T N1.7 | D1 | 37.29 | 39.21 | 0.991538 | 5.072 | 3.75× | 3.02× |
 | GR00T N1.7 | E-D1 | 37.17 | 37.59 | 0.991524 | 5.072 | 3.76× | 3.03× |
-| CogACT-Base | 原生 Eager (A) | 346.54 | 349.97 | 1.000000 | — | 1.00× | 0.71× |
-| CogACT-Base | 原生 Graph (B) | 245.72 | 252.10 | 0.999997 | — | 1.41× | 1.00× |
-| CogACT-Base | D2 | 63.91 | 64.32 | 0.994057 | 8.807 | 5.42× | 3.84× |
-| CogACT-Base | D1 | 58.22 | 58.45 | 0.993471 | 8.807 | 5.95× | 4.22× |
-| CogACT-Base | E-D1 | 54.71 | 55.04 | 0.989241 | 8.807 | 6.33× | 4.49× |
+| CogACT-LIBERO | 原生 Eager (A) | 329.02 | 331.35 | 1.000000 | 16.105 | 1.00× | 0.74× |
+| CogACT-LIBERO | 原生 Graph (B) | 242.37 | 244.97 | 0.999998 | 19.402 | 1.36× | 1.00× |
+| CogACT-LIBERO | D2 | 64.43 | 64.95 | 0.999646 | 8.807 | 5.11× | 3.76× |
+| CogACT-LIBERO | D1 | 58.07 | 58.61 | 0.999229 | 8.807 | 5.67× | 4.17× |
+| CogACT-LIBERO | E-D1 | 55.42 | 55.64 | 0.997940 | 8.807 | 5.94× | 4.37× |
 | SmolVLA | 原生 Eager (A) | 302.83 | 308.11 | 1.000000 | 1.511 | 1.00× | 0.62× |
 | SmolVLA | 原生 Graph (B) | 187.51 | 188.73 | 0.999999 | 1.650 | 1.62× | 1.00× |
 | SmolVLA | D2 | 26.87 | 26.91 | 0.999375 | 0.982 | 11.27× | 6.98× |
