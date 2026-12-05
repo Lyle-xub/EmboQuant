@@ -6,6 +6,7 @@
 #include "emboquant/register_fp4.cuh"
 #include "emboquant/register_planes.cuh"
 #include "emboquant/ptx_sm110a.cuh"
+#include "emboquant/unary_epilogue.cuh"
 #include <humming/utils/ptx/tcgen05.cuh>
 #include <humming/utils/ptx/tma.cuh>
 #include <humming/utils/ptx/shared.cuh>
@@ -385,7 +386,7 @@ __device__ void full_k(const MsGemm &g, const Maps &maps, Block &sh, int n0, int
     } else if (tid >= 64) {
         constexpr int workers = warps * 32;
         const int wi = tid - 64, warp = wi / 32, weight = n0 + rank * St::weights;
-        const size_t stride = size_t((g.n + 7) / 8) * groups * 64;
+        const size_t stride = size_t((emboquant::effective_plane_rows(g.n, g.plane_rows) + 7) / 8) * groups * 64;
         pack_correction(g, sh, n0, m0, rank, groups, wi, workers);
 #pragma unroll
         for (int c = 0; c < groups / batch; ++c) {
@@ -895,7 +896,7 @@ __device__ void mainloop(const MsGemm &g, const KernelMaps<Q> &maps, Shared<G, T
         constexpr int rows = St::weights / (split ? 2 : 1);
         const int tile_offset = split ? (int(blockIdx.x) % C) * (rows / 8) : 0;
         const int base_row = n0 + (Flip ? rank * St::weights : 0) + tile_offset * 8;
-        const size_t stride = size_t((g.n + 7) / 8) * groups * 64;
+        const size_t stride = size_t((emboquant::effective_plane_rows(g.n, g.plane_rows) + 7) / 8) * groups * 64;
         constexpr bool parallel = Stream || !Flip || T >= 128 || Panels > 1;
         emboquant::PlanePair<P> next, following;
         const int pair = tid - 128;
@@ -1415,7 +1416,7 @@ __global__ __maxnreg__(MaxRegs) void kernel(const __grid_constant__ LaunchMaps<Q
     }
     const bool bulk_store = !Direct && (g.n & 7) == 0 && (reinterpret_cast<uintptr_t>(g.out) & 15u) == 0;
     if constexpr (Block::single_output_box(Prime) && !SeparateMetaIssuer && !Direct) {
-        if (bulk_store && !g.bias && !g.residual) {
+        if (bulk_store && !g.bias && !g.residual && !g.activation) {
             // Both token panels occupy consecutive 128-row pages. Drain both
             // TMEM fragments before releasing the allocation, then use one TMA.
             if (tid < 512) {
@@ -1454,7 +1455,7 @@ __global__ __maxnreg__(MaxRegs) void kernel(const __grid_constant__ LaunchMaps<Q
     constexpr bool wide_read = SeparateCorrection || Q == siglip_groups || (Integer && G == 1 && S == 4 && Q == 2 && MetaGroups == siglip_groups);
     static_assert(!Lift || !wide_read);
     const float inv_lift = Lift && lift == 16.f ? 1.f / 16.f : 1.f;
-    const bool plain_x16 = wide_read && Flip && bulk_store && !g.bias && !g.residual;
+    const bool plain_x16 = wide_read && Flip && bulk_store && !g.bias && !g.residual && !g.activation;
     constexpr bool pipeline_store = SeparateCorrection && Panels > 1;
     constexpr bool matrix_store = Prime && G == 2 && S > 4 && Panels == 1;
     if (matrix_store && plain_x16) {
@@ -1507,6 +1508,10 @@ __global__ __maxnreg__(MaxRegs) void kernel(const __grid_constant__ LaunchMaps<Q
                                 a += float(static_cast<const __nv_bfloat16 *>(g.residual)[base + 2 * h]);
                                 b += float(static_cast<const __nv_bfloat16 *>(g.residual)[base + 2 * h + 1]);
                             }
+                            if (g.activation) {
+                                a = emboquant::unary_epilogue::apply(a, g.activation);
+                                b = emboquant::unary_epilogue::apply(b, g.activation);
+                            }
                             pairs[h] = __floats2bfloat162_rn(a, b);
                         }
                         if (!Direct && (g.n & 7) == 0 && (reinterpret_cast<uintptr_t>(g.out) & 15u) == 0) {
@@ -1529,6 +1534,8 @@ __global__ __maxnreg__(MaxRegs) void kernel(const __grid_constant__ LaunchMaps<Q
                             val += float(static_cast<const __nv_bfloat16 *>(g.bias)[col]);
                         if (g.residual)
                             val += float(static_cast<const __nv_bfloat16 *>(g.residual)[dst]);
+                        if (g.activation)
+                            val = emboquant::unary_epilogue::apply(val, g.activation);
                         if constexpr (Flip)
                             static_cast<__nv_bfloat16 *>(g.out)[dst] = __float2bfloat16_rn(val);
                         else if (Stream && !Direct && (g.n & 7) == 0 &&
@@ -1603,7 +1610,8 @@ int launch(const MsGemm &g, cudaStream_t stream, const MsProducer *output = null
         maps.output = {static_cast<uint8_t *>(output->fp4), static_cast<uint8_t *>(output->sfa),
                        output->fp4_group_sums, output->thresholds, output->forced_bits, output->route,
                        static_cast<float2 *>(output->workspace), output->min_bits, output->mode,
-                       output->crest_weight, static_cast<__nv_bfloat16 *>(output->value_out)};
+                       output->hadamard_block, output->crest_weight,
+                       static_cast<__nv_bfloat16 *>(output->value_out)};
     }
     const uint64_t groups = (g.k + 127) / 128;
     auto encode = [](CUtensorMap &map, const void *ptr, CUtensorMapDataType type, uint64_t x, uint64_t y,
@@ -1620,7 +1628,7 @@ int launch(const MsGemm &g, cudaStream_t stream, const MsProducer *output = null
                256, St::atoms, CU_TENSOR_MAP_SWIZZLE_NONE) != CUDA_SUCCESS)
         return cudaErrorInvalidValue;
     if constexpr (Flip || Stream) {
-        const int rows = Block::single_output_box(Prime) && !SeparateMetaIssuer && !g.bias && !g.residual
+        const int rows = Block::single_output_box(Prime) && !SeparateMetaIssuer && !g.bias && !g.residual && !g.activation
                              ? 256 : (Flip ? 128 : T);
         if (!Direct && (g.n & 7) == 0 && (reinterpret_cast<uintptr_t>(g.out) & 15u) == 0 &&
             encode(maps.y, g.out, CU_TENSOR_MAP_DATA_TYPE_BFLOAT16, g.n, g.m, g.n * 2ull, 64, rows,
@@ -1629,13 +1637,14 @@ int launch(const MsGemm &g, cudaStream_t stream, const MsProducer *output = null
     }
     if constexpr (Q != 0) {
         const uint64_t row_tiles = (g.n + 7) / 8;
+        const uint64_t plane_row_tiles = (emboquant::effective_plane_rows(g.n, g.plane_rows) + 7) / 8;
         for (int p = 0; p < 4; ++p) {
-            const auto *src = static_cast<const uint32_t *>(g.planes) + p * row_tiles * groups * 64;
+            const auto *src = static_cast<const uint32_t *>(g.planes) + p * plane_row_tiles * groups * 64;
             if constexpr (Prime || (SeparateCorrection && Q == siglip_batch)) {
                 // The fourth box extent contains only the P active planes.
                 // Each stripe still has the same Atom32 swizzle and row pitch.
                 cuuint64_t dims[]{32,groups * 2,row_tiles,uint64_t(p + 1)};
-                cuuint64_t strides[]{128,groups * 256,row_tiles * groups * 256};
+                cuuint64_t strides[]{128,groups * 256,plane_row_tiles * groups * 256};
                 cuuint32_t box[]{32,2 * Q,St::weights / 8,uint32_t(p + 1)}, steps[]{1,1,1,1};
                 if (cuTensorMapEncodeTiled(&maps.plane[p], CU_TENSOR_MAP_DATA_TYPE_UINT32, 4,
                         const_cast<void *>(g.planes), dims, strides, box, steps, CU_TENSOR_MAP_INTERLEAVE_NONE,
@@ -1707,7 +1716,8 @@ extern "C" int ms_gate_up(const MsGemm *g, const MsProducer *out, void *stream) 
     if (!g || !out || !g->fp4 || !g->sfa || !g->fp4_group_sums || !g->scales || !g->neg_sz ||
         !g->planes || !g->route || !out->fp4 || !out->sfa || !out->fp4_group_sums ||
         !out->thresholds || !out->route || !out->workspace || out->k != g->n / 2 || out->m != g->m ||
-        (out->mode != 5 && out->mode != 7) || g->n <= 0 || g->n % 256 || g->m <= 0 ||
+        (out->mode != 5 && out->mode != 7) || (out->hadamard_block != 0 && out->hadamard_block != 16) ||
+        g->n <= 0 || g->n % 256 || g->m <= 0 ||
         g->k <= 0 || g->k > 4096 || g->residual || g->activation || g->cta_group != 2)
         return cudaErrorInvalidValue;
     using emboquant::aligned;
@@ -1725,7 +1735,7 @@ extern "C" int ms_gate_up(const MsGemm *g, const MsProducer *out, void *stream) 
 
 int ms_launch_register_nvfp4(const MsGemm &g, cudaStream_t stream) {
     if (!g.fp4 || !g.sfa || !g.fp4_group_sums || !g.scales || !g.neg_sz || !g.planes || !g.route || !g.out ||
-        g.activation)
+        g.activation < 0 || g.activation > MS_EPILOGUE_GELU_TANH || g.activation == MS_EPILOGUE_BF16_RESIDUAL)
         return cudaErrorInvalidValue;
     if (g.engine == 71 && g.cta_group == 2) {
         // Put tokens on the UMMA M axis. Three 256-token panels share a

@@ -5,7 +5,7 @@ using humming::progressive::launch;
 int ms_launch_humming(const MsGemm& g,cudaStream_t stream) {
     if (g.m<=0 || g.n<=0 || g.k<=0 || g.fp8_layout!=2 || !g.fp8 || !g.fp8_group_sums ||
         !g.row_scale || !g.out || !g.planes || !g.route || !g.scales || !g.neg_sz ||
-        g.activation<0 || g.activation>2) return cudaErrorInvalidValue;
+        g.activation<0 || (g.activation>2 && g.activation != MS_EPILOGUE_GELU_TANH)) return cudaErrorInvalidValue;
     int direct_width = humming::progressive::direct_tile_width(g);
     if (g.engine != 14 && direct_width)
         return humming::progressive::launch_direct<false>(g,stream,direct_width);

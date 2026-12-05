@@ -560,8 +560,11 @@ class GrootAdapter(EmboQuantModelAdapter):
             x = x.reshape(-1, 4096)
         norm = self._norm_params(prefix + ".norm", 1e-6)
         x = F.layer_norm(x, (x.shape[-1],), **norm).reshape(-1, 4096)
-        hidden = self._project(prefix + ".linear_fc1", x)
-        return self._project(prefix + ".linear_fc2", hidden, mode="gelu")
+        fuse_merger = self.use_unary_epilogue("merger")
+        hidden = self._project(prefix + ".linear_fc1", x,
+                               activation="gelu" if fuse_merger else "identity")
+        return self._project(prefix + ".linear_fc2", hidden,
+                             mode="identity" if fuse_merger else "gelu")
 
     def _vision(self):
         if self.frontend is not None and not self._prepared_pixels:
@@ -592,10 +595,15 @@ class GrootAdapter(EmboQuantModelAdapter):
                         raise ValueError("GR00T VLM reuse supports only block and ffn modes")
                     x = depth.apply(i, x)
                 else:
+                    fuse_vision = self.use_unary_epilogue("vision")
                     y = self._project(
-                        p + ".mlp.linear_fc1", x, mode="layernorm", **self._norm_params(p + ".norm2", 1e-6)
+                        p + ".mlp.linear_fc1", x, mode="layernorm",
+                        activation="gelu_tanh" if fuse_vision else "identity",
+                        **self._norm_params(p + ".norm2", 1e-6)
                     )
-                    ffn_delta = self._project(p + ".mlp.linear_fc2", y, mode="gelu_tanh")
+                    ffn_delta = self._project(
+                        p + ".mlp.linear_fc2", y, mode="identity" if fuse_vision else "gelu_tanh"
+                    )
                     x = x + ffn_delta
                     if depth:
                         if depth.calibrating:
@@ -669,9 +677,12 @@ class GrootAdapter(EmboQuantModelAdapter):
         return x
 
     def _ffn(self, x, prefix, *, anchor=False, affine=False):
+        fuse = self.use_unary_epilogue("vlsa" if affine else "action")
         norm = self._norm_params(prefix + ".norm3", 1e-5) if affine else {"eps": 1e-5}
-        h = self._project(prefix + ".ff.net.0.proj", x, mode="layernorm", anchor=anchor, **norm)
-        return self._project(prefix + ".ff.net.2", h, mode="gelu_tanh", anchor=anchor)
+        h = self._project(prefix + ".ff.net.0.proj", x, mode="layernorm", anchor=anchor,
+                          activation="gelu_tanh" if fuse else "identity", **norm)
+        return self._project(prefix + ".ff.net.2", h,
+                             mode="identity" if fuse else "gelu_tanh", anchor=anchor)
 
     def vision_language(self):
         x = self._language(*self._vision())

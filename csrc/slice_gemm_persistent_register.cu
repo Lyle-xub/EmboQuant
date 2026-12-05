@@ -3,6 +3,7 @@
 #include "emboquant/persistent_umma.cuh"
 #include "emboquant/stream_k_tail.cuh"
 #include "emboquant/register_fp4.cuh"
+#include "emboquant/unary_epilogue.cuh"
 #include <cute/arch/copy_sm100.hpp>
 #include <humming/utils/ptx/shared.cuh>
 
@@ -220,6 +221,8 @@ __device__ __forceinline__ void store_fused_panel(const MsGemm &g, int n0, int m
                     value += float(static_cast<const __nv_bfloat16 *>(g.bias)[col]);
                 if (g.residual)
                     value += float(static_cast<const __nv_bfloat16 *>(g.residual)[idx]);
+                if (g.activation)
+                    value = emboquant::unary_epilogue::apply(value, g.activation);
                 static_cast<__nv_bfloat16 *>(g.out)[idx] = __float2bfloat16_rn(value);
             }
         }
@@ -525,18 +528,19 @@ template <int G, int T, int Panels = 1, bool Integer = false, bool Paged = false
     static_assert(sizeof(SM) <= 227 * 1024, "SM110a per-block shared memory limit");
     Maps maps{};
     const int groups = (g.k + 127) / 128, row_tiles = (g.n + 7) / 8;
+    const int plane_row_tiles = (emboquant::effective_plane_rows(g.n, g.plane_rows) + 7) / 8;
     if (ps::encode(maps.x, g.fp4, CU_TENSOR_MAP_DATA_TYPE_UINT8, groups * 64, g.m, groups * 64, 64 * Q, SM::tokens,
                    (Q == 2 ? CU_TENSOR_MAP_SWIZZLE_128B : CU_TENSOR_MAP_SWIZZLE_64B)) != CUDA_SUCCESS ||
         ps::encode(maps.sf, g.sfa, CU_TENSOR_MAP_DATA_TYPE_UINT64, groups * 128, (g.m + 127) / 128, groups * 1024,
                    Q * 128, SM::parts) != CUDA_SUCCESS)
         return cudaErrorInvalidValue;
     for (int p = 0; p < 4; ++p) {
-        const uint32_t *base = static_cast<const uint32_t *>(g.planes) + size_t(p) * row_tiles * groups * 64;
+        const uint32_t *base = static_cast<const uint32_t *>(g.planes) + size_t(p) * plane_row_tiles * groups * 64;
         if (ps::encode(maps.plane[p], base, CU_TENSOR_MAP_DATA_TYPE_UINT32, groups * 64, row_tiles, groups * 256,
                        Q * 64, 16) != CUDA_SUCCESS)
             return cudaErrorInvalidValue;
     }
-    maps.store_tma = !g.bias && !g.residual && g.n % 8 == 0 && reinterpret_cast<uintptr_t>(g.out) % 16 == 0;
+    maps.store_tma = !g.bias && !g.residual && !g.activation && g.n % 8 == 0 && reinterpret_cast<uintptr_t>(g.out) % 16 == 0;
     constexpr int rows = SM::output_rows, tail = T % rows ? T % rows : rows;
     if (maps.store_tma &&
         (ps::encode(maps.out, g.out, CU_TENSOR_MAP_DATA_TYPE_BFLOAT16, g.n, g.m, g.n * 2ull, 64, rows,
@@ -1409,13 +1413,14 @@ int launch_async(const MsGemm &g, cudaStream_t stream) {
                    SM::neg_width == 16 ? CU_TENSOR_MAP_SWIZZLE_32B : CU_TENSOR_MAP_SWIZZLE_64B) != CUDA_SUCCESS)
         return cudaErrorInvalidValue;
     const int row_tiles = (g.n + 7) / 8;
+    const int plane_row_tiles = (emboquant::effective_plane_rows(g.n, g.plane_rows) + 7) / 8;
     for (int p = 0; p < 4; ++p) {
         if constexpr (SM::prefix_tma) {
             // The route-specific descriptor uses the first plane as its base;
             // both the extent and the bounding box end exactly at plane P.
             int active = p + 1, raw_q = SM::raw_groups(active);
             cuuint64_t dims[]{32, groups * 2, size_t(row_tiles), static_cast<cuuint64_t>(active)};
-            cuuint64_t strides[]{128, groups * 256, size_t(row_tiles) * groups * 256};
+            cuuint64_t strides[]{128, groups * 256, size_t(plane_row_tiles) * groups * 256};
             cuuint32_t box[]{32, static_cast<cuuint32_t>(2 * raw_q), 16,
                             static_cast<cuuint32_t>(SM::split_149 && active > 2 ? 1 : active)},
                 step[]{1, 1, 1, 1};
@@ -1426,7 +1431,7 @@ int launch_async(const MsGemm &g, cudaStream_t stream) {
                                        CU_TENSOR_MAP_FLOAT_OOB_FILL_NONE) != CUDA_SUCCESS)
                 return cudaErrorInvalidValue;
         } else {
-            auto *base = static_cast<const uint32_t *>(g.planes) + size_t(p) * row_tiles * groups * 64;
+            auto *base = static_cast<const uint32_t *>(g.planes) + size_t(p) * plane_row_tiles * groups * 64;
             cuuint64_t dims[]{32, groups * 2, size_t(row_tiles)}, strides[]{128, groups * 256};
             cuuint32_t box[]{32, 2 * Q, 16}, step[]{1, 1, 1};
             if (cuTensorMapEncodeTiled(&maps.plane[p], CU_TENSOR_MAP_DATA_TYPE_UINT32, 3, const_cast<uint32_t *>(base),
@@ -1436,7 +1441,7 @@ int launch_async(const MsGemm &g, cudaStream_t stream) {
                 return cudaErrorInvalidValue;
         }
     }
-    maps.store_tma = !g.bias && !g.residual && reinterpret_cast<uintptr_t>(g.out) % 16 == 0;
+    maps.store_tma = !g.bias && !g.residual && !g.activation && reinterpret_cast<uintptr_t>(g.out) % 16 == 0;
     if constexpr (SM::matrix_store) {
         auto encode_store = [&](CUtensorMap &map, void *dst, int n, int m, unsigned rows) {
             if (n % 64)
@@ -1517,6 +1522,8 @@ template <bool Compact, class Tail = StreamKTail> __global__ void reduce_stream_
             values[i] += float(static_cast<const __nv_bfloat16 *>(g.bias)[col + i]);
         if (g.residual)
             values[i] += float(static_cast<const __nv_bfloat16 *>(g.residual)[out_index + i]);
+        if (g.activation)
+            values[i] = emboquant::unary_epilogue::apply(values[i], g.activation);
     }
     auto *dst = static_cast<__nv_bfloat16 *>(g.out) + out_index;
     if ((reinterpret_cast<uintptr_t>(dst) & 7) == 0) {
@@ -1549,7 +1556,8 @@ extern "C" uint64_t ms_stream_k_workspace(int m, int n, int k, int engine) {
 
 int ms_launch_persistent_register_nvfp4(const MsGemm &g, cudaStream_t stream) {
     if (!g.fp4 || !g.sfa || !g.fp4_group_sums || !g.scales || !g.neg_sz || !g.planes || !g.route || !g.out ||
-        g.activation || g.m <= 0 || g.n <= 0 || g.k <= 0)
+        g.activation < 0 || g.activation > MS_EPILOGUE_GELU_TANH || g.activation == MS_EPILOGUE_BF16_RESIDUAL ||
+        g.m <= 0 || g.n <= 0 || g.k <= 0)
         return cudaErrorInvalidValue;
     const int groups = (g.k + 127) / 128;
     if (g.engine == 71) {

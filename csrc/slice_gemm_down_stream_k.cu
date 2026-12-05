@@ -111,7 +111,7 @@ __device__ void stripe_slice(const MsGemm &g, const Maps &maps, Shared<Panels> &
             } else if (role >= 8) {
                 const int tile = role - 8;
                 const size_t offset = (size_t(n0 / 8 + rank * 8 + tile) * groups + kg) * 64;
-                const size_t stride = size_t(g.n / 8) * groups * 64;
+                const size_t stride = size_t((emboquant::effective_plane_rows(g.n, g.plane_rows) + 7) / 8) * groups * 64;
                 const auto *src = static_cast<const uint32_t *>(g.planes) + offset;
                 fp::unpack<P,true,false,false,true>(st, src, stride, true, tile, {});
             }

@@ -2,6 +2,7 @@
   "extends": "groot_thor.json",
   "name": "groot_thor_E",
   "router": {
+    "slot_min_bits": {"*": 4},
     "family_quantile_overrides": {
       "backbone.model.model.visual.blocks.*.mlp.linear_fc2.weight": [0.62, 0.75, 0.90]
     }

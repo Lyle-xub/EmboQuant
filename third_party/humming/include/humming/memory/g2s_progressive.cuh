@@ -33,7 +33,7 @@ struct Pipeline {
     static __device__ void produce(Storage& sm, MsGemm const& g, int n0) {
         const int tid = threadIdx.x - MathThreads;
         const int groups = KnownGroups ? KnownGroups : (g.k + 127) / 128;
-        const size_t stride = emboquant::plane_stride(g.n, groups);
+        const size_t stride = emboquant::plane_stride(emboquant::effective_plane_rows(g.n, g.plane_rows), groups);
         const auto* src = static_cast<const uint8_t*>(g.planes);
         for (int group = 0, iter = 0; group < groups; group += KW, ++iter) {
             int stage = iter % Stages;

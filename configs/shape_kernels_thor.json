@@ -2897,6 +2897,136 @@
         "engine": "skinny",
         "cta_group": 1
       }
+    ],
+    "287x8192x4096": [
+      {
+        "engine": "persistent_flip_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_streaming",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_tail32",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_tma_epilogue",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_wide",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_panel",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_lookahead",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_prefetch",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_rotated",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_async",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3_single",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_flip_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3_lifted",
+        "cta_group": 2
+      }
+    ],
+    "320x8192x4096": [
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_lifted",
+        "cta_group": 1
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "register_stream_e0m3",
+        "cta_group": 2
+      },
+      {
+        "engine": "persistent_register_e0m3",
+        "cta_group": 1
+      },
+      {
+        "engine": "register_stream_e0m3_lifted",
+        "cta_group": 2
+      }
+    ],
+    "1x4096x4096": [
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_transposed_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      }
+    ],
+    "1x22016x4096": [
+      {
+        "engine": "quad_transposed_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      }
+    ],
+    "1x4096x11008": [
+      {
+        "engine": "quad_transposed_wide",
+        "cta_group": 1
+      },
+      {
+        "engine": "quad_transposed",
+        "cta_group": 1
+      },
+      {
+        "engine": "skinny",
+        "cta_group": 1
+      }
     ]
   },
   "gate_up_shapes": [

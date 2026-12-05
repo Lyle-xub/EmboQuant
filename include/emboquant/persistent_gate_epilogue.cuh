@@ -10,6 +10,8 @@ struct PersistentGateTile {
 __device__ __forceinline__ uint2 quantize_gate_block(float (&value)[16], int row, int block, int width,
                                                      const emboquant::gate_up::Output &out, float &sum,
                                                      float2 &stats, bool valid) {
+    if (out.hadamard_block == 16)
+        emboquant::hadamard::fwht16_thread(value);
     float maximum = 0.f;
 #pragma unroll
     for (int j = 0; j < 16; ++j) {

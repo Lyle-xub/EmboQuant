@@ -121,11 +121,24 @@ REGISTER_NVFP4_ENGINES = (
 )
 
 
+UNARY_EPILOGUE_ENGINES = (
+    "skinny", "humming", "humming_split",
+    "quad", "quad_split", "quad_transposed", "quad_transposed_wide",
+    "quad_transposed_prefetch", "quad_transposed_shared",
+    "accurate", "accurate_tc",
+    *(
+        e for e in REGISTER_NVFP4_ENGINES
+        if not e.startswith("persistent_flip") and e != "persistent_down_stream_k"
+    ),
+)
+
+
 @dataclass(frozen=True)
 class SliceLayerConfig:
     chunk_rows: int = 512
     max_staging_bytes: int = 8 * 1024 * 1024
     weight_clip_ratio: float | None = None
+    hadamard_block: int = 0
     group_size: ClassVar[int] = 128
     planes: ClassVar[int] = 4
 
@@ -134,6 +147,8 @@ class SliceLayerConfig:
             raise ValueError("staging limits must be positive")
         if self.weight_clip_ratio is not None and not 0 < self.weight_clip_ratio <= 1:
             raise ValueError("weight_clip_ratio must be in (0, 1]")
+        if self.hadamard_block not in (0, 16, 32, 128):
+            raise ValueError("hadamard_block must be 0, 16, 32 or 128")
 
 
 @dataclass(frozen=True)
@@ -144,7 +159,7 @@ class ComputeConfig:
     def __post_init__(self):
         if self.engine not in ENGINE_IDS:
             raise ValueError("unknown GEMM engine")
-        if self.activation not in ("identity", "gelu", "silu"):
+        if self.activation not in ("identity", "gelu", "silu", "gelu_tanh"):
             raise ValueError("unknown epilogue activation")
 
 

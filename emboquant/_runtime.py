@@ -56,6 +56,7 @@ def runtime():
     for symbol, signature in {
         "ms_graph_topology": [P, C.POINTER(Z), C.POINTER(Z), C.POINTER(Z)],
         "ms_qwen_qk_rope": [P] * 10 + [I] * 4 + [P],
+        "ms_tail_rope_attention": [P] * 7 + [I] * 7 + [P],
         "ms_smolvla_attention": [P] * 9 + [I] * 4 + [P],
         "ms_smolvla_prefix_rope": [P] * 8 + [I] * 3 + [P],
         "ms_smolvla_prefix_rope_expand": [P] * 10 + [I] * 3 + [P],

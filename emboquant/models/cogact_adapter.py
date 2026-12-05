@@ -14,7 +14,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from ..attention import packed_qkv_buffer, prepare_attention, rope_kv_into
+from ..attention import packed_qkv_buffer, prepare_attention, rope_kv_into, tail_rope_attention_into
 from .._ops import check, ptr, stream
 from .._runtime import runtime, require
 from ..graph_runtime import StaticWorkspaceArena, run_plane0_projection
@@ -156,6 +156,12 @@ class CogACTAdapter(EmboQuantModelAdapter):
         self.fused_updates = tuning.get("fused_updates", False)
         self.dual_vision = tuning.get("dual_stream_vision_dino_siglip", False)
         self.batch_timesteps = tuning.get("batch_time_embeddings", False)
+        self.exact_tail_slicing = tuning.get("exact_tail_slicing", False)
+        lang_tower = self.vlm_depth.tower("language") if self.vlm_depth is not None else None
+        if self.exact_tail_slicing and lang_tower is not None:
+            if 31 in lang_tower.critical and 31 not in lang_tower.kv_only:
+                lang_tower.kv_only = lang_tower.kv_only | {31}
+                lang_tower._observed_layers = tuple(i for i in lang_tower._observed_layers if i != 31)
         self.action_l2_bytes = tuning.get("action_l2_bytes", 0)
         if self.action_l2_bytes:
             names = ("attn.qkv", "attn.proj", "mlp.fc1", "mlp.fc2")
@@ -306,10 +312,12 @@ class CogACTAdapter(EmboQuantModelAdapter):
                     raise ValueError("CogACT VLM reuse supports only block and ffn modes")
                 x = depth.apply(i, x)
                 continue
+            fuse_vision = self.use_unary_epilogue("vision") or self.use_unary_epilogue(tower)
             h = proj(f"{block}.mlp.fc1.weight", x, mode="layernorm",
+                     activation="gelu" if fuse_vision else "identity",
                      weight=weight(f"{block}.norm2.weight"), bias=weight(f"{block}.norm2.bias"),
                      eps=1e-6)
-            h = proj(f"{block}.mlp.fc2.weight", h, mode="gelu")
+            h = proj(f"{block}.mlp.fc2.weight", h, mode="identity" if fuse_vision else "gelu")
             x, ffn_delta = residual(x, h, f"{block}.ls2.gamma", collect_delta)
             if collect_delta:
                 if depth.calibrating:
@@ -338,9 +346,14 @@ class CogACTAdapter(EmboQuantModelAdapter):
         else:
             siglip = self._vision_tower("siglip", self.siglip_pixels, self.siglip_attention, 27)
         vision = torch.cat((dino, siglip), dim=-1)
+        fuse_proj = self.use_unary_epilogue("projector")
         for i in (0, 2, 4):
-            vision = self.project(f"{_PROJECTOR}.{i}.weight", vision)
-            if i != 4:
+            vision = self.project(
+                f"{_PROJECTOR}.{i}.weight",
+                vision,
+                activation="gelu" if (fuse_proj and i != 4) else "identity",
+            )
+            if i != 4 and not fuse_proj:
                 vision = F.gelu(vision)
         text = F.embedding(self.text_ids, self.weight(f"{_LANGUAGE}.embed_tokens.weight"))
         x = torch.cat((text[:1], vision, text[1:]), dim=0)
@@ -354,6 +367,11 @@ class CogACTAdapter(EmboQuantModelAdapter):
             }
         for i in range(32):
             layer = f"{_LANGUAGE}.layers.{i}"
+            if i == 31 and self.exact_tail_slicing:
+                last = self._language_tail(layer, x).float()
+                normalized = last * torch.rsqrt(last.square().mean(dim=-1, keepdim=True) + 1e-5)
+                self.cognition.copy_(normalized.bfloat16() * self.weight(f"{_LANGUAGE}.norm.weight"))
+                return self.cognition
             before = x
             reuse = depth.decision(i) if depth else None
             if reuse and reuse.mode == "block":
@@ -382,6 +400,41 @@ class CogACTAdapter(EmboQuantModelAdapter):
         self.cognition.copy_(normalized.bfloat16() * self.weight(f"{_LANGUAGE}.norm.weight"))
         return self.cognition
 
+    def _language_tail(self, layer, x):
+        norm_w = self.weight(f"{layer}.input_layernorm.weight")
+        kv, qkv_route = self.project(
+            f"{layer}.self_attn.q_proj.weight",
+            x,
+            mode="rmsnorm",
+            weight=norm_w,
+            eps=1e-5,
+            output_rows=(4096, 12288),
+            return_route=True,
+        )
+        x_last = x.index_select(0, self.last_token)
+        q = self.project(
+            f"{layer}.self_attn.q_proj.weight",
+            x_last,
+            mode="rmsnorm",
+            weight=norm_w,
+            eps=1e-5,
+            output_rows=(0, 4096),
+            shared_route=qkv_route,
+        )
+        attended = tail_rope_attention_into(
+            q, kv, self.rope_cos, self.rope_sin, self.last_token,
+            heads=32, kv_heads=32, dim=128,
+        )
+        x_last = x_last + self.project(f"{layer}.self_attn.o_proj.weight", attended)
+        x_last = x_last + self.project(
+            f"{layer}.mlp.gate_proj.weight",
+            x_last,
+            mode="rmsnorm",
+            weight=self.weight(f"{layer}.post_attention_layernorm.weight"),
+            eps=1e-5,
+        )
+        return x_last
+
     def _native_linear(self, name, x):
         return F.linear(x, self.weight(f"{name}.weight"), self.weight(f"{name}.bias"))
 
@@ -409,9 +462,12 @@ class CogACTAdapter(EmboQuantModelAdapter):
             return self.project(f"{root}.attn.proj.weight", a, anchor=anchor)
 
         def ffn(residual):
+            fuse_action = self.use_unary_epilogue("action")
             h = self.project(f"{root}.mlp.fc1.weight", residual, mode="layernorm",
+                             activation="gelu_tanh" if fuse_action else "identity",
                              eps=1e-6, anchor=anchor)
-            return self.project(f"{root}.mlp.fc2.weight", h, mode="gelu_tanh", anchor=anchor)
+            return self.project(f"{root}.mlp.fc2.weight", h,
+                                mode="identity" if fuse_action else "gelu_tanh", anchor=anchor)
 
         # The condition enters as a token. It must mix into the action positions
         # at every step, including steps that reuse later residual branches.

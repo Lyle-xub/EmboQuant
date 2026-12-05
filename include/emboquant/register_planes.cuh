@@ -2,6 +2,7 @@
 
 #include <cuda_runtime.h>
 #include "emboquant/api.h"
+#include "emboquant/slice_format.cuh"
 
 namespace emboquant {
 
@@ -13,7 +14,8 @@ template <int P> struct PlanePair {
     __device__ __forceinline__ void load(const MsGemm& g, int n0, int pair, int kg, int groups) {
         const int row_tile = n0 / 8 + pair / 32;
         const int tiles = (g.n + 7) / 8;
-        const size_t stride = size_t(tiles) * groups * 32;
+        const int plane_tiles = ((g.plane_rows > 0 ? g.plane_rows : g.n) + 7) / 8;
+        const size_t stride = size_t(plane_tiles) * groups * 32;
         const size_t offset = (size_t(row_tile) * groups + kg) * 32 + pair % 32;
 #pragma unroll
         for (int p = 0; p < P; ++p) {

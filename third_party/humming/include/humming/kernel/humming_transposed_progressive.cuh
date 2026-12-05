@@ -54,7 +54,7 @@ __device__ void transpose_tile(const MsGemm &g, float *partial, int n0, const fl
     const int groups = KG ? KG : (g.k + 127) / 128;
     const int m0 = Tokens ? blockIdx.x % ((tokens + MT * 16 - 1) / (MT * 16)) * MT * 16 :
                             blockIdx.y * MT * 16;
-    const size_t stride = emboquant::plane_stride(g.n, groups) / 4;
+    const size_t stride = emboquant::plane_stride(emboquant::effective_plane_rows(g.n, g.plane_rows), groups) / 4;
     float acc[NF / 2][token_tiles][4]{};
     const int steps = (groups + KW - 1) / KW;
     QuadGroup<P> next;
@@ -169,8 +169,7 @@ __device__ void transpose_tile(const MsGemm &g, float *partial, int n0, const fl
         // The aligned identity epilogue reduces adjacent columns in register pairs.
         // Shifted BF16 views and fused epilogues use the scalar store below.
         if constexpr (PairStore) {
-            if (Plain || (!g.bias && !g.residual && g.activation == 0 &&
-                          (reinterpret_cast<uintptr_t>(g.out) & 3) == 0)) {
+            if (Plain || (!g.residual && (reinterpret_cast<uintptr_t>(g.out) & 3) == 0)) {
                 for (int pair = threadIdx.x; pair < min(tokens - m0, MT * 16) * tile_n / 2; pair += threads) {
                     int row = pair / (tile_n / 2), c = (pair % (tile_n / 2)) * 2, nf = c / (NW * 16);
                     int i = (c % 16 / 8) * 2 + row % 2;
@@ -185,7 +184,19 @@ __device__ void transpose_tile(const MsGemm &g, float *partial, int n0, const fl
                         v1 += partial[idx1 + k * NW * 32];
                     }
                     float scale = static_cast<const float *>(g.row_scale)[m0 + row];
-                    auto bf = __floats2bfloat162_rn(v0 * scale, v1 * scale);
+                    float y0 = v0 * scale, y1 = v1 * scale;
+                    if constexpr (!Plain) {
+                        if (g.bias) {
+                            const auto *b = static_cast<const __nv_bfloat16 *>(g.bias) + n0 + c;
+                            y0 += float(b[0]);
+                            y1 += float(b[1]);
+                        }
+                        if (g.activation) {
+                            y0 = emboquant::unary_epilogue::apply(y0, g.activation);
+                            y1 = emboquant::unary_epilogue::apply(y1, g.activation);
+                        }
+                    }
+                    auto bf = __floats2bfloat162_rn(y0, y1);
                     *reinterpret_cast<__nv_bfloat162 *>(static_cast<__nv_bfloat16 *>(g.out) +
                                                         size_t(m0 + row) * g.n + n0 + c) = bf;
                 }

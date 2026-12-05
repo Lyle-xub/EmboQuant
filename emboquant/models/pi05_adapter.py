@@ -209,9 +209,12 @@ class Pi05Adapter(EmboQuantModelAdapter):
                     raise ValueError("π0.5 SigLIP depth reuse requires block or ffn mode")
                 x = depth.apply(layer, x)
                 continue
+            fuse_vision = self.use_unary_epilogue("vision")
             mlp = self.project(b + ".mlp.fc1.weight", x, mode="layernorm",
+                               activation="gelu_tanh" if fuse_vision else "identity",
                                **self._norm_params(b + ".layer_norm2"))
-            ffn_delta = self.project(b + ".mlp.fc2.weight", mlp, mode="gelu_tanh")
+            ffn_delta = self.project(b + ".mlp.fc2.weight", mlp,
+                                     mode="identity" if fuse_vision else "gelu_tanh")
             x = x + ffn_delta
             if depth is not None and depth.needs_delta(layer):
                 if depth.calibrating:

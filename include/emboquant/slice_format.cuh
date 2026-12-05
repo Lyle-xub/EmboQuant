@@ -12,6 +12,10 @@ __host__ __device__ inline size_t plane_offset(int row, int k, int groups) {
          + (k % 128) / 16 * 32 + (row % 8) * 4 + (k % 16) / 4;
 }
 
+__host__ __device__ inline int effective_plane_rows(int n, int plane_rows) {
+    return plane_rows > 0 ? plane_rows : n;
+}
+
 __host__ __device__ inline size_t plane_stride(int n, int groups) {
     return size_t((n + 7) / 8) * groups * 256;
 }

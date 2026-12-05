@@ -163,6 +163,114 @@ __global__ void pil_cogact_pixels(const uint8_t *input, const int *coeffs, bf16 
         siglip[c * 224 * 224 + pixel] = __float2bfloat16_rn((value - .5f) * 2.f);
     }
 }
+// Single-query NeoX RoPE + exact causal attention for the terminal language
+// block (`_language_tail`). Four warps per head split the key sequence `0..pos`
+// in registers and merge online-softmax states once through shared memory.
+template <int D>
+__global__ void tail_rope_attention(const bf16 *q, const bf16 *k, const bf16 *v,
+                                    const bf16 *ct, const bf16 *st, const int64_t *query_pos,
+                                    bf16 *out, int rows, int qh, int kh, int qrs, int krs, int vrs) {
+    static_assert(D == 64 || D == 128 || D == 256);
+    constexpr int half_d = D / 2;
+    constexpr int pairs_per_lane = half_d / 32;
+    constexpr int vals_per_lane = D / 32;
+    constexpr int warps = 4;
+    __shared__ float sm_m[warps];
+    __shared__ float sm_l[warps];
+    __shared__ float sm_acc[warps][D];
+
+    const int tid = threadIdx.x, warp = tid / 32, lane = tid & 31;
+    const int head = blockIdx.x;
+    const int kv_head = head / (qh / kh);
+    const int pos = max(0, min(rows - 1, int(*query_pos)));
+    const float scale = rsqrtf(float(D));
+
+    const bf16 *qh_ptr = q + size_t(head) * D;
+    const bf16 *q_cos = ct + size_t(pos) * half_d;
+    const bf16 *q_sin = st + size_t(pos) * half_d;
+    float qr[vals_per_lane];
+#pragma unroll
+    for (int j = 0; j < pairs_per_lane; ++j) {
+        const int c = lane + j * 32;
+        const float qa = float(qh_ptr[c]);
+        const float qb = float(qh_ptr[c + half_d]);
+        const float co = float(q_cos[c]);
+        const float si = float(q_sin[c]);
+        qr[j] = float(__float2bfloat16_rn(qa * co - qb * si));
+        qr[j + pairs_per_lane] = float(__float2bfloat16_rn(qb * co + qa * si));
+    }
+
+    float m_i = -INFINITY;
+    float l_i = 0.f;
+    float acc[vals_per_lane]{};
+
+    for (int t = warp; t <= pos; t += warps) {
+        const bf16 *kh_ptr = k + size_t(t) * krs + size_t(kv_head) * D;
+        const bf16 *vh_ptr = v + size_t(t) * vrs + size_t(kv_head) * D;
+        const bf16 *k_cos = ct + size_t(t) * half_d;
+        const bf16 *k_sin = st + size_t(t) * half_d;
+        float dot = 0.f;
+#pragma unroll
+        for (int j = 0; j < pairs_per_lane; ++j) {
+            const int c = lane + j * 32;
+            const float ka = float(kh_ptr[c]);
+            const float kb = float(kh_ptr[c + half_d]);
+            const float co = float(k_cos[c]);
+            const float si = float(k_sin[c]);
+            const float kr0 = float(__float2bfloat16_rn(ka * co - kb * si));
+            const float kr1 = float(__float2bfloat16_rn(kb * co + ka * si));
+            dot = fmaf(qr[j], kr0, dot);
+            dot = fmaf(qr[j + pairs_per_lane], kr1, dot);
+        }
+#pragma unroll
+        for (int delta = 16; delta; delta >>= 1)
+            dot += __shfl_xor_sync(0xffffffffu, dot, delta);
+        const float score = dot * scale;
+        const float m_new = fmaxf(m_i, score);
+        const float alpha = m_i == -INFINITY ? 0.f : expf(m_i - m_new);
+        const float p = expf(score - m_new);
+        l_i = fmaf(l_i, alpha, p);
+        m_i = m_new;
+#pragma unroll
+        for (int j = 0; j < pairs_per_lane; ++j) {
+            const int c = lane + j * 32;
+            acc[j] = fmaf(acc[j], alpha, p * float(vh_ptr[c]));
+            acc[j + pairs_per_lane] = fmaf(acc[j + pairs_per_lane], alpha, p * float(vh_ptr[c + half_d]));
+        }
+    }
+
+    if (lane == 0) {
+        sm_m[warp] = m_i;
+        sm_l[warp] = l_i;
+    }
+#pragma unroll
+    for (int j = 0; j < pairs_per_lane; ++j) {
+        const int c = lane + j * 32;
+        sm_acc[warp][c] = acc[j];
+        sm_acc[warp][c + half_d] = acc[j + pairs_per_lane];
+    }
+    __syncthreads();
+
+    float m_max = -INFINITY;
+#pragma unroll
+    for (int w = 0; w < warps; ++w)
+        if (sm_l[w] > 0.f) m_max = fmaxf(m_max, sm_m[w]);
+
+    float l_sum = 0.f;
+#pragma unroll
+    for (int w = 0; w < warps; ++w)
+        if (sm_l[w] > 0.f) l_sum += sm_l[w] * expf(sm_m[w] - m_max);
+    const float inv_l = l_sum > 0.f ? 1.f / l_sum : 0.f;
+
+    bf16 *out_ptr = out + size_t(head) * D;
+    for (int idx = tid; idx < D; idx += warps * 32) {
+        float val = 0.f;
+#pragma unroll
+        for (int w = 0; w < warps; ++w)
+            if (sm_l[w] > 0.f) val = fmaf(sm_acc[w][idx], expf(sm_m[w] - m_max), val);
+        out_ptr[idx] = __float2bfloat16_rn(val * inv_l);
+    }
+}
 } // namespace
 extern "C" int ms_qwen_qk_rope(const void *q, const void *k, const void *v, const void *qw,
                                const void *kw, const void *cos, const void *sin, void *out,
@@ -421,6 +529,36 @@ extern "C" int ms_graph_topology(void *raw, size_t *count, size_t *forks, size_t
         *joins += in > 1;
     }
     return roots == 1 && sinks == 1 ? cudaSuccess : cudaErrorInvalidValue;
+}
+
+extern "C" int ms_tail_rope_attention(const void *q, const void *k, const void *v,
+                                      const void *cos, const void *sin, const int64_t *query_pos,
+                                      void *out, int rows, int qh, int kh, int d,
+                                      int qrs, int krs, int vrs, void *stream) {
+    if (!q || !k || !v || !cos || !sin || !query_pos || !out || rows < 1 || qh < 1 || kh < 1 ||
+        qh % kh != 0 || qh > 65535 || qrs < int64_t(qh) * d || krs < int64_t(kh) * d ||
+        vrs < int64_t(kh) * d)
+        return cudaErrorInvalidValue;
+    auto s = static_cast<cudaStream_t>(stream);
+    if (d == 128) {
+        tail_rope_attention<128><<<qh, 128, 0, s>>>(
+            (const bf16 *)q, (const bf16 *)k, (const bf16 *)v, (const bf16 *)cos, (const bf16 *)sin,
+            query_pos, (bf16 *)out, rows, qh, kh, qrs, krs, vrs);
+        return cudaGetLastError();
+    }
+    if (d == 64) {
+        tail_rope_attention<64><<<qh, 128, 0, s>>>(
+            (const bf16 *)q, (const bf16 *)k, (const bf16 *)v, (const bf16 *)cos, (const bf16 *)sin,
+            query_pos, (bf16 *)out, rows, qh, kh, qrs, krs, vrs);
+        return cudaGetLastError();
+    }
+    if (d == 256) {
+        tail_rope_attention<256><<<qh, 128, 0, s>>>(
+            (const bf16 *)q, (const bf16 *)k, (const bf16 *)v, (const bf16 *)cos, (const bf16 *)sin,
+            query_pos, (bf16 *)out, rows, qh, kh, qrs, krs, vrs);
+        return cudaGetLastError();
+    }
+    return cudaErrorInvalidValue;
 }
 
 extern "C" int ms_flat_graph_nodes(void *raw, size_t *count) {

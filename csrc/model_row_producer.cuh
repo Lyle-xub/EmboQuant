@@ -28,13 +28,16 @@ __device__ __forceinline__ LaneQuad transform_quad(const MsProducer& a, LaneQuad
             x.v[j] = mode == 3 ? fmaf(y, 1.f + scale.v[j], shift.v[j]) : y;
         }
     } else if (mode) {
-        const bool gated = mode == 4 || mode == 5 || mode == 7;
-        const LaneQuad up = gated ? read_quad(a.aux, size_t(row) * a.aux_stride + col) : LaneQuad{};
+        const bool interleaved = mode == 10 || mode == 11;
+        const bool gated = mode == 4 || mode == 5 || mode == 7 || interleaved;
+        const LaneQuad up = interleaved
+                                ? read_quad(a.x, size_t(row) * a.x_stride + col + (col & ~63) + 64)
+                                : (gated ? read_quad(a.aux, size_t(row) * a.aux_stride + col) : LaneQuad{});
         #pragma unroll
         for (int j = 0; j < 4; ++j) {
             const float v = x.v[j];
-            if (mode == 5) x.v[j] = gated_value<true>(v, up.v[j]);
-            else if (mode == 7 || mode == 8) x.v[j] = gated_value<false>(v, gated ? up.v[j] : 1.f);
+            if (mode == 5 || mode == 10) x.v[j] = gated_value<true>(v, up.v[j]);
+            else if (mode == 7 || mode == 8 || mode == 11) x.v[j] = gated_value<false>(v, gated ? up.v[j] : 1.f);
             else if (mode == 9) x.v[j] = silu_bf16(v);
             else {
                 const float y = v * (.5f * erfcf(-v * .7071067811865475f));
@@ -131,7 +134,7 @@ __device__ __forceinline__ void publish_model_row_route(const MsProducer& a, flo
     }
 }
 
-template<int K, int Threads, int Mode, int M>
+template<int K, int Threads, int Mode, int M, int HB = 0>
 __global__ void model_quad_row_producer(MsProducer a, bool score_forced_routes) {
     constexpr int Kpad = (K + 127) / 128 * 128;
     constexpr int Iterations = Kpad / (4 * Threads);
@@ -160,7 +163,11 @@ __global__ void model_quad_row_producer(MsProducer a, bool score_forced_routes) 
     #pragma unroll
     for (int i = 0; i < Iterations; ++i) {
         const int col = 4 * (tid + i * Threads);
-        const LaneQuad v = col < K ? transform_quad<Mode>(a, values[i], row, col, 0.f, inverse_std) : LaneQuad{};
+        LaneQuad v = col < K ? transform_quad<Mode>(a, values[i], row, col, 0.f, inverse_std) : LaneQuad{};
+        if constexpr (HB != 0) {
+            if (col < Kpad)
+                apply_quad_static<HB>(v.v, lane, a.hadamard_block);
+        }
         values[i] = v;
         #pragma unroll
         for (int j = 0; j < 4; ++j) {
@@ -205,7 +212,7 @@ __global__ void model_quad_row_producer(MsProducer a, bool score_forced_routes) 
     }
 }
 
-template<int Threads, int Iterations, bool Fp4, int RowGroups = 1, int Mode = -1>
+template<int Threads, int Iterations, bool Fp4, int RowGroups = 1, int Mode = -1, int HB = 0>
 __global__ void model_row_producer(MsProducer a, bool packed_sums) {
     constexpr int cta_threads = Threads * RowGroups;
     static_assert(cta_threads <= 1024);
@@ -224,7 +231,8 @@ __global__ void model_row_producer(MsProducer a, bool packed_sums) {
         #pragma unroll
         for (int i = 0; i < Iterations; ++i) {
             const int col = 4 * (tid + i * Threads);
-            const LaneQuad v = active && col < a.k ? read_quad(a.x, size_t(r) * a.x_stride + col) : LaneQuad{};
+            const size_t x_col = (mode == 10 || mode == 11) ? size_t(col + (col & ~63)) : size_t(col);
+            const LaneQuad v = active && col < a.k ? read_quad(a.x, size_t(r) * a.x_stride + x_col) : LaneQuad{};
             values[i] = v;
             if (norm && mode != 1) sum += (v.v[0] + v.v[1]) + (v.v[2] + v.v[3]);
         }
@@ -247,9 +255,15 @@ __global__ void model_row_producer(MsProducer a, bool packed_sums) {
         #pragma unroll
         for (int i = 0; i < Iterations; ++i) {
             const int col = 4 * (tid + i * Threads);
+            LaneQuad v{};
+            if (active && col < a.k)
+                v = transform_quad<Mode>(a, values[i], r, col, mean, inverse_std);
+            if constexpr (HB != 0) {
+                if (active && col < kpad)
+                    apply_quad_static<HB>(v.v, tid & 31, a.hadamard_block);
+            }
+            values[i] = v;
             if (active && col < a.k) {
-                const LaneQuad v = transform_quad<Mode>(a, values[i], r, col, mean, inverse_std);
-                values[i] = v;
                 #pragma unroll
                 for (int j = 0; j < 4; ++j) {
                     squares = fmaf(v.v[j], v.v[j], squares);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "emboquant/hadamard_block.cuh"
 #include "emboquant/precision_router.cuh"
 #include "../../third_party/flashrt/quantize/producer_nvfp4.cuh"
 #include <cuda/atomic>
@@ -25,7 +26,7 @@ struct Output {
     const int *forced;
     int *route;
     float2 *summaries;
-    int min_bits, mode;
+    int min_bits, mode, hadamard_block;
     const float *crest_weight;
     __nv_bfloat16 *values;
 };
@@ -95,7 +96,7 @@ __device__ __forceinline__ void drain(const MsGemm &g, const Output &out, Tile &
         ::tcgen05_ld_32x32b_x8(base + 64, up);
         ::tcgen05_ld_32x32b_x8(base + 72, up + 8);
         ::tcgen05_wait_ld();
-        float maximum = 0.f;
+        float v_reg[16];
 #pragma unroll
         for (int j = 0; j < 16; ++j) {
             // Preserve the model's BF16 projection boundary in registers.
@@ -105,7 +106,14 @@ __device__ __forceinline__ void drain(const MsGemm &g, const Output &out, Tile &
                 a += float(bias[j]);
                 b += float(bias[j + width]);
             }
-            const float v = activate(float(__float2bfloat16_rn(a)), float(__float2bfloat16_rn(b)), out.mode);
+            v_reg[j] = activate(float(__float2bfloat16_rn(a)), float(__float2bfloat16_rn(b)), out.mode);
+        }
+        if (out.hadamard_block == 16)
+            emboquant::hadamard::fwht16_thread(v_reg);
+        float maximum = 0.f;
+#pragma unroll
+        for (int j = 0; j < 16; ++j) {
+            const float v = v_reg[j];
             gate[j] = __float_as_uint(v);
             maximum = fmaxf(maximum, fabsf(v));
             if (row + first_row < g.m) {

@@ -10,7 +10,7 @@ from ._buffers import buffer
 from ._ops import check, lib, ptr, stream
 
 _MODES = ("identity", "rmsnorm", "layernorm", "adaln", "geglu", "swiglu", "gelu",
-          "geglu_tanh", "gelu_tanh", "silu")
+          "geglu_tanh", "gelu_tanh", "silu", "swiglu_interleaved", "geglu_tanh_interleaved")
 
 
 class _ProducerArgs(C.Structure):
@@ -45,6 +45,7 @@ class _ProducerArgs(C.Structure):
             ("x_stride", C.c_int64),
             ("aux_stride", C.c_int64),
             ("min_bits", C.c_int32),
+            ("hadamard_block", C.c_int32),
             ("fp4_group_sums", C.c_void_p),
             ("crest_weight", C.c_void_p),
         ]
@@ -99,6 +100,7 @@ class Producer:
     persistent_rows: bool = False
     gate_epilogue_output: bool = False
     score_forced_routes: bool = True
+    hadamard_block: int = 0
 
     @property
     def summary_count(self):
@@ -129,6 +131,7 @@ def prepare_producer(
     fp8_sums=False,
     fp8_layout="auto",
     min_bits=2,
+    hadamard_block=0,
     model_fp4=False,
     persistent_rows=False,
     score_forced_routes=True,
@@ -176,6 +179,8 @@ def prepare_producer(
         raise ValueError("gate epilogue requires an expanded scalar view and FP4 sums")
     if mode not in _MODES:
         raise ValueError(f"unknown producer mode {mode!r}")
+    if mode in ("swiglu_interleaved", "geglu_tanh_interleaved") and x.stride(0) < 2 * x.shape[1]:
+        raise ValueError("interleaved gated producer requires x.stride(0) >= 2 * K")
     if fp8_sums and not fp8:
         raise ValueError("fp8_sums requires FP8 output")
     if fp4_sums_layout not in ("row", "siglip"):
@@ -236,6 +241,8 @@ def prepare_producer(
 
     if min_bits not in (2, 4, 6, 8):
         raise ValueError("min_bits must be a supported precision")
+    if hadamard_block not in (0, 16, 32, 128) or (hadamard_block and k % hadamard_block != 0):
+        raise ValueError(f"unsupported hadamard_block={hadamard_block} for K={k}")
     if thresholds is None:
         thresholds = torch.tensor([2.0, 4.0, 6.0], device=device, dtype=torch.float32)
     validate(thresholds, "thresholds", torch.float32, [(3,)])
@@ -306,7 +313,7 @@ def prepare_producer(
                                  (m in (177, 2048) and layout_code == 5))
         ))
         and k in (256, 320, 720, 768, 960, 1024, 1152, 1440, 1536, 2048, 2176, 2560, 3072,
-                  4096, 4304, 6144, 8192)
+                  4096, 4304, 6144, 8192, 11008, 16384)
         and x.stride(0) % 4 == 0 and (aux is None or aux.stride(0) % 4 == 0)
         and all(t is None or t.data_ptr() % 8 == 0 for t in (*inputs, values, gates))
     )
@@ -345,6 +352,7 @@ def prepare_producer(
         x.stride(0),
         0 if aux is None else aux.stride(0),
         min_bits,
+        hadamard_block,
         ptr(sums4),
         ptr(crest_weight),
     )
@@ -366,6 +374,7 @@ def prepare_producer(
         (*inputs, crest_weight),
         args,
         fp4_sums_layout, model_fp4, tiles, persistent_rows, bool(_gate_tile_summaries), score_forced_routes,
+        hadamard_block,
     )
 
 

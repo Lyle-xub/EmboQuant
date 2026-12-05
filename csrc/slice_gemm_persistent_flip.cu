@@ -1119,6 +1119,7 @@ int make_flip_maps(const MsGemm &g, typename Shared<G,C,T,Panels,S,Mtiles,Q,Mode
     const bool aligned_out = (reinterpret_cast<uintptr_t>(g.out) & 15u) == 0;
     const bool output_tma = !SM::gate && (aligned_out || !SM::unaligned_output);
     const int groups = g.k / 128, row_tiles = (g.n + 7) / 8;
+    const int plane_row_tiles = (emboquant::effective_plane_rows(g.n, g.plane_rows) + 7) / 8;
     constexpr int U = SM::U;
     if (SM::scale_width == 16 && groups != 16) return cudaErrorNotSupported;
     if (const int rc = make_activation_maps<U, SM::tail ? SM::tail_rows : 0>(g, maps); rc != cudaSuccess)
@@ -1148,7 +1149,7 @@ int make_flip_maps(const MsGemm &g, typename Shared<G,C,T,Panels,S,Mtiles,Q,Mode
     for (int p = 0; p < 4; ++p) {
         constexpr bool prefix_map = SM::wide || SM::tail || SM::streaming;
         static_assert(!prefix_map || SM::raw_stripes == SM::local_weights / 8);
-        const size_t plane_words = size_t(row_tiles) * groups * 64;
+        const size_t plane_words = size_t(plane_row_tiles) * groups * 64;
         const auto *src = static_cast<const uint32_t *>(g.planes) + (prefix_map ? 0 : p * plane_words);
         cuuint64_t dims[]{32, size_t(groups) * 2, size_t(row_tiles), 4};
         cuuint64_t strides[]{128, size_t(groups) * 256, plane_words * 4};
@@ -1179,7 +1180,8 @@ int launch(const MsGemm &g, cudaStream_t stream, const MsProducer *out = nullptr
         maps.output = {static_cast<uint8_t *>(out->fp4), static_cast<uint8_t *>(out->sfa),
                        out->fp4_group_sums, out->thresholds, out->forced_bits, out->route,
                        static_cast<float2 *>(out->workspace), out->min_bits, out->mode,
-                       out->crest_weight, static_cast<__nv_bfloat16 *>(out->value_out)};
+                       out->hadamard_block, out->crest_weight,
+                       static_cast<__nv_bfloat16 *>(out->value_out)};
     }
     if (const int rc = make_flip_maps<G,C,T,Panels,S,Mtiles,Q,Mode>(g, maps); rc != cudaSuccess) return rc;
     auto fn = persistent_flip_kernel<Integer,G,C,T,Panels,S,Mtiles,Q,Mode>;

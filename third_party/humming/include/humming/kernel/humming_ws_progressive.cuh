@@ -2,6 +2,7 @@
 // Single-bank QG128 specialization with native S8 x U8 integer dot products.
 // The group affine bias is applied via the producer's activation group sum.
 #pragma once
+#include "emboquant/unary_epilogue.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <humming/memory/g2s_progressive.cuh>
@@ -25,9 +26,7 @@ CUDA_INLINE float epilogue_value(const MsGemm& g, int row, int col, float dot) {
             val = float(__float2bfloat16_rn(val));
         val += float(static_cast<const __nv_bfloat16*>(g.residual)[off]);
     }
-    if (g.activation == 1) val = 0.5f * val * (1.f + erff(val * 0.7071067811865475f));
-    if (g.activation == 2) val = val / (1.f + expf(-val));
-    return val;
+    return emboquant::unary_epilogue::apply(val, g.activation);
 }
 
 CUDA_INLINE void epilogue(const MsGemm& g, int row, int col, float dot) {
@@ -53,7 +52,7 @@ CUDA_INLINE void mainloop(const MsGemm& g, typename Pipeline<NW,KW,Stages,LT>::S
     int col0 = n0 + wn*8;
     const int groups = KG ? KG : (g.k+127)/128;
     const int group_bytes = groups*256;
-    size_t stride = emboquant::plane_stride(g.n,groups);
+    size_t stride = emboquant::plane_stride(emboquant::effective_plane_rows(g.n, g.plane_rows), groups);
     float acc[MT][4]{};
     for (int group0=0, iter=0; group0 < groups; group0+=KW, ++iter) {
         int stage = iter % Stages;

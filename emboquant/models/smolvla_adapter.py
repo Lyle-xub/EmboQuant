@@ -322,14 +322,17 @@ class SmolVLAAdapter(EmboQuantModelAdapter):
                     x = depth.apply(layer, x)
                 continue
             with self._component("vision_mlp_ms"):
+                fuse_vision = self.use_unary_epilogue("vision")
                 act = self.project(block + ".mlp.fc1.weight", x, mode="layernorm",
+                                   activation="gelu_tanh" if fuse_vision else "identity",
                                    **self._layernorm(block + ".layer_norm2"))
+                fc2_mode = "identity" if fuse_vision else "gelu_tanh"
                 if residual is not None:
-                    x = self.project(block + ".mlp.fc2.weight", act, mode="gelu_tanh", out=x, residual=x,
+                    x = self.project(block + ".mlp.fc2.weight", act, mode=fc2_mode, out=x, residual=x,
                                      round_residual=self.round_residual)
                     ffn = None
                 else:
-                    ffn = self.project(block + ".mlp.fc2.weight", act, mode="gelu_tanh")
+                    ffn = self.project(block + ".mlp.fc2.weight", act, mode=fc2_mode)
                     x = x + ffn
             self._depth_delta(depth, layer, before, att, ffn, x)
 

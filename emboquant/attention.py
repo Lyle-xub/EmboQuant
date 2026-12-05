@@ -233,6 +233,39 @@ def rope_kv_into(q, k, v, cos, sin, q_out, k_cache, v_cache, *, offset=0, interl
     return q_out
 
 
+def tail_rope_attention_into(q, kv, cos, sin, query_pos, *, heads, kv_heads=None, dim=128, out=None, arena=None):
+    """Single-query NeoX RoPE + exact causal attention over `0..query_pos` in one kernel."""
+    kv_heads = heads if kv_heads is None else kv_heads
+    if not q.is_cuda or q.dtype != torch.bfloat16 or kv.dtype != torch.bfloat16:
+        raise ValueError("tail_rope_attention_into expects CUDA BF16 q and kv tensors")
+    if q.shape != (1, heads * dim) or q.stride(-1) != 1:
+        raise ValueError(f"expected q shape {(1, heads * dim)} with unit inner stride")
+    rows = kv.shape[0]
+    if kv.shape != (rows, 2 * kv_heads * dim) or kv.stride(-1) != 1 or kv.stride(0) < 2 * kv_heads * dim:
+        raise ValueError(f"expected fused kv shape {(rows, 2 * kv_heads * dim)}")
+    k, v = kv.split(kv_heads * dim, dim=-1)
+    require(cos, (rows, dim // 2), torch.bfloat16, q.device, "RoPE cos")
+    require(sin, (rows, dim // 2), torch.bfloat16, q.device, "RoPE sin")
+    require(query_pos, (1,), torch.int64, q.device, "query_pos")
+    out = buffer((1, heads * dim), torch.bfloat16, q.device, arena) if out is None else out
+    require(out, (1, heads * dim), torch.bfloat16, q.device, "tail attention output")
+    with torch.cuda.device(q.device):
+        check(
+            runtime().ms_tail_rope_attention(
+                *(ptr(t) for t in (q, k, v, cos, sin, query_pos, out)),
+                rows,
+                heads,
+                kv_heads,
+                dim,
+                q.stride(0),
+                k.stride(0),
+                v.stride(0),
+                stream(q.device),
+            )
+        )
+    return out
+
+
 def smolvla_attention_into(parts, cos, sin, valid, keys, values, out, *, mode, expanded_kv=None):
     """Run SmolVLA RoPE/cache update and, except in prefix_rope mode, masked GQA."""
     modes = {"prefix": 0, "self": 1, "cross": 2, "prefix_rope": 3}

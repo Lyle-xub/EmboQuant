@@ -1,5 +1,6 @@
 #include "emboquant/api.h"
 #include "emboquant/common.cuh"
+#include "emboquant/hadamard_block.cuh"
 #include "emboquant/precision_router.cuh"
 #include "../third_party/flashrt/quantize/producer_nvfp4.cuh"
 
@@ -8,6 +9,7 @@
 #include <algorithm>
 #include <climits>
 #include <cmath>
+#include <type_traits>
 
 namespace {
 
@@ -69,12 +71,19 @@ __device__ float transform(const MsProducer& a, float x, size_t i, int col,
     }
     case 5:
         return (x / (1.f + expf(-x))) * read_bf16(a.aux, i);
+    case 10:
+        return (x / (1.f + expf(-x))) * read_bf16(a.x, i + (col & ~63) + 64);
     case 7:
     case 8: {
         // Gemma and SigLIP checkpoints use the tanh approximation.
         float z = 0.7978845608028654f * x * fmaf(0.044715f, x * x, 1.f);
         float y = (0.5f * x) * (1.f + tanhf(z));
         return a.mode == 7 ? y * read_bf16(a.aux, i) : y;
+    }
+    case 11: {
+        float z = 0.7978845608028654f * x * fmaf(0.044715f, x * x, 1.f);
+        float y = (0.5f * x) * (1.f + tanhf(z));
+        return y * read_bf16(a.x, i + (col & ~63) + 64);
     }
     case 9:
         return silu_bf16(x);
@@ -156,6 +165,24 @@ __device__ __forceinline__ void store_mma_word(const MsProducer& a, int r, int w
     static_cast<uint32_t*>(a.fp8)[dst] = packed;
 }
 
+template<int HB>
+__device__ __forceinline__ void apply_quad_static(float (&x)[4], int lane, int runtime_block, unsigned mask = 0xffffffffu) {
+    if constexpr (HB == 16) {
+        emboquant::hadamard::fwht_lanes<16, 4>(x, lane, mask);
+    } else if constexpr (HB != 0) {
+        emboquant::hadamard::apply_quad(x, lane, runtime_block, mask);
+    }
+}
+
+template<int HB>
+__device__ __forceinline__ void apply_oct_static(float (&x)[8], int lane, int runtime_block, unsigned mask = 0xffffffffu) {
+    if constexpr (HB == 16) {
+        emboquant::hadamard::fwht_lanes<16, 8>(x, lane, mask);
+    } else if constexpr (HB != 0) {
+        emboquant::hadamard::apply_oct(x, lane, runtime_block, mask);
+    }
+}
+
 // One CTA owns an entire row. The last arriving CTA reduces row statistics
 // and publishes one routing decision after all device writes, in this launch.
 template<bool Cache, bool Siglip = false>
@@ -185,10 +212,11 @@ __global__ void produce(MsProducer a) {
     float mean = 0.f;
     float inv_std = 1.f;
 
+    const bool interleaved = a.mode == 10 || a.mode == 11;
     if (Cache || norm) {
         float sum = 0.f;
         for (int c = tid; c < a.k; c += threads) {
-            float x = read_bf16(a.x, input_base + c);
+            float x = read_bf16(a.x, input_base + (interleaved ? (c + (c & ~63)) : c));
             if (Cache) row[c] = x;
             if (a.mode >= 2 && norm) sum += x;
         }
@@ -196,7 +224,7 @@ __global__ void produce(MsProducer a) {
         if (norm) {
             float variance = 0.f;
             for (int c = tid; c < a.k; c += threads) {
-                float x = (Cache ? row[c] : read_bf16(a.x, input_base + c)) - mean;
+                float x = (Cache ? row[c] : read_bf16(a.x, input_base + (interleaved ? (c + (c & ~63)) : c))) - mean;
                 variance = fmaf(x, x, variance);
             }
             inv_std = rsqrtf(block_reduce<false>(variance, warp_values) / a.k + a.eps);
@@ -204,15 +232,71 @@ __global__ void produce(MsProducer a) {
     }
 
     float squares = 0.f, peak = 0.f;
-    for (int c = tid; c < a.k; c += threads) {
-        float x = Cache ? row[c] : read_bf16(a.x, input_base + c);
-        float y = transform(a, x, aux_base + c, c, mod_base, mean, inv_std);
-        if (Cache) row[c] = y;
-        if (a.value_out) static_cast<bf16*>(a.value_out)[base + c] = __float2bfloat16(y);
-        if (a.gate_out) static_cast<bf16*>(a.gate_out)[base + c] =
-            static_cast<const bf16*>(a.gate)[mod_base + c];
-        squares = fmaf(y, y, squares);
-        peak = fmaxf(peak, fabsf(y));
+    if (a.hadamard_block && Cache) {
+        for (int c = tid; c < a.k; c += threads) {
+            float x = row[c];
+            row[c] = transform(a, x, (interleaved ? input_base : aux_base) + c, c, mod_base, mean, inv_std);
+        }
+        __syncthreads();
+        for (int word = tid; word < k_pad / 4; word += threads) {
+            const int c = word * 4;
+            float y[4]{};
+            if (c < a.k) {
+                #pragma unroll
+                for (int j = 0; j < 4; ++j)
+                    if (c + j < a.k) y[j] = row[c + j];
+            }
+            emboquant::hadamard::apply_quad(y, tid & 31, a.hadamard_block);
+            if (c < a.k) {
+                #pragma unroll
+                for (int j = 0; j < 4; ++j) {
+                    if (c + j < a.k) {
+                        row[c + j] = y[j];
+                        if (a.value_out) static_cast<bf16*>(a.value_out)[base + c + j] = __float2bfloat16(y[j]);
+                        if (a.gate_out) static_cast<bf16*>(a.gate_out)[base + c + j] =
+                            static_cast<const bf16*>(a.gate)[mod_base + c + j];
+                        squares = fmaf(y[j], y[j], squares);
+                        peak = fmaxf(peak, fabsf(y[j]));
+                    }
+                }
+            }
+        }
+        __syncthreads();
+    } else if (a.hadamard_block) {
+        for (int word = tid; word < k_pad / 4; word += threads) {
+            const int c = word * 4;
+            float y[4]{};
+            #pragma unroll
+            for (int j = 0; j < 4; ++j) {
+                if (c + j < a.k) {
+                    const int col_j = c + j;
+                    y[j] = transform(a, read_bf16(a.x, input_base + (interleaved ? (col_j + (col_j & ~63)) : col_j)),
+                                     (interleaved ? input_base : aux_base) + col_j, col_j, mod_base, mean, inv_std);
+                }
+            }
+            emboquant::hadamard::apply_quad(y, tid & 31, a.hadamard_block);
+            #pragma unroll
+            for (int j = 0; j < 4; ++j) {
+                if (c + j < a.k) {
+                    if (a.value_out) static_cast<bf16*>(a.value_out)[base + c + j] = __float2bfloat16(y[j]);
+                    if (a.gate_out) static_cast<bf16*>(a.gate_out)[base + c + j] =
+                        static_cast<const bf16*>(a.gate)[mod_base + c + j];
+                    squares = fmaf(y[j], y[j], squares);
+                    peak = fmaxf(peak, fabsf(y[j]));
+                }
+            }
+        }
+    } else {
+        for (int c = tid; c < a.k; c += threads) {
+            float x = Cache ? row[c] : read_bf16(a.x, input_base + (interleaved ? (c + (c & ~63)) : c));
+            float y = transform(a, x, (interleaved ? input_base : aux_base) + c, c, mod_base, mean, inv_std);
+            if (Cache) row[c] = y;
+            if (a.value_out) static_cast<bf16*>(a.value_out)[base + c] = __float2bfloat16(y);
+            if (a.gate_out) static_cast<bf16*>(a.gate_out)[base + c] =
+                static_cast<const bf16*>(a.gate)[mod_base + c];
+            squares = fmaf(y, y, squares);
+            peak = fmaxf(peak, fabsf(y));
+        }
     }
     squares = block_reduce<false>(squares, warp_values);
     peak = block_reduce<true>(peak, warp_values);
@@ -243,11 +327,15 @@ __global__ void produce(MsProducer a) {
 #pragma unroll
         for (int i = 0; i != 4; ++i) {
             if (c + i < a.k) {
-                y[i] = Cache ? row[c + i] :
-                    transform(a, read_bf16(a.x, input_base + c + i), aux_base + c + i,
-                              c + i, mod_base, mean, inv_std);
+                const int col_i = c + i;
+                y[i] = Cache ? row[col_i] :
+                    transform(a, read_bf16(a.x, input_base + (interleaved ? (col_i + (col_i & ~63)) : col_i)),
+                              (interleaved ? input_base : aux_base) + col_i,
+                              col_i, mod_base, mean, inv_std);
             }
         }
+        if (!Cache && a.hadamard_block)
+            emboquant::hadamard::apply_quad(y, tid & 31, a.hadamard_block);
         if (a.fp8) {
             store_mma_word(a, r, word, k_pad, y, inv);
         }
@@ -304,7 +392,7 @@ __global__ void produce(MsProducer a) {
 // Four adjacent lanes own one SFA block and one warp owns one affine group.
 // A normalized row keeps its input in registers until its moments are known.
 // Independent activation tiles may split long gated rows over several CTAs.
-template<int Iterations, bool Norm>
+template<int Iterations, bool Norm, int HB = 0>
 __global__ void model_fp4(MsProducer a, bool packed_sums) {
     constexpr int tile = 4 * threads * Iterations;
     __shared__ float warp_values[warps];
@@ -356,6 +444,14 @@ __global__ void model_fp4(MsProducer a, bool packed_sums) {
                 for (int j = 0; j < 4; ++j) {
                     float &y = reinterpret_cast<float*>(&v)[j];
                     y = transform(a, y, auxbase + col + j, col + j, 0, mean, inv_std);
+                }
+            }
+            if constexpr (HB != 0)
+                apply_quad_static<HB>(reinterpret_cast<float(&)[4]>(v), threadIdx.x & 31, a.hadamard_block);
+            if (col < a.k) {
+                #pragma unroll
+                for (int j = 0; j < 4; ++j) {
+                    const float y = reinterpret_cast<const float*>(&v)[j];
                     squares = fmaf(y, y, squares);
                     peak = fmaxf(peak, fabsf(y));
                 }
@@ -442,7 +538,7 @@ __device__ __forceinline__ float gated_value(float x, float up) {
     return ((.5f * x) * (1.f + tanhf(z))) * up;
 }
 
-template<bool SwiGLU>
+template<bool SwiGLU, int HB = 0>
 __global__ void gated_model_fp4(MsProducer a) {
     __shared__ float2 warp_values[warps];
     __shared__ int is_last;
@@ -455,20 +551,27 @@ __global__ void gated_model_fp4(MsProducer a) {
         const auto *up = static_cast<const bf16*>(a.aux) + size_t(row) * a.aux_stride;
         const uint4 left = reinterpret_cast<const uint4*>(gate)[word];
         const uint4 right = reinterpret_cast<const uint4*>(up)[word];
-        float2 values[4];
+        float vals[8];
         #pragma unroll
         for (int j = 0; j < 4; ++j) {
             const float2 x = __bfloat1622float2(reinterpret_cast<const __nv_bfloat162*>(&left)[j]);
             const float2 r = __bfloat1622float2(reinterpret_cast<const __nv_bfloat162*>(&right)[j]);
-            const float y0 = gated_value<SwiGLU>(x.x, r.x);
-            const float y1 = gated_value<SwiGLU>(x.y, r.y);
-            values[j] = make_float2(y0, y1);
-            squares = fmaf(y1, y1, fmaf(y0, y0, squares));
-            peak = fmaxf(peak, fmaxf(fabsf(y0), fabsf(y1)));
+            vals[2 * j] = gated_value<SwiGLU>(x.x, r.x);
+            vals[2 * j + 1] = gated_value<SwiGLU>(x.y, r.y);
         }
         // Both served K dimensions contain only full QG128 groups, including
         // the last warp's 16-lane subgroup at the partial CTA boundary.
         const unsigned mask = __activemask();
+        if constexpr (HB != 0)
+            apply_oct_static<HB>(vals, tid & 31, a.hadamard_block, mask);
+        float2 values[4];
+        #pragma unroll
+        for (int j = 0; j < 4; ++j) {
+            const float y0 = vals[2 * j], y1 = vals[2 * j + 1];
+            values[j] = make_float2(y0, y1);
+            squares = fmaf(y1, y1, fmaf(y0, y0, squares));
+            peak = fmaxf(peak, fmaxf(fabsf(y0), fabsf(y1)));
+        }
         peak = fmaxf(peak, __shfl_xor_sync(mask, peak, 1));
         const __nv_fp8_e4m3 sf(peak ? fmaxf(peak / 6.f, 0x1p-9f) : 0.f);
         const float scale = float(sf), inverse = peak ? __frcp_rn(scale) : 0.f;
@@ -519,14 +622,19 @@ extern "C" uint64_t ms_producer_workspace(int m) {
 
 template<bool Siglip>
 static int validate_producer(const MsProducer* a) {
+    const int min_x_stride = (a && (a->mode == 10 || a->mode == 11)) ? 2 * a->k : (a ? a->k : 0);
     if (!a || a->m <= 0 || a->k <= 0 || a->k > INT_MAX - 512 ||
-        (a->x_stride && a->x_stride < a->k) || (a->aux_stride && a->aux_stride < a->k) ||
+        (a->x_stride && a->x_stride < min_x_stride) ||
+        ((a->mode == 10 || a->mode == 11) && a->x_stride < 2 * a->k) ||
+        (a->aux_stride && a->aux_stride < a->k) ||
         (a->min_bits != 0 && a->min_bits != 2 && a->min_bits != 4 && a->min_bits != 6 && a->min_bits != 8) ||
+        (a->hadamard_block != 0 && a->hadamard_block != 16 && a->hadamard_block != 32 && a->hadamard_block != 128) ||
+        (a->hadamard_block != 0 && a->k % a->hadamard_block != 0) ||
         !a->x || !a->thresholds || !a->route || !a->workspace ||
         a->fp8_layout < 0 || a->fp8_layout > 5 ||
         ((a->fp8_layout == 1 || a->fp8_layout == 2 || a->fp8_layout == 4) && (!a->fp8 || !a->fp8_group_sums || a->m > INT_MAX - 15)) || ((a->fp8_layout == 3 || a->fp8_layout == 5) && !a->fp8) ||
         (a->fp4_group_sums && !a->fp4) || (a->fp8_group_sums && !a->fp8) || bool(a->fp8) != bool(a->row_scale) || bool(a->fp4) != bool(a->sfa) ||
-        (!a->fp8 && !a->fp4) || a->mode < 0 || a->mode > 9 ||
+        (!a->fp8 && !a->fp4) || a->mode < 0 || a->mode > 11 ||
         ((a->mode == 4 || a->mode == 5 || a->mode == 7) && !a->aux) ||
         (a->mode == 3 && (!a->mod_scale || !a->shift || (a->mod_rows != 1 && a->mod_rows != a->m))) ||
         (a->gate_out && (!a->gate || a->mode != 3)) ||
@@ -575,6 +683,8 @@ extern "C" int ms_produce_model_fp4(const MsProducer* a, int packed_sums, void* 
         a->k > 16384 || a->m <= 0 || (a->x_stride % 4) || a->x_stride < a->k ||
         ((a->mode == 1 || a->mode == 2) && !(a->eps > 0.f)) ||
         (a->min_bits != 0 && a->min_bits != 2 && a->min_bits != 4 && a->min_bits != 6 && a->min_bits != 8) ||
+        (a->hadamard_block != 0 && a->hadamard_block != 16 && a->hadamard_block != 32 && a->hadamard_block != 128) ||
+        (a->hadamard_block != 0 && a->k % a->hadamard_block != 0) ||
         !emboquant::aligned(a->x, 8) ||
         ((a->mode == 4 || a->mode == 5 || a->mode == 7) && (!a->aux || a->aux_stride < a->k)) ||
         (packed_sums && (a->k != 1152 || (a->m != 256 && a->m != 512))))
@@ -584,18 +694,32 @@ extern "C" int ms_produce_model_fp4(const MsProducer* a, int packed_sums, void* 
     if (full_gate && a->m <= 65535 && a->x_stride % 8 == 0 && a->aux_stride % 8 == 0 &&
         emboquant::aligned(a->x, 16) && emboquant::aligned(a->aux, 16) && emboquant::aligned(a->fp4, 4)) {
         const dim3 grid((a->k + 2047) / 2048, a->m);
-        if (a->mode == 5) gated_model_fp4<true><<<grid, threads, 0, s>>>(*a);
-        else gated_model_fp4<false><<<grid, threads, 0, s>>>(*a);
+        if (a->mode == 5) {
+            if (!a->hadamard_block) gated_model_fp4<true, 0><<<grid, threads, 0, s>>>(*a);
+            else if (a->hadamard_block == 16) gated_model_fp4<true, 16><<<grid, threads, 0, s>>>(*a);
+            else gated_model_fp4<true, -1><<<grid, threads, 0, s>>>(*a);
+        } else {
+            if (!a->hadamard_block) gated_model_fp4<false, 0><<<grid, threads, 0, s>>>(*a);
+            else if (a->hadamard_block == 16) gated_model_fp4<false, 16><<<grid, threads, 0, s>>>(*a);
+            else gated_model_fp4<false, -1><<<grid, threads, 0, s>>>(*a);
+        }
         return cudaGetLastError();
     }
+    auto launch_mfp4 = [&](auto tag_iter, auto tag_norm, dim3 grid_dim) {
+        constexpr int It = decltype(tag_iter)::value;
+        constexpr bool Nm = decltype(tag_norm)::value;
+        if (!a->hadamard_block) model_fp4<It, Nm, 0><<<grid_dim, threads, 0, s>>>(*a, packed_sums);
+        else if (a->hadamard_block == 16) model_fp4<It, Nm, 16><<<grid_dim, threads, 0, s>>>(*a, packed_sums);
+        else model_fp4<It, Nm, -1><<<grid_dim, threads, 0, s>>>(*a, packed_sums);
+    };
     if (a->mode == 1 || a->mode == 2) {
         if (a->k > 4096) return cudaErrorInvalidValue;
-        if (a->k <= 1024) model_fp4<1, true><<<a->m, threads, 0, s>>>(*a, packed_sums);
-        else if (a->k <= 2048) model_fp4<2, true><<<a->m, threads, 0, s>>>(*a, packed_sums);
-        else model_fp4<4, true><<<a->m, threads, 0, s>>>(*a, packed_sums);
+        if (a->k <= 1024) launch_mfp4(std::integral_constant<int, 1>{}, std::true_type{}, dim3(a->m));
+        else if (a->k <= 2048) launch_mfp4(std::integral_constant<int, 2>{}, std::true_type{}, dim3(a->m));
+        else launch_mfp4(std::integral_constant<int, 4>{}, std::true_type{}, dim3(a->m));
     } else {
         const dim3 grid(a->m, (a->k + 2047) / 2048);
-        model_fp4<2, false><<<grid, threads, 0, s>>>(*a, packed_sums);
+        launch_mfp4(std::integral_constant<int, 2>{}, std::false_type{}, grid);
     }
     return cudaGetLastError();
 }
@@ -612,14 +736,25 @@ static int launch_model_rows(const MsProducer& a, int flags, cudaStream_t stream
     const int row_tiles = Threads == 32 ? (a.m + Rows - 1) / Rows : a.m;
     const int blocks = std::min(row_tiles, row_limit);
     const dim3 block(Threads, Rows);
-    model_row_producer<Threads, Iterations, Fp4, Rows, Mode><<<blocks, block, 0, stream>>>(
-        a, flags & kPackedFp4Sums);
+    const bool packed = flags & kPackedFp4Sums;
+    if (!a.hadamard_block)
+        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, 0><<<blocks, block, 0, stream>>>(a, packed);
+    else if (a.hadamard_block == 16)
+        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, 16><<<blocks, block, 0, stream>>>(a, packed);
+    else
+        model_row_producer<Threads, Iterations, Fp4, Rows, Mode, -1><<<blocks, block, 0, stream>>>(a, packed);
     return cudaGetLastError();
 }
 
 template<int K, int Threads, int Mode, int M = 10>
 static int launch_model_quad_rows(const MsProducer& a, int flags, cudaStream_t stream) {
-    model_quad_row_producer<K, Threads, Mode, M><<<M, Threads, 0, stream>>>(a, !(flags & kSkipForcedScore));
+    const bool score = !(flags & kSkipForcedScore);
+    if (!a.hadamard_block)
+        model_quad_row_producer<K, Threads, Mode, M, 0><<<M, Threads, 0, stream>>>(a, score);
+    else if (a.hadamard_block == 16)
+        model_quad_row_producer<K, Threads, Mode, M, 16><<<M, Threads, 0, stream>>>(a, score);
+    else
+        model_quad_row_producer<K, Threads, Mode, M, -1><<<M, Threads, 0, stream>>>(a, score);
     return cudaGetLastError();
 }
 
@@ -644,6 +779,7 @@ static int dispatch_model_rows(const MsProducer& a, int flags, cudaStream_t s) {
             if (a.k == 768 && a.mode == 2) return launch_model_rows<192, 1, false, 3, 2>(a, flags, s);
             if (a.k == 768 && !a.mode) return launch_model_rows<192, 1, false, 3, 0>(a, flags, s);
             if (a.k == 3072 && a.mode == 8) return launch_model_rows<256, 3, false, 2, 8>(a, flags, s);
+            if (a.k == 3072 && !a.mode) return launch_model_rows<256, 3, false, 2, 0>(a, flags, s);
         }
         if (a.m == 10 && a.fp8_layout == 4) {
             if (a.k == 1024 && a.mode == 1) return launch_model_quad_rows<1024, 256, 1>(a, flags, s);
@@ -665,18 +801,23 @@ static int dispatch_model_rows(const MsProducer& a, int flags, cudaStream_t s) {
             if (!a.mode) return launch_model_rows<192, 2, false, 3, 0>(a, flags, s);
         }
         if (a.m == 41 && a.k == 6144 && a.mode == 8)
-            return launch_model_rows<256, 6, false, 3, 8>(a, flags, s);
+            return launch_model_rows<256, 6, false, 2, 8>(a, flags, s);
+        if (a.m == 41 && a.k == 6144 && !a.mode)
+            return launch_model_rows<256, 6, false, 2, 0>(a, flags, s);
         if (a.m == 34 && a.k == 768) {
             if (a.mode == 2) return launch_model_rows<192, 1, false, 2, 2>(a, flags, s);
             if (!a.mode) return launch_model_rows<192, 1, false, 2, 0>(a, flags, s);
         }
         if (a.m == 34 && a.k == 3072 && a.mode == 8)
             return launch_model_rows<256, 3, false, 2, 8>(a, flags, s);
+        if (a.m == 34 && a.k == 3072 && !a.mode)
+            return launch_model_rows<256, 3, false, 2, 0>(a, flags, s);
     } else {
         if (a.m == 2048) {
             if (a.k == 768 && a.mode == 2) return launch_model_rows<192, 1, true, 4, 2>(a, flags, s);
             if (a.k == 768 && !a.mode) return launch_model_rows<192, 1, true, 4, 0>(a, flags, s);
             if (a.k == 3072 && a.mode == 8) return launch_model_rows<256, 3, true, 3, 8>(a, flags, s);
+            if (a.k == 3072 && !a.mode) return launch_model_rows<256, 3, true, 3, 0>(a, flags, s);
         }
         if (a.m >= 64 && a.mode == 2 && a.k == 1152)
             return launch_model_rows<288, 1, true, 2, 2>(a, flags, s);
@@ -703,6 +844,8 @@ static int dispatch_model_rows(const MsProducer& a, int flags, cudaStream_t s) {
     case 4304: return launch_model_rows<288, 4, Fp4>(a, flags, s);
     case 6144: return launch_model_rows<384, 4, Fp4>(a, flags, s);
     case 8192: return launch_model_rows<512, 4, Fp4>(a, flags, s);
+    case 11008: return launch_model_rows<512, 6, Fp4>(a, flags, s);
+    case 16384: return launch_model_rows<512, 8, Fp4>(a, flags, s);
     default: return cudaErrorInvalidValue;
     }
 }

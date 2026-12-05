@@ -22,10 +22,32 @@ class SingleSliceBank:
     scales: torch.Tensor
     neg_sz: torch.Tensor
     palette: torch.Tensor
+    plane_rows: int = 0
+    hadamard_block: int = 0
 
     @property
     def nbytes(self):
         return sum(t.nbytes for t in (self.planes, self.scales, self.neg_sz, self.palette))
+
+    def output_rows(self, start: int, stop: int) -> "SingleSliceBank":
+        if start < 0 or stop <= start or stop > self.n or start % 8 != 0:
+            raise ValueError(f"invalid 8-row aligned output slice [{start}, {stop}) for n={self.n}")
+        if start == 0 and stop == self.n:
+            return self
+        total_rows = self.plane_rows or self.n
+        tile_start = start // 8
+        tile_stop = (stop + 7) // 8
+        meta_stop = tile_stop * 8
+        return SingleSliceBank(
+            stop - start,
+            self.k,
+            self.planes[:, tile_start:tile_stop],
+            self.scales[start:meta_stop],
+            self.neg_sz[start:meta_stop],
+            self.palette[start:meta_stop],
+            plane_rows=total_rows,
+            hadamard_block=self.hadamard_block,
+        )
 
 
 def bank_bytes(n, k):
@@ -69,6 +91,9 @@ def _encode(sources, *, device, config, interleave=False):
     k = shapes[0][1]
     if any(shape[1] != k for shape in shapes):
         raise ValueError("all fused projections must share input width K")
+    hb = getattr(config, "hadamard_block", 0)
+    if hb and k % hb != 0:
+        raise ValueError(f"hadamard_block={hb} must divide K={k}")
     dtypes = [s[:0].dtype for s in sources]
     if any(dtype not in _CODES for dtype in dtypes):
         raise ValueError("weights must be FP32, BF16 or FP16")
@@ -95,7 +120,12 @@ def _encode(sources, *, device, config, interleave=False):
         status = torch.zeros((), device=device, dtype=torch.int32)
         library = lib()
         clip = config.weight_clip_ratio
-        if clip is None:
+        default_clip = 0.9820137619972229
+        if hb:
+            if not hasattr(library, "ms_pack_transformed"):
+                raise RuntimeError("rebuild the Thor library to use block Hadamard slice packing")
+            pack, clip_args = library.ms_pack_transformed, (default_clip if clip is None else clip, hb)
+        elif clip is None:
             pack, clip_args = library.ms_pack, ()
         else:
             if not hasattr(library, "ms_pack_with_clip"):
@@ -111,7 +141,7 @@ def _encode(sources, *, device, config, interleave=False):
             raise ValueError("weights must be finite")
         if flags & 2:
             raise ValueError("QG128 affine offset exceeds the finite FP16 storage range")
-    return SingleSliceBank(n, k, planes, scales, offsets, palette)
+    return SingleSliceBank(n, k, planes, scales, offsets, palette, hadamard_block=hb)
 
 
 def pack_weights(weights, *, device="cuda", config=_DEFAULT_CONFIG, interleave_gate_up=False):

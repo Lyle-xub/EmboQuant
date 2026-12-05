@@ -6,7 +6,17 @@
   "router": {
     "score_normalization": "family_quantiles",
     "quantiles": [0.40, 0.68, 0.88],
-    "slot_min_bits": {"*": 4}
+    "slot_min_bits": {"*": 4},
+    "slot_forced_bits": {
+      "model.projector.projector.0.weight": 8,
+      "model.projector.projector.2.weight": 8,
+      "model.projector.projector.4.weight": 8,
+      "model.action_model.net.z_embedder.*": 8,
+      "model.action_model.net.t_embedder.*": 8,
+      "model.llm_backbone.llm.model.layers.0.*": 8,
+      "model.llm_backbone.llm.model.layers.30.*": 8,
+      "model.llm_backbone.llm.model.layers.31.*": 8
+    }
   },
   "reuse": {
     "denoising_sublayer_reuse": {
@@ -25,6 +35,15 @@
     "fused_updates": true,
     "direct_attention_inputs": true,
     "fmha_backend": "fa4",
+    "exact_tail_slicing": true,
+    "unary_gemm_epilogue": ["action"],
+    "hadamard": {
+      "block_size": 16,
+      "include": [
+        "model.llm_backbone.*",
+        "model.action_model.*"
+      ]
+    },
     "action_a8_roles": [
       "model.action_model.net.blocks.*.attn.qkv.weight",
       "model.action_model.net.blocks.*.mlp.*.weight"

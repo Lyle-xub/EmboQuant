@@ -1,6 +1,7 @@
 #include "emboquant/api.h"
 #include "emboquant/nvfp4_decode.cuh"
 #include "emboquant/ptx_sm110a.cuh"
+#include "emboquant/slice_format.cuh"
 #include "../third_party/flashrt/gemm/progressive_collective.cuh"
 
 #include <cute/arch/tmem_allocator_sm100.hpp>
@@ -117,7 +118,7 @@ __device__ void transcode(Shared<Group, N, Stages, MT> &sh, const MsGemm &arg, i
     const int tid = threadIdx.x - 64, kk = (tid % 32) / 8;
     const int row0 = n0 + rank * rows;
     const auto *planes = static_cast<const uint32_t *>(arg.planes);
-    const int tiles8 = (arg.n + 7) / 8;
+    const int tiles8 = (emboquant::effective_plane_rows(arg.n, arg.plane_rows) + 7) / 8;
     const size_t stride = size_t(tiles8) * groups * 64;
     for (int g = 0; g < groups; ++g) {
         int i = g % Stages, phase = (g / Stages) & 1;

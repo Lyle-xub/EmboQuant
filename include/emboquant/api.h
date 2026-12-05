@@ -30,6 +30,11 @@ int ms_pack(const void *src, void *planes, void *scales, void *neg_sz,
 int ms_pack_with_clip(const void *src, void *planes, void *scales, void *neg_sz,
                       void *palette, int32_t *status, int n, int k, int first, int rows, int dtype,
                       float clip, void *stream);
+// Apply an optional signed normalized block Walsh-Hadamard transform (`hadamard_block` in {0, 16, 32, 128})
+// along input axis K before packing into the single QG128 progressive slice bank.
+int ms_pack_transformed(const void *src, void *planes, void *scales, void *neg_sz,
+                        void *palette, int32_t *status, int n, int k, int first, int rows, int dtype,
+                        float clip, int hadamard_block, void *stream);
 
 // planes: [4,ceil(n/8),ceil(k/128),256] uint8, low digit first in byte.
 // scales, neg_sz: [Npad,Kgroups] float16; palette: [Npad,Kgroups,3]
@@ -104,9 +109,9 @@ int ms_pack_with_clip(const void *src, void *planes, void *scales, void *neg_sz,
 // from the 16-byte aligned output of ms_produce_siglip.
 // 65 stages all sixteen activation-scale groups for the narrow W2/W4 path
 // at M512/N6144/K2048, group 2. 66 is paged K256 E0M3; 67 is scale-lifted streaming E0M3.
-// activation selects 0=identity, 1=GELU, 2=SiLU for skinny. Accurate TC and
+// activation selects 0=identity, 1=GELU, 2=SiLU, 4=tanh GELU. Accurate TC and
 // transposed QUAD also accept 3 to round the branch to BF16 before residual add.
-enum { MS_EPILOGUE_BF16_RESIDUAL = 3 };
+enum { MS_EPILOGUE_BF16_RESIDUAL = 3, MS_EPILOGUE_GELU_TANH = 4 };
 typedef struct {
     const void *fp8, *row_scale, *fp4, *sfa;
     const void *planes, *scales, *neg_sz, *palette;
@@ -117,6 +122,7 @@ typedef struct {
     int32_t m, n, k, engine, cta_group, activation;
     const void *fp8_group_sums;
     int32_t fp8_layout;
+    int32_t plane_rows;
     const float *fp4_group_sums;
 } MsGemm;
 
@@ -130,7 +136,7 @@ int ms_gemm_round_residual(const MsGemm *args, void *stream);
 // Workspace must be zeroed once, sized by ms_producer_workspace(m), and
 // private to each concurrently executing producer.
 // mode: identity, RMSNorm, LayerNorm, AdaLN, GeGLU, SwiGLU, GELU,
-//       tanh GeGLU, tanh GELU, SiLU (0..9).
+//       tanh GeGLU, tanh GELU, SiLU, interleaved SwiGLU, interleaved tanh GeGLU (0..11).
 typedef struct {
     const void *x, *aux, *weight, *bias, *shift, *mod_scale, *gate;
     void *fp8, *row_scale, *fp4, *sfa, *value_out, *gate_out;
@@ -145,6 +151,7 @@ typedef struct {
     // BF16 source row strides in elements. Zero denotes a contiguous row.
     int64_t x_stride, aux_stride;
     int32_t min_bits;
+    int32_t hadamard_block;
     // ms_produce: optional FP32 [m,Kpad/128] sums of dequantized E2M1 * UE4M3 values.
     // ms_produce_siglip: this slot holds a 16-byte aligned BF16 [m,16] output.
     float *fp4_group_sums;

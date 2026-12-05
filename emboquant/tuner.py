@@ -14,7 +14,7 @@ from .model_config import CONFIGS
 from .config import (
     COOPERATIVE_NVFP4_ENGINES, STREAM_K_ENGINES,
     ASYNC_REGISTER_ENGINES, ENGINE_IDS, PANEL_RING_ENGINES, PERSISTENT_FLIP_ENGINES,
-    REGISTER_NVFP4_ENGINES, SIGLIP_STREAM_ENGINES,
+    REGISTER_NVFP4_ENGINES, SIGLIP_STREAM_ENGINES, UNARY_EPILOGUE_ENGINES,
 )
 
 
@@ -293,7 +293,7 @@ def model_candidates(m, n, k, *, include_lifted=False, include_accurate_tc=False
                 choices.extend(KernelChoice("accurate_tc", group) for group in (1, 2))
         return tuple(choices + [KernelChoice("skinny")])
     cogact_language = m == 287 and (n, k) in (
-        (12288, 4096), (4096, 4096), (22016, 4096), (4096, 11008),
+        (12288, 4096), (8192, 4096), (4096, 4096), (22016, 4096), (4096, 11008),
     )
     choices = []
     if m == 2048 and k in (768, 3072) and n in (768, 2304, 3072):
@@ -350,7 +350,7 @@ class ShapeKernelTuner:
         key = "x".join(map(str, shape))
         fallback = self.fallback or (KernelChoice("skinny") if m <= 64 else KernelChoice("umma", default_group))
         ranking = [KernelChoice(**e) for e in self.table.get(key, ())]
-        activation_engines = ("skinny", "humming", "quad", "humming_split", "quad_split", "quad_transposed", "quad_transposed_wide", "quad_transposed_prefetch", "quad_transposed_shared")
+        activation_engines = UNARY_EPILOGUE_ENGINES
         eligible = (model_candidates(m, n, k, include_lifted=True, include_accurate_tc=True) if self.model_tuning
                     else (fallback, *candidates(m, n, k)))
         if self.model_tuning and any(c not in eligible for c in ranking):

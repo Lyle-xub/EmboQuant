@@ -53,7 +53,8 @@ class EmboQuantModelAdapter(nn.Module):
                                      chunk_rows=self.config["slice"]["streaming_load_chunk_rows"],
                                      interleave_gate_up=self.tuning.get("interleave_gate_up", False),
                                      preserve_native_dtype=self.preserve_native_weight_dtype,
-                                     weight_clip_ratio=self.config["slice"].get("weight_clip_ratio"))
+                                     weight_clip_ratio=self.config["slice"].get("weight_clip_ratio"),
+                                     hadamard=self.tuning.get("hadamard"))
         # Model profiles may retain A8 for individual DiT projection roles
         # whose A4 candidate misses the end-to-end cosine floor.
         self.action_a8_roles = tuple(self.tuning.get("action_a8_roles", ()))
@@ -167,21 +168,58 @@ class EmboQuantModelAdapter(nn.Module):
     def _live_routing(self):
         return self.router is not None and self.router.policy.requires_activation and not self._capturing
 
-    def project(self, name, x, *, mode="identity", anchor=False, out=None, residual=None, round_residual=False,
+    def use_unary_epilogue(self, scope: str) -> bool:
+        cfg = self.tuning.get("unary_gemm_epilogue", False)
+        if isinstance(cfg, bool):
+            return cfg
+        if isinstance(cfg, (list, tuple, set, frozenset)):
+            return scope in cfg or "*" in cfg
+        raise ValueError("tuning.unary_gemm_epilogue must be a bool or list of scopes")
+
+    def project(self, name, x, *, mode="identity", activation="identity", anchor=False,
+                out=None, residual=None, round_residual=False,
+                output_rows=None, shared_route=None, return_route=False,
                 **producer_options):
         layer = self.weights[name]
         if not isinstance(layer, ResidualSliceLinear):
             raise ValueError(f"{name} is not a routable projection")
         if self._hot_candidates is not None:
             self._hot_candidates[name] = layer.planes
-        key, options = self._options(name, anchor)
+        gated = isinstance(layer, FusedGateUpSliceLinear)
+        if shared_route is not None:
+            if gated:
+                raise ValueError("shared_route does not support FusedGateUpSliceLinear")
+            key = None
+            options = dict(
+                thresholds=self._warm_thresholds,
+                forced_bits=self._warm_force,
+                model_fp4=self.tuning.get("vector_fp4_producer", False),
+                persistent_rows=self.tuning.get("persistent_row_producer", False),
+            )
+            if self.tuning.get("skip_forced_route_scores", False) and self._scores is None:
+                options["score_forced_routes"] = False
+            if self.tuning.get("reuse_producer_scratch"):
+                side = getattr(self, "vision_stream", None)
+                on_side = side is not None and side == torch.cuda.current_stream(self.device)
+                options["shared_zeros"] = partial(self._shared_zeros, on_side, name.endswith("/down"))
+        else:
+            key, options = self._options(name, anchor)
         options.update(producer_options)
         live = self._live_routing
-        if live and mode != "identity":
+        if live and mode != "identity" and shared_route is None:
             options["value_out"] = True
         rows = x.size(0)
-        gated = isinstance(layer, FusedGateUpSliceLinear)
+        out_features = (output_rows[1] - output_rows[0]) if output_rows is not None else layer.out_features
         args = {}
+        if output_rows is not None:
+            args["output_rows"] = output_rows
+        if shared_route is not None:
+            args["route"] = shared_route
+        if activation != "identity":
+            if gated:
+                args["down_compute"] = ComputeConfig("auto", activation)
+            else:
+                args["compute"] = ComputeConfig("auto", activation)
         if out is not None:
             args["down_out" if gated and residual is not None else "out"] = out
         if residual is not None:
@@ -196,13 +234,20 @@ class EmboQuantModelAdapter(nn.Module):
         if (self.action_a8_roles and self._running_action and (rows == 10 or 32 <= rows < 64)
                 and (not gated or not layer.interleave_gate_up)):
             if any(fnmatchcase(name, pattern) for pattern in self.action_a8_roles):
-                shape = (rows, layer.out_features, layer.in_features)
-                choice = self.tuner.choose(shape, activation_layout="int8_quad")
-                args.update(compute=ComputeConfig(choice.engine), tuning=ThorTuningConfig(choice.cta_group))
+                shape = (rows, out_features, layer.in_features)
+                choice = self.tuner.choose(
+                    shape,
+                    activation="identity" if gated else activation,
+                    activation_layout="int8_quad",
+                )
+                args.update(
+                    compute=ComputeConfig(choice.engine, "identity" if gated else activation),
+                    tuning=ThorTuningConfig(choice.cta_group),
+                )
             if gated and any(fnmatchcase(down_name, pattern) for pattern in self.action_a8_roles):
                 shape = (rows, layer.down.out_features, layer.down.in_features)
-                choice = self.tuner.choose(shape, activation_layout="int8_quad")
-                args["down_compute"] = ComputeConfig(choice.engine)
+                choice = self.tuner.choose(shape, activation=activation, activation_layout="int8_quad")
+                args["down_compute"] = ComputeConfig(choice.engine, activation)
         plan = layer.prepare(x, mode=mode, producer_options=options, tuner=self.tuner, **args)
         if self._dispatch is not None:
             if gated:
@@ -214,23 +259,29 @@ class EmboQuantModelAdapter(nn.Module):
         if live:
             linear = plan.gate_up if gated else plan
             produce_into(linear.producer)
-            self.router.select_live(key, linear.producer, anchor=anchor)
+            if shared_route is None:
+                self.router.select_live(key, linear.producer, anchor=anchor)
             if not gated:
-                return linear.run_gemm()
+                res = linear.run_gemm()
+                return (res, linear.gemm.route) if return_route else res
             linear.run_gemm()
             plan.produce_activation()
             self.router.select_live(down_key, plan.activation, anchor=anchor)
-            return plan.down.run_gemm()
+            res = plan.down.run_gemm()
+            return (res, plan.down.gemm.route) if return_route else res
         if prefix and name.startswith(prefix) and self._recording is not None:
             result = run_with_activation_window(plan)
         else:
             result = self.run_projection(name, layer, plan)
-        if self._scores is not None:
+        if self._scores is not None and shared_route is None:
             if gated:
                 self._score(key, plan.gate_up.producer)
                 self._score(down_key, plan.activation)
             else:
                 self._score(key, plan.producer)
+        if return_route:
+            route_tensor = plan.gate_up.gemm.route if gated else plan.gemm.route
+            return result, route_tensor
         return result
 
     def run_projection(self, name, layer, plan):

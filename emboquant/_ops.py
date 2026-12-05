@@ -12,6 +12,7 @@ from ._buffers import buffer
 from .config import (
     STREAM_K_ENGINES,
     COOPERATIVE_NVFP4_ENGINES, ENGINE_IDS, PERSISTENT_FLIP_ENGINES, REGISTER_NVFP4_ENGINES,
+    UNARY_EPILOGUE_ENGINES,
     ComputeConfig, ThorTuningConfig,
 )
 from .tuner import (
@@ -50,6 +51,7 @@ class _Gemm(C.Structure):
         + [
             ("fp8_group_sums", C.c_void_p),
             ("fp8_layout", C.c_int32),
+            ("plane_rows", C.c_int32),
             ("fp4_group_sums", C.c_void_p),
         ]
     )
@@ -72,6 +74,9 @@ def lib():
     if hasattr(dll, "ms_pack_with_clip"):
         dll.ms_pack_with_clip.argtypes = [*dll.ms_pack.argtypes[:-1], C.c_float, C.c_void_p]
         dll.ms_pack_with_clip.restype = C.c_int
+    if hasattr(dll, "ms_pack_transformed"):
+        dll.ms_pack_transformed.argtypes = [*dll.ms_pack.argtypes[:-1], C.c_float, C.c_int, C.c_void_p]
+        dll.ms_pack_transformed.restype = C.c_int
     dll.ms_skinny_workspace.argtypes = [C.c_int] * 3
     dll.ms_skinny_workspace.restype = C.c_uint64
     if hasattr(dll, "ms_stream_k_workspace"):
@@ -138,6 +143,8 @@ def prepare_gemm(
     device = bank.planes.device
     if bank.k != k or producer.x.device != device:
         raise ValueError("bank and activation must share K and CUDA device")
+    if getattr(bank, "hadamard_block", 0) != getattr(producer, "hadamard_block", 0):
+        raise ValueError("bank and producer hadamard_block must match")
     choice = (
         (tuner or default_tuner()).choose(
             (m, n, k),
@@ -158,6 +165,7 @@ def prepare_gemm(
                 or tuple(gate_output.x.shape) != (m, n // 2) or gate_output.x.device != device
                 or not n or n % 256 or k > 4096 or producer.fp4_group_sums is None
                 or producer.fp4_sums_layout != "row" or out is not None or residual is not None
+                or getattr(gate_output, "hadamard_block", 0) not in (0, 16)
                 or gate_output.summary_count != expected):
             raise ValueError("gate/up E0M3 requires a dedicated packed output and interleaved QG128 groups")
     elif gate_output is not None:
@@ -206,22 +214,7 @@ def prepare_gemm(
         raise ValueError("persistent register NVFP4 requires an even QG128 count up to 32")
     if choice.engine == "quad_transposed" and not supports_transposed(m, n, k):
         raise ValueError("quad_transposed requires an aligned N and a supported token and QG128 group count")
-    if (
-        choice.engine
-        in (
-            "umma",
-            "tma",
-            "humming_umma",
-            "centered",
-            *REGISTER_NVFP4_ENGINES,
-            "persistent",
-            "accurate",
-            "accurate_tc",
-            "mxf8",
-            "persistent_i8",
-        )
-        and compute.activation != "identity"
-    ):
+    if compute.activation != "identity" and choice.engine not in UNARY_EPILOGUE_ENGINES:
         raise ValueError("UMMA epilogue supports bias and residual")
     route = producer.route if route is None else route
     if (
@@ -282,9 +275,10 @@ def prepare_gemm(
         k,
         ENGINE_IDS[choice.engine],
         choice.cta_group,
-        ("identity", "gelu", "silu").index(compute.activation),
+        {"identity": 0, "gelu": 1, "silu": 2, "gelu_tanh": 4}[compute.activation],
         ptr(producer.fp8_group_sums),
         producer.fp8_layout,
+        getattr(bank, "plane_rows", 0),
         ptr(producer.fp4_group_sums),
     )
     return GemmPlan(producer, bank, bias, residual, route, out, workspace, args, gate_output, round_residual)

@@ -33,6 +33,9 @@ int ms_fmha(const MsAttention *args, size_t *workspace_size, void *stream);
 int ms_rope_kv(const void *q, const void *k, const void *v, const void *cos, const void *sin,
                void *qout, void *kc, void *vc, int rows, int qh, int kh, int dim, int offset,
                int capacity, int interleaved, int qrs, int krs, int vrs, int ors, void *stream);
+int ms_tail_rope_attention(const void *q, const void *k, const void *v, const void *cos,
+                           const void *sin, const int64_t *query_pos, void *out, int rows, int qh,
+                           int kh, int dim, int qrs, int krs, int vrs, void *stream);
 // SmolVLA packed BF16 GQA. Modes 0/1 append prefix/suffix K,V. Mode 2 reads
 // the projected prefix cache and accepts null K,V inputs.
 int ms_smolvla_attention(const void *q, const void *k, const void *v, const float *cos,

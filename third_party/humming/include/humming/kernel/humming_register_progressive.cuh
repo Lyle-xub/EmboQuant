@@ -40,7 +40,7 @@ __device__ void register_tile(MsGemm const& g,float* partial,int n0) {
     float acc[NF][MT][4]{};
     const int groups=KG ? KG : (g.k+127)/128;
     const int m0 = blockIdx.y * MT * 16;
-    size_t stride=emboquant::plane_stride(g.n,groups);
+    size_t stride=emboquant::plane_stride(emboquant::effective_plane_rows(g.n, g.plane_rows), groups);
     const uint8_t* src=static_cast<const uint8_t*>(g.planes)
         + size_t(n0/8+wn)*groups*256 + (lane%4/2)*32+(lane/4)*4+(lane%2)*2;
     #pragma unroll

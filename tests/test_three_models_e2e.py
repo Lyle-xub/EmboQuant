@@ -105,8 +105,9 @@ def test_paired_actions_and_replay_memory(loaded, fixture, mode):
     accuracy = paired_accuracy(actual, reference[:8])
     threshold = .98
     if "kernel_tuning" in loaded.config:
-        threshold = .982 if model == "cogact" else .99
-        assert all(counts[f"W{bits}"] > 0 for bits in (2, 4, 6, 8))
+        threshold = .99
+        min_bits = loaded.config.get("router", {}).get("slot_min_bits", {}).get("*", 2)
+        assert all(counts[f"W{bits}"] > 0 for bits in (2, 4, 6, 8) if bits >= min_bits)
     assert accuracy["cosine_similarity"] >= threshold, (mode, accuracy)
     assert audit_slice_banks(loaded)["derived_banks"] == 0
 

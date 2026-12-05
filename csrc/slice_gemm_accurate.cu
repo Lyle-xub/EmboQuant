@@ -5,6 +5,7 @@
 #include "emboquant/byte_operand_maps.cuh"
 #include "emboquant/register_planes.cuh"
 #include "emboquant/int8_progressive.cuh"
+#include "emboquant/unary_epilogue.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_fp8.h>
@@ -182,6 +183,8 @@ __device__ void mainloop(const MsGemm& g, const Maps& maps, Shared<Tokens, Stage
                         z = float(__float2bfloat16_rn(z));
                     z += float(static_cast<const __nv_bfloat16*>(g.residual)[idx]);
                 }
+                if (g.activation && g.activation != MS_EPILOGUE_BF16_RESIDUAL)
+                    z = emboquant::unary_epilogue::apply(z, g.activation);
                 static_cast<__nv_bfloat16*>(g.out)[idx] = __float2bfloat16_rn(z);
             }
         }
@@ -283,7 +286,8 @@ int dispatch(const MsGemm& g, cudaStream_t stream) {
 int ms_launch_accurate(const MsGemm& g, cudaStream_t stream) {
     if (g.m <= 0 || g.n <= 0 || g.k <= 0 || !g.fp8 || (g.fp8_layout != 3 && g.fp8_layout != 5) ||
         !g.row_scale || !g.planes || !g.scales || !g.neg_sz || !g.route || !g.out ||
-        (g.activation && g.activation != MS_EPILOGUE_BF16_RESIDUAL) ||
+        g.activation < 0 || g.activation > MS_EPILOGUE_GELU_TANH ||
+        (g.activation == MS_EPILOGUE_BF16_RESIDUAL && !g.residual) ||
         (g.cta_group != 1 && g.cta_group != 2))
         return cudaErrorInvalidValue;
     if (g.cta_group == 2)

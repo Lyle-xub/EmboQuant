@@ -1,5 +1,7 @@
 """Build the adapter's full checkpoint inventory while streaming projection groups."""
 
+from collections.abc import Mapping
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 import torch
@@ -57,11 +59,44 @@ class _Source:
             return f.get_tensor(key)
 
 
+def resolve_hadamard_block(names, in_features: int, spec) -> int:
+    """Resolve the block Walsh-Hadamard width (0, 16, 32, or 128) for a projection."""
+    if not spec:
+        return 0
+    if isinstance(spec, bool):
+        raise ValueError("tuning.hadamard must be 0/false, an integer block size, or a mapping")
+    if isinstance(spec, int):
+        block = spec
+        include = ("*",)
+        exclude = ()
+        overrides = {}
+    elif isinstance(spec, Mapping):
+        block = int(spec.get("block_size", 0))
+        include = tuple(spec.get("include", ("*",)))
+        exclude = tuple(spec.get("exclude", ()))
+        overrides = dict(spec.get("overrides", {}))
+    else:
+        raise ValueError("tuning.hadamard must be 0/false, an integer block size, or a mapping")
+
+    keys = (names,) if isinstance(names, str) else tuple(names)
+    if any(fnmatchcase(name, pat) for name in keys for pat in exclude):
+        return 0
+    selected = block if any(fnmatchcase(name, pat) for name in keys for pat in include) else 0
+    for pat, override_block in overrides.items():
+        if any(fnmatchcase(name, pat) for name in keys):
+            selected = int(override_block)
+    if selected not in (0, 16, 32, 128):
+        raise ValueError(f"unsupported Hadamard block size {selected}")
+    if selected and (in_features < selected or in_features % selected != 0):
+        return 0
+    return selected
+
+
 class AdapterWeights(nn.Module):
     """Owns the checkpoint's banks, bias vectors and nonprojected tensors once."""
 
     def __init__(self, path, fusion_groups, *, device, chunk_rows, interleave_gate_up=False,
-                 preserve_native_dtype=False, weight_clip_ratio=None):
+                 preserve_native_dtype=False, weight_clip_ratio=None, hadamard=None):
         super().__init__()
         source = _Source(Path(path))
         self.projections = nn.ModuleDict()
@@ -69,8 +104,18 @@ class AdapterWeights(nn.Module):
         self.inventory = source.shapes
         self.logical_banks = {}
         self.native_dtypes = {}
-        options = dict(device=device, config=SliceLayerConfig(chunk_rows=chunk_rows,
-                                                            weight_clip_ratio=weight_clip_ratio))
+
+        def pack_opts(names, k):
+            hb = resolve_hadamard_block(names, k, hadamard)
+            return dict(
+                device=device,
+                config=SliceLayerConfig(
+                    chunk_rows=chunk_rows,
+                    weight_clip_ratio=weight_clip_ratio,
+                    hadamard_block=hb,
+                ),
+            )
+
         keys = source.shapes.keys()
         groups = list(fusion_groups(keys))
         grouped = {k for _, group in groups for k in group}
@@ -96,18 +141,28 @@ class AdapterWeights(nn.Module):
             if kind in ("qkv", "kv"):
                 split = FusedQKVSliceLinear if kind == "qkv" else FusedKVSliceLinear
                 widths = [source.shapes[key][0] for key in group]
-                layer = split(source.pack(group, **options), widths, bias=bias_for(group))
+                k_in = source.shapes[group[0]][1]
+                layer = split(source.pack(group, **pack_opts(group, k_in)), widths, bias=bias_for(group))
             elif kind == "linear":
-                layer = ResidualSliceLinear(source.pack(group, **options), bias=bias_for(group))
+                k_in = source.shapes[group[0]][1]
+                layer = ResidualSliceLinear(source.pack(group, **pack_opts(group, k_in)), bias=bias_for(group))
             elif kind in ("geglu", "geglu_tanh", "swiglu"):
                 widths = [source.shapes[key][0] for key in group[:2]]
                 if widths != [source.shapes[group[2]][1]] * 2:
                     raise ValueError("gate and up widths must both match down.in_features")
-                down = ResidualSliceLinear(source.pack(group[2:], **options), bias=bias_for(group[2:]))
-                interleave = interleave_gate_up and source.shapes[group[0]] in (
-                    (16384, 2048), (11008, 4096), (6144, 2048), (2560, 960), (2048, 720))
+                down_k = source.shapes[group[2]][1]
+                down_names = (group[0] + "/down", group[2])
+                down = ResidualSliceLinear(source.pack(group[2:], **pack_opts(down_names, down_k)), bias=bias_for(group[2:]))
+                interleave = (
+                    interleave_gate_up
+                    and down.hadamard_block in (0, 16)
+                    and source.shapes[group[0]] in (
+                        (16384, 2048), (11008, 4096), (6144, 2048), (2560, 960), (2048, 720)
+                    )
+                )
+                gate_k = source.shapes[group[0]][1]
                 layer = FusedGateUpSliceLinear(
-                    source.pack(group[:2], interleave_gate_up=interleave, **options),
+                    source.pack(group[:2], interleave_gate_up=interleave, **pack_opts(group[:2], gate_k)),
                     down, activation=kind, bias=bias_for(group[:2]), interleave_gate_up=interleave)
             else:
                 raise ValueError(f"invalid fusion kind {kind}")

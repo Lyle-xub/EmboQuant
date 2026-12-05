@@ -1,5 +1,6 @@
 #include "emboquant/api.h"
 #include "emboquant/slice_format.cuh"
+#include "emboquant/unary_epilogue.cuh"
 #include <algorithm>
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
@@ -105,8 +106,7 @@ __device__ __forceinline__ void store_result(const MsGemm& g, int row, int col,
     float y = dot * static_cast<const float*>(g.row_scale)[row];
     if (g.bias) y += __bfloat162float(static_cast<const __nv_bfloat16*>(g.bias)[col]);
     if (g.residual) y += __bfloat162float(static_cast<const __nv_bfloat16*>(g.residual)[i]);
-    if (g.activation == 1) y = 0.5f * y * (1.f + erff(y * 0.7071067811865475f));
-    if (g.activation == 2) y = y / (1.f + expf(-y));
+    y = emboquant::unary_epilogue::apply(y, g.activation);
     static_cast<__nv_bfloat16*>(g.out)[i] = __float2bfloat16_rn(y);
 }
 
@@ -174,7 +174,7 @@ __device__ void compute_tile(const MsGemm& g, int tile, int g_begin, int g_end,
     int ak = (lane % 4) * 8;
     auto plane = static_cast<const uint8_t*>(g.planes)
         + emboquant::plane_offset(n0 + lane / 4, ak, groups);
-    size_t stride = emboquant::plane_stride(g.n, groups);
+    size_t stride = emboquant::plane_stride(emboquant::effective_plane_rows(g.n, g.plane_rows), groups);
     auto a = static_cast<const uint8_t*>(g.fp8);
     auto scales = static_cast<const __half*>(g.scales);
     auto offsets = static_cast<const __half*>(g.neg_sz);
@@ -390,7 +390,7 @@ extern "C" uint64_t ms_skinny_workspace(int m, int n, int k) {
 int ms_launch_skinny(const MsGemm& g, cudaStream_t stream) {
     if (g.m < 1 || g.m > 64 || g.n < 1 || g.k < 1 || !g.fp8 ||
         !g.row_scale || !g.planes || !g.scales || !g.neg_sz || !g.route ||
-        !g.out || g.activation < 0 || g.activation > 2) return cudaErrorInvalidValue;
+        !g.out || g.activation < 0 || (g.activation > 2 && g.activation != MS_EPILOGUE_GELU_TANH)) return cudaErrorInvalidValue;
     auto required = ms_skinny_workspace(g.m, g.n, g.k);
     if (required && (!g.workspace || g.workspace_bytes < required))
         return cudaErrorInvalidValue;

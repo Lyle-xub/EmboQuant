@@ -43,7 +43,7 @@ template<int Group, int P> __device__ void mainloop(const MsGemm &arg, Shared<Gr
     const auto *fp4 = static_cast<const uint8_t *>(arg.fp4);
     const auto *sfa = static_cast<const uint8_t *>(arg.sfa);
     const auto *planes = static_cast<const uint8_t *>(arg.planes);
-    size_t stride = plane_stride(arg.n, groups);
+    size_t stride = plane_stride(effective_plane_rows(arg.n, arg.plane_rows), groups);
     int local_n0 = n0 + rank * local_n;
     for (int g = 0; g < groups; ++g) {
         Stage<Group> &st = sh.stage[g & 1];
